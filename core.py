@@ -47,7 +47,7 @@ def parse_bhav_zip(raw, d):
         x = x.rename(columns={'TckrSymb': 'SYMBOL', 'SctySrs': 'SERIES', 'ClsPric': 'CLOSE', 'PrvsClsgPric': 'PREVCLOSE', 'TtlTrfVal': 'TOTTRDVAL'})
     x = x[['SYMBOL', 'SERIES', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL', 'ISIN']].copy()
     for c in ['SYMBOL', 'SERIES', 'ISIN']: x[c] = x[c].fillna('').str.strip()
-    x = x[x['SERIES'].isin(SERIES) & ~x['ISIN'].str.startswith('INF')]
+    x = x[x['SERIES'].isin(SERIES) & ~x['ISIN'].str.startswith('INF') & ~x['SYMBOL'].str.contains(r'-RE\d*$', regex=True)]   # no ETFs/MF units/rights entitlements
     for c in ['CLOSE', 'PREVCLOSE', 'TOTTRDVAL']: x[c] = pd.to_numeric(x[c], errors='coerce')
     x = x.assign(p=x['SERIES'].map(SERIES)).sort_values('p').drop_duplicates('SYMBOL')
     x.insert(0, 'date', pd.Timestamp(d))
@@ -75,6 +75,7 @@ def build_panel(c):
     for _, r in symbol_changes(c).iterrows():
         m = (L['SYMBOL'] == r['old']) & (L['date'] < r['eff'])
         if m.any(): L.loc[m, 'SYMBOL'] = r['new']
+    L = L[~L['SYMBOL'].astype(str).str.contains(r'-RE\d*$', regex=True)]
     L = L.sort_values('date').drop_duplicates(['date', 'SYMBOL'], keep='last')
     C = L.pivot(index='date', columns='SYMBOL', values='CLOSE').sort_index()
     PC = L.pivot(index='date', columns='SYMBOL', values='PREVCLOSE').reindex_like(C)
