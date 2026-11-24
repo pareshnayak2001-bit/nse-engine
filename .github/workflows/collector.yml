@@ -1,0 +1,47 @@
+name: Collector
+
+on:
+  schedule:
+    - cron: '20 */3 * * *'     # every 3 hours: NSE announcements / corporate actions / board meetings / deals
+    - cron: '40 14 * * *'      # 20:10 IST daily: also news (GDELT) for the momentum candidates
+  workflow_dispatch:
+    inputs:
+      news:
+        description: 'Also collect news'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nse-engine            # never runs at the same time as the engine (both commit to the repo)
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install pandas pyyaml
+      - name: Collect
+        run: |
+          if [ "${{ github.event.schedule }}" = "40 14 * * *" ] || [ "${{ inputs.news }}" = "true" ]; then
+            python collector.py --news
+          else
+            python collector.py
+          fi
+      - name: Commit
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -e collect ]; then git add -A collect; fi
+          if git diff --cached --quiet; then echo "nothing new"; else
+            git commit -m "collect $(date +%Y-%m-%d_%H%M)" && (git pull --rebase --quiet || true) && git push; fi

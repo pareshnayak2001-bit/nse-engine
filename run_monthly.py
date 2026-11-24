@@ -61,6 +61,12 @@ def main():
     # 3) signal day?
     prev = F['C'].index[-2] if len(F['C'].index) > 1 else t
     signal_day = (t.month != prev.month) or a.force
+    # daily: save today's top-60 ranking so the collector knows which companies to watch (news, transcripts, orders)
+    try:
+        top = core.momentum_scores(F, t, c).head(60)
+        pd.DataFrame({'date': str(t.date()), 'rank': range(1, len(top) + 1), 'symbol': top.index, 'score': top.round(3).values}).to_csv(core.paper_path('candidates.csv'), index=False)
+    except Exception as e:
+        core.log.warning('candidates not saved: %s', e)
     if signal_day:
         ranked = core.momentum_scores(F, t, c)
         fs = core.fscores(c, list(ranked.index[:max(80, 3 * c['rule']['keep_rank'])]), t)
