@@ -95,6 +95,15 @@ def main():
             rows.append(r); lines.append('  '.join(str(x) for x in [r[0], r[1], r[3], r[4], r[5], r[6], r[7], r[8]]))
         lines += ['', 'Mechanical output of a backtested rule for paper trading — not investment advice.']
         text = '\n'.join(lines); print(text)
+        # sheet version: symbol opens TradingView, extra column opens Screener; SELLs listed too
+        def links(sym):
+            from urllib.parse import quote
+            tv = 'https://www.tradingview.com/chart/?symbol=NSE:' + quote(sym.replace('&', '_').replace('-', '_'))
+            sc = 'https://www.screener.in/company/' + quote(sym, safe='') + '/'
+            return f'=HYPERLINK("{tv}","{sym}")', f'=HYPERLINK("{sc}","Screener")'
+        hdr = ['Rank', 'Symbol (TradingView)', 'Screener'] + hdr[2:]
+        rows = [[r[0], *links(r[1]), *r[2:]] for r in rows]
+        rows += [['', *links(s_), 'SELL', round(float(px[s_]), 2) if pd.notna(px.get(s_)) else '', '', '', '', '', ''] for s_ in sells]
         open(os.path.join(core.HERE, 'latest_signal.txt'), 'w').write(text)
         try: outputs.telegram(c, text)
         except Exception as e: core.log.error('telegram failed: %s', e)
