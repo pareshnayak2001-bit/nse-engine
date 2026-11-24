@@ -1,0 +1,9 @@
+pandas>=2.2
+numpy>=1.26
+pyyaml>=6.0
+beautifulsoup4>=4.12
+lxml>=5.0
+yfinance>=0.2.40
+# optional, only for the Google Sheet output
+gspread>=6.0
+google-auth>=2.29

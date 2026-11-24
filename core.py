@@ -1,0 +1,242 @@
+"""Shared code: config, data store, adjusted prices, features, the rule, fundamentals."""
+import os, io, re, glob, math, json, time, zipfile, logging, datetime as dt
+import urllib.request, urllib.error, urllib.parse
+import numpy as np, pandas as pd, yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'}
+log = logging.getLogger('engine')
+
+def cfg():
+    c = yaml.safe_load(open(os.path.join(HERE, 'config.yaml')))
+    d = c['data']['dir']; c['data']['path'] = d if os.path.isabs(d) else os.path.join(HERE, d)
+    c['data']['start'] = (dt.date.today() - dt.timedelta(days=int(c['data'].get('history_days', 600)))).isoformat()
+    for sub in ['raw', 'index', 'screener', 'state']: os.makedirs(os.path.join(c['data']['path'], sub), exist_ok=True)
+    return c
+
+def setup_logging(c, name):
+    os.makedirs(os.path.join(c['data']['path'], 'logs'), exist_ok=True)
+    logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s',
+                        handlers=[logging.FileHandler(os.path.join(c['data']['path'], 'logs', f'{name}.log')), logging.StreamHandler()])
+
+def http_get(url, timeout=30, tries=4, backoff=5):
+    for a in range(tries):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return None
+            time.sleep(backoff * (a + 1) * (6 if e.code == 429 else 1))
+        except Exception:
+            time.sleep(backoff * (a + 1))
+    raise RuntimeError(f'failed after {tries} tries: {url}')
+
+# ───────────────────────── NSE bhavcopy (official archives) ─────────────────────────
+NEW_FORMAT_FROM = dt.date(2024, 7, 8)
+SERIES = {'EQ': 0, 'BE': 1, 'BZ': 2}
+
+def bhav_url(d):
+    if d >= NEW_FORMAT_FROM:
+        return f'https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{d:%Y%m%d}_F_0000.csv.zip'
+    mon = d.strftime('%b').upper()
+    return f'https://nsearchives.nseindia.com/content/historical/EQUITIES/{d:%Y}/{mon}/cm{d:%d}{mon}{d:%Y}bhav.csv.zip'
+
+def parse_bhav_zip(raw, d):
+    z = zipfile.ZipFile(io.BytesIO(raw)); x = pd.read_csv(io.BytesIO(z.read(z.namelist()[0])), dtype=str)
+    x.columns = [c.strip() for c in x.columns]
+    if 'TckrSymb' in x.columns:
+        x = x.rename(columns={'TckrSymb': 'SYMBOL', 'SctySrs': 'SERIES', 'ClsPric': 'CLOSE', 'PrvsClsgPric': 'PREVCLOSE', 'TtlTrfVal': 'TOTTRDVAL'})
+    x = x[['SYMBOL', 'SERIES', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL', 'ISIN']].copy()
+    for c in ['SYMBOL', 'SERIES', 'ISIN']: x[c] = x[c].fillna('').str.strip()
+    x = x[x['SERIES'].isin(SERIES) & ~x['ISIN'].str.startswith('INF')]
+    for c in ['CLOSE', 'PREVCLOSE', 'TOTTRDVAL']: x[c] = pd.to_numeric(x[c], errors='coerce')
+    x = x.assign(p=x['SERIES'].map(SERIES)).sort_values('p').drop_duplicates('SYMBOL')
+    x.insert(0, 'date', pd.Timestamp(d))
+    return x[['date', 'SYMBOL', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL']]
+
+def raw_path(c, d): return os.path.join(c['data']['path'], 'raw', f'{d:%Y%m%d}.csv.gz')
+def none_path(c, d): return os.path.join(c['data']['path'], 'raw', f'{d:%Y%m%d}.none')
+
+def symbol_changes(c):
+    p = os.path.join(c['data']['path'], 'symbolchange.csv')
+    if not os.path.exists(p) or time.time() - os.path.getmtime(p) > 7 * 86400:
+        raw = http_get('https://nsearchives.nseindia.com/content/equities/symbolchange.csv')
+        if raw: open(p, 'wb').write(raw)
+    s = pd.read_csv(p, dtype=str, encoding='latin-1'); s.columns = [x.strip() for x in s.columns]
+    s = s.rename(columns={s.columns[1]: 'old', s.columns[2]: 'new', s.columns[3]: 'eff'})
+    s['old'] = s['old'].str.strip(); s['new'] = s['new'].str.strip()
+    s['eff'] = pd.to_datetime(s['eff'].str.strip(), format='%d-%b-%Y', errors='coerce')
+    return s.dropna(subset=['eff']).sort_values('eff')
+
+def build_panel(c):
+    """Split/bonus-adjusted closes (A) and traded value (TV, Rs) for every NSE equity traded in the last `history_days` (kept small so it runs in 1 GB RAM)."""
+    cut = c['data']['start'].replace('-', '')
+    files = [f for f in sorted(glob.glob(os.path.join(c['data']['path'], 'raw', '*.csv.gz'))) if os.path.basename(f)[:8] >= cut]
+    L = pd.concat([pd.read_csv(f, parse_dates=['date'], dtype={'SYMBOL': str, 'CLOSE': 'float32', 'PREVCLOSE': 'float32', 'TOTTRDVAL': 'float64'}) for f in files], ignore_index=True)
+    for _, r in symbol_changes(c).iterrows():
+        m = (L['SYMBOL'] == r['old']) & (L['date'] < r['eff'])
+        if m.any(): L.loc[m, 'SYMBOL'] = r['new']
+    L = L.sort_values('date').drop_duplicates(['date', 'SYMBOL'], keep='last')
+    C = L.pivot(index='date', columns='SYMBOL', values='CLOSE').sort_index()
+    PC = L.pivot(index='date', columns='SYMBOL', values='PREVCLOSE').reindex_like(C)
+    TV = L.pivot(index='date', columns='SYMBOL', values='TOTTRDVAL').reindex_like(C)
+    f = corporate_factors(c, C)
+    A = C * f.iloc[::-1].cumprod().iloc[::-1].shift(-1).fillna(1.0)
+    return A.where(A > 0), TV
+
+RATIOS = np.array([1/2, 1/3, 1/4, 1/5, 1/10, 2/3, 2/5, 3/4, 1/6, 1/20, 3/5, 2, 3, 4, 5, 10])
+
+def corporate_factors(c, C):
+    """Split/bonus factors. NSE bhavcopies are unadjusted (PREVCLOSE too), so an overnight gap beyond the 20% price
+    band is checked against Yahoo's split-adjusted series (exact factor, or 'real move'); stocks Yahoo lacks are
+    snapped to the nearest standard ratio when the leftover move fits inside the band. Decisions are cached."""
+    cp = state_path(c, 'corporate_actions.csv')
+    known = pd.read_csv(cp, parse_dates=['date']) if os.path.exists(cp) else pd.DataFrame(columns=['date', 'symbol', 'gap', 'factor', 'source'])
+    r = C / C.ffill(limit=5).shift(1)
+    cand = r.where((r < 0.78) | (r > 1.6)).stack().dropna()
+    seen = set(zip(pd.to_datetime(known['date']), known['symbol']))
+    todo = [(d, s, g) for (d, s), g in cand.items() if (d, s) not in seen]
+    if todo:
+        syms = sorted({s for _, s, _ in todo}); yr = {}
+        try:
+            import yfinance as yf
+            for i in range(0, len(syms), 100):
+                part = [s + '.NS' for s in syms[i:i + 100]]
+                y = yf.download(part, start=c['data']['start'], auto_adjust=True, progress=False, threads=True)
+                if y is None or y.empty: continue
+                cl = y['Close'] if isinstance(y.columns, pd.MultiIndex) else y[['Close']].rename(columns={'Close': part[0]})
+                for k in cl.columns: yr[k[:-3]] = cl[k] / cl[k].ffill(limit=5).shift(1)
+        except Exception as e:
+            log.warning('yfinance check for corporate actions failed (%s); using standard-ratio snapping', e)
+        rows = []
+        for d, s, g in todo:
+            m = yr[s].get(d, np.nan) if s in yr else np.nan
+            if pd.notna(m) and m > 0:
+                rows.append((d, s, g, g / m if abs(np.log(g / m)) > np.log(1.25) else 1.0, 'yahoo'))
+            else:
+                dd = np.abs(np.log(g) - np.log(RATIOS))
+                rows.append((d, s, g, RATIOS[dd.argmin()] if dd.min() < np.log(1.2) else 1.0, 'ratio'))
+        known = pd.concat([known, pd.DataFrame(rows, columns=known.columns)], ignore_index=True)
+        known.to_csv(cp, index=False)
+        log.info('corporate actions: checked %d new gap(s)', len(rows))
+    f = pd.DataFrame(1.0, index=C.index, columns=C.columns)
+    for _, k in known[known['factor'] != 1.0].iterrows():
+        if k['date'] in f.index and k['symbol'] in f.columns: f.at[k['date'], k['symbol']] = k['factor']
+    return f
+
+# ───────────────────────── NSE daily index closes ─────────────────────────
+IDX = {'nifty 50': 'NIFTY50', 'nifty 500': 'NIFTY500', 'nifty200 momentum 30': 'MOM30'}
+
+def index_path(c): return os.path.join(c['data']['path'], 'index', 'index.csv')
+
+def load_index(c):
+    p = index_path(c)
+    return pd.read_csv(p, index_col=0, parse_dates=True) if os.path.exists(p) else pd.DataFrame(columns=list(IDX.values()))
+
+def parse_index_file(raw, d):
+    x = pd.read_csv(io.BytesIO(raw)); x.columns = [k.strip() for k in x.columns]
+    close = [k for k in x.columns if k.lower().startswith('closing')][0]; out = {}
+    for _, r in x.iterrows():
+        k = str(r[x.columns[0]]).strip().lower()
+        if k in IDX: out[IDX[k]] = pd.to_numeric(r[close], errors='coerce')
+    return out
+
+# ───────────────────────── features and the rule ─────────────────────────
+def features(A, TV, I):
+    Cf = A.ffill(limit=5); r = Cf.pct_change(fill_method=None); F = {'C': Cf}
+    for k, n in [('r6m', 126), ('r12m', 252)]: F[k] = Cf / Cf.shift(n) - 1
+    F['vol'] = r.rolling(252, min_periods=200).std() * math.sqrt(252)
+    F['dma50'] = Cf.rolling(50, min_periods=45).mean(); F['dma200'] = Cf.rolling(200, min_periods=180).mean()
+    F['hi52'] = Cf.rolling(252, min_periods=200).max()
+    F['adv'] = TV.rolling(20, min_periods=15).median()
+    F['n'] = Cf.notna().rolling(260, min_periods=1).sum()
+    n50 = I['NIFTY50'].reindex(Cf.index).ffill()
+    F['nifty'] = n50; F['nifty_dma200'] = n50.rolling(200, min_periods=180).mean()
+    return F
+
+def z(s): s = s.replace([np.inf, -np.inf], np.nan); return (s - s.mean()) / s.std()
+
+def momentum_scores(F, t, c):
+    R = c['rule']
+    el = (F['adv'].loc[t] >= R['min_turnover_cr'] * 1e7) & (F['C'].loc[t] >= R['min_price']) & (F['n'].loc[t] >= 250) & F['r12m'].loc[t].notna()
+    v = F['vol'].loc[t][el]; C = F['C'].loc[t][el]
+    s = (z(F['r6m'].loc[t][el] / v) + z(F['r12m'].loc[t][el] / v)) / 2       # NSE Momentum Index method
+    ok = (C > F['dma200'].loc[t][el]) & (F['dma50'].loc[t][el] > F['dma200'].loc[t][el]) \
+        & (C >= R['near_high'] * F['hi52'].loc[t][el]) & (v <= v.quantile(R['max_vol_quantile']))
+    return s.where(ok).dropna().sort_values(ascending=False)
+
+def exposure(F, t, c):
+    if c['rule']['regime'] != 'nifty200_half': return 1.0
+    a, b = F['nifty'].loc[t], F['nifty_dma200'].loc[t]
+    return 1.0 if (pd.isna(b) or a > b) else 0.5
+
+def pick(ranked, held, c, fscore=None):
+    """Apply the optional Piotroski filter (only where fundamentals exist), then top-N with the keep-rank buffer."""
+    R = c['rule']
+    if fscore is not None and R.get('piotroski_min', 0):
+        f = fscore.reindex(ranked.index)
+        ranked = ranked[f.isna() | (f >= R['piotroski_min'])]
+    names = list(ranked.index); zone = set(names[:R['keep_rank']])
+    keep = [s for s in held if s in zone]
+    return (keep + [s for s in names if s not in keep])[:R['top_n']], ranked
+
+# ───────────────────────── Screener fundamentals (public pages, no login) ─────────────────────────
+MON = {m: i for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 1)}
+
+def _num(x):
+    try: return float(str(x).replace(',', '').replace('%', '').strip())
+    except ValueError: return np.nan
+
+def _table(soup, sid):
+    sec = soup.find('section', id=sid)
+    if sec is None or sec.find('table') is None: return None
+    df = pd.read_html(io.StringIO(str(sec.find('table'))))[0]
+    df.iloc[:, 0] = df.iloc[:, 0].astype(str).str.replace('\xa0', ' ').str.replace('+', '').str.strip()
+    df = df.set_index(df.columns[0]); keep = {}
+    for col in df.columns:
+        m = re.match(r'^([A-Z][a-z]{2}) (\d{4})(\s*\(S\))?$', re.sub(r'\s+', ' ', str(col)).strip())
+        if m and m.group(1) in MON: keep.setdefault(f'{m.group(1)} {m.group(2)}', col)
+    out = df[list(keep.values())].map(_num); out.columns = list(keep); return out
+
+def _row(df, cols, *names):
+    if df is not None:
+        for n in names:
+            for r in df.index:
+                if str(r).lower().startswith(n.lower()): return df.loc[r].reindex(cols)
+    return pd.Series(np.nan, index=cols)
+
+def fscore_from_html(html, asof):
+    """8-point Piotroski F-score from the latest fiscal year usable on `asof` (year-end + 92 days)."""
+    from bs4 import BeautifulSoup
+    s = BeautifulSoup(html, 'lxml')
+    pl, bs, cf = (_table(s, k) for k in ['profit-loss', 'balance-sheet', 'cash-flow'])
+    if pl is None or pl.empty: return np.nan
+    cols = list(pl.columns)
+    d = pd.DataFrame({'sales': _row(pl, cols, 'Sales', 'Revenue'), 'np': _row(pl, cols, 'Net Profit'), 'opm': _row(pl, cols, 'OPM', 'Financing Margin'),
+                      'eqcap': _row(bs, cols, 'Equity Capital'), 'borrow': _row(bs, cols, 'Borrowings', 'Borrowing'),
+                      'ta': _row(bs, cols, 'Total Assets'), 'cfo': _row(cf, cols, 'Cash from Operating')})
+    d['avail'] = [pd.Timestamp(int(k[-4:]), MON[k[:3]], 1) + pd.offsets.MonthEnd(0) + pd.Timedelta(days=92) for k in cols]
+    d = d[d['avail'] <= pd.Timestamp(asof)].dropna(subset=['np'])
+    if len(d) < 2: return np.nan
+    a, b = d.iloc[-1], d.iloc[-2]
+    roa = lambda r: r['np'] / r['ta'] if r['ta'] else np.nan
+    lev = lambda r: (r['borrow'] if pd.notna(r['borrow']) else 0) / r['ta'] if r['ta'] else np.nan
+    tr = lambda r: r['sales'] / r['ta'] if r['ta'] else np.nan
+    return float(sum([a['np'] > 0, a['cfo'] > 0, roa(a) > roa(b), a['cfo'] > a['np'], lev(a) <= lev(b),
+                      a['eqcap'] <= b['eqcap'] * 1.001, a['opm'] > b['opm'], tr(a) > tr(b)]))
+
+def screener_path(c, sym): return os.path.join(c['data']['path'], 'screener', sym + '.html')
+
+def fscores(c, syms, asof):
+    out = {}
+    for s in syms:
+        p = screener_path(c, s)
+        if os.path.exists(p):
+            try: out[s] = fscore_from_html(open(p, encoding='utf-8', errors='replace').read(), asof)
+            except Exception as e: log.warning('fscore parse failed for %s: %s', s, e)
+    return pd.Series(out, dtype=float)
+
+def state_path(c, name): return os.path.join(c['data']['path'], 'state', name)   # cache-only state (rebuildable)
+
+def paper_path(name):
+    """Paper-portfolio state that must persist: kept in the repo's state/ folder and committed after each run."""
+    os.makedirs(os.path.join(HERE, 'state'), exist_ok=True); return os.path.join(HERE, 'state', name)
