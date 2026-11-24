@@ -1,0 +1,32 @@
+Calm Trend Momentum - MID + SMALL caps (size rank 101-500) — signal 2026-11-24 (trade at the next trading day's close)
+Market filter: NIFTY 50 25,350 vs 200-DMA 23,998 → invest 100% in stocks
+Piotroski filter: off; 171 stocks pass the trend rules, 171 after the filter
+Each holding: 5.0% of capital
+
+SELL (0): —
+BUY (20): SBC, SHREEJISPG, TFCILTD, SSWL, SGMART, RATNAVEER, SANSERA, KRISHANA, CPPLUS, RAYMOND, DIACABS, RUBICON, SAILIFE, SHILPAMED, ANANDRATHI, PVRINOX, WELCORP, WELSPUNLIV, THELEELA, SONACOMS
+HOLD (0): —
+
+Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day
+1  SBC  68.07  77.0  177.0  29.0  4  86.0
+2  SHREEJISPG  910.0  102.0  205.0  42.0  4  64.0
+3  TFCILTD  173.51  136.0  158.0  51.0  6  146.0
+4  SSWL  490.45  134.0  137.0  50.0  6  50.0
+5  SGMART  1036.8  68.0  188.0  43.0  7  46.0
+6  RATNAVEER  403.3  121.0  163.0  53.0  1  88.0
+7  SANSERA  4619.3  62.0  197.0  44.0  6  82.0
+8  KRISHANA  241.26  81.0  133.0  42.0  4  28.0
+9  CPPLUS  4074.1  69.0  151.0  43.0  5  73.0
+10  RAYMOND  1205.2  118.0  131.0  53.0  6  61.0
+11  DIACABS  364.05  88.0  142.0  48.0  7  48.0
+12  RUBICON  1675.7  76.0  135.0  44.0  5  27.0
+13  SAILIFE  1809.1  62.0  107.0  37.0  8  105.0
+14  SHILPAMED  857.2  75.0  126.0  44.0  6  56.0
+15  ANANDRATHI  2355.9  32.0  56.0  19.0  5  47.0
+16  PVRINOX  1699.7  73.0  57.0  33.0  8  149.0
+17  WELCORP  2152.8  69.0  134.0  46.0  4  211.0
+18  WELSPUNLIV  270.76  95.0  96.0  49.0  5  121.0
+19  THELEELA  686.35  65.0  60.0  33.0  7  34.0
+20  SONACOMS  886.0  49.0  82.0  32.0  5  188.0
+
+Mechanical output of a backtested rule for paper trading — not investment advice.
