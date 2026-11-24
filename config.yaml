@@ -21,3 +21,18 @@ outputs:
   telegram: auto                 # auto = on when env TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set; or true/false
   sheet: auto                    # auto = on when env GOOGLE_SA_JSON (key file path) and SHEET_ID are set; or true/false
   sheet_tab: "🚀 MOMENTUM 20"     # the tab the Google Sheet reserves for this engine
+portfolios:                      # each runs as its own paper portfolio with its own Sheet tab and files
+  - id: main
+    name: Calm Trend Momentum (all stocks >= Rs 10 Cr/day)
+    min_turnover_cr: 10
+    sheet_tab: "🚀 MOMENTUM 20"
+  - id: mid
+    name: Calm Trend Momentum - MID caps (size rank 101-250)
+    min_turnover_cr: 5
+    size_rank: [101, 250]
+    sheet_tab: "🚀 MID 20"
+  - id: midsmall
+    name: Calm Trend Momentum - MID + SMALL caps (size rank 101-500)
+    min_turnover_cr: 5
+    size_rank: [101, 500]
+    sheet_tab: "🚀 MID+SMALL 20"

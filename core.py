@@ -156,9 +156,15 @@ def features(A, TV, I):
 
 def z(s): s = s.replace([np.inf, -np.inf], np.nan); return (s - s.mean()) / s.std()
 
-def momentum_scores(F, t, c):
-    R = c['rule']
-    el = (F['adv'].loc[t] >= R['min_turnover_cr'] * 1e7) & (F['C'].loc[t] >= R['min_price']) & (F['n'].loc[t] >= 250) & F['r12m'].loc[t].notna()
+def momentum_scores(F, t, c, p=None):
+    """p = one entry of config 'portfolios' (optional): its own liquidity floor and size bucket
+    (size_rank [lo, hi] = rank by 20-day median traded value among eligible stocks; 1-100 ~ large, 101-250 ~ mid, 251-500 ~ small)."""
+    R = c['rule']; p = p or {}
+    floor = p.get('min_turnover_cr', R['min_turnover_cr'])
+    el = (F['adv'].loc[t] >= floor * 1e7) & (F['C'].loc[t] >= R['min_price']) & (F['n'].loc[t] >= 250) & F['r12m'].loc[t].notna()
+    if p.get('size_rank'):
+        lo, hi = p['size_rank']; rk = F['adv'].loc[t][el].rank(ascending=False, method='first')
+        el = el & el.index.isin(rk[(rk >= lo) & (rk <= hi)].index)
     v = F['vol'].loc[t][el]; C = F['C'].loc[t][el]
     s = (z(F['r6m'].loc[t][el] / v) + z(F['r12m'].loc[t][el] / v)) / 2       # NSE Momentum Index method
     ok = (C > F['dma200'].loc[t][el]) & (F['dma50'].loc[t][el] > F['dma200'].loc[t][el]) \
@@ -237,6 +243,11 @@ def fscores(c, syms, asof):
     return pd.Series(out, dtype=float)
 
 def state_path(c, name): return os.path.join(c['data']['path'], 'state', name)   # cache-only state (rebuildable)
+
+def paper_file(p, name):
+    """Per-portfolio file names: the main portfolio keeps the original names, others get a suffix."""
+    if p.get('id', 'main') == 'main': return name
+    stem, ext = os.path.splitext(name); return f"{stem}_{p['id']}{ext}"
 
 def paper_path(name):
     """Paper-portfolio state that must persist: kept in the repo's state/ folder and committed after each run."""

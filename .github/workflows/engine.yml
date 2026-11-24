@@ -82,7 +82,7 @@ jobs:
         run: |
           git config user.name "nse-engine bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for p in paper_log.csv paper_nav.csv latest_signal.txt state; do if [ -e "$p" ]; then git add -A "$p"; fi; done
+          for p in paper_log*.csv paper_nav*.csv latest_signal*.txt state; do if [ -e "$p" ]; then git add -A "$p"; fi; done
           if git diff --cached --quiet; then echo "nothing to commit"; else
             git commit -m "paper run $(date +%Y-%m-%d)" && (git pull --rebase --quiet || true) && git push; fi
 

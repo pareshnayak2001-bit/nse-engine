@@ -10,22 +10,34 @@ import os, sys, json, argparse
 import numpy as np, pandas as pd
 import core, outputs
 
-def load_state(c):
-    p = core.paper_path('holdings.json')
+def load_state(c, P):
+    p = core.paper_path(core.paper_file(P, 'holdings.json'))
     if os.path.exists(p): return json.load(open(p))
     return {'cash': float(c['portfolio']['capital']), 'units': {}, 'pending': None, 'start': None, 'bench0': None}
 
-def save_state(c, s): json.dump(s, open(core.paper_path('holdings.json'), 'w'), indent=1, default=str)
+def save_state(c, s, P): json.dump(s, open(core.paper_path(core.paper_file(P, 'holdings.json')), 'w'), indent=1, default=str)
 
 def append_csv(path, df):
     df.to_csv(path, mode='a', header=not os.path.exists(path), index=False)
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--force', action='store_true'); a = ap.parse_args()
-    c = core.cfg(); core.setup_logging(c, 'run_monthly'); cost = c['portfolio']['cost_per_side']
+    c = core.cfg(); core.setup_logging(c, 'run_monthly')
     A, TV = core.build_panel(c); I = core.load_index(c); F = core.features(A, TV, I)
-    t = F['C'].index[-1]; px = F['C'].loc[t]; st = load_state(c)
-    logp, navp = os.path.join(core.HERE, 'paper_log.csv'), os.path.join(core.HERE, 'paper_nav.csv')
+    t = F['C'].index[-1]
+    # daily: save today's top-60 ranking so the collector knows which companies to watch (news, transcripts, orders)
+    try:
+        top = core.momentum_scores(F, t, c).head(60)
+        pd.DataFrame({'date': str(t.date()), 'rank': range(1, len(top) + 1), 'symbol': top.index, 'score': top.round(3).values}).to_csv(core.paper_path('candidates.csv'), index=False)
+    except Exception as e:
+        core.log.warning('candidates not saved: %s', e)
+    for P in c.get('portfolios') or [{'id': 'main', 'name': 'NSE Calm Trend Momentum', 'sheet_tab': c['outputs'].get('sheet_tab')}]:
+        try: run_portfolio(c, a, F, I, t, P)
+        except Exception as e: core.log.error('portfolio %s failed: %s', P.get('id'), e)
+
+def run_portfolio(c, a, F, I, t, P):
+    cost = c['portfolio']['cost_per_side']; px = F['C'].loc[t]; st = load_state(c, P)
+    logp, navp = (os.path.join(core.HERE, core.paper_file(P, f)) for f in ('paper_log.csv', 'paper_nav.csv'))
 
     # 1) execute pending orders at today's close (only if the signal came from an earlier day)
     if st['pending'] and pd.Timestamp(st['pending']['signal_date']) < t:
@@ -61,14 +73,8 @@ def main():
     # 3) signal day?
     prev = F['C'].index[-2] if len(F['C'].index) > 1 else t
     signal_day = (t.month != prev.month) or a.force
-    # daily: save today's top-60 ranking so the collector knows which companies to watch (news, transcripts, orders)
-    try:
-        top = core.momentum_scores(F, t, c).head(60)
-        pd.DataFrame({'date': str(t.date()), 'rank': range(1, len(top) + 1), 'symbol': top.index, 'score': top.round(3).values}).to_csv(core.paper_path('candidates.csv'), index=False)
-    except Exception as e:
-        core.log.warning('candidates not saved: %s', e)
     if signal_day:
-        ranked = core.momentum_scores(F, t, c)
+        ranked = core.momentum_scores(F, t, c, P)
         fs = core.fscores(c, list(ranked.index[:max(80, 3 * c['rule']['keep_rank'])]), t)
         target, ranked_f = core.pick(ranked, list(st['units']), c, fs)
         expo = core.exposure(F, t, c)
@@ -79,7 +85,7 @@ def main():
                          'fscores': {s: (None if pd.isna(fs.get(s, np.nan)) else int(fs[s])) for s in target}, 'last': {s: float(px[s]) for s in set(target) | held if pd.notna(px.get(s))}}
         n50, d200 = F['nifty'].loc[t], F['nifty_dma200'].loc[t]
         nav = pd.read_csv(navp).iloc[-1].to_dict() if os.path.exists(navp) else None
-        lines = [f'NSE Calm Trend Momentum — signal {t.date()} (trade at the next trading day\'s close)',
+        lines = [f'{P.get("name", "NSE Calm Trend Momentum")} — signal {t.date()} (trade at the next trading day\'s close)',
                  f'Market filter: NIFTY 50 {n50:,.0f} vs 200-DMA {d200:,.0f} → invest {int(expo * 100)}% in stocks',
                  f'Piotroski filter: {"F-score >= " + str(c["rule"]["piotroski_min"]) if c["rule"].get("piotroski_min") else "off"}; '
                  f'{len(ranked)} stocks pass the trend rules, {len(ranked_f)} after the filter',
@@ -104,14 +110,14 @@ def main():
         hdr = ['Rank', 'Symbol (TradingView)', 'Screener'] + hdr[2:]
         rows = [[r[0], *links(r[1]), *r[2:]] for r in rows]
         rows += [['', *links(s_), 'SELL', round(float(px[s_]), 2) if pd.notna(px.get(s_)) else '', '', '', '', '', ''] for s_ in sells]
-        open(os.path.join(core.HERE, 'latest_signal.txt'), 'w').write(text)
+        open(os.path.join(core.HERE, core.paper_file(P, 'latest_signal.txt')), 'w').write(text)
         try: outputs.telegram(c, text)
         except Exception as e: core.log.error('telegram failed: %s', e)
-        try: outputs.sheet(c, hdr, rows, lines[:5])
+        try: outputs.sheet(c, hdr, rows, lines[:5], tab=P.get('sheet_tab'))
         except Exception as e: core.log.error('sheet failed: %s', e)
     else:
-        core.log.info('%s is not a signal day (first trading day of the month); nothing to rebalance', t.date())
-    save_state(c, st)
+        core.log.info('[%s] %s is not a signal day (first trading day of the month); nothing to rebalance', P.get('id'), t.date())
+    save_state(c, st, P)
 
 if __name__ == '__main__':
     main()
