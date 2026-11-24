@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Run daily after update_data.py. It does three things:
+ 1. executes last signal's paper orders at today's close (the backtest buys at the close of the day AFTER the signal);
+ 2. marks the paper portfolio to market and appends paper_nav.csv (vs NIFTY 500 and NIFTY200 Momentum 30);
+ 3. on the first trading day of each month (the backtest's signal day) computes the new list, buy/sell vs current
+    holdings and the market filter, logs it to paper_log.csv and sends it to Telegram / the Google Sheet (if enabled).
+  python run_monthly.py           # normal daily call (cron)
+  python run_monthly.py --force   # compute a signal today regardless of the date (e.g. to start paper trading)"""
+import os, sys, json, argparse
+import numpy as np, pandas as pd
+import core, outputs
+
+def load_state(c):
+    p = core.paper_path('holdings.json')
+    if os.path.exists(p): return json.load(open(p))
+    return {'cash': float(c['portfolio']['capital']), 'units': {}, 'pending': None, 'start': None, 'bench0': None}
+
+def save_state(c, s): json.dump(s, open(core.paper_path('holdings.json'), 'w'), indent=1, default=str)
+
+def append_csv(path, df):
+    df.to_csv(path, mode='a', header=not os.path.exists(path), index=False)
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--force', action='store_true'); a = ap.parse_args()
+    c = core.cfg(); core.setup_logging(c, 'run_monthly'); cost = c['portfolio']['cost_per_side']
+    A, TV = core.build_panel(c); I = core.load_index(c); F = core.features(A, TV, I)
+    t = F['C'].index[-1]; px = F['C'].loc[t]; st = load_state(c)
+    logp, navp = os.path.join(core.HERE, 'paper_log.csv'), os.path.join(core.HERE, 'paper_nav.csv')
+
+    # 1) execute pending orders at today's close (only if the signal came from an earlier day)
+    if st['pending'] and pd.Timestamp(st['pending']['signal_date']) < t:
+        p = st['pending']; units = {k: float(v) for k, v in st['units'].items()}
+        value = st['cash'] + sum(u * px.get(s, np.nan) if pd.notna(px.get(s)) else u * p['last'].get(s, 0) for s, u in units.items())
+        tgt = [s for s in p['target'] if pd.notna(px.get(s))]
+        w = p['exposure'] / len(tgt) if tgt else 0
+        new_units, traded, rows = {}, 0.0, []
+        for s in set(units) | set(tgt):
+            price = px.get(s) if pd.notna(px.get(s)) else p['last'].get(s, np.nan)
+            cur = units.get(s, 0.0) * price; goal = value * w * (1 - cost) if s in tgt else 0.0
+            traded += abs(goal - cur)
+            if goal > 0: new_units[s] = goal / price
+            act = 'BUY' if s in tgt and s not in units else ('SELL' if s not in tgt else 'HOLD/REBALANCE')
+            rows.append({'signal_date': p['signal_date'], 'exec_date': t.date(), 'symbol': s, 'action': act, 'exec_price': round(float(price), 2),
+                         'weight_%': round(100 * w, 2) if s in tgt else 0, 'value_rs': round(goal, 0),
+                         'rank': p['ranks'].get(s, ''), 'fscore': p['fscores'].get(s, '')})
+        invested = sum(new_units[s] * (px.get(s) if pd.notna(px.get(s)) else p['last'][s]) for s in new_units)
+        st['cash'] = value - invested - traded * cost; st['units'] = new_units; st['pending'] = None
+        if not st['start']:
+            st['start'] = str(t.date()); st['bench0'] = {k: float(I[k].dropna().iloc[-1]) for k in ['NIFTY500', 'MOM30'] if k in I and I[k].notna().any()}
+        append_csv(logp, pd.DataFrame(rows).sort_values(['action', 'symbol']))
+        core.log.info('executed paper orders at %s close: %d holdings', t.date(), len(new_units))
+
+    # 2) mark to market
+    if st['units']:
+        value = st['cash'] + sum(u * (px.get(s) if pd.notna(px.get(s)) else 0) for s, u in st['units'].items())
+        b = {k: (float(I[k].dropna().iloc[-1]) / st['bench0'][k] - 1) * 100 for k in (st['bench0'] or {}) if k in I}
+        row = {'date': t.date(), 'paper_value_rs': round(value, 0), 'paper_return_%': round((value / c['portfolio']['capital'] - 1) * 100, 2),
+               'nifty500_return_%': round(b.get('NIFTY500', np.nan), 2), 'mom30_return_%': round(b.get('MOM30', np.nan), 2), 'holdings': len(st['units'])}
+        if not os.path.exists(navp) or str(pd.read_csv(navp)['date'].iloc[-1]) != str(t.date()): append_csv(navp, pd.DataFrame([row]))
+
+    # 3) signal day?
+    prev = F['C'].index[-2] if len(F['C'].index) > 1 else t
+    signal_day = (t.month != prev.month) or a.force
+    if signal_day:
+        ranked = core.momentum_scores(F, t, c)
+        fs = core.fscores(c, list(ranked.index[:max(80, 3 * c['rule']['keep_rank'])]), t)
+        target, ranked_f = core.pick(ranked, list(st['units']), c, fs)
+        expo = core.exposure(F, t, c)
+        held = set(st['units'])
+        sells, buys, holds = sorted(held - set(target)), [s for s in target if s not in held], sorted([s for s in target if s in held], key=lambda s: list(ranked_f.index).index(s))
+        ranks = {s: i + 1 for i, s in enumerate(ranked_f.index)}
+        st['pending'] = {'signal_date': str(t.date()), 'target': target, 'exposure': expo, 'ranks': {s: ranks.get(s, '') for s in target},
+                         'fscores': {s: (None if pd.isna(fs.get(s, np.nan)) else int(fs[s])) for s in target}, 'last': {s: float(px[s]) for s in set(target) | held if pd.notna(px.get(s))}}
+        n50, d200 = F['nifty'].loc[t], F['nifty_dma200'].loc[t]
+        nav = pd.read_csv(navp).iloc[-1].to_dict() if os.path.exists(navp) else None
+        lines = [f'NSE Calm Trend Momentum — signal {t.date()} (trade at the next trading day\'s close)',
+                 f'Market filter: NIFTY 50 {n50:,.0f} vs 200-DMA {d200:,.0f} → invest {int(expo * 100)}% in stocks',
+                 f'Piotroski filter: {"F-score >= " + str(c["rule"]["piotroski_min"]) if c["rule"].get("piotroski_min") else "off"}; '
+                 f'{len(ranked)} stocks pass the trend rules, {len(ranked_f)} after the filter',
+                 f'Each holding: {expo * 100 / max(1, len(target)):.1f}% of capital']
+        if nav: lines.append(f"Paper since {st['start']}: {nav['paper_return_%']:+.1f}% vs NIFTY 500 {nav['nifty500_return_%']:+.1f}%, Momentum 30 {nav['mom30_return_%']:+.1f}%")
+        lines += ['', f'SELL ({len(sells)}): ' + (', '.join(sells) or '—'), f'BUY ({len(buys)}): ' + (', '.join(buys) or '—'), f'HOLD ({len(holds)}): ' + (', '.join(holds) or '—'), '',
+                  'Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day']
+        hdr = ['Rank', 'Symbol', 'Action', 'Price', '6m %', '12m %', 'Vol %', 'F-score', 'Rs Cr/day']; rows = []
+        for s in target:
+            f_ = st['pending']['fscores'].get(s); act = 'BUY' if s in buys else 'HOLD'
+            r = [ranks.get(s, ''), s, act, round(float(px[s]), 2), round(float(F['r6m'].loc[t][s]) * 100, 0), round(float(F['r12m'].loc[t][s]) * 100, 0),
+                 round(float(F['vol'].loc[t][s]) * 100, 0), '' if f_ is None else f_, round(float(F['adv'].loc[t][s]) / 1e7, 0)]
+            rows.append(r); lines.append('  '.join(str(x) for x in [r[0], r[1], r[3], r[4], r[5], r[6], r[7], r[8]]))
+        lines += ['', 'Mechanical output of a backtested rule for paper trading — not investment advice.']
+        text = '\n'.join(lines); print(text)
+        open(os.path.join(core.HERE, 'latest_signal.txt'), 'w').write(text)
+        try: outputs.telegram(c, text)
+        except Exception as e: core.log.error('telegram failed: %s', e)
+        try: outputs.sheet(c, hdr, rows, lines[:5])
+        except Exception as e: core.log.error('sheet failed: %s', e)
+    else:
+        core.log.info('%s is not a signal day (first trading day of the month); nothing to rebalance', t.date())
+    save_state(c, st)
+
+if __name__ == '__main__':
+    main()

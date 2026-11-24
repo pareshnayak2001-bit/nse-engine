@@ -1,0 +1,23 @@
+# NSE Calm Trend Momentum engine — all settings in one place.
+rule:
+  name: calm_trend_momentum      # NSE risk-adjusted 6m/12m momentum, uptrend, wildest 10% dropped
+  piotroski_min: 0               # 0 = off (proof run: no clear win). 6 = require F-score >= 6 where fundamentals exist
+  top_n: 20                      # stocks held
+  keep_rank: 40                  # a holding stays while it ranks within this
+  min_turnover_cr: 10            # 20-day median traded value, Rs crore
+  min_price: 50
+  max_vol_quantile: 0.90         # drop stocks above this 1-year volatility quantile
+  near_high: 0.75                # price >= 75% of 52-week high
+  regime: nifty200_half          # NIFTY 50 below its 200-DMA -> hold only 50% in stocks
+portfolio:
+  capital: 1000000               # paper capital, Rs
+  cost_per_side: 0.003           # brokerage + STT + stamp + slippage per buy and per sell
+data:
+  history_days: 600              # calendar days of prices kept/used (12-month + 200-day numbers need ~400)
+  dir: data                      # relative to this folder
+  screener_top_k: 80             # refresh fundamentals for the top-K momentum stocks weekly
+  screener_gap_seconds: 8        # polite gap between Screener page requests
+outputs:
+  telegram: auto                 # auto = on when env TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set; or true/false
+  sheet: auto                    # auto = on when env GOOGLE_SA_JSON (key file path) and SHEET_ID are set; or true/false
+  sheet_tab: "🚀 MOMENTUM 20"     # the tab the Google Sheet reserves for this engine
