@@ -1,0 +1,32 @@
+Calm Trend Momentum - MID caps (size rank 101-250) — signal 2026-11-24 (trade at the next trading day's close)
+Market filter: NIFTY 50 25,350 vs 200-DMA 23,998 → invest 100% in stocks
+Piotroski filter: off; 60 stocks pass the trend rules, 60 after the filter
+Each holding: 5.0% of capital
+
+SELL (0): —
+BUY (20): SBC, TFCILTD, SANSERA, SAILIFE, PVRINOX, WELCORP, WELSPUNLIV, SONACOMS, GLAND, KTKBANK, ACUTAAS, FEDERALBNK, SOUTHBANK, NYKAA, SYRMA, BOSCHLTD, KARURVYSYA, AEGISLOG, PHOENIXLTD, RADICO
+HOLD (0): —
+
+Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day
+1  SBC  68.07  77.0  177.0  29.0  4  86.0
+2  TFCILTD  173.51  136.0  158.0  51.0  6  146.0
+3  SANSERA  4619.3  62.0  197.0  44.0  6  82.0
+4  SAILIFE  1809.1  62.0  107.0  37.0  8  105.0
+5  PVRINOX  1699.7  73.0  57.0  33.0  8  149.0
+6  WELCORP  2152.8  69.0  134.0  46.0  4  211.0
+7  WELSPUNLIV  270.76  95.0  96.0  49.0  5  121.0
+8  SONACOMS  886.0  49.0  82.0  32.0  5  188.0
+9  GLAND  3297.4  41.0  80.0  35.0  8  96.0
+10  KTKBANK  341.25  29.0  96.0  37.0  3  76.0
+11  ACUTAAS  3875.0  31.0  126.0  47.0  6  182.0
+12  FEDERALBNK  359.8  25.0  52.0  26.0  3  209.0
+13  SOUTHBANK  58.87  45.0  55.0  39.0  6  81.0
+14  NYKAA  357.0  29.0  37.0  27.0  8  165.0
+15  SYRMA  1491.1  44.0  67.0  45.0  5  195.0
+16  BOSCHLTD  48800.0  35.0  32.0  30.0  6  138.0
+17  KARURVYSYA  384.1  33.0  54.0  37.0  3  117.0
+18  AEGISLOG  1158.6  60.0  46.0  50.0  7  113.0
+19  PHOENIXLTD  2276.2  27.0  31.0  28.0  7  99.0
+20  RADICO  4636.5  30.0  42.0  34.0  8  181.0
+
+Mechanical output of a backtested rule for paper trading — not investment advice.
