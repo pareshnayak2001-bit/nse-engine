@@ -92,13 +92,21 @@ def run_portfolio(c, a, F, I, t, P):
                  f'Each holding: {expo * 100 / max(1, len(target)):.1f}% of capital']
         if nav: lines.append(f"Paper since {st['start']}: {nav['paper_return_%']:+.1f}% vs NIFTY 500 {nav['nifty500_return_%']:+.1f}%, Momentum 30 {nav['mom30_return_%']:+.1f}%")
         lines += ['', f'SELL ({len(sells)}): ' + (', '.join(sells) or '—'), f'BUY ({len(buys)}): ' + (', '.join(buys) or '—'), f'HOLD ({len(holds)}): ' + (', '.join(holds) or '—'), '',
-                  'Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day']
-        hdr = ['Rank', 'Symbol', 'Action', 'Price', '6m %', '12m %', 'Vol %', 'F-score', 'Rs Cr/day']; rows = []
+                  'Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median']
+        hdr = ['Rank', 'Symbol', 'Action', 'Price', '6m %', '12m %', 'Vol %', 'F-score', 'Rs Cr/day', 'EPS up 4 qtrs in a row', 'PE vs 5y median']; rows = []
+        info = {}
+        for s in target:      # info only — does not change the rule
+            try: info[s] = core.pe_eps_info(c, s)
+            except Exception as e: core.log.warning('pe/eps info %s: %s', s, e); info[s] = {}
+        def pe_txt(d):
+            if d.get('pe') and d.get('pe_median5y'): return f"{d['pe']:.0f} vs {d['pe_median5y']:.0f} ({(d['pe'] / d['pe_median5y'] - 1) * 100:+.0f}%)"
+            return 'n/a (loss/no data)' if d else ''
         for s in target:
             f_ = st['pending']['fscores'].get(s); act = 'BUY' if s in buys else 'HOLD'
             r = [ranks.get(s, ''), s, act, round(float(px[s]), 2), round(float(F['r6m'].loc[t][s]) * 100, 0), round(float(F['r12m'].loc[t][s]) * 100, 0),
-                 round(float(F['vol'].loc[t][s]) * 100, 0), '' if f_ is None else f_, round(float(F['adv'].loc[t][s]) / 1e7, 0)]
-            rows.append(r); lines.append('  '.join(str(x) for x in [r[0], r[1], r[3], r[4], r[5], r[6], r[7], r[8]]))
+                 round(float(F['vol'].loc[t][s]) * 100, 0), '' if f_ is None else f_, round(float(F['adv'].loc[t][s]) / 1e7, 0),
+                 (info[s].get('eps_up4', '') + (f" ({info[s]['eps_streak']})" if 'eps_streak' in info[s] else '')), pe_txt(info[s])]
+            rows.append(r); lines.append('  '.join(str(x) for x in [r[0], r[1], r[3], r[4], r[5], r[6], r[7], r[8], 'EPS4:' + str(r[9]), 'PE:' + str(r[10])]))
         lines += ['', 'Mechanical output of a backtested rule for paper trading — not investment advice.']
         text = '\n'.join(lines); print(text)
         # sheet version: symbol opens TradingView, extra column opens Screener; SELLs listed too
@@ -109,7 +117,7 @@ def run_portfolio(c, a, F, I, t, P):
             return f'=HYPERLINK("{tv}","{sym}")', f'=HYPERLINK("{sc}","Screener")'
         hdr = ['Rank', 'Symbol (TradingView)', 'Screener'] + hdr[2:]
         rows = [[r[0], *links(r[1]), *r[2:]] for r in rows]
-        rows += [['', *links(s_), 'SELL', round(float(px[s_]), 2) if pd.notna(px.get(s_)) else '', '', '', '', '', ''] for s_ in sells]
+        rows += [['', *links(s_), 'SELL', round(float(px[s_]), 2) if pd.notna(px.get(s_)) else '', '', '', '', '', '', '', ''] for s_ in sells]
         open(os.path.join(core.HERE, core.paper_file(P, 'latest_signal.txt')), 'w').write(text)
         try: outputs.telegram(c, text)
         except Exception as e: core.log.error('telegram failed: %s', e)
