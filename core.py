@@ -252,3 +252,47 @@ def paper_file(p, name):
 def paper_path(name):
     """Paper-portfolio state that must persist: kept in the repo's state/ folder and committed after each run."""
     os.makedirs(os.path.join(HERE, 'state'), exist_ok=True); return os.path.join(HERE, 'state', name)
+
+# ───────────────────────── info columns: TTM EPS streak and PE vs 5-year median (Screener chart data) ─────────────────────────
+def _screener_page(c, sym):
+    p = screener_path(c, sym)
+    if not os.path.exists(p) or time.time() - os.path.getmtime(p) > 30 * 86400:
+        q = urllib.parse.quote(sym, safe='')
+        for url in [f'https://www.screener.in/company/{q}/consolidated/', f'https://www.screener.in/company/{q}/']:
+            time.sleep(c['data'].get('screener_gap_seconds', 8))
+            try: raw = http_get(url, tries=3, backoff=20)
+            except RuntimeError: raw = None
+            if raw and raw.count(b'<td') > 60: open(p, 'wb').write(raw); break
+    return open(p, encoding='utf-8', errors='replace').read() if os.path.exists(p) else ''
+
+def pe_eps_info(c, sym):
+    """Returns {'eps_up4': 'Yes'/'No'/'', 'eps_streak': n, 'pe': x, 'pe_median5y': y} from Screener's chart data (5 years).
+    TTM EPS points carry the date each result was published, so this is what was known at the time."""
+    cp = os.path.join(c['data']['path'], 'screener', sym + '.chart.json')
+    if not os.path.exists(cp) or time.time() - os.path.getmtime(cp) > 6 * 86400:
+        html = _screener_page(c, sym)
+        m = re.search(r'data-company-id="(\d+)"', html)
+        if not m: return {}
+        j = None
+        for cflag in ['true', 'false']:
+            time.sleep(c['data'].get('screener_gap_seconds', 8))
+            try:
+                raw = http_get(f'https://www.screener.in/api/company/{m.group(1)}/chart/?q=Price+to+Earning-Median+PE-EPS&days=1825&consolidated={cflag}', tries=3, backoff=20)
+                j = json.loads(raw) if raw else None
+            except Exception: j = None
+            if j and j.get('datasets'): break
+        if not j: return {}
+        json.dump(j, open(cp, 'w'))
+    j = json.load(open(cp)); out = {}
+    for d in j.get('datasets', []):
+        v = [x for x in d.get('values', []) if x[1] is not None]
+        if d.get('metric') == 'EPS' and v:
+            e = [float(x[1]) for x in v]; e = [x for i, x in enumerate(e) if i == 0 or x != e[i - 1]]   # drop repeated (unchanged) points
+            n = 0
+            for i in range(len(e) - 1, 0, -1):
+                if e[i] > e[i - 1]: n += 1
+                else: break
+            out['eps_streak'] = n; out['eps_up4'] = 'Yes' if n >= 4 else 'No'
+        elif d.get('metric') == 'Price to Earning' and v: out['pe'] = float(v[-1][1])
+        elif 'Median' in str(d.get('label', '')) and v: out['pe_median5y'] = float(v[-1][1])
+    return out
