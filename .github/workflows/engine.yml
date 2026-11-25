@@ -2,8 +2,11 @@ name: NSE engine
 
 on:
   schedule:
-    - cron: '0 13 * * 1-5'   # Mon-Fri 18:30 IST: daily data update + paper run (rebalances only on the month's first trading day)
-    - cron: '30 4 * * 6'     # Saturday 10:00 IST: refresh Screener fundamentals
+    # GitHub often drops schedules set exactly on the hour, so these use odd minutes, plus a later back-up run
+    # (the engine is safe to run twice a day: orders, NAV rows and sheet writes don't double up).
+    - cron: '23 13 * * 1-5'  # Mon-Fri 18:53 IST: daily data update + paper run (rebalances only on the month's first trading day)
+    - cron: '41 15 * * 1-5'  # Mon-Fri 21:11 IST: back-up run in case the first one was skipped or NSE published late
+    - cron: '37 4 * * 6'     # Saturday 10:07 IST: refresh Screener fundamentals
   workflow_dispatch:
     inputs:
       force:
@@ -71,17 +74,17 @@ jobs:
           fi
 
       - name: Paper run
-        if: github.event.schedule != '30 4 * * 6'
+        if: github.event.schedule != '37 4 * * 6'
         run: |
           if [ "${{ inputs.force }}" = "true" ]; then python run_monthly.py --force; else python run_monthly.py; fi
 
       - name: Watchlists (IPO tracker, VCP breakouts info tab, NSE Ltd on BSE)
-        if: github.event.schedule != '30 4 * * 6'
+        if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         run: python watchlists.py
 
       - name: NSE history into the main sheet (Close / High / Low / Volume)
-        if: github.event.schedule != '30 4 * * 6'
+        if: github.event.schedule != '37 4 * * 6'
         run: |
           if [ "${{ inputs.history_dry_run }}" = "true" ]; then python sheet_history.py --dry-run; else python sheet_history.py; fi
 
