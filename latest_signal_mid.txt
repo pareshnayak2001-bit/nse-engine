@@ -1,32 +1,32 @@
-Calm Trend Momentum - MID caps (size rank 101-250) — signal 2026-11-24 (trade at the next trading day's close)
-Market filter: NIFTY 50 25,350 vs 200-DMA 23,998 → invest 100% in stocks
-Piotroski filter: off; 60 stocks pass the trend rules, 60 after the filter
+Calm Trend Momentum - MID caps (size rank 101-250) — signal 2026-11-23 (trade at the next trading day's close)
+Market filter: NIFTY 50 25,350 vs 200-DMA 23,997 → invest 100% in stocks
+Piotroski filter: off; 59 stocks pass the trend rules, 59 after the filter
 Each holding: 5.0% of capital
 
 SELL (0): —
-BUY (20): SBC, TFCILTD, SANSERA, SAILIFE, PVRINOX, WELCORP, WELSPUNLIV, SONACOMS, GLAND, KTKBANK, ACUTAAS, FEDERALBNK, SOUTHBANK, NYKAA, SYRMA, BOSCHLTD, KARURVYSYA, AEGISLOG, PHOENIXLTD, RADICO
+BUY (20): SBC, TFCILTD, SANSERA, CPPLUS, SAILIFE, PVRINOX, SONACOMS, WELSPUNLIV, GLAND, ACUTAAS, FEDERALBNK, SOUTHBANK, NYKAA, BOSCHLTD, SYRMA, MAHABANK, KARURVYSYA, AEGISLOG, PHOENIXLTD, RADICO
 HOLD (0): —
 
 Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
-1  SBC  68.07  77.0  177.0  29.0  4  86.0  EPS4:No (2)  PE:85 vs 58 (+45%)
-2  TFCILTD  173.51  136.0  158.0  51.0  6  146.0  EPS4:No (0)  PE:94 vs 18 (+437%) ⚠ stretched
-3  SANSERA  4619.3  62.0  197.0  44.0  6  82.0  EPS4:Yes (6)  PE:70 vs 35 (+99%) ⚠ stretched
-4  SAILIFE  1809.1  62.0  107.0  37.0  8  105.0  EPS4:Yes (5)  PE:101 vs 79 (+28%)
-5  PVRINOX  1699.7  73.0  57.0  33.0  8  149.0  EPS4:Yes (8)  PE:35 vs 41 (-14%)
-6  WELCORP  2152.8  69.0  134.0  46.0  4  211.0  EPS4:No (3)  PE:24 vs 18 (+33%)
-7  WELSPUNLIV  270.76  95.0  96.0  49.0  5  121.0  EPS4:No (2)  PE:58 vs 24 (+148%) ⚠ stretched
-8  SONACOMS  886.0  49.0  82.0  32.0  5  188.0  EPS4:No (3)  PE:71 vs 72 (-0%)
-9  GLAND  3297.4  41.0  80.0  35.0  8  96.0  EPS4:No (2)  PE:43 vs 38 (+13%)
-10  KTKBANK  341.25  29.0  96.0  37.0  3  76.0  EPS4:Yes (4)  PE:8 vs 6 (+46%)
-11  ACUTAAS  3875.0  31.0  126.0  47.0  6  182.0  EPS4:Yes (10)  PE:72 vs 61 (+19%)
-12  FEDERALBNK  359.8  25.0  52.0  26.0  3  209.0  EPS4:Yes (4)  PE:17 vs 11 (+53%) ⚠ stretched
-13  SOUTHBANK  58.87  45.0  55.0  39.0  6  81.0  EPS4:Yes (7)  PE:10 vs 7 (+47%)
-14  NYKAA  357.0  29.0  37.0  27.0  8  165.0  EPS4:Yes (13)  PE:308 vs 1247 (-75%)
-15  SYRMA  1491.1  44.0  67.0  45.0  5  195.0  EPS4:Yes (9)  PE:68 vs 71 (-5%)
-16  BOSCHLTD  48800.0  35.0  32.0  30.0  6  138.0  EPS4:No (2)  PE:54 vs 42 (+29%)
-17  KARURVYSYA  384.1  33.0  54.0  37.0  3  117.0  EPS4:  PE:
-18  AEGISLOG  1158.6  60.0  46.0  50.0  7  113.0  EPS4:No (2)  PE:33 vs 32 (+3%)
-19  PHOENIXLTD  2276.2  27.0  31.0  28.0  7  99.0  EPS4:Yes (6)  PE:62 vs 54 (+14%)
-20  RADICO  4636.5  30.0  42.0  34.0  8  181.0  EPS4:No (2)  PE:77 vs 82 (-6%)
+1  SBC  68.07  80.0  174.0  29.0  4  86.0  EPS4:No (2)  PE:85 vs 58 (+45%)
+2  TFCILTD  173.51  134.0  150.0  51.0  6  161.0  EPS4:No (0)  PE:94 vs 18 (+437%) ⚠ stretched
+3  SANSERA  4619.3  62.0  197.0  44.0  6  85.0  EPS4:Yes (6)  PE:70 vs 35 (+99%) ⚠ stretched
+4  CPPLUS  4074.1  69.0  148.0  43.0  5  73.0  EPS4:No (2)  PE:81 vs 96 (-16%)
+5  SAILIFE  1809.1  59.0  108.0  37.0  8  105.0  EPS4:Yes (5)  PE:101 vs 79 (+28%)
+6  PVRINOX  1699.7  72.0  56.0  33.0  8  145.0  EPS4:Yes (8)  PE:35 vs 41 (-14%)
+7  SONACOMS  886.0  52.0  81.0  32.0  5  188.0  EPS4:No (3)  PE:71 vs 72 (-0%)
+8  WELSPUNLIV  270.76  86.0  98.0  49.0  5  102.0  EPS4:No (2)  PE:58 vs 24 (+148%) ⚠ stretched
+9  GLAND  3297.4  41.0  80.0  35.0  8  106.0  EPS4:No (2)  PE:43 vs 38 (+13%)
+10  ACUTAAS  3875.0  29.0  130.0  47.0  6  182.0  EPS4:Yes (10)  PE:72 vs 61 (+19%)
+11  FEDERALBNK  359.8  27.0  53.0  26.0  3  209.0  EPS4:Yes (4)  PE:17 vs 11 (+53%) ⚠ stretched
+12  SOUTHBANK  58.87  44.0  54.0  39.0  6  81.0  EPS4:Yes (7)  PE:10 vs 7 (+47%)
+13  NYKAA  357.0  30.0  39.0  27.0  8  165.0  EPS4:Yes (13)  PE:308 vs 1247 (-75%)
+14  BOSCHLTD  48800.0  39.0  31.0  30.0  6  138.0  EPS4:No (2)  PE:54 vs 42 (+29%)
+15  SYRMA  1491.1  46.0  68.0  45.0  5  195.0  EPS4:Yes (9)  PE:68 vs 71 (-5%)
+16  MAHABANK  97.56  22.0  71.0  36.0  5  186.0  EPS4:Yes (6)  PE:9 vs 9 (+8%)
+17  KARURVYSYA  384.1  33.0  53.0  37.0  3  115.0  EPS4:  PE:
+18  AEGISLOG  1158.6  59.0  44.0  50.0  7  128.0  EPS4:No (2)  PE:33 vs 32 (+3%)
+19  PHOENIXLTD  2276.2  27.0  33.0  28.0  7  97.0  EPS4:Yes (6)  PE:62 vs 54 (+14%)
+20  RADICO  4636.5  30.0  45.0  34.0  8  191.0  EPS4:No (2)  PE:77 vs 82 (-6%)
 
 Mechanical output of a backtested rule for paper trading — not investment advice.

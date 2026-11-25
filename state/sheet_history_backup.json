@@ -1,0 +1,9 @@
+{
+ "when": "2026-11-25T11:59",
+ "source_id": "1Q6qNcEnMXqM3m4ak04ElXMd-2acKK7O68nqRe3Rnvbs",
+ "drive_copy_error": "owner made the Drive copy manually (manual_backup_confirmed in config)",
+ "ALL NSE STOCKS": "backup_formulas_ALL_NSE_STOCKS.json.gz",
+ "HIGH": "backup_formulas_HIGH.json.gz",
+ "low": "backup_formulas_low.json.gz",
+ "Volume NSE STOCKS": "backup_formulas_Volume_NSE_STOCKS.json.gz"
+}
