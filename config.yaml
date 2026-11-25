@@ -40,3 +40,5 @@ prices:                          # separate Google Sheet with 300 days of NSE cl
   sheet_id: 17anK7IWM34QHgNxDmHqE4Cec6VqxOu2_f5fAG4kggMY
   days: 300
   top: 1000
+sheet_history:                   # NSE Close/High/Low/Volume written into the main sheet's history columns
+  manual_backup_confirmed: ''      # set to the date once the owner has made a Drive copy (File > Make a copy)

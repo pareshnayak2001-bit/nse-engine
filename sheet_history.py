@@ -30,6 +30,8 @@ def backup(gc, sh, flag):
     import json, gzip
     info = {'when': dt.datetime.now().isoformat(timespec='minutes'), 'source_id': sh.id}
     try:
+        if str((core.cfg().get('sheet_history') or {}).get('manual_backup_confirmed') or ''):
+            raise RuntimeError('owner made the Drive copy manually (manual_backup_confirmed in config)')
         cp = gc.copy(sh.id, title=f'{sh.title} — BACKUP before NSE history {dt.date.today()}', copy_permissions=True)
         info['drive_copy_id'] = cp.id; info['drive_copy_url'] = f'https://docs.google.com/spreadsheets/d/{cp.id}/edit'
         core.log.info('backup copy made: %s', info['drive_copy_url'])
@@ -56,7 +58,8 @@ def main():
     flag = core.paper_path('sheet_history_backup.json')
     if not os.path.exists(flag) and not a.dry_run:
         backup(gc, sh, flag)
-        if 'drive_copy_id' not in __import__('json').load(open(flag)):
+        manual = str((c.get('sheet_history') or {}).get('manual_backup_confirmed') or '')
+        if 'drive_copy_id' not in __import__('json').load(open(flag)) and not manual:
             os.remove(flag); core.log.error('STOPPED: could not save a Drive copy of the sheet first; nothing was written'); sys.exit(2)
     for tab, col, field, days, header in TARGETS:
         df = H.get(field)
