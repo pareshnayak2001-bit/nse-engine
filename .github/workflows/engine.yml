@@ -75,6 +75,11 @@ jobs:
         run: |
           if [ "${{ inputs.force }}" = "true" ]; then python run_monthly.py --force; else python run_monthly.py; fi
 
+      - name: Watchlists (VCP breakouts info tab, NSE Ltd on BSE)
+        if: github.event.schedule != '30 4 * * 6'
+        continue-on-error: true
+        run: python watchlists.py
+
       - name: NSE history into the main sheet (Close / High / Low / Volume)
         if: github.event.schedule != '30 4 * * 6'
         run: |
