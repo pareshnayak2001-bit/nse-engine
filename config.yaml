@@ -36,3 +36,7 @@ portfolios:                      # each runs as its own paper portfolio with its
     min_turnover_cr: 5
     size_rank: [101, 500]
     sheet_tab: "🚀 MID+SMALL 20"
+prices:                          # separate Google Sheet with 300 days of NSE closes for the Sheet's Apps Script
+  sheet_id: 17anK7IWM34QHgNxDmHqE4Cec6VqxOu2_f5fAG4kggMY
+  days: 300
+  top: 1000

@@ -30,3 +30,32 @@ def sheet(c, header, rows, summary_lines, tab=None):
     ws.clear()
     ws.update([[l] for l in summary_lines] + [[]] + [header] + rows, value_input_option='USER_ENTERED')
     return True
+
+
+def price_history(c, A, TV, days=300, top=1000):
+    """Write the last `days` trading days of split/bonus-adjusted NSE closing prices and daily traded value (Rs crore)
+    for the `top` most-traded stocks into a separate Google Sheet (tabs CLOSE and VALUE_CR). Dates are rows, symbols columns."""
+    sid = c.get('prices', {}).get('sheet_id'); path = os.environ.get('GOOGLE_SA_JSON')
+    if not sid or not path: log.info('price-history sheet off'); return False
+    import gspread, math
+    adv = TV.iloc[-20:].median().sort_values(ascending=False)
+    syms = [s for s in adv.index[:top] if A[s].iloc[-days:].notna().sum() > days * 0.5]
+    a = A[syms].iloc[-days:]; v = (TV[syms].iloc[-days:] / 1e7)
+    sh = gspread.service_account(filename=path).open_by_key(sid)
+    for name, df, nd in [('CLOSE', a, 2), ('VALUE_CR', v, 2)]:
+        rows = [['Date'] + syms] + [[d.strftime('%Y-%m-%d')] + [('' if (x is None or (isinstance(x, float) and math.isnan(x))) else round(float(x), nd)) for x in r]
+                                     for d, r in zip(df.index, df.values.tolist())]
+        try: ws = sh.worksheet(name)
+        except gspread.WorksheetNotFound: ws = sh.add_worksheet(name, rows=len(rows) + 5, cols=len(syms) + 2)
+        ws.resize(rows=len(rows), cols=len(syms) + 1); ws.clear()
+        ws.update(rows, 'A1', value_input_option='RAW')
+    try:
+        info = sh.worksheet('INFO')
+    except gspread.WorksheetNotFound:
+        info = sh.add_worksheet('INFO', rows=10, cols=2)
+        try: sh.del_worksheet(sh.worksheet('Sheet1'))
+        except Exception: pass
+    info.clear(); info.update([['Updated', str(A.index[-1].date())], ['Stocks', len(syms)], ['Days', len(a)],
+                               ['Source', 'NSE bhavcopy (official), split/bonus adjusted, written by the nse-engine on GitHub'],
+                               ['CLOSE', 'closing price, Rs'], ['VALUE_CR', 'traded value that day, Rs crore']], 'A1', value_input_option='RAW')
+    log.info('price-history sheet: %d stocks x %d days written', len(syms), len(a)); return True
