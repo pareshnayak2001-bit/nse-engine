@@ -1,16 +1,9 @@
-"""Read-only: where does each history spill end, and what lies to its right?"""
+"""Read-only verification of the written history."""
 import os, gspread
-from gspread.utils import rowcol_to_a1
 sh = gspread.service_account(filename=os.environ['GOOGLE_SA_JSON']).open_by_key(os.environ['SHEET_ID'])
-for tab, col in [('ALL NSE STOCKS', 14), ('HIGH', 10), ('low', 10), ('Volume NSE STOCKS', 7)]:
+for tab, rng in [('ALL NSE STOCKS', 'A3:S4'), ('HIGH', 'A3:O4'), ('low', 'A3:O4'), ('Volume NSE STOCKS', 'A3:L4')]:
     ws = sh.worksheet(tab)
-    for r in (2, 3, 4, 2001):
-        f = ws.row_values(r, value_render_option='FORMULA')
-        v = ws.row_values(r)
-        filled = [i + 1 for i, x in enumerate(f) if str(x) != '']
-        after = [i for i in filled if i > col]
-        # contiguous spill = values right after the target column until first empty
-        k = col
-        while k < len(v) and str(v[k]) != '': k += 1
-        print(f'{tab} row{r}: spill {rowcol_to_a1(r, col)}..{rowcol_to_a1(r, k)} ({k - col + 1} cells); formula cells right of target: {[rowcol_to_a1(r, i) for i in after][:8]}')
-        print('    formulas there:', [str(f[i - 1])[:90] for i in after][:4])
+    print(tab, 'formulas', [str(x)[:40] for x in ws.get(rng, value_render_option='FORMULA')[0]])
+    print(tab, 'values  ', ws.get(rng)[0])
+ws = sh.worksheet('ALL NSE STOCKS'); print('ALL NSE MR3..MT3 formulas', ws.get('MR3:MT3', value_render_option='FORMULA'), 'values', ws.get('MR3:MT3'))
+ws = sh.worksheet('Volume NSE STOCKS'); print('Vol HY3..IA3', ws.get('HY3:IA3'))
