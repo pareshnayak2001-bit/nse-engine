@@ -31,6 +31,8 @@ def main():
         pd.DataFrame({'date': str(t.date()), 'rank': range(1, len(top) + 1), 'symbol': top.index, 'score': top.round(3).values}).to_csv(core.paper_path('candidates.csv'), index=False)
     except Exception as e:
         core.log.warning('candidates not saved: %s', e)
+    try: outputs.price_history(c, A, TV)
+    except Exception as e: core.log.error('price-history sheet failed: %s', e)
     for P in c.get('portfolios') or [{'id': 'main', 'name': 'NSE Calm Trend Momentum', 'sheet_tab': c['outputs'].get('sheet_tab')}]:
         try: run_portfolio(c, a, F, I, t, P)
         except Exception as e: core.log.error('portfolio %s failed: %s', P.get('id'), e)
