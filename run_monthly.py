@@ -99,7 +99,9 @@ def run_portfolio(c, a, F, I, t, P):
             try: info[s] = core.pe_eps_info(c, s)
             except Exception as e: core.log.warning('pe/eps info %s: %s', s, e); info[s] = {}
         def pe_txt(d):
-            if d.get('pe') and d.get('pe_median5y'): return f"{d['pe']:.0f} vs {d['pe_median5y']:.0f} ({(d['pe'] / d['pe_median5y'] - 1) * 100:+.0f}%)"
+            if d.get('pe') and d.get('pe_median5y'):
+                x = d['pe'] / d['pe_median5y'] - 1
+                return f"{d['pe']:.0f} vs {d['pe_median5y']:.0f} ({x * 100:+.0f}%)" + (' ⚠ stretched' if x > 0.5 else '')
             return 'n/a (loss/no data)' if d else ''
         for s in target:
             f_ = st['pending']['fscores'].get(s); act = 'BUY' if s in buys else 'HOLD'
