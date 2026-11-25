@@ -41,4 +41,4 @@ prices:                          # separate Google Sheet with 300 days of NSE cl
   days: 300
   top: 1000
 sheet_history:                   # NSE Close/High/Low/Volume written into the main sheet's history columns
-  manual_backup_confirmed: ''      # set to the date once the owner has made a Drive copy (File > Make a copy)
+  manual_backup_confirmed: '2026-11-25 owner copied NIFTY ML PRO; old sheet 1Dvvp…ljw kept as backup'
