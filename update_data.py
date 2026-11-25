@@ -50,10 +50,21 @@ def yf_fallback(c, d):
 
 def update_prices(c):
     start = dt.date.fromisoformat(c['data']['start']); today = dt.date.today()
-    # retry days that only have a yfinance stand-in
+    # retry days that only have a yfinance stand-in; if NSE never published that day (no bhavcopy AND no index file
+    # by the next day) it was a market holiday -> drop the stand-in
     for f in glob.glob(os.path.join(c['data']['path'], 'raw', '*.yf.csv.gz')):
         d = dt.datetime.strptime(os.path.basename(f)[:8], '%Y%m%d').date(); raw = core.http_get(core.bhav_url(d))
         if raw: core.parse_bhav_zip(raw, d).to_csv(core.raw_path(c, d), index=False); os.remove(f); core.log.info('replaced yfinance stand-in for %s', d)
+        elif d < today and not core.http_get(f'https://nsearchives.nseindia.com/content/indices/ind_close_all_{d:%d%m%Y}.csv'):
+            os.remove(f); open(core.none_path(c, d), 'w').write('holiday (no NSE files)'); core.log.warning('%s was a market holiday: removed yfinance stand-in', d)
+    # one-time backfill: daily files from before High/Low/Volume were stored are re-read from NSE (last ~330 days)
+    old = [f for f in glob.glob(os.path.join(c['data']['path'], 'raw', '*.csv.gz')) if '.yf.' not in f
+           and os.path.basename(f)[:8] >= (today - dt.timedelta(days=330)).strftime('%Y%m%d')]
+    redo = [f for f in old if 'HIGH' not in pd.read_csv(f, nrows=0).columns]
+    for f in redo:
+        d = dt.datetime.strptime(os.path.basename(f)[:8], '%Y%m%d').date(); raw = core.http_get(core.bhav_url(d)); time.sleep(0.5)
+        if raw: core.parse_bhav_zip(raw, d).to_csv(f, index=False)
+    if redo: core.log.info('backfilled High/Low/Volume for %d day(s)', len(redo))
     first = (last_stored(c) or start - dt.timedelta(days=1)) + dt.timedelta(days=1)
     n = 0
     for d in weekdays(max(first, start), today):

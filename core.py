@@ -44,14 +44,15 @@ def parse_bhav_zip(raw, d):
     z = zipfile.ZipFile(io.BytesIO(raw)); x = pd.read_csv(io.BytesIO(z.read(z.namelist()[0])), dtype=str)
     x.columns = [c.strip() for c in x.columns]
     if 'TckrSymb' in x.columns:
-        x = x.rename(columns={'TckrSymb': 'SYMBOL', 'SctySrs': 'SERIES', 'ClsPric': 'CLOSE', 'PrvsClsgPric': 'PREVCLOSE', 'TtlTrfVal': 'TOTTRDVAL'})
-    x = x[['SYMBOL', 'SERIES', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL', 'ISIN']].copy()
+        x = x.rename(columns={'TckrSymb': 'SYMBOL', 'SctySrs': 'SERIES', 'ClsPric': 'CLOSE', 'PrvsClsgPric': 'PREVCLOSE', 'TtlTrfVal': 'TOTTRDVAL',
+                              'HghPric': 'HIGH', 'LwPric': 'LOW', 'TtlTradgVol': 'TOTTRDQTY'})
+    x = x[['SYMBOL', 'SERIES', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL', 'HIGH', 'LOW', 'TOTTRDQTY', 'ISIN']].copy()
     for c in ['SYMBOL', 'SERIES', 'ISIN']: x[c] = x[c].fillna('').str.strip()
     x = x[x['SERIES'].isin(SERIES) & ~x['ISIN'].str.startswith('INF') & ~x['SYMBOL'].str.contains(r'-RE\d*$', regex=True)]   # no ETFs/MF units/rights entitlements
-    for c in ['CLOSE', 'PREVCLOSE', 'TOTTRDVAL']: x[c] = pd.to_numeric(x[c], errors='coerce')
+    for c in ['CLOSE', 'PREVCLOSE', 'TOTTRDVAL', 'HIGH', 'LOW', 'TOTTRDQTY']: x[c] = pd.to_numeric(x[c], errors='coerce')
     x = x.assign(p=x['SERIES'].map(SERIES)).sort_values('p').drop_duplicates('SYMBOL')
     x.insert(0, 'date', pd.Timestamp(d))
-    return x[['date', 'SYMBOL', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL']]
+    return x[['date', 'SYMBOL', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL', 'HIGH', 'LOW', 'TOTTRDQTY']]
 
 def raw_path(c, d): return os.path.join(c['data']['path'], 'raw', f'{d:%Y%m%d}.csv.gz')
 def none_path(c, d): return os.path.join(c['data']['path'], 'raw', f'{d:%Y%m%d}.none')
@@ -71,7 +72,8 @@ def build_panel(c):
     """Split/bonus-adjusted closes (A) and traded value (TV, Rs) for every NSE equity traded in the last `history_days` (kept small so it runs in 1 GB RAM)."""
     cut = c['data']['start'].replace('-', '')
     files = [f for f in sorted(glob.glob(os.path.join(c['data']['path'], 'raw', '*.csv.gz'))) if os.path.basename(f)[:8] >= cut]
-    L = pd.concat([pd.read_csv(f, parse_dates=['date'], dtype={'SYMBOL': str, 'CLOSE': 'float32', 'PREVCLOSE': 'float32', 'TOTTRDVAL': 'float64'}) for f in files], ignore_index=True)
+    L = pd.concat([pd.read_csv(f, parse_dates=['date'], usecols=['date', 'SYMBOL', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL'],
+                               dtype={'SYMBOL': str, 'CLOSE': 'float32', 'PREVCLOSE': 'float32', 'TOTTRDVAL': 'float64'}) for f in files], ignore_index=True)
     for _, r in symbol_changes(c).iterrows():
         m = (L['SYMBOL'] == r['old']) & (L['date'] < r['eff'])
         if m.any(): L.loc[m, 'SYMBOL'] = r['new']
@@ -295,4 +297,23 @@ def pe_eps_info(c, sym):
             out['eps_streak'] = n; out['eps_up4'] = 'Yes' if n >= 4 else 'No'
         elif d.get('metric') == 'Price to Earning' and v: out['pe'] = float(v[-1][1])
         elif 'Median' in str(d.get('label', '')) and v: out['pe_median5y'] = float(v[-1][1])
+    return out
+
+
+def build_ohlv(c, cal_days=230):
+    """Split/bonus-adjusted daily High, Low, Close and Volume (shares) for the last `cal_days` calendar days."""
+    cut = (dt.date.today() - dt.timedelta(days=cal_days + 5)).strftime('%Y%m%d')
+    files = [f for f in sorted(glob.glob(os.path.join(c['data']['path'], 'raw', '*.csv.gz'))) if os.path.basename(f)[:8] >= cut]
+    L = pd.concat([pd.read_csv(f, parse_dates=['date']) for f in files], ignore_index=True)
+    for _, r in symbol_changes(c).iterrows():
+        m = (L['SYMBOL'] == r['old']) & (L['date'] < r['eff'])
+        if m.any(): L.loc[m, 'SYMBOL'] = r['new']
+    L = L.sort_values('date').drop_duplicates(['date', 'SYMBOL'], keep='last')
+    P = {k: L.pivot(index='date', columns='SYMBOL', values=k).sort_index() for k in ['CLOSE', 'HIGH', 'LOW', 'TOTTRDQTY'] if k in L}
+    f = corporate_factors(c, P['CLOSE'])
+    adj = f.iloc[::-1].cumprod().iloc[::-1].shift(-1).fillna(1.0)
+    out = {'Close': P['CLOSE'] * adj}
+    if 'HIGH' in P: out['High'] = P['HIGH'] * adj.reindex_like(P['HIGH'])
+    if 'LOW' in P: out['Low'] = P['LOW'] * adj.reindex_like(P['LOW'])
+    if 'TOTTRDQTY' in P: out['Volume'] = P['TOTTRDQTY'] / adj.reindex_like(P['TOTTRDQTY'])
     return out
