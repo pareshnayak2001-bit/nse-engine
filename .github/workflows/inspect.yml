@@ -1,0 +1,16 @@
+name: Inspect sheet (read-only)
+on: workflow_dispatch
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install gspread google-auth
+      - env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+        run: |
+          printf '%s' "$GOOGLE_SA_KEY" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_SA_JSON="$RUNNER_TEMP/sa.json" python inspect_sheet.py
