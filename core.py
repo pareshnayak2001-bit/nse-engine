@@ -300,6 +300,27 @@ def pe_eps_info(c, sym):
     return out
 
 
+def fii_dii_info(c, sym):
+    """Latest FII / DII holding from Screener's quarterly shareholding table, with change vs last quarter and vs a year ago.
+    Returns {'fii': '20.4% (+0.2 / +1.0)', 'dii': ...} (strings for the sheet) or {}."""
+    html = _screener_page(c, sym)
+    i = html.find('id="quarterly-shp"')
+    if i < 0: return {}
+    t = html[i:html.find('</table>', i)]; out = {}
+    for row in re.findall(r'<tr[^>]*>([\s\S]*?)</tr>', t):
+        cells = [re.sub(r'<[^>]+>', '', x).replace('&nbsp;', ' ').strip() for x in re.findall(r'<td[^>]*>([\s\S]*?)</td>', row)]
+        if len(cells) < 2: continue
+        lab = cells[0].replace('+', '').strip().lower()
+        key = 'fii' if lab.startswith('fii') else ('dii' if lab.startswith('dii') else None)
+        if not key: continue
+        v = [_num(x.replace('%', '')) for x in cells[1:]]
+        v = [x for x in v if x is not None and x == x]
+        if not v: continue
+        f = lambda b: '—' if b is None else f'{v[-1] - b:+.1f}'
+        out[key] = f'{v[-1]:.1f}% ({f(v[-2] if len(v) > 1 else None)} / {f(v[-5] if len(v) > 4 else None)})'
+    return out
+
+
 def build_ohlv(c, cal_days=230):
     """Split/bonus-adjusted daily High, Low, Close and Volume (shares) for the last `cal_days` calendar days."""
     cut = (dt.date.today() - dt.timedelta(days=cal_days + 5)).strftime('%Y%m%d')
