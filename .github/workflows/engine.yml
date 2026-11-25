@@ -67,7 +67,7 @@ jobs:
 
       - name: Update data
         run: |
-          if [ "${{ github.event.schedule }}" = "30 4 * * 6" ] || [ "${{ inputs.fundamentals }}" = "true" ]; then
+          if [ "${{ github.event.schedule }}" = "37 4 * * 6" ] || [ "${{ inputs.fundamentals }}" = "true" ]; then
             python update_data.py --fundamentals
           else
             python update_data.py
