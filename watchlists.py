@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Two info-only watchlists (they never trade and never change the paper portfolios):
+  0) 🆕 IPO TRACKER — every mainboard IPO of the last 12 months (issue price, listing gain, gain since, high, IPO-base breakout flag).
   1) 🔎 VCP BREAKOUTS — stocks that broke out of a tight base in the last 10 trading days and are still within 10%
      of the pivot. Backtest 2015-2026 (research_vcp*.py): this signal did NOT beat Calm Trend — for your own judgment only.
   2) 🏛 NSE LTD (BSE) — watches the BSE daily file for National Stock Exchange of India Ltd. Until it lists the tab says so;
@@ -7,7 +8,7 @@
 import os, io, datetime as dt, numpy as np, pandas as pd
 import core, outputs
 
-VCP_TAB, NSE_TAB = '🔎 VCP BREAKOUTS (info)', '🏛 NSE LTD (BSE)'
+VCP_TAB, NSE_TAB, IPO_TAB = '🔎 VCP BREAKOUTS (info)', '🏛 NSE LTD (BSE)', '🆕 IPO TRACKER'
 BASE, MAX_DEPTH, TIGHT, VOL_MULT, LOOKBACK, MAX_EXT = 60, 0.35, 0.12, 1.5, 10, 0.10
 
 def links(sym):
@@ -111,9 +112,56 @@ def nse_ltd(c):
         outputs.sheet(c, ['status'], [['waiting for listing']], lines, tab=NSE_TAB)
     core.log.info('NSE Ltd watch: %d rows saved, %d new', len(hist), found)
 
+def ipo(c, days=365):
+    """Every mainboard stock that started trading on NSE in the last `days` days (first appearance in the bhavcopy;
+    symbol renames excluded). On the listing day NSE's 'previous close' is the IPO issue price."""
+    import glob
+    files = sorted(glob.glob(os.path.join(c['data']['path'], 'raw', '*.csv.gz')))
+    L = pd.concat([pd.read_csv(f, usecols=lambda k: k in ('date', 'SYMBOL', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL'), parse_dates=['date']) for f in files], ignore_index=True)
+    sc = core.symbol_changes(c); renamed = set(sc['new']) | set(sc['old'])
+    first = L.groupby('SYMBOL')['date'].min()
+    start = L['date'].min() + pd.Timedelta(days=20)                    # anything seen in the first weeks of the window is old
+    cut = pd.Timestamp(dt.date.today() - dt.timedelta(days=days))
+    new = first[(first > start) & (first >= cut) & ~first.index.isin(renamed)]
+    A, TV = core.build_panel(c); Cf = A.ffill(limit=5); t = Cf.index[-1]
+    rows = []
+    for s, d0 in new.sort_values(ascending=False).items():
+        r0 = L[(L['SYMBOL'] == s) & (L['date'] == d0)].iloc[0]
+        if s not in Cf.columns or not (r0['TOTTRDVAL'] >= 2e8): continue         # real IPOs trade >= Rs 20 Cr on day 1 (drops SME migrations, relistings)
+        px = Cf[s][Cf.index >= d0].dropna()
+        if px.empty: continue
+        k = float(px.iloc[0]) / float(r0['CLOSE']) if r0['CLOSE'] else 1.0      # split/bonus after listing
+        issue = float(r0['PREVCLOSE']) * k if pd.notna(r0['PREVCLOSE']) and r0['PREVCLOSE'] > 0 else None
+        now, hi = float(px.iloc[-1]), float(px.max()); n = len(px)
+        new_hi = n >= 15 and now >= hi * 0.999 and float(px.iloc[:-1].max()) < now
+        base_brk = n >= 20 and now > float(px.iloc[:min(n - 1, 10)].max())    # above the first-10-days high
+        adv = float(TV[s].tail(20).median()) / 1e7 if s in TV else None
+        flag = ('🚀 new post-listing high' if new_hi else ('📈 above first-10-day high' if base_brk else ('🔻 below issue price' if issue and now < issue else '')))
+        kind = 'IPO' if issue and 0.4 <= float(px.iloc[0]) / issue <= 3 else 'listing (demerger/other?)'
+        rows.append([*links(s), kind, str(d0.date()), n, round(issue, 2) if issue else '—', round(float(px.iloc[0]), 2),
+                     round((float(px.iloc[0]) / issue - 1) * 100, 1) if issue else '—', round(now, 2),
+                     round((now / issue - 1) * 100, 1) if issue else '—', round(hi, 2), round((now / hi - 1) * 100, 1),
+                     round(adv, 1) if adv and adv == adv else '—', flag])
+    # BSE-only listings we track (NSE Ltd)
+    p = core.paper_path('nse_ltd_bse.csv')
+    if os.path.exists(p):
+        h = pd.read_csv(p).sort_values('date'); cl = h['close'].astype(float)
+        if len(h):
+            rows.insert(0, ['NSE (BSE only)', '=HYPERLINK("https://www.screener.in/company/NSE/","Screener")', 'IPO (BSE)', h['date'].iloc[0], len(h), '—',
+                            round(cl.iloc[0], 2), '—', round(cl.iloc[-1], 2), '—', round(cl.max(), 2), round((cl.iloc[-1] / cl.max() - 1) * 100, 1),
+                            round(h['value_rs'].astype(float).tail(20).median() / 1e7, 1), '🚀 new post-listing high' if cl.iloc[-1] >= cl.max() and len(h) >= 15 else ''])
+    hdr = ['Symbol (TradingView)', 'Screener', 'Type', 'Listing day', 'Trading days', 'Issue price', 'Listing-day close', 'Listing gain %', 'Close',
+           'Gain vs issue %', 'High since listing', '% from high', 'Rs Cr/day', 'Signal']
+    lines = [f'IPO tracker — mainboard stocks that listed in the last {days} days (newest first). Data to {t.date()}. INFO ONLY — not a portfolio.',
+             'Issue price = NSE\'s "previous close" on the listing day. "🚀 new post-listing high" = closing at its highest level since listing after 15+ days '
+             '(the classic IPO-base breakout); "📈 above first-10-day high" = broke above its early range.',
+             'SME IPOs are not included. Recent IPOs need ~12 months of history before the momentum portfolios can rank them. Not investment advice.']
+    core.log.info('IPO tracker: %d listings', len(rows))
+    outputs.sheet(c, hdr, rows, lines, tab=IPO_TAB)
+
 def main():
     c = core.cfg(); core.setup_logging(c, 'watchlists')
-    for f in (vcp, nse_ltd):
+    for f in (vcp, nse_ltd, ipo):
         try: f(c)
         except Exception as e: core.log.error('%s failed: %s', f.__name__, e)
 
