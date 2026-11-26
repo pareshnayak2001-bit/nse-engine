@@ -83,6 +83,11 @@ jobs:
         continue-on-error: true
         run: python watchlists.py
 
+      - name: BSE-only watch tab (stocks on BSE but not NSE)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python bse_watch.py
+
       - name: NSE history into the main sheet (Close / High / Low / Volume)
         if: github.event.schedule != '37 4 * * 6'
         run: |
