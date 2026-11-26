@@ -14,6 +14,12 @@ post the monthly list to Telegram and a Google Sheet. It never places orders.
 7. Signal on the first trading day of each month (after close); paper trades fill at the next trading day's close,
    exactly like the backtest. Costs: 0.3% per buy and per sell.
 
+## Portfolios (config `portfolios`)
+Each runs as its own paper portfolio with its own files and Sheet tab: 🚀 MOMENTUM 20 (all >= Rs 10 Cr), 🚀 MID 20, 🚀 MID+SMALL 20,
+and 🚀 QUALITY 10 (mid+small, rank = 60% momentum + 40% quality percentile of ROCE/ROE, low D/E, 3y profit and sales growth from
+Screener annual data, point-in-time; top 10, kept while in the top 20; backtest "quality10" variant E). The 🚀 tabs are written to the
+main sheet (`SHEET_ID`) and copied daily into every sheet in `outputs.extra_sheet_ids` (share each with the service account as Editor).
+
 ## Files
 | file | what it does |
 |---|---|

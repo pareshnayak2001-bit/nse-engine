@@ -21,6 +21,9 @@ outputs:
   telegram: auto                 # auto = on when env TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set; or true/false
   sheet: auto                    # auto = on when env GOOGLE_SA_JSON (key file path) and SHEET_ID are set; or true/false
   sheet_tab: "🚀 MOMENTUM 20"     # the tab the Google Sheet reserves for this engine
+  extra_sheet_ids:               # the 🚀 portfolio tabs are also copied (daily) into these sheets; nothing else there is touched
+    - 1DvvpEfkcD3eZ4auhIsdhRqiFcD2_wdgJXFnXk8K5ljw   # sheet 2: NIFTY ML PRO_13
+    - 1-6nFFNL4SI3A9lkqSQiO_U8I1ki5UjOcTtgMTYyqJPk   # sheet 1: NIFTY ML PRO_12 (original v10 sheet)
 portfolios:                      # each runs as its own paper portfolio with its own Sheet tab and files
   - id: main
     name: Calm Trend Momentum (all stocks >= Rs 10 Cr/day)
@@ -36,6 +39,18 @@ portfolios:                      # each runs as its own paper portfolio with its
     min_turnover_cr: 5
     size_rank: [101, 500]
     sheet_tab: "🚀 MID+SMALL 20"
+  - id: q10                      # quality10 backtest variant E (2015-now, after tax: 21.5% CAGR, max DD -25%; 17-19% on other rebalance days)
+    name: Quality 10 - Calm Trend MID + SMALL (size rank 101-500), 60% momentum + 40% quality rank, top 10
+    min_turnover_cr: 10
+    size_rank: [101, 500]
+    size_rank_floor_cr: 1        # size rank taken among stocks >= Rs 1 Cr/day (as in the backtest), then the Rs 10 Cr floor
+    top_n: 10
+    keep_rank: 20
+    rank: blend_quality
+    quality_weight: 0.4          # quality = mean percentile of ROCE (ROE for financials), low D/E, 3y profit CAGR, 3y sales CAGR
+    fundamentals_top_k: 120      # fetch missing/stale (> 90 days) Screener pages for the top-120 momentum names
+    seed_signal: '2026-11-25'    # paper start: the 25 Nov signal, filled at the next close
+    sheet_tab: "🚀 QUALITY 10"
 prices:                          # separate Google Sheet with 300 days of NSE closes for the Sheet's Apps Script
   sheet_id: 17anK7IWM34QHgNxDmHqE4Cec6VqxOu2_f5fAG4kggMY
   days: 300

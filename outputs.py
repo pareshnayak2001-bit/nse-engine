@@ -59,3 +59,33 @@ def price_history(c, A, TV, days=300, top=1000):
                                ['Source', 'NSE bhavcopy (official), split/bonus adjusted, written by the nse-engine on GitHub'],
                                ['CLOSE', 'closing price, Rs'], ['VALUE_CR', 'traded value that day, Rs crore']], 'A1', value_input_option='RAW')
     log.info('price-history sheet: %d stocks x %d days written', len(syms), len(a)); return True
+
+
+def mirror_tabs(c, tabs):
+    """Copy the engine's own portfolio tabs (formulas kept, so links still work) from the main sheet (SHEET_ID) into every sheet
+    in config outputs.extra_sheet_ids. Only these tabs are touched; each sheet and tab is tried on its own so one failure
+    (e.g. a sheet not shared with the service account) never stops the others."""
+    extra = [s for s in (c['outputs'].get('extra_sheet_ids') or []) if s]
+    if not extra or not _on(c, 'sheet', 'GOOGLE_SA_JSON', 'SHEET_ID'): log.info('mirror tabs off'); return {}
+    import gspread
+    gc = gspread.service_account(filename=os.environ['GOOGLE_SA_JSON'])
+    src = gc.open_by_key(os.environ['SHEET_ID']); data = {}
+    for tab in tabs:
+        try: data[tab] = src.worksheet(tab).get_values(value_render_option='FORMULA')
+        except Exception as e: log.warning('mirror: source tab %s not readable: %s', tab, e)
+    status = {}
+    for sid in extra:
+        try: sh = gc.open_by_key(sid)
+        except Exception as e:
+            log.error('mirror: cannot open sheet %s (share it with the service account as Editor): %s', sid, e); status[sid] = f'cannot open: {e}'; continue
+        done = []
+        for tab, vals in data.items():
+            try:
+                try: ws = sh.worksheet(tab)
+                except gspread.WorksheetNotFound: ws = sh.add_worksheet(tab, rows=max(200, len(vals) + 20), cols=max(20, max((len(r) for r in vals), default=1) + 2))
+                ws.clear()
+                if vals: ws.update(vals, 'A1', value_input_option='USER_ENTERED')
+                done.append(tab)
+            except Exception as e: log.error('mirror: %s / %s failed: %s', sid, tab, e)
+        status[sid] = f'{len(done)}/{len(data)} tabs'; log.info('mirror: sheet %s (%s): %s', sid, sh.title, ', '.join(done))
+    return status
