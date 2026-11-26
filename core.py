@@ -163,10 +163,13 @@ def momentum_scores(F, t, c, p=None):
     (size_rank [lo, hi] = rank by 20-day median traded value among eligible stocks; 1-100 ~ large, 101-250 ~ mid, 251-500 ~ small)."""
     R = c['rule']; p = p or {}
     floor = p.get('min_turnover_cr', R['min_turnover_cr'])
-    el = (F['adv'].loc[t] >= floor * 1e7) & (F['C'].loc[t] >= R['min_price']) & (F['n'].loc[t] >= 250) & F['r12m'].loc[t].notna()
+    rfloor = p.get('size_rank_floor_cr', floor)      # size ranks can be taken among a wider set (e.g. >= Rs 1 Cr), then the floor applied
+    base = (F['C'].loc[t] >= R['min_price']) & (F['n'].loc[t] >= 250) & F['r12m'].loc[t].notna()
+    el = base & (F['adv'].loc[t] >= rfloor * 1e7)
     if p.get('size_rank'):
         lo, hi = p['size_rank']; rk = F['adv'].loc[t][el].rank(ascending=False, method='first')
         el = el & el.index.isin(rk[(rk >= lo) & (rk <= hi)].index)
+    el = el & (F['adv'].loc[t] >= floor * 1e7)
     v = F['vol'].loc[t][el]; C = F['C'].loc[t][el]
     s = (z(F['r6m'].loc[t][el] / v) + z(F['r12m'].loc[t][el] / v)) / 2       # NSE Momentum Index method
     ok = (C > F['dma200'].loc[t][el]) & (F['dma50'].loc[t][el] > F['dma200'].loc[t][el]) \
@@ -178,15 +181,72 @@ def exposure(F, t, c):
     a, b = F['nifty'].loc[t], F['nifty_dma200'].loc[t]
     return 1.0 if (pd.isna(b) or a > b) else 0.5
 
-def pick(ranked, held, c, fscore=None):
-    """Apply the optional Piotroski filter (only where fundamentals exist), then top-N with the keep-rank buffer."""
-    R = c['rule']
+def pick(ranked, held, c, fscore=None, p=None):
+    """Apply the optional Piotroski filter (only where fundamentals exist), then top-N with the keep-rank buffer.
+    A portfolio entry may set its own top_n / keep_rank."""
+    R = dict(c['rule']); R.update({k: v for k, v in (p or {}).items() if k in ('top_n', 'keep_rank')})
     if fscore is not None and R.get('piotroski_min', 0):
         f = fscore.reindex(ranked.index)
         ranked = ranked[f.isna() | (f >= R['piotroski_min'])]
     names = list(ranked.index); zone = set(names[:R['keep_rank']])
     keep = [s for s in held if s in zone]
     return (keep + [s for s in names if s not in keep])[:R['top_n']], ranked
+
+# ───────────────────────── Quality blend (quality10 backtest, variant E) ─────────────────────────
+def quality_from_html(html, asof):
+    """Point-in-time annual quality figures from a Screener page: the last fiscal year usable on `asof` (year-end + 92 days).
+    Returns dict roce, roe, de, np_cagr3, sales_cagr3, fin (bank/financial) or {}."""
+    from bs4 import BeautifulSoup
+    s = BeautifulSoup(html, 'lxml')
+    pl, bs, ra = (_table(s, k) for k in ['profit-loss', 'balance-sheet', 'ratios'])
+    if pl is None or pl.empty: return {}
+    cols = list(pl.columns)
+    bank = _row(pl, cols, 'Revenue').notna().any() and not _row(pl, cols, 'Sales').notna().any()
+    m = re.search(r'title="Broad Sector">([^<]*)<', html)
+    d = pd.DataFrame({'sales': _row(pl, cols, 'Sales', 'Revenue'), 'np': _row(pl, cols, 'Net Profit'), 'eqcap': _row(bs, cols, 'Equity Capital'),
+                      'reserves': _row(bs, cols, 'Reserves'), 'borrow': _row(bs, cols, 'Borrowings', 'Borrowing'), 'roce': _row(ra, cols, 'ROCE')})
+    d['avail'] = [pd.Timestamp(int(k[-4:]), MON[k[:3]], 1) + pd.offsets.MonthEnd(0) + pd.Timedelta(days=92) for k in cols]
+    d = d.dropna(subset=['np']).sort_values('avail').reset_index(drop=True)
+    eq = d['eqcap'] + d['reserves']; prev = lambda x, k=1: x.shift(k)
+    d['roe'] = 100 * d['np'] / ((eq + prev(eq).fillna(eq)) / 2)
+    d['de'] = d['borrow'] / eq
+    g = lambda x: np.where((x > 0) & (prev(x, 3) > 0), (x / prev(x, 3)) ** (1 / 3) - 1, np.nan)
+    d['np_cagr3'] = g(d['np']); d['sales_cagr3'] = g(d['sales'])
+    d = d[d['avail'] <= pd.Timestamp(asof)]
+    if d.empty: return {}
+    a = d.iloc[-1]
+    return {'roce': float(a['roce']) if pd.notna(a['roce']) else float(a['roe']), 'roe': float(a['roe']), 'de': float(a['de']),
+            'np_cagr3': float(a['np_cagr3']), 'sales_cagr3': float(a['sales_cagr3']),
+            'fin': bool(bank or (m and m.group(1).strip() == 'Financial Services'))}
+
+def quality_table(c, syms, asof, fetch_top=0, max_age_days=90):
+    """Quality figures for `syms`; fetches missing/stale Screener pages for the first `fetch_top` symbols."""
+    out = {}
+    for i, s in enumerate(syms):
+        p = screener_path(c, s)
+        if i < fetch_top and (not os.path.exists(p) or time.time() - os.path.getmtime(p) > max_age_days * 86400):
+            try: _screener_page(c, s, max_age_days=max_age_days)
+            except Exception as e: log.warning('screener fetch %s: %s', s, e)
+        if os.path.exists(p):
+            try:
+                q = quality_from_html(open(p, encoding='utf-8', errors='replace').read(), asof)
+                if q: out[s] = q
+            except Exception as e: log.warning('quality parse failed for %s: %s', s, e)
+    return pd.DataFrame(out).T if out else pd.DataFrame(columns=['roce', 'roe', 'de', 'np_cagr3', 'sales_cagr3', 'fin'])
+
+def blend_quality(c, ranked, asof, p):
+    """Re-rank the Calm Trend list: (1-w) x momentum percentile + w x quality percentile (quality = mean percentile of
+    ROCE (ROE for financials), low D/E (skipped for financials), 3y profit CAGR, 3y sales CAGR; no data = 0.5)."""
+    if ranked.empty: return ranked, pd.DataFrame()
+    w = float(p.get('quality_weight', 0.4))
+    Q = quality_table(c, list(ranked.index), asof, fetch_top=int(p.get('fundamentals_top_k', 120)))
+    Q = Q.reindex(ranked.index)
+    fin = Q['fin'].fillna(False).astype(bool)
+    num = lambda k: pd.to_numeric(Q[k], errors='coerce')
+    parts = [num('roce').rank(pct=True), (-num('de')).where(~fin).rank(pct=True), num('np_cagr3').rank(pct=True), num('sales_cagr3').rank(pct=True)]
+    q = pd.concat(parts, axis=1).mean(axis=1).fillna(0.5)
+    score = (1 - w) * ranked.rank(pct=True) + w * q.rank(pct=True)
+    return score.sort_values(ascending=False), Q
 
 # ───────────────────────── Screener fundamentals (public pages, no login) ─────────────────────────
 MON = {m: i for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 1)}
@@ -256,9 +316,9 @@ def paper_path(name):
     os.makedirs(os.path.join(HERE, 'state'), exist_ok=True); return os.path.join(HERE, 'state', name)
 
 # ───────────────────────── info columns: TTM EPS streak and PE vs 5-year median (Screener chart data) ─────────────────────────
-def _screener_page(c, sym):
+def _screener_page(c, sym, max_age_days=30):
     p = screener_path(c, sym)
-    if not os.path.exists(p) or time.time() - os.path.getmtime(p) > 30 * 86400:
+    if not os.path.exists(p) or time.time() - os.path.getmtime(p) > max_age_days * 86400:
         q = urllib.parse.quote(sym, safe='')
         for url in [f'https://www.screener.in/company/{q}/consolidated/', f'https://www.screener.in/company/{q}/']:
             time.sleep(c['data'].get('screener_gap_seconds', 8))

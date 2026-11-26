@@ -35,11 +35,20 @@ def main():
     except Exception as e: core.log.error('price-history sheet failed: %s', e)
     for P in c.get('portfolios') or [{'id': 'main', 'name': 'NSE Calm Trend Momentum', 'sheet_tab': c['outputs'].get('sheet_tab')}]:
         try: run_portfolio(c, a, F, I, t, P)
-        except Exception as e: core.log.error('portfolio %s failed: %s', P.get('id'), e)
+        except Exception as e: core.log.exception('portfolio %s failed: %s', P.get('id'), e)
+    try: outputs.mirror_tabs(c, [P.get('sheet_tab') for P in (c.get('portfolios') or []) if P.get('sheet_tab')])
+    except Exception as e: core.log.error('mirror to extra sheets failed: %s', e)
 
 def run_portfolio(c, a, F, I, t, P):
     cost = c['portfolio']['cost_per_side']; px = F['C'].loc[t]; st = load_state(c, P)
     logp, navp = (os.path.join(core.HERE, core.paper_file(P, f)) for f in ('paper_log.csv', 'paper_nav.csv'))
+
+    # 0) a new portfolio can start from a past signal date (config seed_signal), so it fills at the following close like the backtest
+    sd = P.get('seed_signal')
+    if sd and not st['start'] and not st['pending'] and not st['units']:
+        sd = pd.Timestamp(sd)
+        if sd in F['C'].index and sd <= t:
+            core.log.info('[%s] seeding from the %s signal', P.get('id'), sd.date()); make_signal(c, F, sd, P, st, navp); save_state(c, st, P)
 
     # 1) execute pending orders at today's close (only if the signal came from an earlier day)
     if st['pending'] and pd.Timestamp(st['pending']['signal_date']) < t:
@@ -76,9 +85,20 @@ def run_portfolio(c, a, F, I, t, P):
     prev = F['C'].index[-2] if len(F['C'].index) > 1 else t
     signal_day = (t.month != prev.month) or a.force
     if signal_day:
+        make_signal(c, F, t, P, st, navp)
+    else:
+        core.log.info('[%s] %s is not a signal day (first trading day of the month); nothing to rebalance', P.get('id'), t.date())
+    save_state(c, st, P)
+
+def make_signal(c, F, t, P, st, navp):
+        px = F['C'].loc[t]
         ranked = core.momentum_scores(F, t, c, P)
+        mom_rank = {s: i + 1 for i, s in enumerate(ranked.index)}
+        Q = None
+        if P.get('rank') == 'blend_quality':
+            ranked, Q = core.blend_quality(c, ranked, t, P)
         fs = core.fscores(c, list(ranked.index[:max(80, 3 * c['rule']['keep_rank'])]), t)
-        target, ranked_f = core.pick(ranked, list(st['units']), c, fs)
+        target, ranked_f = core.pick(ranked, list(st['units']), c, fs, P)
         expo = core.exposure(F, t, c)
         held = set(st['units'])
         sells, buys, holds = sorted(held - set(target)), [s for s in target if s not in held], sorted([s for s in target if s in held], key=lambda s: list(ranked_f.index).index(s))
@@ -114,6 +134,16 @@ def run_portfolio(c, a, F, I, t, P):
                  (info[s].get('eps_up4', '') + (f" ({info[s]['eps_streak']})" if 'eps_streak' in info[s] else '')), pe_txt(info[s]),
                  info[s].get('fii', ''), info[s].get('dii', '')]
             rows.append(r); lines.append('  '.join(str(x) for x in [r[0], r[1], r[3], r[4], r[5], r[6], r[7], r[8], 'EPS4:' + str(r[9]), 'PE:' + str(r[10])]))
+        if Q is not None:      # quality portfolio: show the fundamentals that went into the rank
+            hdr += ['Momentum rank', 'ROCE % (ROE % if financial)', 'D/E', '3y profit CAGR %', '3y sales CAGR %']
+            def qv(s_, k, mult=1, nd=1):
+                try:
+                    v = float(Q.at[s_, k]) * mult
+                    return '' if v != v else round(v, nd)
+                except Exception: return ''
+            for r in rows:
+                s_ = r[1]; fin = bool(Q.at[s_, 'fin']) if s_ in Q.index and Q.at[s_, 'fin'] == Q.at[s_, 'fin'] else False
+                r += [mom_rank.get(s_, ''), qv(s_, 'roe' if fin else 'roce'), '' if fin else qv(s_, 'de', nd=2), qv(s_, 'np_cagr3', 100), qv(s_, 'sales_cagr3', 100)]
         lines += ['', 'Mechanical output of a backtested rule for paper trading — not investment advice.']
         text = '\n'.join(lines); print(text)
         # sheet version: symbol opens TradingView, extra column opens Screener; SELLs listed too
@@ -124,15 +154,12 @@ def run_portfolio(c, a, F, I, t, P):
             return f'=HYPERLINK("{tv}","{sym}")', f'=HYPERLINK("{sc}","Screener")'
         hdr = ['Rank', 'Symbol (TradingView)', 'Screener'] + hdr[2:]
         rows = [[r[0], *links(r[1]), *r[2:]] for r in rows]
-        rows += [['', *links(s_), 'SELL', round(float(px[s_]), 2) if pd.notna(px.get(s_)) else '', '', '', '', '', '', '', '', '', ''] for s_ in sells]
+        rows += [['', *links(s_), 'SELL', round(float(px[s_]), 2) if pd.notna(px.get(s_)) else ''] + [''] * (len(hdr) - 5) for s_ in sells]
         open(os.path.join(core.HERE, core.paper_file(P, 'latest_signal.txt')), 'w').write(text)
         try: outputs.telegram(c, text)
         except Exception as e: core.log.error('telegram failed: %s', e)
         try: outputs.sheet(c, hdr, rows, lines[:5], tab=P.get('sheet_tab'))
         except Exception as e: core.log.error('sheet failed: %s', e)
-    else:
-        core.log.info('[%s] %s is not a signal day (first trading day of the month); nothing to rebalance', P.get('id'), t.date())
-    save_state(c, st, P)
 
 if __name__ == '__main__':
     main()
