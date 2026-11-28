@@ -124,6 +124,22 @@ def main():
                              f"{(n['nifty50'] / n['nifty_200dma'] - 1) * 100:+.1f}%" if n.get('nifty_200dma') else '', f"{n.get('nifty_from_high_%')}%"]]))
     has_chart = os.path.exists(core.paper_path('market_chart.png'))
     if has_chart: parts.append('<p><img src="cid:chart" style="max-width:100%"></p>')
+    # Atlas-style dashboards: 10-day table + 3 charts
+    atlas = [(k, core.paper_path(f'chart_{k}.png')) for k in ['stockbee', 'mbm', 'movavg']]
+    atlas = [(k, f) for k, f in atlas if os.path.exists(f)]
+    mp = core.paper_path('market_monitor.csv')
+    if os.path.exists(mp):
+        H = pd.read_csv(mp)
+        if 'sb_4up' in H.columns:
+            H = H.tail(10).iloc[::-1]; g = lambda v, d=0: '' if pd.isna(v) else (f'{v:.{d}f}' if d else f'{int(round(v))}')
+            parts.append('<h3 style="margin:16px 0 4px">📊 Breadth dashboards (Stockbee · MBM · moving averages), last 10 days</h3>')
+            parts.append(table(['Date', '4% bull', '4% bear', '5d ratio', '10d ratio', 'Q25 bull', 'Q25 bear', 'M25 bull', 'M25 bear', '>10MA %', '>20MA %', '>50MA %', '>200MA %', 'NH−NL'],
+                               [[esc(r['date']), g(r['sb_4up']), g(r['sb_4dn']), g(r['sb_ratio5'], 2), g(r['sb_ratio10'], 2), g(r['sb_q25up']), g(r['sb_q25dn']),
+                                 g(r['sb_m25up']), g(r['sb_m25dn']), g(r['above_10dma_%']), g(r['above_20dma_%']), g(r['above_50dma_%']), g(r['above_200dma_%']),
+                                 g(r.get('nh_nl'))] for _, r in H.iterrows()]))
+            parts.append('<p style="margin:2px 0;font-size:12px;color:#555">How to read: 5/10-day ratio above 2 = strong buying, below 0.5 = heavy selling. Q25 bull above Q25 bear = healthy trend. '
+                         '% above MAs: rising from under 20% = washout bottom, above 80% = stretched. These are for reading the market; the action signal is the one at the top.</p>')
+    for k, f in atlas: parts.append(f'<p><img src="cid:{k}" style="max-width:100%"></p>')
     # MID 10
     parts.append(f'<h2 style="margin:16px 0 4px">🚀 {esc(p10.get("name", "MID 10"))}</h2>')
     logp = os.path.join(core.HERE, core.paper_file(p10, 'paper_log.csv'))
@@ -194,6 +210,8 @@ def main():
     msg.add_alternative('<div style="font-family:Arial,sans-serif;max-width:760px">' + ''.join(parts) + '</div>', subtype='html')
     if has_chart:
         msg.get_payload()[1].add_related(open(core.paper_path('market_chart.png'), 'rb').read(), 'image', 'png', cid='<chart>')
+    for k, f in atlas:
+        msg.get_payload()[1].add_related(open(f, 'rb').read(), 'image', 'png', cid=f'<{k}>')
     if csv_bytes: msg.add_attachment(csv_bytes, subtype='csv', filename=f'watch150_{day}.csv')
     with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context()) as s:
         s.login(user, pw); s.send_message(msg)

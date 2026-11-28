@@ -37,6 +37,24 @@ def compute(c):
     M['hindenburg_30d'] = omen.astype(int).rolling(30, min_periods=1).max().astype(bool)
     M['zweig_thrust_60d'] = ((ema > .615) & (ema.rolling(10).min() < .40)).astype(int).rolling(60, min_periods=1).max().astype(bool)
     M['death_cross'] = d50 < d200
+    # --- Atlas-style dashboards (Stockbee Market Monitor, MBM 2.0, Moving-average breadth) ---
+    M['above_5dma_%'] = pct(Cf > Cf.rolling(5).mean())
+    U = (F['n'] >= 60) & (Cf >= 20) & (F['adv'] >= 1e7)          # all liquid NSE stocks (>= Rs 1 Cr/day, price >= 20): Stockbee counts
+    cntU = lambda m: (m & U).sum(axis=1)
+    ch = lambda n: Cf / Cf.shift(n) - 1
+    q, m1, m34, d5 = ch(65), ch(22), ch(34), ch(5)
+    M['sb_4up'] = cntU(r >= .04); M['sb_4dn'] = cntU(r <= -.04)
+    M['sb_ratio5'] = M['sb_4up'].rolling(5).sum() / M['sb_4dn'].rolling(5).sum().replace(0, np.nan)
+    M['sb_ratio10'] = M['sb_4up'].rolling(10).sum() / M['sb_4dn'].rolling(10).sum().replace(0, np.nan)
+    M['sb_q25up'] = cntU(q >= .25); M['sb_q25dn'] = cntU(q <= -.25)
+    M['sb_m25up'] = cntU(m1 >= .25); M['sb_m25dn'] = cntU(m1 <= -.25)
+    M['sb_m50up'] = cntU(m1 >= .50); M['sb_m50dn'] = cntU(m1 <= -.50)
+    M['sb_34_13up'] = cntU(m34 >= .13); M['sb_34_13dn'] = cntU(m34 <= -.13)
+    nU = U.sum(axis=1).replace(0, np.nan)
+    M['mbm_4adv_%'] = 100 * M['sb_4up'] / nU; M['mbm_4dec_%'] = 100 * M['sb_4dn'] / nU
+    M['mbm_net_%'] = M['mbm_4adv_%'] - M['mbm_4dec_%']
+    M['mbm_15up5d_%'] = 100 * cntU(d5 >= .15) / nU; M['mbm_10dn5d_%'] = 100 * cntU(d5 <= -.10) / nU
+    M['nh_nl'] = nh - nl
     return M.dropna(subset=['above_200dma_%'])
 
 def verdict(row):
@@ -63,12 +81,51 @@ def chart(M, path):
     m = M.iloc[-250:]
     fig, ax = plt.subplots(2, 1, figsize=(9, 5.5), sharex=True, gridspec_kw={'height_ratios': [1.2, 1]})
     ax[0].plot(m.index, m['nifty50'], color='#1f4e79', lw=1.6, label='NIFTY 50'); ax[0].plot(m.index, m['nifty_200dma'], color='#c55a11', lw=1.2, ls='--', label='200-day average')
-    ax[0].legend(loc='upper left', fontsize=8, frameon=False); ax[0].set_title('NIFTY 50 and market breadth (last 12 months)', fontsize=11); ax[0].grid(alpha=.25)
+    ax[0].legend(loc='upper left', fontsize=8, framealpha=.85); ax[0].set_title('NIFTY 50 and market breadth (last 12 months)', fontsize=11); ax[0].grid(alpha=.25)
     ax[1].plot(m.index, m['above_200dma_%'], color='#2e7d32', lw=1.6, label='% stocks above 200-DMA')
     ax[1].plot(m.index, m['above_50dma_%'], color='#7f7f7f', lw=1, label='% above 50-DMA')
     ax[1].axhline(40, color='#c62828', lw=1, ls=':'); ax[1].text(m.index[0], 41, 'risk-off line 40%', color='#c62828', fontsize=8)
-    ax[1].set_ylim(0, 100); ax[1].legend(loc='upper left', fontsize=8, frameon=False); ax[1].grid(alpha=.25)
+    ax[1].set_ylim(0, 100); ax[1].legend(loc='upper left', fontsize=8, framealpha=.85); ax[1].grid(alpha=.25)
     fig.tight_layout(); fig.savefig(path, dpi=110); plt.close(fig)
+
+def atlas_charts(M):
+    """Three charts in the style of the Atlas/Chartink dashboards: Stockbee Market Monitor, MBM 2.0, Moving-average breadth."""
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    m = M.iloc[-120:]; x = m.index; out = []
+    # 1 Stockbee
+    fig, ax = plt.subplots(3, 1, figsize=(9, 7.5), sharex=True, gridspec_kw={'height_ratios': [1.2, 1, 1]})
+    ax[0].bar(x, m['sb_4up'], color='#2e7d32', width=1, label='4% up (stocks)'); ax[0].bar(x, -m['sb_4dn'], color='#c62828', width=1, label='4% down')
+    ax[0].set_title('Stockbee Market Monitor (all liquid NSE stocks)', fontsize=11); ax[0].legend(loc='upper left', fontsize=8, framealpha=.85)
+    ax[1].plot(x, m['sb_ratio5'], color='#1f4e79', lw=1.4, label='5-day ratio'); ax[1].plot(x, m['sb_ratio10'], color='#c55a11', lw=1.4, label='10-day ratio')
+    ax[1].axhline(1, color='#777', lw=.8, ls=':'); ax[1].axhline(2, color='#2e7d32', lw=.8, ls=':'); ax[1].axhline(.5, color='#c62828', lw=.8, ls=':')
+    ax[1].set_ylim(0, min(5, max(2.5, float(m[['sb_ratio5', 'sb_ratio10']].max().max()) + .3))); ax[1].legend(loc='upper left', fontsize=8, framealpha=.85)
+    ax[2].plot(x, m['sb_q25up'], color='#2e7d32', lw=1.4, label='Q25 up (25%+ in a quarter)'); ax[2].plot(x, m['sb_q25dn'], color='#c62828', lw=1.4, label='Q25 down')
+    ax[2].plot(x, m['sb_m25up'], color='#2e7d32', lw=1, ls='--', label='M25 up (25%+ in a month)'); ax[2].plot(x, m['sb_m25dn'], color='#c62828', lw=1, ls='--', label='M25 down')
+    ax[2].legend(loc='upper left', fontsize=7, framealpha=.85, ncol=2)
+    for a in ax: a.grid(alpha=.25)
+    fig.tight_layout(); p = core.paper_path('chart_stockbee.png'); fig.savefig(p, dpi=100); plt.close(fig); out.append(p)
+    # 2 MBM
+    fig, ax = plt.subplots(2, 1, figsize=(9, 6), sharex=True)
+    for k, col, lab in [('above_10dma_%', '#7b1fa2', '10 MA'), ('above_20dma_%', '#1f4e79', '20 MA'), ('above_50dma_%', '#c55a11', '50 MA'), ('above_200dma_%', '#2e7d32', '200 MA')]:
+        ax[0].plot(x, m[k], color=col, lw=1.4, label='% above ' + lab)
+    ax[0].axhline(40, color='#c62828', lw=.8, ls=':'); ax[0].set_ylim(0, 100); ax[0].legend(loc='upper left', fontsize=8, framealpha=.85, ncol=4)
+    ax[0].set_title('MBM 2.0 - magnitude (% of top-500 stocks above their averages) and velocity', fontsize=11)
+    ax[1].bar(x, m['mbm_net_%'], color=np.where(m['mbm_net_%'] >= 0, '#2e7d32', '#c62828'), width=1, label='Net breadth (4% adv % - 4% dec %)')
+    ax[1].plot(x, m['mbm_15up5d_%'], color='#1b5e20', lw=1.2, label='+15% in 5 days %'); ax[1].plot(x, -m['mbm_10dn5d_%'], color='#b71c1c', lw=1.2, label='-10% in 5 days % (shown below 0)')
+    ax[1].axhline(0, color='#777', lw=.8); ax[1].legend(loc='upper left', fontsize=8, framealpha=.85)
+    for a in ax: a.grid(alpha=.25)
+    fig.tight_layout(); p = core.paper_path('chart_mbm.png'); fig.savefig(p, dpi=100); plt.close(fig); out.append(p)
+    # 3 moving-average breadth
+    fig, ax = plt.subplots(2, 2, figsize=(9, 6), sharex=True)
+    for a, k, lab in [(ax[0, 0], 'above_5dma_%', '5-DMA'), (ax[0, 1], 'above_10dma_%', '10-DMA'), (ax[1, 0], 'above_20dma_%', '20-DMA'), (ax[1, 1], 'above_50dma_%', '50-DMA')]:
+        v = M[k]
+        a.plot(x, m[k], color='#1f4e79', lw=1.2, label='% above ' + lab)
+        a.plot(x, v.rolling(5).mean().loc[x], color='#c55a11', lw=1, label='5-day avg'); a.plot(x, v.rolling(20).mean().loc[x], color='#2e7d32', lw=1, label='20-day avg')
+        a.axhline(50, color='#777', lw=.8, ls=':'); a.set_ylim(0, 100); a.set_title('% of stocks above ' + lab, fontsize=10); a.grid(alpha=.25)
+        a.legend(loc='upper left', fontsize=7, framealpha=.85); a.tick_params(axis='x', labelsize=7)
+    fig.suptitle('Moving-average market breadth (50% = half-line)', fontsize=11); fig.tight_layout()
+    p = core.paper_path('chart_movavg.png'); fig.savefig(p, dpi=100); plt.close(fig); out.append(p)
+    return out
 
 def main():
     c = core.cfg(); core.setup_logging(c, 'market_monitor')
@@ -82,6 +139,8 @@ def main():
     json.dump(now, open(prev, 'w'), indent=1)
     try: chart(M, core.paper_path('market_chart.png'))
     except Exception as e: core.log.warning('chart failed: %s', e)
+    try: atlas_charts(M)
+    except Exception as e: core.log.warning('atlas charts failed: %s', e)
     text = '\n'.join([f'🚨 MARKET MONITOR {t.date()}: {sig}', act, mf] + (['Warnings: ' + '; '.join(warn)] if warn else []))
     print(text)
     if os.environ.get('TEST_ALERT') == 'true':
@@ -95,13 +154,18 @@ def main():
              'Warnings: ' + ('; '.join(warn) if warn else 'none'),
              'Tested rule (2015-2026): under 40% of the 500 most-traded stocks above their 200-DMA → stock system 50% cash. Everything else is a warning only.']
     hdr = ['Date', 'Signal', '% above 10-DMA', '% above 20-DMA', '% above 50-DMA', '% above 200-DMA', '4% up', '4% down', '5-day ratio', '10-day ratio',
-           'New 52w highs', 'New 52w lows', 'NH-NL (20 days)', 'NIFTY 50', 'NIFTY 200-DMA', 'NIFTY from 52w high %', 'Hindenburg (30d)', 'Zweig thrust (60d)', 'Death cross']
+           'New 52w highs', 'New 52w lows', 'NH-NL (20 days)', 'NIFTY 50', 'NIFTY 200-DMA', 'NIFTY from 52w high %', 'Hindenburg (30d)', 'Zweig thrust (60d)', 'Death cross',
+           '% above 5-DMA', 'Stockbee 4% bull', '4% bear', 'SB 5-day ratio', 'SB 10-day ratio', 'Q25 bull', 'Q25 bear', 'M25 bull', 'M25 bear', 'M50 bull', 'M50 bear',
+           '34/13 bull', '34/13 bear', 'MBM net breadth %', '+15% in 5d %', '-10% in 5d %']
     rows = []
     for d, r in hist.iloc[::-1].iloc[:120].iterrows():
         s = verdict(r)[0]
         rows.append([str(d.date()), s, f(r['above_10dma_%']), f(r['above_20dma_%']), f(r['above_50dma_%']), f(r['above_200dma_%']), int(r['up_4%']), int(r['down_4%']),
                      f(r['ratio_5d'], 2), f(r['ratio_10d'], 2), int(r['new_highs']), int(r['new_lows']), int(r['nh_nl_20d']) if pd.notna(r['nh_nl_20d']) else '',
-                     f(r['nifty50'], 0), f(r['nifty_200dma'], 0), f(r['nifty_from_high_%']), 'YES' if r['hindenburg_30d'] else '', 'YES' if r['zweig_thrust_60d'] else '', 'YES' if r['death_cross'] else ''])
+                     f(r['nifty50'], 0), f(r['nifty_200dma'], 0), f(r['nifty_from_high_%']), 'YES' if r['hindenburg_30d'] else '', 'YES' if r['zweig_thrust_60d'] else '', 'YES' if r['death_cross'] else '',
+                     f(r['above_5dma_%'])] + [int(r[k]) if pd.notna(r[k]) else '' for k in ['sb_4up', 'sb_4dn']] + [f(r['sb_ratio5'], 2), f(r['sb_ratio10'], 2)]
+                    + [int(r[k]) if pd.notna(r[k]) else '' for k in ['sb_q25up', 'sb_q25dn', 'sb_m25up', 'sb_m25dn', 'sb_m50up', 'sb_m50dn', 'sb_34_13up', 'sb_34_13dn']]
+                    + [f(r['mbm_net_%'], 2), f(r['mbm_15up5d_%'], 2), f(r['mbm_10dn5d_%'], 2)])
     try: outputs.sheet(c, hdr, rows, lines, tab='🚨 MARKET MONITOR')
     except Exception as e: core.log.error('sheet failed: %s', e)
     try: outputs.mirror_tabs(c, ['🚨 MARKET MONITOR'])
