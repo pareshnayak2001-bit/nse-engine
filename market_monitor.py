@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""🚨 MARKET MONITOR — daily market-health numbers from NSE bhavcopies, and one tested signal.
+Run after run_monthly.py. Writes state/market_monitor.csv (history), the Google Sheet tab '🚨 MARKET MONITOR',
+and state/market_chart.png (used by the daily email).
+
+The ACTION signal is the rule that passed the 2015-2026 backtest (backtest-stops branch, regime_bt.py / combo_bt.py):
+  % of the 500 most-traded stocks above their 200-day average < 40%  ->  🔴 stock system 50% cash
+All other numbers are WARNINGS (shown, not acted on): NIFTY below its 200-DMA, new lows beating new highs, weak 4% ratio,
+Hindenburg Omen in the last 30 days, 50/200 'death cross'. Zweig breadth thrust = strong 'safe to buy' signal.
+Mutual funds: SIPs never stop. Reserve (HDFC Short Duration) is deployed into mid/small cap funds when NIFTY is 25%+ below its high."""
+import os, json, math
+import numpy as np, pandas as pd
+import core, outputs
+
+def compute(c):
+    A, TV = core.build_panel(c); I = core.load_index(c); F = core.features(A, TV, I)
+    Cf = F['C']; top = F['adv'].where((F['n'] >= 200) & (Cf >= 20)).rank(axis=1, ascending=False) <= 500
+    cnt = top.sum(axis=1).replace(0, np.nan); r = Cf.pct_change(fill_method=None)
+    pct = lambda m: 100 * (m & top).sum(axis=1) / cnt
+    M = pd.DataFrame(index=Cf.index)
+    for n in [10, 20, 50]: M[f'above_{n}dma_%'] = pct(Cf > Cf.rolling(n, min_periods=int(n * .9)).mean())
+    M['above_200dma_%'] = F['br200']
+    up4 = ((r >= .04) & top).sum(axis=1); dn4 = ((r <= -.04) & top).sum(axis=1)
+    M['up_4%'] = up4; M['down_4%'] = dn4
+    M['ratio_5d'] = up4.rolling(5).sum() / dn4.rolling(5).sum().replace(0, np.nan)
+    M['ratio_10d'] = up4.rolling(10).sum() / dn4.rolling(10).sum().replace(0, np.nan)
+    hi = Cf.rolling(252, min_periods=200).max(); lo = Cf.rolling(252, min_periods=200).min()
+    nh = ((Cf >= hi) & top).sum(axis=1); nl = ((Cf <= lo) & top).sum(axis=1)
+    M['new_highs'] = nh; M['new_lows'] = nl; M['nh_nl_20d'] = (nh - nl).rolling(20).sum()
+    adv = ((r > 0) & top).sum(axis=1); dec = ((r < 0) & top).sum(axis=1)
+    ema = (adv / (adv + dec).replace(0, np.nan)).ewm(span=10, adjust=False).mean()
+    net = (adv - dec).astype(float); mcc = net.ewm(span=19, adjust=False).mean() - net.ewm(span=39, adjust=False).mean()
+    n50 = F['nifty']; d200 = F['nifty_dma200']; d50 = n50.rolling(50, min_periods=45).mean()
+    M['nifty50'] = n50; M['nifty_200dma'] = d200
+    M['nifty_from_high_%'] = 100 * (n50 / n50.rolling(252, min_periods=50).max() - 1)
+    omen = (100 * nh / cnt > 2.8) & (100 * nl / cnt > 2.8) & (n50 > d50) & (mcc < 0)
+    M['hindenburg_30d'] = omen.astype(int).rolling(30, min_periods=1).max().astype(bool)
+    M['zweig_thrust_60d'] = ((ema > .615) & (ema.rolling(10).min() < .40)).astype(int).rolling(60, min_periods=1).max().astype(bool)
+    M['death_cross'] = d50 < d200
+    return M.dropna(subset=['above_200dma_%'])
+
+def verdict(row):
+    warn = []
+    if row['nifty50'] < row['nifty_200dma']: warn.append('NIFTY below its 200-day average')
+    if row['nh_nl_20d'] < 0: warn.append('more new lows than new highs (20 days)')
+    if row['ratio_10d'] < 0.8: warn.append('4% decliners beat advancers (10-day ratio under 0.8)')
+    if row['hindenburg_30d']: warn.append('Hindenburg Omen in the last 30 days')
+    if row['death_cross']: warn.append('NIFTY 50-day average below 200-day (death cross)')
+    if row['above_200dma_%'] < 40:
+        sig, act = '🔴 RISK OFF', 'Stock system: hold 50% cash (rule triggered: under 40% of stocks above their 200-day average).'
+    elif warn:
+        sig, act = '🟡 CAUTION', 'Stock system: stay fully invested (the tested rule has not triggered). Watch the warnings.'
+    else:
+        sig, act = '🟢 RISK ON', 'Stock system: fully invested.'
+    mf = 'Mutual funds: keep all SIPs running.'
+    if row['nifty_from_high_%'] <= -25: mf += ' NIFTY is 25%+ below its high: deploy the HDFC Short Duration reserve into Bandhan Small Cap + Invesco Midcap, add 50% extra SIP.'
+    elif row['nifty_from_high_%'] <= -15: mf += ' NIFTY is 15%+ below its high: get the reserve ready (deploy at -25%).'
+    if row['zweig_thrust_60d']: warn.append('(positive) Zweig breadth thrust in the last 60 days: historically a strong "safe to buy" sign')
+    return sig, act, mf, warn
+
+def chart(M, path):
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    m = M.iloc[-250:]
+    fig, ax = plt.subplots(2, 1, figsize=(9, 5.5), sharex=True, gridspec_kw={'height_ratios': [1.2, 1]})
+    ax[0].plot(m.index, m['nifty50'], color='#1f4e79', lw=1.6, label='NIFTY 50'); ax[0].plot(m.index, m['nifty_200dma'], color='#c55a11', lw=1.2, ls='--', label='200-day average')
+    ax[0].legend(loc='upper left', fontsize=8, frameon=False); ax[0].set_title('NIFTY 50 and market breadth (last 12 months)', fontsize=11); ax[0].grid(alpha=.25)
+    ax[1].plot(m.index, m['above_200dma_%'], color='#2e7d32', lw=1.6, label='% stocks above 200-DMA')
+    ax[1].plot(m.index, m['above_50dma_%'], color='#7f7f7f', lw=1, label='% above 50-DMA')
+    ax[1].axhline(40, color='#c62828', lw=1, ls=':'); ax[1].text(m.index[0], 41, 'risk-off line 40%', color='#c62828', fontsize=8)
+    ax[1].set_ylim(0, 100); ax[1].legend(loc='upper left', fontsize=8, frameon=False); ax[1].grid(alpha=.25)
+    fig.tight_layout(); fig.savefig(path, dpi=110); plt.close(fig)
+
+def main():
+    c = core.cfg(); core.setup_logging(c, 'market_monitor')
+    M = compute(c); last = M.iloc[-1]; t = M.index[-1]
+    sig, act, mf, warn = verdict(last)
+    hist = M.iloc[-400:].copy(); hist.index.name = 'date'
+    hist.round(2).to_csv(core.paper_path('market_monitor.csv'))
+    prev = core.paper_path('market_signal.json'); old = json.load(open(prev)) if os.path.exists(prev) else {}
+    now = {'date': str(t.date()), 'signal': sig, 'action': act, 'mf': mf, 'warnings': warn,
+           'numbers': {k: (None if pd.isna(v) else (bool(v) if isinstance(v, (bool, np.bool_)) else round(float(v), 2))) for k, v in last.items()}}
+    json.dump(now, open(prev, 'w'), indent=1)
+    try: chart(M, core.paper_path('market_chart.png'))
+    except Exception as e: core.log.warning('chart failed: %s', e)
+    text = '\n'.join([f'🚨 MARKET MONITOR {t.date()}: {sig}', act, mf] + (['Warnings: ' + '; '.join(warn)] if warn else []))
+    print(text)
+    if os.environ.get('TEST_ALERT') == 'true':
+        try: outputs.telegram(c, 'Test alert from your NSE engine ✅\n' + text)
+        except Exception as e: core.log.error('telegram test failed: %s', e)
+    if old.get('signal') and old['signal'] != sig:
+        try: outputs.telegram(c, 'Market signal changed: ' + old['signal'] + ' → ' + text)
+        except Exception as e: core.log.error('telegram failed: %s', e)
+    f = lambda v, d=1: '' if pd.isna(v) else round(float(v), d)
+    lines = [f'🚨 MARKET MONITOR — {t.date()} close:  {sig}', act, mf,
+             'Warnings: ' + ('; '.join(warn) if warn else 'none'),
+             'Tested rule (2015-2026): under 40% of the 500 most-traded stocks above their 200-DMA → stock system 50% cash. Everything else is a warning only.']
+    hdr = ['Date', 'Signal', '% above 10-DMA', '% above 20-DMA', '% above 50-DMA', '% above 200-DMA', '4% up', '4% down', '5-day ratio', '10-day ratio',
+           'New 52w highs', 'New 52w lows', 'NH-NL (20 days)', 'NIFTY 50', 'NIFTY 200-DMA', 'NIFTY from 52w high %', 'Hindenburg (30d)', 'Zweig thrust (60d)', 'Death cross']
+    rows = []
+    for d, r in hist.iloc[::-1].iloc[:120].iterrows():
+        s = verdict(r)[0]
+        rows.append([str(d.date()), s, f(r['above_10dma_%']), f(r['above_20dma_%']), f(r['above_50dma_%']), f(r['above_200dma_%']), int(r['up_4%']), int(r['down_4%']),
+                     f(r['ratio_5d'], 2), f(r['ratio_10d'], 2), int(r['new_highs']), int(r['new_lows']), int(r['nh_nl_20d']) if pd.notna(r['nh_nl_20d']) else '',
+                     f(r['nifty50'], 0), f(r['nifty_200dma'], 0), f(r['nifty_from_high_%']), 'YES' if r['hindenburg_30d'] else '', 'YES' if r['zweig_thrust_60d'] else '', 'YES' if r['death_cross'] else ''])
+    try: outputs.sheet(c, hdr, rows, lines, tab='🚨 MARKET MONITOR')
+    except Exception as e: core.log.error('sheet failed: %s', e)
+    try: outputs.mirror_tabs(c, ['🚨 MARKET MONITOR'])
+    except Exception as e: core.log.error('mirror failed: %s', e)
+
+if __name__ == '__main__':
+    main()
