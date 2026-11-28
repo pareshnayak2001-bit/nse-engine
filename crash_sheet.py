@@ -115,6 +115,19 @@ def main():
     ws.update([head, list(out.columns)] + vals, 'A1', value_input_option='USER_ENTERED')
     try: ws.freeze(rows=2, cols=1)
     except Exception: pass
+    try:   # red -> yellow -> green colour scale on the 500 DMA column (old rules on this tab are replaced, not stacked)
+        col = list(out.columns).index('500 DMA')
+        meta = sh.fetch_sheet_metadata({'fields': 'sheets(properties.sheetId,conditionalFormats)'})
+        n = next((len(x.get('conditionalFormats', [])) for x in meta['sheets'] if x['properties']['sheetId'] == ws.id), 0)
+        reqs = [{'deleteConditionalFormatRule': {'sheetId': ws.id, 'index': 0}} for _ in range(n)]
+        rgb = lambda h: {'red': int(h[0:2], 16) / 255, 'green': int(h[2:4], 16) / 255, 'blue': int(h[4:6], 16) / 255}
+        reqs.append({'addConditionalFormatRule': {'index': 0, 'rule': {
+            'ranges': [{'sheetId': ws.id, 'startRowIndex': 2, 'startColumnIndex': col, 'endColumnIndex': col + 1}],
+            'gradientRule': {'minpoint': {'type': 'PERCENTILE', 'value': '5', 'color': rgb('e67c73')},
+                             'midpoint': {'type': 'PERCENTILE', 'value': '50', 'color': rgb('ffd666')},
+                             'maxpoint': {'type': 'PERCENTILE', 'value': '95', 'color': rgb('57bb8a')}}}}})
+        sh.batch_update({'requests': reqs})
+    except Exception as e: core.log.warning('crash sheet: colour scale failed: %s', e)
     core.log.info('crash sheet: tab %s written (%d rows)', TAB, len(vals))
 
 if __name__ == '__main__':
