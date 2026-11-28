@@ -48,8 +48,10 @@ jobs:
         run: if [ -f backtest/results/regime_summary.md ]; then echo "already done"; else python backtest/regime_bt.py; fi
       - name: Run MID 10 stop x market-rule check (skipped if already committed)
         run: if [ -f backtest/results/combo_summary.md ]; then echo "already done"; else python backtest/combo_bt.py; fi
-      - name: Mostly mid + a few small caps
-        run: python backtest/mix_bt.py
+      - name: Mostly mid + a few small caps (skipped if already committed)
+        run: if [ -f backtest/results/mix_summary.md ]; then echo "already done"; else python backtest/mix_bt.py; fi
+      - name: Sector leadership on MID 10
+        run: python backtest/sector_bt.py
       - name: Save cache with rankings
         if: always()
         uses: actions/cache/save@v4
