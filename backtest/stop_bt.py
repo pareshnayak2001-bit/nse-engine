@@ -50,7 +50,7 @@ def fy_rates(fy):  # fy = year in which the FY starts (FY2018-19 -> 2018)
     if fy >= 2018: return .15, .10, 100000
     return .15, 0.0, 0.0
 
-def simulate(dates, Cx, Ox, Hx, Lx, cols, ranks, expo, sig_days, N, stop, refill, regime):
+def simulate(dates, Cx, Ox, Hx, Lx, cols, ranks, expo, sig_days, N, stop, refill, regime, cash_rate=0.0):
     """Daily simulation with numpy arrays. ranks: dict day-index -> list of column indices (best first, up to 60)."""
     keep = 2 * N; cash = CAP; pos = {}  # col -> dict(u, cost, entry_px, entry_day, peak)
     nav = np.empty(len(dates)); trades = []; nstops = 0; pending = None; refill_q = []
@@ -77,6 +77,7 @@ def simulate(dates, Cx, Ox, Hx, Lx, cols, ranks, expo, sig_days, N, stop, refill
         else:
             pos[j] = {'u': u, 'cost': amt, 'entry': px, 'day': d, 'entry_day': d, 'peak': px}
     for d in range(start, len(dates)):
+        if cash_rate and d > start and cash > 0: cash *= (1 + cash_rate) ** ((dates[d] - dates[d - 1]).days / 365.25)
         # 1) pay tax after FY end (first trading day of April)
         if d > start and dates[d].month == 4 and dates[d - 1].month == 3:
             fy = dates[d].year - 1; sr, lr, ex = fy_rates(fy)
