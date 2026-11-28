@@ -42,8 +42,10 @@ jobs:
         with:
           path: bt_data
           key: bt-data-v1-${{ github.run_id }}-a
-      - name: Run backtest
-        run: python backtest/stop_bt.py
+      - name: Run stop-loss / portfolio-size backtest (skipped if its results are already committed)
+        run: if [ -f backtest/results/stop_summary.md ]; then echo "already done"; else python backtest/stop_bt.py; fi
+      - name: Run market-timing (crash signal) backtest
+        run: python backtest/regime_bt.py
       - name: Save cache with rankings
         if: always()
         uses: actions/cache/save@v4
@@ -52,7 +54,7 @@ jobs:
           key: bt-data-v1-${{ github.run_id }}-b
       - name: Job summary
         if: always()
-        run: if [ -f backtest/results/stop_summary.md ]; then cat backtest/results/stop_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+        run: for f in backtest/results/*.md; do cat "$f" >> "$GITHUB_STEP_SUMMARY"; done
       - name: Commit results to this branch
         run: |
           git config user.name "nse-engine bot"

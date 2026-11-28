@@ -34,11 +34,32 @@ def breadth(A, H, Lo, TV):
     B['r4'] = up.rolling(10).sum() / dn.rolling(10).sum().replace(0, np.nan)
     nh = ((Cf >= hi) & top).sum(axis=1); nl = ((Cf <= lo) & top).sum(axis=1)
     B['nhnl'] = (nh - nl).rolling(20).sum()
+    adv_n = ((r > 0) & top).sum(axis=1); dec_n = ((r < 0) & top).sum(axis=1)
+    B['adv_ratio_ema10'] = (adv_n / (adv_n + dec_n).replace(0, np.nan)).ewm(span=10, adjust=False).mean()   # Zweig
+    net = (adv_n - dec_n).astype(float); B['mcclellan'] = net.ewm(span=19, adjust=False).mean() - net.ewm(span=39, adjust=False).mean()
+    B['nh_pct'] = 100 * nh / cnt; B['nl_pct'] = 100 * nl / cnt
     return B
 
-def signals(B, I):
+def hold_for(trigger, days):
+    """True for `days` trading days after each trigger day."""
+    return trigger.astype(int).rolling(days, min_periods=1).max().astype(bool)
+
+def signals(B, I, X=None):
     n = I['NIFTY50']; d200 = n.rolling(200, min_periods=180).mean(); hi = n.rolling(252, min_periods=200).max()
+    d50 = n.rolling(50, min_periods=45).mean()
     bear = {'nifty200': n < d200}
+    bear['cross50_200'] = d50 < d200                                   # 'death cross'
+    me = n.groupby(n.index.to_period('M')).transform('last'); mlast = n.index.isin(n.groupby(n.index.to_period('M')).tail(1).index)
+    m = n[mlast]; sma10 = m.rolling(10, min_periods=10).mean()
+    bear['faber_10m'] = (m < sma10).reindex(n.index).ffill().astype('boolean').fillna(False).astype(bool)   # Faber: month-end close vs 10-month average
+    bear['dualmom_12m'] = (n / n.shift(252) - 1) < 0.06                 # Antonacci: 12-month return below cash
+    # Hindenburg Omen: many new highs AND new lows, index above its 50-day average, McClellan negative -> 30 trading days risk off
+    omen = (B['nh_pct'] > 2.8) & (B['nl_pct'] > 2.8) & (n > d50) & (B['mcclellan'] < 0)
+    bear['hindenburg_30d'] = hold_for(omen.fillna(False), 30)
+    # Zweig breadth thrust: 10-day EMA of advancers share goes from < 0.40 to > 0.615 within 10 days -> risk ON for 60 days
+    zw = (B['adv_ratio_ema10'] > 0.615) & (B['adv_ratio_ema10'].rolling(10).min() < 0.40)
+    zweig_on = hold_for(zw.fillna(False), 60)
+    bear['nifty200_zweig'] = (n < d200) & ~zweig_on
     for x in [30, 40, 50]: bear[f'br200_{x}'] = B['br200'] < x
     for x in [30, 40]: bear[f'br50_{x}'] = B['br50'] < x
     for x in [0.6, 0.8, 1.0]: bear[f'r4_{x}'] = B['r4'] < x
@@ -46,7 +67,26 @@ def signals(B, I):
     for x in [10, 15, 20]: bear[f'dd_{x}'] = (n < hi * (1 - x / 100)) & (n < d200)
     k = bear['nifty200'].astype(int) + bear['br200_40'].astype(int) + bear['nhnl'].astype(int) + bear['r4_0.8'].astype(int)
     for K in [2, 3]: bear[f'combo_{K}'] = k >= K
-    return {s: v.fillna(False) for s, v in bear.items()}
+    if X is not None and 'PE' in X and X['PE'].notna().sum() > 1000:
+        pe = X['PE'].dropna(); pe = pe[~pe.index.duplicated()]
+        pct = pe.rolling(1260, min_periods=750).apply(lambda a: (a[-1] >= a).mean(), raw=True)   # percentile vs last 5 years
+        pe_d = pe.reindex(n.index).ffill(); pct_d = pct.reindex(n.index).ffill()
+        for q in [0.8, 0.9]: bear[f'pe_pct{int(q*100)}'] = pct_d >= q
+        for a in [24, 26]: bear[f'pe_above{a}'] = pe_d > a
+        bear['pe_pct80_and_nifty200'] = (pct_d >= 0.8) & (n < d200)
+        k2 = (pct_d >= 0.8).astype(int) + (n < d200).astype(int) + (B['br200'] < 40).astype(int)
+        bear['val_trend_breadth_2of3'] = k2 >= 2
+        if 'Y10' in X and X['Y10'].notna().sum() > 60:
+            y10 = X['Y10'].dropna().resample('D').ffill().reindex(n.index).ffill()
+            gap = 100 / pe_d - y10                                      # earnings yield minus 10-year bond yield (%)
+            gp = gap.rolling(1260, min_periods=750).apply(lambda a: (a[-1] <= a).mean(), raw=True)
+            bear['yield_gap_low20'] = gp <= 0.2
+            bear['yield_gap_low20_and_nifty200'] = (gp <= 0.2) & (n < d200)
+    if X is not None and 'VIX' in X and X['VIX'].notna().sum() > 1000:
+        vix = X['VIX'].reindex(n.index).ffill()
+        bear['vix25_and_nifty200'] = (vix > 25) & (n < d200)
+        bear['vix_rising'] = vix > vix.rolling(50, min_periods=40).mean() * 1.3
+    return {s: v.fillna(False).astype(bool) for s, v in bear.items()}
 
 def weekly(b):
     """Only change state on Fridays (last trading day of each week)."""
@@ -77,7 +117,10 @@ if __name__ == '__main__':
     t0 = time.time()
     c, A, O, H, Lo, TV, I = sb.load(); sb.log('panel', A.shape)
     B = breadth(A, H, Lo, TV); B.to_csv(os.path.join(RES, 'regime_breadth_daily.csv'))
-    bear = signals(B, I)
+    xp = os.path.join(sb.DATA, 'extra.csv')
+    X = pd.read_csv(xp, index_col=0, parse_dates=True) if os.path.exists(xp) else None
+    if X is not None: sb.log('extra data', {k: int(X[k].notna().sum()) for k in X.columns})
+    bear = signals(B, I, X)
     p500 = I['NIFTY500'].dropna(); p500 = p500[p500.index >= sb.TRADE_FROM]
     dates = A.index; start = sb.TRADE_FROM
     rows = []; fl = falls(p500)
@@ -105,7 +148,9 @@ if __name__ == '__main__':
     rk = json.load(open(os.path.join(sb.DATA, 'ranks_v1.json'))); ranks = {u: {int(d): v for d, v in x.items()} for u, x in rk.items()}
     Cx = A.to_numpy(); Ox = O.to_numpy(); Hx = H.to_numpy(); Lx = Lo.to_numpy()
     mk = pd.Series(range(len(dates)), index=dates); monthly = set(int(v) for v in mk.groupby([dates.year, dates.month]).nth(0).values)
-    keep_sig = ['nifty200', 'br200_40', 'br50_30', 'r4_0.8', 'nhnl', 'dd_10', 'combo_2', 'combo_3']
+    keep_sig = [k for k in ['nifty200', 'nifty200_zweig', 'faber_10m', 'cross50_200', 'dualmom_12m', 'br200_40', 'br50_30', 'r4_0.8', 'nhnl', 'dd_10',
+                            'hindenburg_30d', 'combo_2', 'combo_3', 'pe_pct80', 'pe_pct80_and_nifty200', 'val_trend_breadth_2of3',
+                            'yield_gap_low20_and_nifty200', 'vix25_and_nifty200'] if k in bear]
     for pname, u, N in [('MID+SMALL 20', 'midsmall', 20), ('MID 10', 'mid', 10)]:
         for s in [None] + keep_sig:
             for freq in (['daily'] if s is None else ['daily', 'weekly']):
