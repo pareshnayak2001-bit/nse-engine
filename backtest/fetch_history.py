@@ -48,6 +48,45 @@ def index_closes():
     I = pd.DataFrame(cols); I.index.name = 'date'; I.to_csv(p)
     print('index rows', len(I), 'from', I.index[0] if len(I) else None, flush=True)
 
+def extra():
+    """NIFTY 50 P/E, P/B, dividend yield (niftyindices.com, from 2005), India VIX (yfinance), India 10-year yield (FRED, monthly)."""
+    import json, urllib.request, yfinance as yf
+    p = os.path.join(OUT, 'extra.csv')
+    if os.path.exists(p) and (time.time() - os.path.getmtime(p)) < 86400 * 3: return
+    cols = {}
+    rows = []
+    for y in range(2005, dt.date.today().year + 1):
+        a, b = f'01-Jan-{y}', f'31-Dec-{y}'
+        body = json.dumps({'cinfo': json.dumps({'name': 'NIFTY 50', 'startDate': a, 'endDate': b, 'indexName': 'NIFTY 50'})}).encode()
+        for t in range(3):
+            try:
+                rq = urllib.request.Request('https://www.niftyindices.com/Backpage.aspx/getpepbHistoricaldataDBtoString', data=body,
+                                            headers={**core.UA, 'Content-Type': 'application/json; charset=UTF-8', 'Accept': 'application/json, text/javascript, */*; q=0.01',
+                                                     'X-Requested-With': 'XMLHttpRequest', 'Origin': 'https://www.niftyindices.com',
+                                                     'Referer': 'https://www.niftyindices.com/reports/historical-data'})
+                d = json.loads(json.loads(urllib.request.urlopen(rq, timeout=40).read())['d'])
+                rows += d; break
+            except Exception as e:
+                print('pe fetch', y, 'try', t, e, flush=True); time.sleep(5)
+        time.sleep(1)
+    if rows:
+        x = pd.DataFrame(rows); print('pe columns', list(x.columns), len(x), flush=True)
+        dcol = [k for k in x.columns if 'date' in k.lower()][0]
+        x.index = pd.to_datetime(x[dcol], format='mixed', dayfirst=True)
+        for k, n in [('pe', 'PE'), ('pb', 'PB'), ('div', 'DY')]:
+            m = [c for c in x.columns if c.lower().startswith(k)]
+            if m: cols[n] = pd.to_numeric(x[m[0]], errors='coerce')
+    try:
+        v = yf.download('^INDIAVIX', start='2008-01-01', auto_adjust=True, progress=False)
+        if v is not None and len(v): cols['VIX'] = v['Close'].squeeze()
+    except Exception as e: print('vix fail', e)
+    try:
+        f = pd.read_csv(io.BytesIO(core.http_get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIRLTLT01STM')), index_col=0, parse_dates=True)
+        cols['Y10'] = pd.to_numeric(f.iloc[:, 0], errors='coerce')
+    except Exception as e: print('fred fail', e)
+    X = pd.DataFrame({k: v[~v.index.duplicated()] for k, v in cols.items()}).sort_index(); X.index.name = 'date'; X.to_csv(p)
+    print('extra', {k: int(X[k].notna().sum()) for k in X.columns}, flush=True)
+
 if __name__ == '__main__':
     today = dt.date.today(); days = []
     d = START
@@ -61,3 +100,5 @@ if __name__ == '__main__':
             if i % 250 == 0: print(f'{i}/{len(days)} days checked, {n} new, {time.time()-t0:.0f}s', flush=True)
     print('bhavcopies new:', n, 'stored:', len([f for f in os.listdir(RAW) if f.endswith('.csv.gz')]), flush=True)
     index_closes()
+    try: extra()
+    except Exception as e: print('extra failed', e, flush=True)
