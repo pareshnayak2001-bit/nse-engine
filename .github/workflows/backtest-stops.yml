@@ -1,0 +1,62 @@
+name: Backtest - stop-loss and portfolio size (research only)
+
+# Research run on the backtest-stops branch only. Does not touch the live engine, paper portfolios or sheets.
+on:
+  push:
+    branches: [backtest-stops]
+    paths: ['backtest/**', '.github/workflows/backtest-stops.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest-stops
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Restore NSE history cache
+        uses: actions/cache/restore@v4
+        with:
+          path: bt_data
+          key: bt-data-v1-${{ github.run_id }}-b
+          restore-keys: bt-data-v1-
+      - name: Download NSE bhavcopies since 2013 (skips cached days)
+        run: python backtest/fetch_history.py
+      - name: Save NSE history cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: bt_data
+          key: bt-data-v1-${{ github.run_id }}-a
+      - name: Run backtest
+        run: python backtest/stop_bt.py
+      - name: Save cache with rankings
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: bt_data
+          key: bt-data-v1-${{ github.run_id }}-b
+      - name: Job summary
+        if: always()
+        run: if [ -f backtest/results/stop_summary.md ]; then cat backtest/results/stop_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Commit results to this branch
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest/results
+          git commit -m "backtest results $(date +%Y-%m-%d_%H%M) [skip ci]" || echo "nothing to commit"
+          git push
