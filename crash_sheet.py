@@ -40,7 +40,9 @@ def forex(gc):
     for r in v:
         try: rows.append((pd.to_datetime(r[12], dayfirst=True), float(r[9]), float(r[14])))
         except Exception: continue
-    return pd.DataFrame(rows, columns=['date', 'fx', 'mean_dev']).drop_duplicates('date').set_index('date').sort_index()
+    x = pd.DataFrame(rows, columns=['date', 'fx', 'mean_dev']).dropna(subset=['date'])
+    x = x[(x['date'] > '2000-01-01') & (x['date'] < pd.Timestamp.today() + pd.Timedelta(days=3))]
+    return x.drop_duplicates('date', keep='last').set_index('date').sort_index()
 
 def build(c, gc=None):
     n5 = yf_close('^CRSLDX')                                   # NIFTY 500
@@ -55,8 +57,11 @@ def build(c, gc=None):
     for name, t in [('Dollar/INR', 'INR=X'), ('Dollar index', 'DX-Y.NYB'), ('Gold', 'GC=F'), ('Silver', 'SI=F'), ('Crude', 'USO'), ('SLV', 'SLV'), ('VIX', '^INDIAVIX')]:
         try: macro[name] = yf_close(t)
         except Exception as e: core.log.warning('crash sheet: %s failed: %s', t, e)
-    try: macro['Bond yield'] = fred('DGS10')
-    except Exception as e: core.log.warning('crash sheet: FRED DGS10 failed: %s', e)
+    try: macro['Bond yield'] = yf_close('^TNX')            # US 10-year yield x10 (the sheet used FRED DGS10 x10)
+    except Exception as e:
+        core.log.warning('crash sheet: ^TNX failed (%s), trying FRED', e)
+        try: macro['Bond yield'] = fred('DGS10')
+        except Exception as e2: core.log.warning('crash sheet: FRED DGS10 failed: %s', e2)
     d['Dollar/INR'] = var50(macro['Dollar/INR']) if 'Dollar/INR' in macro else np.nan
     if gc is not None:
         try:
