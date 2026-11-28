@@ -90,6 +90,11 @@ jobs:
         run: |
           if [ "${{ inputs.force }}" = "true" ]; then python run_monthly.py --force; else python run_monthly.py; fi
 
+      - name: TEMP calibrate MBM universe
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: python calib_tmp.py
+
       - name: Market monitor (breadth signal, sheet tab, chart, Telegram on signal change)
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
