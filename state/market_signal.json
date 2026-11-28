@@ -1,0 +1,28 @@
+{
+ "date": "2026-11-27",
+ "signal": "\ud83d\udfe1 CAUTION",
+ "action": "Stock system: stay fully invested (the tested rule has not triggered). Watch the warnings.",
+ "mf": "Mutual funds: keep all SIPs running.",
+ "warnings": [
+  "NIFTY 50-day average below 200-day (death cross)"
+ ],
+ "numbers": {
+  "above_10dma_%": 49.6,
+  "above_20dma_%": 62.4,
+  "above_50dma_%": 60.8,
+  "above_200dma_%": 61.6,
+  "up_4%": 28.0,
+  "down_4%": 4.0,
+  "ratio_5d": 1.18,
+  "ratio_10d": 1.05,
+  "new_highs": 19.0,
+  "new_lows": 2.0,
+  "nh_nl_20d": 362.0,
+  "nifty50": 25607.2,
+  "nifty_200dma": 24003.32,
+  "nifty_from_high_%": -2.74,
+  "hindenburg_30d": false,
+  "zweig_thrust_60d": false,
+  "death_cross": true
+ }
+}
