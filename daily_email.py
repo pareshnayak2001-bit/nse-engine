@@ -8,6 +8,86 @@ import pandas as pd
 import core
 
 MAIN = 'mid10'
+SHEET1 = '1-6nFFNL4SI3A9lkqSQiO_U8I1ki5UjOcTtgMTYyqJPk'   # NIFTY ML PRO_12 (🏆 POWER TOP 100 PICKS)
+SHEET2 = '1DvvpEfkcD3eZ4auhIsdhRqiFcD2_wdgJXFnXk8K5ljw'   # NIFTY ML PRO_13 (🥇 TOP 100, back-up for sheet 3)
+SEND_AFTER = (20, 15)    # IST: wait until the sheets' own evening runs are done (sheet 3 finishes ~7:55 PM)
+WATCH_N = 150
+
+def _f(x):
+    try: return float(str(x).replace('₹', '').replace(',', '').replace('%', '').replace('+', '').strip())
+    except Exception: return None
+
+def _fresh(rows, px, col):
+    """Share of listed prices that match the latest NSE close (within 1%): tells if that sheet ran today."""
+    ok = n = 0
+    for sym, r in rows.items():
+        v = _f(r.get(col)); cl = px.get(sym)
+        if v and cl and not pd.isna(cl): n += 1; ok += abs(v / cl - 1) < 0.01
+    return (ok / n) if n else None
+
+def sheet_lists():
+    """Read the 3 Google Sheets' own final lists (read-only): 🥇 TOP 100 (sheet 3, else sheet 2) and 🏆 POWER TOP 100 (sheet 1)."""
+    out = {'top100': {}, 'top100_from': '', 'top100_note': '', 'power': {}, 'power_note': ''}
+    path, sid = os.environ.get('GOOGLE_SA_JSON'), os.environ.get('SHEET_ID')
+    if not path or not os.path.exists(path): return out
+    import gspread
+    gc = gspread.service_account(filename=path)
+    best = None
+    for name, k in [('sheet 3 (NIFTY ML PRO_14)', sid), ('sheet 2 (NIFTY ML PRO_13)', SHEET2)]:
+        if not k: continue
+        try: v = gc.open_by_key(k).values_get("'🥇 TOP 100'!A1:S110").get('values', [])
+        except Exception as e: core.log.warning('email: %s TOP 100 not readable: %s', name, e); continue
+        note = v[1][0] if len(v) > 1 and v[1] else ''
+        try: ut = pd.to_datetime(note.split('·')[0].replace('Updated', '').replace('IST', '').strip(), format='%d-%b-%Y, %I:%M %p')
+        except Exception: ut = pd.Timestamp(0)
+        if best is None or ut > best[0]: best = (ut, name, v, note)
+    if best:
+        _, out['top100_from'], v, out['top100_note'] = best
+        for r in v[4:]:
+            if len(r) < 2 or not r[1].strip(): continue
+            rk = _f(str(r[0]).replace('★', ''))
+            if rk is None: continue
+            g = lambda i: r[i] if len(r) > i else ''
+            out['top100'][r[1].strip()] = {'rank': int(rk), 'sector': g(3), 'price': g(4), 'score': g(6), 'agree': g(7), 'when': g(18)}
+    try:
+        v = gc.open_by_key(SHEET1).values_get("'🏆 POWER TOP 100 PICKS'!A1:AB110").get('values', [])
+        out['power_note'] = v[2][0] if len(v) > 2 and v[2] else ''
+        for r in v[5:]:
+            if len(r) < 3 or not str(r[0]).strip().isdigit(): continue
+            g = lambda i: r[i] if len(r) > i else ''
+            out['power'][r[1].strip()] = {'rank': int(r[0]), 'action': g(2), 'rs': g(12), 'price': g(13), 'sector': g(27)}
+    except Exception as e: core.log.warning('email: sheet 1 POWER TOP 100 not readable: %s', e)
+    return out
+
+def watch150(c, F, t, mid10):
+    """One ranked list: the engine's tested momentum rank + the sheets' TOP 100 + POWER TOP 100. MID 10 first."""
+    eng = core.momentum_scores(F, t, c, {'min_turnover_cr': 5})
+    er = {s: i + 1 for i, s in enumerate(eng.index)}
+    L = sheet_lists()
+    px = F['C'].loc[t]
+    syms = set(list(er)[:WATCH_N]) | set(L['top100']) | set(L['power']) | set(mid10)
+    rows = []
+    for s in syms:
+        e, a, b = er.get(s), L['top100'].get(s, {}), L['power'].get(s, {})
+        pts = (40 * (1 - (e - 1) / WATCH_N) if e and e <= WATCH_N else 0) + (30 * (1 - (a['rank'] - 1) / 100) if a else 0) + (30 * (1 - (b['rank'] - 1) / 100) if b else 0)
+        n = sum([bool(e and e <= WATCH_N), bool(a), bool(b)])
+        cl, d200, hi = px.get(s), F['dma200'].loc[t].get(s), F['hi52'].loc[t].get(s)
+        c20 = F['C'][s].iloc[-21] if s in F['C'] and len(F['C']) > 21 else None
+        below = bool(cl and d200 and not pd.isna(d200) and cl < d200)
+        if s in mid10: tier, v = 0, '🟢 BUY (MID 10)'
+        elif below: tier, v = 4, '⚪ WEAK (below 200-DMA)'
+        elif n == 3 or (n == 2 and e and e <= 50): tier, v = 1, '🔵 STRONG (' + str(n) + ' systems agree)'
+        elif n == 2: tier, v = 2, '🟡 WATCH (2 systems)'
+        else: tier, v = 3, '🟡 WATCH'
+        rows.append(dict(sym=s, tier=tier, pts=pts, verdict=v, sector=a.get('sector') or b.get('sector') or '',
+                         close=cl, from_hi=(100 * (cl / hi - 1) if cl and hi and not pd.isna(hi) else None),
+                         m1=(100 * (cl / c20 - 1) if cl and c20 and not pd.isna(c20) else None),
+                         eng=e, top100=a.get('rank'), power=b.get('rank'), action=b.get('action', ''), agree=a.get('agree', ''), when=a.get('when', '')))
+    rows.sort(key=lambda r: (r['tier'], -r['pts'], r['eng'] or 999))
+    keep = [r for r in rows if r['tier'] < 4][:WATCH_N]
+    keep += [r for r in rows if r['tier'] == 4][:max(0, WATCH_N - len(keep))]
+    fr = {'top100': _fresh(L['top100'], px, 'price'), 'power': _fresh(L['power'], px, 'price')}
+    return keep, L, fr
 
 def esc(x): return html.escape(str(x))
 
@@ -23,11 +103,15 @@ def main():
     to = os.environ.get('EMAIL_TO') or user
     sigp = core.paper_path('market_signal.json'); S = json.load(open(sigp)) if os.path.exists(sigp) else {}
     n = S.get('numbers', {}); day = S.get('date', str(dt.date.today()))
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+    if (now.hour, now.minute) < SEND_AFTER and os.environ.get('FORCE_EMAIL') != 'true':
+        core.log.info('daily email waits for the %02d:%02d IST run (sheets finish their evening runs first)', *SEND_AFTER); return
     sent = core.paper_path('email_sent.txt')
     if os.path.exists(sent) and open(sent).read().strip() == day and os.environ.get('FORCE_EMAIL') != 'true':
         core.log.info('daily email for %s already sent (back-up run)', day); return
     P = {p['id']: p for p in c.get('portfolios', [])}; p10 = P.get(MAIN, {})
-    A, _ = core.build_panel(c); px = A.ffill(limit=5).iloc[-1]
+    A, TV = core.build_panel(c); px = A.ffill(limit=5).iloc[-1]
+    F = core.features(A, TV, core.load_index(c)); t = F['C'].index[-1]
     st = json.load(open(core.paper_path(core.paper_file(p10, 'holdings.json')))) if p10 and os.path.exists(core.paper_path(core.paper_file(p10, 'holdings.json'))) else {}
     ts = float(p10.get('trailing_stop') or 0)
     tv = lambda s: f'<a href="https://www.tradingview.com/chart/?symbol=NSE:{esc(s)}">{esc(s)}</a>'
@@ -64,6 +148,36 @@ def main():
         parts.append(f"<p>Paper value ₹{val:,.0f} (cash ₹{st.get('cash', 0):,.0f}). Closest to the stop first.</p>")
         parts.append(table(['Stock', 'Bought', 'Close', 'Highest close', f'Stop ({int(ts * 100)}% below high)', 'Above stop', 'Value'], rows))
     elif not st.get('pending'): parts.append('<p>No holdings yet.</p>')
+    # one watch list of up to 150 from the engine + all 3 sheets
+    mid10 = list(st['pending']['target']) if st.get('pending') else sorted(st.get('units', {}))
+    W, csv_bytes = [], None
+    try: W, L, fr = watch150(c, F, t, mid10)
+    except Exception as e: core.log.error('watch list failed: %s', e); L, fr = {}, {}
+    if W:
+        scr = lambda s: f'<a href="https://www.screener.in/company/{esc(s)}/consolidated/">🔍</a>'
+        pc = lambda x, d=1: '' if x is None or pd.isna(x) else f'{x:+.{d}f}%'
+        nstrong = sum(r['tier'] == 1 for r in W)
+        fresh = lambda x: 'not read' if x is None else ('✅ updated today' if x >= .6 else '⚠ looks stale (prices are not today\'s close; open the sheet\'s Auto-Run)')
+        reg = (L.get('top100_note', '').split('Regime:')[1].split('·')[0].strip() if 'Regime:' in L.get('top100_note', '') else '')
+        parts.append(f'<h2 style="margin:16px 0 4px">🎯 Today\'s verdict and WATCH {len(W)}</h2>')
+        parts.append('<p style="margin:2px 0"><b>Buy:</b> only the 🟢 MID 10 stocks, on the dates the engine says (that is the tested system). '
+                     f'<b>Monitor:</b> the rest. 🔵 STRONG ({nstrong} stocks) means the engine and your sheets agree, so these are the likeliest next MID 10 entries. '
+                     '🟡 WATCH = one or two systems. ⚪ = trend broken, avoid.</p>')
+        if reg: parts.append(f'<p style="margin:2px 0;color:#8a5a00">Your sheets\' own regime says {esc(reg)}. That rule is untested; the engine\'s tested breadth rule above decides MID 10. For anything you buy outside MID 10, use smaller size while the sheets say bear.</p>')
+        parts.append(f'<p style="margin:2px 0;font-size:12px;color:#555">Sources: engine momentum rank (all stocks ≥ ₹5 Cr/day) · 🥇 TOP 100 from {esc(L.get("top100_from") or "n/a")}: {fresh(fr.get("top100"))} · '
+                     f'🏆 POWER TOP 100 from sheet 1: {fresh(fr.get("power"))}</p>')
+        wr = [[str(i), tv(r['sym']) + ' ' + scr(r['sym']), esc(r['verdict']), esc(r['sector']), f"{r['close']:,.2f}" if r['close'] else '',
+               pc(r['from_hi']), pc(r['m1']), r['eng'] or '', r['top100'] or '', (str(r['power']) + ' ' + esc(r['action'])) if r['power'] else '', esc(r['when'])]
+              for i, r in enumerate(W, 1)]
+        parts.append(table(['#', 'Stock (📈 TradingView · 🔍 Screener)', 'Verdict', 'Sector', 'Close', 'From 52w high', '1 month', 'Engine rank', 'TOP 100 rank', 'POWER rank / action', 'When to buy (sheet)'], wr))
+        import io, csv
+        b = io.StringIO(); w = csv.writer(b)
+        w.writerow(['rank', 'symbol', 'verdict', 'sector', 'close', 'from_52w_high_%', '1m_%', 'engine_rank', 'top100_rank', 'power_rank', 'power_action', 'frameworks_agree', 'when_to_buy', 'tradingview', 'screener'])
+        for i, r in enumerate(W, 1):
+            w.writerow([i, r['sym'], r['verdict'], r['sector'], round(r['close'], 2) if r['close'] else '', round(r['from_hi'], 1) if r['from_hi'] is not None else '',
+                        round(r['m1'], 1) if r['m1'] is not None else '', r['eng'] or '', r['top100'] or '', r['power'] or '', r['action'], r['agree'], r['when'],
+                        f"https://www.tradingview.com/chart/?symbol=NSE:{r['sym']}", f"https://www.screener.in/company/{r['sym']}/consolidated/"])
+        csv_bytes = '\ufeff' + b.getvalue()
     # scoreboard
     sb = []
     for pid, p in P.items():
@@ -73,13 +187,14 @@ def main():
         sb.append([esc(p.get('sheet_tab', pid)), esc(r['date']), f"{r['paper_return_%']:+.1f}%", f"{r['nifty500_return_%']:+.1f}%", int(r['holdings'])])
     if sb: parts += ['<h3 style="margin:16px 0 4px">Paper portfolios since start</h3>', table(['Portfolio', 'As of', 'Return', 'NIFTY 500 same period', 'Stocks'], sb)]
     sid = os.environ.get('SHEET_ID')
-    if sid: parts.append(f'<p><a href="https://docs.google.com/spreadsheets/d/{esc(sid)}">Open the Google Sheet</a> (tabs 🚨 MARKET MONITOR, 🚀 MID 10, 🚀 MID 10 STOPS).</p>')
+    if sid: parts.append(f'<p><a href="https://docs.google.com/spreadsheets/d/{esc(sid)}">Open the Google Sheet</a> (only if you want more detail: 🚨 MARKET MONITOR, 🚀 MID 10, 🚀 MID 10 STOPS).</p>')
     parts.append('<p style="color:#777;font-size:11px">Mechanical output of backtested rules from the nse-engine on GitHub. Paper trading; not investment advice.</p>')
     msg = EmailMessage(); msg['Subject'] = f"NSE engine {day}: {S.get('signal', '')} | MID 10"; msg['From'] = user; msg['To'] = to
     msg.set_content('Open this email in HTML view.')
     msg.add_alternative('<div style="font-family:Arial,sans-serif;max-width:760px">' + ''.join(parts) + '</div>', subtype='html')
     if has_chart:
         msg.get_payload()[1].add_related(open(core.paper_path('market_chart.png'), 'rb').read(), 'image', 'png', cid='<chart>')
+    if csv_bytes: msg.add_attachment(csv_bytes, subtype='csv', filename=f'watch150_{day}.csv')
     with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context()) as s:
         s.login(user, pw); s.send_message(msg)
     open(sent, 'w').write(day); core.log.info('daily email sent to %s', to)
