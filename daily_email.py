@@ -149,6 +149,38 @@ def main():
         parts.append('<p style="margin:2px 0;font-size:12px;color:#555">How to read: most stocks above their 10/20/50/200-day averages = healthy; under 20% = washout (often near a bottom); '
                      'red spikes (many stocks −10% in 5 days, many below their 10-day average) = panic selling; new highs beating new lows = trend is strong.</p>')
     for k, f in atlas: parts.append(f'<p><img src="cid:{k}" style="max-width:100%"></p>')
+    # other readings in one coloured table (today vs 5 days ago)
+    mp = core.paper_path('market_monitor.csv')
+    if os.path.exists(mp):
+        H = pd.read_csv(mp)
+        if 'sb_ratio10' in H.columns and len(H) > 6:
+            t0, t5 = H.iloc[-1], H.iloc[-6]
+            spec = [('4% up vs 4% down, 10-day ratio (Stockbee)', 'sb_ratio10', 2, .7, 1.5, 'above 1.5 strong buying, under 0.7 heavy selling'),
+                    ('4% up vs 4% down, 5-day ratio', 'sb_ratio5', 2, .7, 1.5, 'short-term version of the above'),
+                    ('Stocks up 25%+ in a quarter (Q25 bull)', 'sb_q25up', 0, None, None, 'compare with the row below'),
+                    ('Stocks down 25%+ in a quarter (Q25 bear)', 'sb_q25dn', 0, None, None, 'bull above bear = healthy trend'),
+                    ('Stocks up 13%+ in 34 days', 'sb_34_13up', 0, None, None, 'compare with the row below'),
+                    ('Stocks down 13%+ in 34 days', 'sb_34_13dn', 0, None, None, 'up above down = momentum is positive'),
+                    ('% stocks above 5-day average', 'above_5dma_%', 1, 25, 75, 'under 25 oversold, over 75 overbought'),
+                    ('Hindenburg Omen in last 30 days', 'hindenburg_30d', None, None, None, 'warning sign of a top'),
+                    ('Zweig breadth thrust in last 60 days', 'zweig_thrust_60d', None, None, None, 'rare, strong "safe to buy" sign')]
+            rows = []
+            for name, k, d, lo, hi, how in spec:
+                if k not in H.columns: continue
+                v, v5 = t0[k], t5[k]
+                if d is None:
+                    on = str(v).lower() in ('true', '1', '1.0')
+                    good = (k == 'zweig_thrust_60d')
+                    rows.append([esc(name), badge('YES' if on else 'no', ('#7bd389' if good else '#f8857a') if on else '#eeeeee'), '', esc(how)]); continue
+                if k in ('sb_q25up', 'sb_34_13up'):
+                    other = t0[k.replace('up', 'dn')]; col = tint(v - other, -100, 100)
+                elif k in ('sb_q25dn', 'sb_34_13dn'):
+                    other = t0[k.replace('dn', 'up')]; col = tint(other - v, -100, 100)
+                else: col = tint(v, lo, hi)
+                fmt = (lambda z: f'{z:.{d}f}') if d else (lambda z: f'{int(round(z))}')
+                rows.append([esc(name), badge(fmt(v), col), fmt(v5) if pd.notna(v5) else '', esc(how)])
+            parts.append('<h3 style="margin:16px 0 4px">📋 Other breadth readings</h3>')
+            parts.append(table(['Reading', 'Today', '5 days ago', 'How to read'], rows))
     # MID 10
     parts.append(f'<h2 style="margin:16px 0 4px">🚀 {esc(p10.get("name", "MID 10"))}</h2>')
     logp = os.path.join(core.HERE, core.paper_file(p10, 'paper_log.csv'))

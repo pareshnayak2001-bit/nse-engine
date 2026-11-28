@@ -121,8 +121,9 @@ def atlas_charts(M):
         style(a, f'{t}  ·  {v.iloc[-1]:.1f}%')
     fig.tight_layout(h_pad=2.2); p = core.paper_path('chart_ma4.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig); out.append(p)
     fig, ax = plt.subplots(1, 3, figsize=(13, 4))
-    a = ax[0]; a.plot(x, m['all_up15_5d_%'], color='#9bd29b', lw=1.8); a.plot(x, m['all_dn10_5d_%'], color='#e6958f', lw=1.8); a.set_ylim(bottom=0)
-    style(a, '15% up & 10% down', [Patch(color='#9bd29b', label='+15% in 5d'), Patch(color='#e6958f', label='-10% in 5d')])
+    a = ax[0]; up, dn = m['all_up15_5d_%'], -m['all_dn10_5d_%']           # gainers above zero, losers mirrored below zero
+    a.fill_between(x, 0, up, color='#9bd29b', lw=0); a.fill_between(x, 0, dn, color='#e6958f', lw=0); a.axhline(0, color='#9aa3b5', lw=.8)
+    style(a, '15% up & 10% down', [Patch(color='#9bd29b', label='+15% in 5d (up)'), Patch(color='#e6958f', label='-10% in 5d (down)')])
     a = ax[1]; v = m['all_nhnl_%']; a.fill_between(x, 0, v, color='#93cff0', lw=0); a.axhline(0, color='#9aa3b5', lw=.8); style(a, 'Net NH NL')
     a = ax[2]; a.plot(x, m['all_10pct_above_10ema_%'], color='#6cbfe9', lw=1.8); a.plot(x, m['all_10pct_below_10ema_%'], color='#e2729b', lw=1.8); a.set_ylim(bottom=0)
     style(a, '10% +/- from 10DEMA', [Patch(color='#6cbfe9', label='10% + 10ema'), Patch(color='#e2729b', label='10% - 10ema')])
