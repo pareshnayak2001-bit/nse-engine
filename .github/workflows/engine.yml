@@ -97,6 +97,11 @@ jobs:
           TEST_ALERT: ${{ inputs.test_alerts }}
         run: python market_monitor.py
 
+      - name: CRASH ENGINE sheet (VIX + variance of DMA, rebuilt here)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python crash_sheet.py
+
       - name: Daily email (market signal, MID 10, scoreboard)
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true

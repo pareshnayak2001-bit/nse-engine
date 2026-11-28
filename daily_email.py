@@ -204,6 +204,21 @@ def main():
     if sb: parts += ['<h3 style="margin:16px 0 4px">Paper portfolios since start</h3>', table(['Portfolio', 'As of', 'Return', 'NIFTY 500 same period', 'Stocks'], sb)]
     sid = os.environ.get('SHEET_ID')
     if sid: parts.append(f'<p><a href="https://docs.google.com/spreadsheets/d/{esc(sid)}">Open the Google Sheet</a> (only if you want more detail: 🚨 MARKET MONITOR, 🚀 MID 10, 🚀 MID 10 STOPS).</p>')
+    # CRASH ENGINE sheet, last 30 rows (built in GitHub by crash_sheet.py)
+    cp = core.paper_path('crash_auto.csv')
+    if os.path.exists(cp):
+        X = pd.read_csv(cp).dropna(subset=['NIFTY 500']).tail(30).iloc[::-1]
+        def cell(k, v):
+            if pd.isna(v): return ''
+            if k == 'SIGNAL': return f'<b style="color:{"#2e7d32" if v == "BUY" else "#c62828"}">{esc(v)}</b>'
+            if isinstance(v, float): return f'{v:,.0f}' if k in ('NIFTY 500', 'GSR') else f'{v:g}'
+            return esc(v)
+        cols = [k for k in X.columns]
+        parts.append('<h3 style="margin:16px 0 4px">🚨 CRASH ENGINE: VIX + variance of DMA (last 30 days, newest first)</h3>')
+        parts.append('<p style="margin:2px 0;font-size:12px;color:#555">NIFTY 500 % above its 5–500 day averages, the BUY/SELL signal from the 500-DMA change, '
+                     'macro % away from their 50-day average, India VIX, distribution days (25d) and gold/silver ratio. Same logic as your CRASH ENGINE sheet, rebuilt in GitHub '
+                     '(tab 🤖 VIX+Variance (auto)).</p>')
+        parts.append('<div style="overflow-x:auto">' + table([esc(k) for k in cols], [[cell(k, r[k]) for k in cols] for _, r in X.iterrows()]) + '</div>')
     parts.append('<p style="color:#777;font-size:11px">Mechanical output of backtested rules from the nse-engine on GitHub. Paper trading; not investment advice.</p>')
     msg = EmailMessage(); msg['Subject'] = f"NSE engine {day}: {S.get('signal', '')} | MID 10"; msg['From'] = user; msg['To'] = to
     msg.set_content('Open this email in HTML view.')
