@@ -36,7 +36,9 @@ def main():
     for P in c.get('portfolios') or [{'id': 'main', 'name': 'NSE Calm Trend Momentum', 'sheet_tab': c['outputs'].get('sheet_tab')}]:
         try: run_portfolio(c, a, F, I, t, P)
         except Exception as e: core.log.exception('portfolio %s failed: %s', P.get('id'), e)
-    try: outputs.mirror_tabs(c, [P.get('sheet_tab') for P in (c.get('portfolios') or []) if P.get('sheet_tab')])
+    tabs = [P.get('sheet_tab') for P in (c.get('portfolios') or []) if P.get('sheet_tab')]
+    tabs += [P['sheet_tab'] + ' STOPS' for P in (c.get('portfolios') or []) if P.get('sheet_tab') and P.get('trailing_stop')]
+    try: outputs.mirror_tabs(c, tabs)
     except Exception as e: core.log.error('mirror to extra sheets failed: %s', e)
 
 def run_portfolio(c, a, F, I, t, P):
@@ -68,10 +70,36 @@ def run_portfolio(c, a, F, I, t, P):
                          'rank': p['ranks'].get(s, ''), 'fscore': p['fscores'].get(s, '')})
         invested = sum(new_units[s] * (px.get(s) if pd.notna(px.get(s)) else p['last'][s]) for s in new_units)
         st['cash'] = value - invested - traded * cost; st['units'] = new_units; st['pending'] = None
+        st['exposure'] = p['exposure']
+        old_peak = st.get('peak', {})
+        st['peak'] = {s: max(float(old_peak.get(s, 0) or 0), float(px.get(s))) if s in units and s in old_peak else float(px.get(s) if pd.notna(px.get(s)) else p['last'].get(s))
+                      for s in new_units}
+        st['bought'] = {s: str(t.date()) for s in new_units if s not in units} | {s: st.get('bought', {}).get(s, '') for s in new_units if s in units}
         if not st['start']:
             st['start'] = str(t.date()); st['bench0'] = {k: float(I[k].dropna().iloc[-1]) for k in ['NIFTY500', 'MOM30'] if k in I and I[k].notna().any()}
         append_csv(logp, pd.DataFrame(rows).sort_values(['action', 'symbol']))
         core.log.info('executed paper orders at %s close: %d holdings', t.date(), len(new_units))
+
+    # 1b) trailing stop (config trailing_stop, e.g. 0.15): sell at today's close when it is that far below the highest close since buying;
+    #     the cash waits for the next rebalance (as in the 2015-2026 backtest)
+    ts = P.get('trailing_stop')
+    if ts and st['units']:
+        stops, peaks = [], st.setdefault('peak', {})
+        for s in list(st['units']):
+            cl = px.get(s)
+            if pd.isna(cl): continue
+            pk = max(float(peaks.get(s, cl)), float(cl))
+            if st.get('bought', {}).get(s) != str(t.date()) and cl <= pk * (1 - ts):
+                u = st['units'].pop(s); st['cash'] += u * float(cl) * (1 - cost); peaks.pop(s, None); st.setdefault('stopped', []).append(s)
+                stops.append({'signal_date': '', 'exec_date': t.date(), 'symbol': s, 'action': f'STOP-SELL ({int(ts*100)}% trail)', 'exec_price': round(float(cl), 2),
+                              'weight_%': 0, 'value_rs': round(u * float(cl), 0), 'rank': '', 'fscore': ''})
+            else: peaks[s] = pk
+        if stops:
+            append_csv(logp, pd.DataFrame(stops))
+            msg = f"{P.get('name')}: trailing stop hit at {t.date()} close: " + ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Cash waits for the next rebalance.'
+            core.log.info(msg)
+            try: outputs.telegram(c, msg)
+            except Exception as e: core.log.error('telegram failed: %s', e)
 
     # 2) mark to market
     if st['units']:
@@ -84,11 +112,34 @@ def run_portfolio(c, a, F, I, t, P):
     # 3) signal day?
     prev = F['C'].index[-2] if len(F['C'].index) > 1 else t
     signal_day = (t.month != prev.month) or a.force
-    if signal_day:
+    # a portfolio with regime_daily re-ranks on the day its market rule changes (as in the backtest)
+    regime_change = bool(P.get('regime_daily')) and st.get('start') and not st.get('pending') and core.exposure(F, t, c, P) != st.get('exposure', core.exposure(F, t, c, P))
+    if signal_day or regime_change:
+        if regime_change and not signal_day: core.log.info('[%s] market rule changed -> exposure %s', P.get('id'), core.exposure(F, t, c, P))
         make_signal(c, F, t, P, st, navp)
     else:
         core.log.info('[%s] %s is not a signal day (first trading day of the month); nothing to rebalance', P.get('id'), t.date())
+    if ts:
+        try: stop_tab(c, P, st, px, t, ts)
+        except Exception as e: core.log.error('stop tab failed: %s', e)
     save_state(c, st, P)
+
+def stop_tab(c, P, st, px, t, ts):
+    """Daily table of holdings with their trailing-stop level (tab '<sheet_tab> STOPS')."""
+    from urllib.parse import quote
+    hdr = ['Symbol (TradingView)', 'Bought', 'Close', 'Highest close since buy', f'Stop at ({int(ts*100)}% below high)', '% above stop', 'Value Rs']
+    rows = []
+    for s, u in sorted(st['units'].items()):
+        cl = px.get(s); pk = st.get('peak', {}).get(s)
+        if pd.isna(cl) or not pk: continue
+        lvl = pk * (1 - ts)
+        rows.append([f'=HYPERLINK("https://www.tradingview.com/chart/?symbol=NSE:{quote(s)}","{s}")', st.get('bought', {}).get(s, ''), round(float(cl), 2), round(pk, 2), round(lvl, 2),
+                     round((float(cl) / lvl - 1) * 100, 1), round(u * float(cl), 0)])
+    rows.sort(key=lambda r: r[5])
+    val = st['cash'] + sum(u * float(px.get(s)) for s, u in st['units'].items() if pd.notna(px.get(s)))
+    lines = [f"{P.get('name')} — stop levels after the {t.date()} close", f"Paper value Rs {val:,.0f}, cash Rs {st['cash']:,.0f}, {len(st['units'])} holdings",
+             'Stopped out since last rebalance: ' + (', '.join(st.get('stopped', [])) or '—'), 'A stock is sold at the close when it ends a day at or below its stop level.']
+    outputs.sheet(c, hdr, rows, lines, tab=P['sheet_tab'] + ' STOPS')
 
 def make_signal(c, F, t, P, st, navp):
         px = F['C'].loc[t]
@@ -99,7 +150,8 @@ def make_signal(c, F, t, P, st, navp):
             ranked, Q = core.blend_quality(c, ranked, t, P)
         fs = core.fscores(c, list(ranked.index[:max(80, 3 * c['rule']['keep_rank'])]), t)
         target, ranked_f = core.pick(ranked, list(st['units']), c, fs, P)
-        expo = core.exposure(F, t, c)
+        expo = core.exposure(F, t, c, P)
+        st['stopped'] = []
         held = set(st['units'])
         sells, buys, holds = sorted(held - set(target)), [s for s in target if s not in held], sorted([s for s in target if s in held], key=lambda s: list(ranked_f.index).index(s))
         ranks = {s: i + 1 for i, s in enumerate(ranked_f.index)}
@@ -108,7 +160,8 @@ def make_signal(c, F, t, P, st, navp):
         n50, d200 = F['nifty'].loc[t], F['nifty_dma200'].loc[t]
         nav = pd.read_csv(navp).iloc[-1].to_dict() if os.path.exists(navp) else None
         lines = [f'{P.get("name", "NSE Calm Trend Momentum")} — signal {t.date()} (trade at the next trading day\'s close)',
-                 f'Market filter: NIFTY 50 {n50:,.0f} vs 200-DMA {d200:,.0f} → invest {int(expo * 100)}% in stocks',
+                 (f'Market filter: {F["br200"].loc[t]:.0f}% of the 500 most-traded stocks above their 200-DMA (under 40% → half cash) → invest {int(expo * 100)}% in stocks'
+                  if P.get('regime') == 'breadth200_40' else f'Market filter: NIFTY 50 {n50:,.0f} vs 200-DMA {d200:,.0f} → invest {int(expo * 100)}% in stocks'),
                  f'Piotroski filter: {"F-score >= " + str(c["rule"]["piotroski_min"]) if c["rule"].get("piotroski_min") else "off"}; '
                  f'{len(ranked)} stocks pass the trend rules, {len(ranked_f)} after the filter',
                  f'Each holding: {expo * 100 / max(1, len(target)):.1f}% of capital']
