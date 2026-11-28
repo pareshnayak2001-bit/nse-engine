@@ -42,6 +42,16 @@
   "mbm_net_%": 6.14,
   "mbm_15up5d_%": 1.2,
   "mbm_10dn5d_%": 1.84,
-  "nh_nl": 17.0
+  "nh_nl": 17.0,
+  "all_above_10_%": 36.91,
+  "all_above_20_%": 44.53,
+  "all_above_50_%": 39.04,
+  "all_above_200_%": 42.56,
+  "all_n_above20": 859.0,
+  "all_up15_5d_%": 1.24,
+  "all_dn10_5d_%": 1.71,
+  "all_nhnl_%": 0.73,
+  "all_10pct_above_10ema_%": 0.93,
+  "all_10pct_below_10ema_%": 0.31
  }
 }
