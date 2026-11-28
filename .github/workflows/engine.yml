@@ -17,6 +17,10 @@ on:
         description: 'Also refresh Screener fundamentals'
         type: boolean
         default: false
+      test_alerts:
+        description: 'Send a test Telegram alert'
+        type: boolean
+        default: false
       history_dry_run:
         description: 'Sheet history: only compute, do not write'
         type: boolean
@@ -38,6 +42,9 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       SHEET_ID: ${{ secrets.SHEET_ID }}
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO }}
     steps:
       - uses: actions/checkout@v4
 
@@ -77,6 +84,18 @@ jobs:
         if: github.event.schedule != '37 4 * * 6'
         run: |
           if [ "${{ inputs.force }}" = "true" ]; then python run_monthly.py --force; else python run_monthly.py; fi
+
+      - name: Market monitor (breadth signal, sheet tab, chart, Telegram on signal change)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        env:
+          TEST_ALERT: ${{ inputs.test_alerts }}
+        run: python market_monitor.py
+
+      - name: Daily email (market signal, MID 10, scoreboard)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python daily_email.py
 
       - name: Watchlists (IPO tracker, VCP breakouts info tab, NSE Ltd on BSE)
         if: github.event.schedule != '37 4 * * 6'

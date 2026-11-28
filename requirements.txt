@@ -7,3 +7,4 @@ yfinance>=0.2.40
 # optional, only for the Google Sheet output
 gspread>=6.0
 google-auth>=2.29
+matplotlib>=3.8
