@@ -91,6 +91,20 @@ def watch150(c, F, t, mid10):
 
 def esc(x): return html.escape(str(x))
 
+def badge(txt, bg, fg='#111'):
+    return f'<span style="display:inline-block;padding:2px 7px;border-radius:4px;background:{bg};color:{fg};font-weight:bold;white-space:nowrap">{txt}</span>'
+
+def tint(v, lo, hi):
+    """red (v<=lo) -> yellow -> green (v>=hi)"""
+    if v is None or pd.isna(v): return '#eeeeee'
+    f = min(1, max(0, (v - lo) / (hi - lo) if hi != lo else .5))
+    if f < .5: r, g = 248, int(105 + 150 * f / .5)
+    else: r, g = int(255 - 150 * (f - .5) / .5), int(255 - 50 * (f - .5) / .5)
+    return f'#{r:02x}{g:02x}7a'
+
+def cpct(v, d=1, lo=-10, hi=10):
+    return '' if v is None or pd.isna(v) else badge(f'{v:+.{d}f}%', tint(v, lo, hi))
+
 def table(hdr, rows):
     th = ''.join(f'<th style="text-align:left;padding:4px 8px;border-bottom:1px solid #ccc;font-size:12px">{esc(h)}</th>' for h in hdr)
     tr = ''.join('<tr>' + ''.join(f'<td style="padding:4px 8px;border-bottom:1px solid #eee;font-size:13px">{c}</td>' for c in r) + '</tr>' for r in rows)
@@ -119,26 +133,21 @@ def main():
              f'<p style="margin:2px 0">{esc(S.get("action", ""))}<br>{esc(S.get("mf", ""))}</p>']
     if S.get('warnings'): parts.append('<p style="margin:4px 0;color:#8a5a00">Warnings: ' + esc('; '.join(S['warnings'])) + '</p>')
     if n:
+        fv = lambda v, d=1: None if v is None else float(v)
         parts.append(table(['% stocks above 200-DMA', 'above 50-DMA', '4% ratio (10d)', 'New highs − lows (20d)', 'NIFTY 50', 'vs 200-DMA', 'From 52w high'],
-                           [[n.get('above_200dma_%'), n.get('above_50dma_%'), n.get('ratio_10d'), n.get('nh_nl_20d'), f"{n.get('nifty50', 0):,.0f}",
-                             f"{(n['nifty50'] / n['nifty_200dma'] - 1) * 100:+.1f}%" if n.get('nifty_200dma') else '', f"{n.get('nifty_from_high_%')}%"]]))
+                           [[badge(f"{n.get('above_200dma_%')}%", tint(fv(n.get('above_200dma_%')), 30, 70)), badge(f"{n.get('above_50dma_%')}%", tint(fv(n.get('above_50dma_%')), 30, 70)),
+                             badge(n.get('ratio_10d'), tint(fv(n.get('ratio_10d')), .6, 1.6)), badge(n.get('nh_nl_20d'), tint(fv(n.get('nh_nl_20d')), -100, 100)),
+                             f"{n.get('nifty50', 0):,.0f}", cpct((n['nifty50'] / n['nifty_200dma'] - 1) * 100, 1, -5, 5) if n.get('nifty_200dma') else '',
+                             cpct(fv(n.get('nifty_from_high_%')), 1, -20, 0)]]))
     has_chart = os.path.exists(core.paper_path('market_chart.png'))
     if has_chart: parts.append('<p><img src="cid:chart" style="max-width:100%"></p>')
-    # Atlas-style dashboards: 10-day table + 3 charts
-    atlas = [(k, core.paper_path(f'chart_{k}.png')) for k in ['stockbee', 'mbm', 'movavg']]
+    # breadth charts in the Atlas/Chartink style (all ~1,900 liquid NSE stocks)
+    atlas = [(k, core.paper_path(f'chart_{k}.png')) for k in ['ma4', 'velocity', 'sma20']]
     atlas = [(k, f) for k, f in atlas if os.path.exists(f)]
-    mp = core.paper_path('market_monitor.csv')
-    if os.path.exists(mp):
-        H = pd.read_csv(mp)
-        if 'sb_4up' in H.columns:
-            H = H.tail(10).iloc[::-1]; g = lambda v, d=0: '' if pd.isna(v) else (f'{v:.{d}f}' if d else f'{int(round(v))}')
-            parts.append('<h3 style="margin:16px 0 4px">📊 Breadth dashboards (Stockbee · MBM · moving averages), last 10 days</h3>')
-            parts.append(table(['Date', '4% bull', '4% bear', '5d ratio', '10d ratio', 'Q25 bull', 'Q25 bear', 'M25 bull', 'M25 bear', '>10MA %', '>20MA %', '>50MA %', '>200MA %', 'NH−NL'],
-                               [[esc(r['date']), g(r['sb_4up']), g(r['sb_4dn']), g(r['sb_ratio5'], 2), g(r['sb_ratio10'], 2), g(r['sb_q25up']), g(r['sb_q25dn']),
-                                 g(r['sb_m25up']), g(r['sb_m25dn']), g(r['above_10dma_%']), g(r['above_20dma_%']), g(r['above_50dma_%']), g(r['above_200dma_%']),
-                                 g(r.get('nh_nl'))] for _, r in H.iterrows()]))
-            parts.append('<p style="margin:2px 0;font-size:12px;color:#555">How to read: 5/10-day ratio above 2 = strong buying, below 0.5 = heavy selling. Q25 bull above Q25 bear = healthy trend. '
-                         '% above MAs: rising from under 20% = washout bottom, above 80% = stretched. These are for reading the market; the action signal is the one at the top.</p>')
+    if atlas:
+        parts.append('<h3 style="margin:16px 0 4px">📊 Market breadth (all NSE stocks)</h3>')
+        parts.append('<p style="margin:2px 0;font-size:12px;color:#555">How to read: most stocks above their 10/20/50/200-day averages = healthy; under 20% = washout (often near a bottom); '
+                     'red spikes (many stocks −10% in 5 days, many below their 10-day average) = panic selling; new highs beating new lows = trend is strong.</p>')
     for k, f in atlas: parts.append(f'<p><img src="cid:{k}" style="max-width:100%"></p>')
     # MID 10
     parts.append(f'<h2 style="margin:16px 0 4px">🚀 {esc(p10.get("name", "MID 10"))}</h2>')
@@ -157,8 +166,9 @@ def main():
         if pd.isna(cl): continue
         lvl = pk * (1 - ts) if (pk and ts) else None
         rows.append([tv(s), st.get('bought', {}).get(s, ''), f'{cl:,.2f}', f'{pk:,.2f}' if pk else '', f'{lvl:,.2f}' if lvl else '',
-                     f'{(cl / lvl - 1) * 100:+.1f}%' if lvl else '', f'₹{u * cl:,.0f}'])
-    rows.sort(key=lambda r: float(r[5].rstrip('%')) if r[5] else 99)
+                     (cl / lvl - 1) * 100 if lvl else None, f'₹{u * cl:,.0f}'])
+    rows.sort(key=lambda r: r[5] if r[5] is not None else 99)
+    for r in rows: r[5] = cpct(r[5], 1, 2, 20) if r[5] is not None else ''
     if rows:
         val = st.get('cash', 0) + sum(u * float(px.get(s)) for s, u in st['units'].items() if pd.notna(px.get(s)))
         parts.append(f"<p>Paper value ₹{val:,.0f} (cash ₹{st.get('cash', 0):,.0f}). Closest to the stop first.</p>")
@@ -182,8 +192,9 @@ def main():
         # the sheets' own regime (untested NNH override) is not shown: the engine's tested breadth rule is the one market signal
         parts.append(f'<p style="margin:2px 0;font-size:12px;color:#555">Sources: engine momentum rank (all stocks ≥ ₹5 Cr/day) · 🥇 TOP 100 from {esc(L.get("top100_from") or "n/a")}: {fresh(fr.get("top100"))} · '
                      f'🏆 POWER TOP 100 from sheet 1: {fresh(fr.get("power"))}</p>')
-        wr = [[str(i), tv(r['sym']) + ' ' + scr(r['sym']), esc(r['verdict']), esc(r['sector']), f"{r['close']:,.2f}" if r['close'] else '',
-               pc(r['from_hi']), pc(r['m1']), r['eng'] or '', r['top100'] or '', (str(r['power']) + ' ' + esc(r['action'])) if r['power'] else '', esc(r['when'])]
+        vbg = {0: '#7bd389', 1: '#9ec5fe', 2: '#ffe08a', 3: '#fff3c4', 4: '#e0e0e0'}
+        wr = [[str(i), tv(r['sym']) + ' ' + scr(r['sym']), badge(esc(r['verdict']), vbg[r['tier']]), esc(r['sector']), f"{r['close']:,.2f}" if r['close'] else '',
+               cpct(r['from_hi'], 1, -25, 0), cpct(r['m1'], 1, -10, 10), r['eng'] or '', r['top100'] or '', (str(r['power']) + ' ' + esc(r['action'])) if r['power'] else '', esc(r['when'])]
               for i, r in enumerate(W, 1)]
         parts.append(table(['#', 'Stock (📈 TradingView · 🔍 Screener)', 'Verdict', 'Sector', 'Close', 'From 52w high', '1 month', 'Engine rank', 'TOP 100 rank', 'POWER rank / action', 'When to buy (sheet)'], wr))
         import io, csv
@@ -200,7 +211,7 @@ def main():
         f = os.path.join(core.HERE, core.paper_file(p, 'paper_nav.csv'))
         if not os.path.exists(f): continue
         r = pd.read_csv(f).iloc[-1]
-        sb.append([esc(p.get('sheet_tab', pid)), esc(r['date']), f"{r['paper_return_%']:+.1f}%", f"{r['nifty500_return_%']:+.1f}%", int(r['holdings'])])
+        sb.append([esc(p.get('sheet_tab', pid)), esc(r['date']), cpct(r['paper_return_%'], 1, -5, 5), cpct(r['nifty500_return_%'], 1, -5, 5), int(r['holdings'])])
     if sb: parts += ['<h3 style="margin:16px 0 4px">Paper portfolios since start</h3>', table(['Portfolio', 'As of', 'Return', 'NIFTY 500 same period', 'Stocks'], sb)]
     sid = os.environ.get('SHEET_ID')
     if sid: parts.append(f'<p><a href="https://docs.google.com/spreadsheets/d/{esc(sid)}">Open the Google Sheet</a> (only if you want more detail: 🚨 MARKET MONITOR, 🚀 MID 10, 🚀 MID 10 STOPS).</p>')

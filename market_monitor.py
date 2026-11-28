@@ -55,6 +55,16 @@ def compute(c):
     M['mbm_net_%'] = M['mbm_4adv_%'] - M['mbm_4dec_%']
     M['mbm_15up5d_%'] = 100 * cntU(d5 >= .15) / nU; M['mbm_10dn5d_%'] = 100 * cntU(d5 <= -.10) / nU
     M['nh_nl'] = nh - nl
+    # Atlas MBM-style breadth on ALL liquid NSE stocks (>= 200 days of prices, price >= 20; ~1,900 stocks: closest match to Atlas)
+    W = (F['n'] >= 200) & (Cf >= 20); nW = W.sum(axis=1).replace(0, np.nan)
+    pw = lambda m: 100 * (m & W).sum(axis=1) / nW
+    for n in [10, 20, 50, 200]: M[f'all_above_{n}_%'] = pw(Cf > Cf.rolling(n, min_periods=int(n * .9)).mean())
+    M['all_n_above20'] = (Cf > Cf.rolling(20, min_periods=18).mean()) .__and__(W).sum(axis=1)
+    M['all_up15_5d_%'] = pw(d5 >= .15); M['all_dn10_5d_%'] = pw(d5 <= -.10)
+    hiW = Cf.rolling(252, min_periods=200).max(); loW = Cf.rolling(252, min_periods=200).min()
+    M['all_nhnl_%'] = pw(Cf >= hiW) - pw(Cf <= loW)
+    e10 = Cf.ewm(span=10, adjust=False).mean()
+    M['all_10pct_above_10ema_%'] = pw(Cf >= 1.1 * e10); M['all_10pct_below_10ema_%'] = pw(Cf <= 0.9 * e10)
     return M.dropna(subset=['above_200dma_%'])
 
 def verdict(row):
@@ -89,42 +99,41 @@ def chart(M, path):
     fig.tight_layout(); fig.savefig(path, dpi=110); plt.close(fig)
 
 def atlas_charts(M):
-    """Three charts in the style of the Atlas/Chartink dashboards: Stockbee Market Monitor, MBM 2.0, Moving-average breadth."""
-    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-    m = M.iloc[-120:]; x = m.index; out = []
-    # 1 Stockbee
-    fig, ax = plt.subplots(3, 1, figsize=(9, 7.5), sharex=True, gridspec_kw={'height_ratios': [1.2, 1, 1]})
-    ax[0].bar(x, m['sb_4up'], color='#2e7d32', width=1, label='4% up (stocks)'); ax[0].bar(x, -m['sb_4dn'], color='#c62828', width=1, label='4% down')
-    ax[0].set_title('Stockbee Market Monitor (all liquid NSE stocks)', fontsize=11); ax[0].legend(loc='upper left', fontsize=8, framealpha=.85)
-    ax[1].plot(x, m['sb_ratio5'], color='#1f4e79', lw=1.4, label='5-day ratio'); ax[1].plot(x, m['sb_ratio10'], color='#c55a11', lw=1.4, label='10-day ratio')
-    ax[1].axhline(1, color='#777', lw=.8, ls=':'); ax[1].axhline(2, color='#2e7d32', lw=.8, ls=':'); ax[1].axhline(.5, color='#c62828', lw=.8, ls=':')
-    ax[1].set_ylim(0, min(5, max(2.5, float(m[['sb_ratio5', 'sb_ratio10']].max().max()) + .3))); ax[1].legend(loc='upper left', fontsize=8, framealpha=.85)
-    ax[2].plot(x, m['sb_q25up'], color='#2e7d32', lw=1.4, label='Q25 up (25%+ in a quarter)'); ax[2].plot(x, m['sb_q25dn'], color='#c62828', lw=1.4, label='Q25 down')
-    ax[2].plot(x, m['sb_m25up'], color='#2e7d32', lw=1, ls='--', label='M25 up (25%+ in a month)'); ax[2].plot(x, m['sb_m25dn'], color='#c62828', lw=1, ls='--', label='M25 down')
-    ax[2].legend(loc='upper left', fontsize=7, framealpha=.85, ncol=2)
-    for a in ax: a.grid(alpha=.25)
-    fig.tight_layout(); p = core.paper_path('chart_stockbee.png'); fig.savefig(p, dpi=100); plt.close(fig); out.append(p)
-    # 2 MBM
-    fig, ax = plt.subplots(2, 1, figsize=(9, 6), sharex=True)
-    for k, col, lab in [('above_10dma_%', '#7b1fa2', '10 MA'), ('above_20dma_%', '#1f4e79', '20 MA'), ('above_50dma_%', '#c55a11', '50 MA'), ('above_200dma_%', '#2e7d32', '200 MA')]:
-        ax[0].plot(x, m[k], color=col, lw=1.4, label='% above ' + lab)
-    ax[0].axhline(40, color='#c62828', lw=.8, ls=':'); ax[0].set_ylim(0, 100); ax[0].legend(loc='upper left', fontsize=8, framealpha=.85, ncol=4)
-    ax[0].set_title('MBM 2.0 - magnitude (% of top-500 stocks above their averages) and velocity', fontsize=11)
-    ax[1].bar(x, m['mbm_net_%'], color=np.where(m['mbm_net_%'] >= 0, '#2e7d32', '#c62828'), width=1, label='Net breadth (4% adv % - 4% dec %)')
-    ax[1].plot(x, m['mbm_15up5d_%'], color='#1b5e20', lw=1.2, label='+15% in 5 days %'); ax[1].plot(x, -m['mbm_10dn5d_%'], color='#b71c1c', lw=1.2, label='-10% in 5 days % (shown below 0)')
-    ax[1].axhline(0, color='#777', lw=.8); ax[1].legend(loc='upper left', fontsize=8, framealpha=.85)
-    for a in ax: a.grid(alpha=.25)
-    fig.tight_layout(); p = core.paper_path('chart_mbm.png'); fig.savefig(p, dpi=100); plt.close(fig); out.append(p)
-    # 3 moving-average breadth
-    fig, ax = plt.subplots(2, 2, figsize=(9, 6), sharex=True)
-    for a, k, lab in [(ax[0, 0], 'above_5dma_%', '5-DMA'), (ax[0, 1], 'above_10dma_%', '10-DMA'), (ax[1, 0], 'above_20dma_%', '20-DMA'), (ax[1, 1], 'above_50dma_%', '50-DMA')]:
-        v = M[k]
-        a.plot(x, m[k], color='#1f4e79', lw=1.2, label='% above ' + lab)
-        a.plot(x, v.rolling(5).mean().loc[x], color='#c55a11', lw=1, label='5-day avg'); a.plot(x, v.rolling(20).mean().loc[x], color='#2e7d32', lw=1, label='20-day avg')
-        a.axhline(50, color='#777', lw=.8, ls=':'); a.set_ylim(0, 100); a.set_title('% of stocks above ' + lab, fontsize=10); a.grid(alpha=.25)
-        a.legend(loc='upper left', fontsize=7, framealpha=.85); a.tick_params(axis='x', labelsize=7)
-    fig.suptitle('Moving-average market breadth (50% = half-line)', fontsize=11); fig.tight_layout()
-    p = core.paper_path('chart_movavg.png'); fig.savefig(p, dpi=100); plt.close(fig); out.append(p)
+    """Charts drawn like the Atlas/Chartink dashboards PARESH uses: 1) Above 10/20/50/200 MA (2x2 filled areas),
+    2) 15% up & 10% down in 5 days | Net new highs - new lows | 10% above / below the 10-day EMA, 3) 20-day SMA count."""
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, matplotlib.dates as mdates
+    plt.rcParams.update({'font.family': 'DejaVu Sans', 'axes.edgecolor': '#d9dde6', 'axes.labelcolor': '#5b6478',
+                         'xtick.color': '#5b6478', 'ytick.color': '#5b6478', 'axes.grid': True, 'grid.color': '#e6e9f0', 'grid.linewidth': .8})
+    last = M.index[-1]; sub = f"{last:%d %b}, 3:30pm"; out = []
+    def style(a, title, legend=None):
+        a.set_title(title + '\n', loc='left', fontsize=12, fontweight='bold', color='#1b2033')
+        a.text(0, 1.02, sub, transform=a.transAxes, fontsize=9, color='#6b7489')
+        for sp in ['top', 'right']: a.spines[sp].set_visible(False)
+        a.xaxis.set_major_formatter(mdates.DateFormatter('%b %-d')); a.tick_params(labelsize=8)
+        if legend: a.legend(handles=legend, loc='upper left', fontsize=8, frameon=False, ncol=len(legend), bbox_to_anchor=(0, 1.0))
+    from matplotlib.patches import Patch
+    m = M.iloc[-62:]; x = m.index
+    fig, ax = plt.subplots(2, 2, figsize=(10, 6.4))
+    for a, k, t, col in [(ax[0, 0], 'all_above_10_%', 'Above 10MA', '#f7cd8c'), (ax[0, 1], 'all_above_20_%', 'Above 20MA', '#cfe2a8'),
+                         (ax[1, 0], 'all_above_50_%', 'Above 50MA', '#97d2f1'), (ax[1, 1], 'all_above_200_%', 'Above 200MA', '#e69ab4')]:
+        v = m[k]; lo = max(0, np.floor(v.min() / 10) * 10 - 10)
+        a.fill_between(x, lo, v, color=col, alpha=.95, lw=0); a.set_ylim(lo, min(100, np.ceil(v.max() / 10) * 10 + 5)); a.set_xlim(x[0], x[-1])
+        style(a, f'{t}  ·  {v.iloc[-1]:.1f}%')
+    fig.tight_layout(h_pad=2.2); p = core.paper_path('chart_ma4.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig); out.append(p)
+    fig, ax = plt.subplots(1, 3, figsize=(13, 4))
+    a = ax[0]; a.plot(x, m['all_up15_5d_%'], color='#9bd29b', lw=1.8); a.plot(x, m['all_dn10_5d_%'], color='#e6958f', lw=1.8); a.set_ylim(bottom=0)
+    style(a, '15% up & 10% down', [Patch(color='#9bd29b', label='+15% in 5d'), Patch(color='#e6958f', label='-10% in 5d')])
+    a = ax[1]; v = m['all_nhnl_%']; a.fill_between(x, 0, v, color='#93cff0', lw=0); a.axhline(0, color='#9aa3b5', lw=.8); style(a, 'Net NH NL')
+    a = ax[2]; a.plot(x, m['all_10pct_above_10ema_%'], color='#6cbfe9', lw=1.8); a.plot(x, m['all_10pct_below_10ema_%'], color='#e2729b', lw=1.8); a.set_ylim(bottom=0)
+    style(a, '10% +/- from 10DEMA', [Patch(color='#6cbfe9', label='10% + 10ema'), Patch(color='#e2729b', label='10% - 10ema')])
+    for a in ax: a.set_xlim(x[0], x[-1]); a.xaxis.set_major_locator(mdates.WeekdayLocator(interval=2))
+    fig.tight_layout(); p = core.paper_path('chart_velocity.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig); out.append(p)
+    m2 = M.iloc[-105:]; x2 = m2.index
+    fig, a = plt.subplots(figsize=(7, 4.2))
+    a.plot(x2, M['all_n_above20'].rolling(20).mean().loc[x2], color='#7cc0ea', lw=2); a.plot(x2, m2['all_n_above20'], color='#f6cd8b', lw=1.8)
+    a.set_xlim(x2[0], x2[-1]); style(a, '20-day SMA', [Patch(color='#7cc0ea', label='20-dma of stocks abv 20-dma'), Patch(color='#f6cd8b', label='no of stocks abv 20-dma')])
+    a.xaxis.set_major_locator(mdates.MonthLocator()); a.xaxis.set_major_formatter(mdates.DateFormatter('%b %Y'))
+    fig.tight_layout(); p = core.paper_path('chart_sma20.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig); out.append(p)
     return out
 
 def main():
