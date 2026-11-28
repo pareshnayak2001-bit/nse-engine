@@ -154,6 +154,9 @@ def features(A, TV, I):
     F['n'] = Cf.notna().rolling(260, min_periods=1).sum()
     n50 = I['NIFTY50'].reindex(Cf.index).ffill()
     F['nifty'] = n50; F['nifty_dma200'] = n50.rolling(200, min_periods=180).mean()
+    # market breadth: % of the 500 most-traded stocks (>= 200 days of prices, price >= 20) above their 200-day average
+    top = F['adv'].where((F['n'] >= 200) & (Cf >= 20)).rank(axis=1, ascending=False) <= 500
+    F['br200'] = 100 * ((Cf > F['dma200']) & top).sum(axis=1) / top.sum(axis=1).replace(0, np.nan)
     return F
 
 def z(s): s = s.replace([np.inf, -np.inf], np.nan); return (s - s.mean()) / s.std()
@@ -176,10 +179,18 @@ def momentum_scores(F, t, c, p=None):
         & (C >= R['near_high'] * F['hi52'].loc[t][el]) & (v <= v.quantile(R['max_vol_quantile']))
     return s.where(ok).dropna().sort_values(ascending=False)
 
-def exposure(F, t, c):
-    if c['rule']['regime'] != 'nifty200_half': return 1.0
-    a, b = F['nifty'].loc[t], F['nifty_dma200'].loc[t]
-    return 1.0 if (pd.isna(b) or a > b) else 0.5
+def exposure(F, t, c, p=None):
+    """Share of capital in stocks. Market rule per portfolio (config 'regime', else rule.regime):
+    nifty200_half = NIFTY 50 below its 200-DMA -> 50%; breadth200_40 = under 40% of the 500 most-traded stocks above
+    their 200-DMA -> 50% (2015-2026 backtest: MID 10 kept its return and the biggest fall shrank from -36% to -29%); none = 100%."""
+    reg = (p or {}).get('regime', c['rule']['regime'])
+    if reg == 'nifty200_half':
+        a, b = F['nifty'].loc[t], F['nifty_dma200'].loc[t]
+        return 1.0 if (pd.isna(b) or a > b) else 0.5
+    if reg == 'breadth200_40':
+        v = F['br200'].loc[t]
+        return 1.0 if (pd.isna(v) or v >= 40) else 0.5
+    return 1.0
 
 def pick(ranked, held, c, fscore=None, p=None):
     """Apply the optional Piotroski filter (only where fundamentals exist), then top-N with the keep-rank buffer.
