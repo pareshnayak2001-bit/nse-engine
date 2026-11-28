@@ -44,8 +44,10 @@ jobs:
           key: bt-data-v1-${{ github.run_id }}-a
       - name: Run stop-loss / portfolio-size backtest (skipped if its results are already committed)
         run: if [ -f backtest/results/stop_summary.md ]; then echo "already done"; else python backtest/stop_bt.py; fi
-      - name: Run market-timing (crash signal) backtest
-        run: python backtest/regime_bt.py
+      - name: Run market-timing (crash signal) backtest (skipped if already committed)
+        run: if [ -f backtest/results/regime_summary.md ]; then echo "already done"; else python backtest/regime_bt.py; fi
+      - name: Run MID 10 stop x market-rule check
+        run: python backtest/combo_bt.py
       - name: Save cache with rankings
         if: always()
         uses: actions/cache/save@v4
