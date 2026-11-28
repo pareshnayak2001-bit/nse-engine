@@ -5,6 +5,7 @@ on:
     # GitHub often drops schedules set exactly on the hour, so these use odd minutes, plus a later back-up run
     # (the engine is safe to run twice a day: orders, NAV rows and sheet writes don't double up).
     - cron: '23 13 * * 1-5'  # Mon-Fri 18:53 IST: daily data update + paper run (rebalances only on the month's first trading day)
+    - cron: '7 15 * * 1-5'   # Mon-Fri 20:37 IST: run again after the sheets' own evening runs, then send the daily email
     - cron: '41 15 * * 1-5'  # Mon-Fri 21:11 IST: back-up run in case the first one was skipped or NSE published late
     - cron: '37 4 * * 6'     # Saturday 10:07 IST: refresh Screener fundamentals
   workflow_dispatch:
@@ -15,6 +16,10 @@ on:
         default: false
       fundamentals:
         description: 'Also refresh Screener fundamentals'
+        type: boolean
+        default: false
+      force_email:
+        description: 'Send the daily email now (even before 8:15 PM / if already sent)'
         type: boolean
         default: false
       test_alerts:
@@ -95,6 +100,8 @@ jobs:
       - name: Daily email (market signal, MID 10, scoreboard)
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
+        env:
+          FORCE_EMAIL: ${{ inputs.force_email }}
         run: python daily_email.py
 
       - name: Watchlists (IPO tracker, VCP breakouts info tab, NSE Ltd on BSE)
