@@ -1,0 +1,17 @@
+name: peek
+on:
+  push:
+    branches: [sheet-peek]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    env:
+      GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip -q install gspread
+      - run: |
+          printf '%s' "$GOOGLE_SA_KEY" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_SA_JSON=$RUNNER_TEMP/sa.json python tools/peek.py 2>&1 || true
