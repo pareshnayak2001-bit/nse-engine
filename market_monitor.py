@@ -125,8 +125,9 @@ def atlas_charts(M):
     a.fill_between(x, 0, up, color='#9bd29b', lw=0); a.fill_between(x, 0, dn, color='#e6958f', lw=0); a.axhline(0, color='#9aa3b5', lw=.8)
     style(a, '15% up & 10% down', [Patch(color='#9bd29b', label='+15% in 5d (up)'), Patch(color='#e6958f', label='-10% in 5d (down)')])
     a = ax[1]; v = m['all_nhnl_%']; a.fill_between(x, 0, v, color='#93cff0', lw=0); a.axhline(0, color='#9aa3b5', lw=.8); style(a, 'Net NH NL')
-    a = ax[2]; a.plot(x, m['all_10pct_above_10ema_%'], color='#6cbfe9', lw=1.8); a.plot(x, m['all_10pct_below_10ema_%'], color='#e2729b', lw=1.8); a.set_ylim(bottom=0)
-    style(a, '10% +/- from 10DEMA', [Patch(color='#6cbfe9', label='10% + 10ema'), Patch(color='#e2729b', label='10% - 10ema')])
+    a = ax[2]; a.fill_between(x, 0, m['all_10pct_above_10ema_%'], color='#6cbfe9', lw=0); a.fill_between(x, 0, -m['all_10pct_below_10ema_%'], color='#e2729b', lw=0)
+    a.axhline(0, color='#9aa3b5', lw=.8)
+    style(a, '10% +/- from 10DEMA', [Patch(color='#6cbfe9', label='10%+ above 10ema (up)'), Patch(color='#e2729b', label='10%+ below 10ema (down)')])
     for a in ax: a.set_xlim(x[0], x[-1]); a.xaxis.set_major_locator(mdates.WeekdayLocator(interval=2))
     fig.tight_layout(); p = core.paper_path('chart_velocity.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig); out.append(p)
     m2 = M.iloc[-105:]; x2 = m2.index
