@@ -163,7 +163,7 @@ def main():
         parts.append('<p style="margin:2px 0"><b>Buy:</b> only the 🟢 MID 10 stocks, on the dates the engine says (that is the tested system). '
                      f'<b>Monitor:</b> the rest. 🔵 STRONG ({nstrong} stocks) means the engine and your sheets agree, so these are the likeliest next MID 10 entries. '
                      '🟡 WATCH = one or two systems. ⚪ = trend broken, avoid.</p>')
-        if reg: parts.append(f'<p style="margin:2px 0;color:#8a5a00">Your sheets\' own regime says {esc(reg)}. That rule is untested; the engine\'s tested breadth rule above decides MID 10. For anything you buy outside MID 10, use smaller size while the sheets say bear.</p>')
+        # the sheets' own regime (untested NNH override) is not shown: the engine's tested breadth rule is the one market signal
         parts.append(f'<p style="margin:2px 0;font-size:12px;color:#555">Sources: engine momentum rank (all stocks ≥ ₹5 Cr/day) · 🥇 TOP 100 from {esc(L.get("top100_from") or "n/a")}: {fresh(fr.get("top100"))} · '
                      f'🏆 POWER TOP 100 from sheet 1: {fresh(fr.get("power"))}</p>')
         wr = [[str(i), tv(r['sym']) + ' ' + scr(r['sym']), esc(r['verdict']), esc(r['sector']), f"{r['close']:,.2f}" if r['close'] else '',
