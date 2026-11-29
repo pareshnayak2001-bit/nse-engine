@@ -62,7 +62,7 @@ def results_dates(nse, syms, today):
             rows.append((s, pdate(r.get('bm_date')), f"{r.get('bm_purpose', '')} {r.get('bm_desc', '')}"))
     out = {}
     for s, d, txt in rows:
-        if not d or d < today: continue
+        if not d or d < today or d > today + dt.timedelta(days=120): continue
         if not re.search(r'result|financial statement|quarter ended|half year', txt, re.I): continue
         if s not in out or d < out[s][0]: out[s] = (d, re.sub(r'\s+', ' ', txt).strip()[:140])
     return out
@@ -77,7 +77,7 @@ def sast(nse, syms, today, days=90):
         pct = r.get('totSaleShare') if sale else r.get('totAcqShare')
         rows.append({'symbol': s, 'date': pdate(r.get('timestamp') or r.get('sysTime')), 'who': (r.get('acquirerName') or '')[:60],
                      'promoter': (r.get('promoterType') or '').upper() == 'Y', 'sale': sale, 'pct': pct, 'after': r.get('totAftShare'),
-                     'mode': r.get('acquisitionMode') or '', 'key': f"sast|{r.get('application_no')}|{r.get('acquirerName')}"})
+                     'mode': r.get('acquisitionMode') or '', 'app': r.get('application_no'), 'key': f"sast|{r.get('application_no')}|{r.get('acquirerName')}"})
     return pd.DataFrame(rows)
 
 def promoter_holding(nse, syms):
@@ -173,7 +173,7 @@ def main():
     except Exception as e: core.log.warning('shareholding failed: %s', e)
     for s, h in PH.items():
         if h['prev'] is not None and h['now'] - h['prev'] <= -0.5:
-            alert(f"shp|{s}|{h['qtr']}", s, 'promoter', f"⚠ {s}: promoter holding fell {h['prev']:.2f}% → {h['now']:.2f}% ({h['qtr']} shareholding).")
+            alert(f"shp|{s}|{h['qtr']}", s, 'promoter', f"⚠ {s}: promoter holding down {h['prev']:.2f}% → {h['now']:.2f}% ({h['qtr']} shareholding; promoter selling or new shares issued, check which).")
     N = pd.DataFrame()
     try: N = announcements(set(syms), today - dt.timedelta(days=90))
     except Exception as e: core.log.warning('announcements failed: %s', e)
@@ -188,8 +188,9 @@ def main():
     rows = []
     for s in syms:
         x = X[X['symbol'] == s] if len(X) else X
-        pb = int(((x['promoter']) & (~x['sale'])).sum()) if len(x) else 0; ps = int(((x['promoter']) & (x['sale'])).sum()) if len(x) else 0
-        ob = int(((~x['promoter']) & (~x['sale'])).sum()) if len(x) else 0; osl = int(((~x['promoter']) & (x['sale'])).sum()) if len(x) else 0
+        nf = lambda m: int(x.loc[m, 'app'].nunique()) if len(x) else 0      # filings, not rows (one filing lists each promoter-group member)
+        pb, ps = (nf(x['promoter'] & ~x['sale']), nf(x['promoter'] & x['sale'])) if len(x) else (0, 0)
+        ob, osl = (nf(~x['promoter'] & ~x['sale']), nf(~x['promoter'] & x['sale'])) if len(x) else (0, 0)
         dd = D[D['Symbol'].str.strip() == s] if len(D) else D
         buys = dd['Buy/Sell'].str.upper().str.startswith('B').sum() if len(dd) else 0
         h = PH.get(s, {}); r_ = rd.get(s)

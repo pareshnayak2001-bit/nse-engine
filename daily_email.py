@@ -141,14 +141,14 @@ def alerts_section(day):
             dd = (pd.Timestamp(nr) - pd.Timestamp(day)).days
             soon = badge(pd.Timestamp(nr).strftime('%d %b'), amber if dd <= 7 else grey)
         ch = (r['promoter_%'] - r['promoter_prev_%']) if pd.notna(r.get('promoter_%')) and pd.notna(r.get('promoter_prev_%')) else None
-        prom = '' if pd.isna(r.get('promoter_%')) else f"{r['promoter_%']:.1f}% ({esc(r['shp_qtr'])})"
+        prom = '' if pd.isna(r.get('promoter_%')) else f"{r['promoter_%']:.1f}%"
         chc = '' if ch is None else badge(f'{ch:+.2f}', red if ch <= -0.5 else green if ch >= 0.5 else grey)
         sd = r.get('stop_dist_%')
         sdc = '' if pd.isna(sd) else badge(f'{sd:.1f}%', red if sd <= 2 else amber if sd <= 5 else green)
         rows.append([f'<a href="https://www.tradingview.com/chart/?symbol=NSE:{esc(r["symbol"])}">{esc(r["symbol"])}</a>', soon or '—', prom, chc,
                      nb(r['promoter_buys_90d'], False), nb(r['promoter_sales_90d'], True), nb(r['pledge_filings_90d'], True),
                      str(int(r['insider_filings_90d'])), f"{int(r['deals_30d_buy'])} / {int(r['deals_30d_sell'])}", sdc])
-    out.append(table(['Stock', 'Next results', 'Promoter holding', 'Change vs last qtr', 'Promoter buys 90d', 'Promoter sales 90d', 'Pledge filings 90d',
+    out.append(table(['Stock', 'Next results', 'Promoter holding (latest qtr)', 'Change vs qtr before', 'Promoter buy filings 90d', 'Promoter sale filings 90d', 'Pledge filings 90d',
                       'Insider filings 90d', 'Bulk/block buy / sell 30d', 'Above stop'], rows))
     out.append('<p style="margin:2px 0;font-size:12px;color:#555">Information only: none of this changes the tested rule (it never sells on news). '
                'Red = worth a look before adding money: promoter holding down ≥0.5 pts, promoter selling, a pledge filing, or within 2% of the stop. '
@@ -174,7 +174,6 @@ def sector_section(day, held, has_png):
     out = [f'<h3 style="margin:16px 0 4px">🗺 Weekly sector strength map · {esc(Hs["date"].iloc[0])}</h3>',
            '<p style="margin:2px 0;font-size:12px;color:#555">Median return of each sector\'s stocks (NIFTY Total Market). Ranked by 3 months; '
            '▲/▼ = places moved since last week. Information only: the sector-leadership backtest added nothing to MID 10, momentum already picks the strong groups.</p>']
-    if has_png: out.append('<p><img src="cid:sectors" style="max-width:100%"></p>')
     out.append(table(['#', 'Sector', 'Stocks', '1 week', '1 month', '3 months', 'Rank move', 'Your MID 10 stocks'], rows))
     return out
 
@@ -323,7 +322,7 @@ def main():
     try: parts += alerts_section(day)
     except Exception as e: core.log.warning('alerts section failed: %s', e)
     weekly = pd.Timestamp(day).weekday() == 4 or os.environ.get('FORCE_WEEKLY') == 'true'
-    sec_png = core.paper_path('chart_sectors.png'); has_sec = weekly and os.path.exists(sec_png)
+    sec_png = core.paper_path('chart_sectors.png'); has_sec = False   # the coloured table says the same as the old bar chart
     if weekly:
         try: parts += sector_section(day, held_syms, has_sec)
         except Exception as e: core.log.warning('sector section failed: %s', e)
