@@ -122,6 +122,12 @@ jobs:
         continue-on-error: true
         run: python alerts.py
 
+      - name: Data for the Telegram question bot (hidden tab 🤖 BOT DATA)
+        id: botdata
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python bot_data.py
+
       - name: Daily email (market signal, MID 10, scoreboard)
         id: email
         if: github.event.schedule != '37 4 * * 6'
@@ -129,6 +135,12 @@ jobs:
         env:
           FORCE_EMAIL: ${{ inputs.force_email }}
         run: python daily_email.py
+
+      - name: Phone dashboard (page into the hidden 🌐 DASHBOARD tab, served by the Apps Script web app)
+        id: dash
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python dashboard.py
 
       - name: NSE history into the main sheet (Close / High / Low / Volume)
         if: github.event.schedule != '37 4 * * 6'
@@ -162,7 +174,7 @@ jobs:
         if: always()
         env:
           JOB: ${{ job.status }}
-          FAILED: ${{ steps.monitor.outcome == 'failure' && 'market monitor, ' || '' }}${{ steps.crash.outcome == 'failure' && 'crash sheet, ' || '' }}${{ steps.email.outcome == 'failure' && 'daily email, ' || '' }}${{ steps.watch.outcome == 'failure' && 'watchlists, ' || '' }}${{ steps.bse.outcome == 'failure' && 'BSE-only tab, ' || '' }}
+          FAILED: ${{ steps.monitor.outcome == 'failure' && 'market monitor, ' || '' }}${{ steps.crash.outcome == 'failure' && 'crash sheet, ' || '' }}${{ steps.email.outcome == 'failure' && 'daily email, ' || '' }}${{ steps.watch.outcome == 'failure' && 'watchlists, ' || '' }}${{ steps.bse.outcome == 'failure' && 'BSE-only tab, ' || '' }}${{ steps.dash.outcome == 'failure' && 'dashboard, ' || '' }}${{ steps.botdata.outcome == 'failure' && 'Telegram bot data, ' || '' }}
           URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ "$JOB" != "success" ] || [ -n "$FAILED" ]; then

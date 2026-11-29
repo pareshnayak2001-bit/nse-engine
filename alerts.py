@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Evening alerts for the MID 10 stocks (holdings, or the pending buy list before the first fill), sent once each on Telegram
 and listed in the daily email:
-  🛑 near the 20% trailing stop (within 5%, then within 2%)
+  🛑 near the exit level (weekly SuperTrend for MID 10; within 5%, then within 2%)
   📅 results date announced, and a reminder the evening before the board meeting
   💰 bulk / block deal in the stock (NSE bulk.csv / block.csv, also kept by collector.py)
   🟢 promoter / big investor BUYING and ⚠ promoter SELLING (NSE SAST Reg 29 disclosures)
@@ -95,6 +95,20 @@ def promoter_holding(nse, syms):
         if q: out[s] = {'qtr': q[0][0].strftime('%b %Y'), 'now': q[0][1], 'prev': q[1][1] if len(q) > 1 else None, 'filed': pdate(q[0][2])}
     return out
 
+def promoter_flags(syms, holding_drop=1.0, net_sold=1.0, today=None):
+    """{symbol: reason} for stocks whose promoter holding fell >= holding_drop pts in the latest quarterly shareholding,
+    or whose promoters net SOLD >= net_sold % of the company in the last 90 days (SAST; family transfers left out)."""
+    today = today or dt.date.today(); nse = NSE(); out = {}
+    if not nse.ok: raise RuntimeError('NSE session failed')
+    X = sast(nse, set(syms), today)
+    for s, h in promoter_holding(nse, syms).items():
+        if h['prev'] is not None and h['now'] - h['prev'] <= -holding_drop: out[s] = f"promoter holding {h['prev']:.1f}% → {h['now']:.1f}% ({h['qtr']})"
+    if len(X):
+        P_ = X[X['promoter']].copy(); P_['v'] = pd.to_numeric(P_['pct'], errors='coerce') * np.where(P_['sale'], -1, 1)
+        for s, v in P_.groupby('symbol')['v'].sum().items():
+            if v <= -net_sold: out[s] = (out[s] + '; ' if s in out else '') + f'promoters net sold {-v:.2f}% in 90 days'
+    return out
+
 def announcements(syms, since):
     files = sorted(glob.glob(os.path.join(core.HERE, 'collect', 'announcements', '*.csv')))[-4:]
     if not files: return pd.DataFrame()
@@ -136,11 +150,12 @@ def main():
     ts = float(P.get('trailing_stop') or 0); dist = {}
     for s in st.get('units', {}):
         cl, pk = px.get(s), (st.get('peak') or {}).get(s)
-        if not ts or not pk or pd.isna(cl): continue
-        lvl = pk * (1 - ts); d = cl / lvl - 1; dist[s] = (d, lvl)
+        lvl = pk * (1 - ts) if (ts and pk) else (st.get('exit_level') or {}).get(s)
+        if not lvl or pd.isna(cl): continue
+        d = cl / lvl - 1; dist[s] = (d, lvl)
         z = 2 if d <= NEAR[1] else 1 if d <= NEAR[0] else 0
         if z > zone.get(s, 0):
-            new.append((s, 'stop', f"🛑 {s} is {100*d:.1f}% above its stop (₹{lvl:,.2f}; close ₹{cl:,.2f}). It is sold if a close ends at or below the stop."))
+            new.append((s, 'stop', f"🛑 {s} is {100*d:.1f}% above its exit level (₹{lvl:,.2f}; close ₹{cl:,.2f}). " + ("It is sold if a close ends at or below the stop." if ts else "It is sold if the weekly SuperTrend turns down at Friday's close.")))
         zone[s] = z if (z or d > NEAR[0] + 0.02) else zone.get(s, 0)
     nse = NSE()
     # 📅 results dates
@@ -149,7 +164,7 @@ def main():
     except Exception as e: core.log.warning('results dates failed: %s', e)
     nxt = (pd.Timestamp(today) + pd.offsets.BDay(1)).date()
     for s, (d, txt) in rd.items():
-        alert(f'res|{s}|{d}', s, 'results', f"📅 {s}: board meeting for results on {d:%a %d %b}. Expect a big move that day; the 20% stop still decides.")
+        alert(f'res|{s}|{d}', s, 'results', f"📅 {s}: board meeting for results on {d:%a %d %b}. Expect a big move that day; the weekly SuperTrend exit still decides.")
         if d <= nxt: alert(f'res-eve|{s}|{d}', s, 'results', f"📅 {s} results {'TODAY' if d == today else 'tomorrow'} ({d:%d %b}).")
     # 💰 bulk / block deals (last 3 days, so a late file is not missed)
     D = pd.DataFrame()

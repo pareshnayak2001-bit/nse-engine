@@ -310,15 +310,16 @@ def main():
     for s, u in sorted(st.get('units', {}).items()):
         cl = px.get(s); pk = st.get('peak', {}).get(s)
         if pd.isna(cl): continue
-        lvl = pk * (1 - ts) if (pk and ts) else None
+        lvl = pk * (1 - ts) if (pk and ts) else (st.get('exit_level') or {}).get(s)
         rows.append([tv(s), st.get('bought', {}).get(s, ''), f'{cl:,.2f}', f'{pk:,.2f}' if pk else '', f'{lvl:,.2f}' if lvl else '',
                      (cl / lvl - 1) * 100 if lvl else None, f'₹{u * cl:,.0f}'])
     rows.sort(key=lambda r: r[5] if r[5] is not None else 99)
     for r in rows: r[5] = cpct(r[5], 1, 2, 20) if r[5] is not None else ''
     if rows:
-        val = st.get('cash', 0) + sum(u * float(px.get(s)) for s, u in st['units'].items() if pd.notna(px.get(s)))
-        parts.append(f"<p>Paper value ₹{val:,.0f} (cash ₹{st.get('cash', 0):,.0f}). Closest to the stop first.</p>")
-        parts.append(table(['Stock', 'Bought', 'Close', 'Highest close', f'Stop ({int(ts * 100)}% below high)', 'Above stop', 'Value'], rows))
+        gv = float(st.get('gold_units', 0) or 0) * float(st.get('gold_px') or 0)
+        val = st.get('cash', 0) + gv + sum(u * float(px.get(s)) for s, u in st['units'].items() if pd.notna(px.get(s)))
+        parts.append(f"<p>Paper value ₹{val:,.0f} (cash ₹{st.get('cash', 0):,.0f}" + (f", gold {esc(p10.get('gold', ''))} ₹{gv:,.0f}" if gv else '') + "). Closest to the stop first.</p>")
+        parts.append(table(['Stock', 'Bought', 'Close', 'Highest close', f'Stop ({int(ts * 100)}% below high)' if ts else 'Exit: weekly SuperTrend (Friday close)', 'Above it', 'Value'], rows))
     elif not st.get('pending'): parts.append('<p>No holdings yet.</p>')
     held_syms = sorted(st.get('units', {})) or list((st.get('pending') or {}).get('target', []))
     try: parts += alerts_section(day)

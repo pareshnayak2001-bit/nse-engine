@@ -52,13 +52,17 @@ portfolios:                      # each runs as its own paper portfolio with its
     seed_signal: '2026-11-25'    # paper start: the 25 Nov signal, filled at the next close
     sheet_tab: "🚀 QUALITY 10"
   - id: mid10                    # PARESH's live candidate (28 Nov 2026): mid caps only, 10 stocks, 20% trailing stop, breadth market rule
-    name: MID 10 - Calm Trend MID caps (size rank 101-250), top 10, 20% trailing stop
+    name: MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit
     min_turnover_cr: 5
     size_rank: [101, 250]
     top_n: 10
     keep_rank: 20
-    trailing_stop: 0.20          # sell at the close when 20% below the highest close since buying; cash waits for the next rebalance
-    regime: breadth200_40        # under 40% of the 500 most-traded stocks above their 200-DMA -> 50% in stocks
+    exit: supertrend_weekly      # 29 Nov 2026 (PARESH chose; replaces the 20% trailing stop): sell when weekly SuperTrend(10,3) is down at a week's close (25.8%/yr vs 24.2%, same -29.6% worst fall); cash waits for the next rebalance
+    regime: breadth200_twostep   # 29 Nov 2026 (PARESH chose): under 40% of the 500 most-traded stocks above their 200-DMA -> 50% stocks, under 25% -> 0%
+    gold: GOLDBEES               # the part not in stocks is held in this gold ETF instead of cash
+    promoter_filter:             # 29 Nov 2026 (PARESH chose): skip NEW buys whose promoter holding fell >= 1 pt last quarter or whose promoters net sold >= 1% in 90 days
+      holding_drop: 1
+      net_sold: 1
     regime_daily: true           # re-rank on the day the market rule flips (not only on the 1st)
     seed_signal: '2026-11-27'    # paper start: the 27 Nov signal, filled at the 30 Nov close
     sheet_tab: "🚀 MID 10"
