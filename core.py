@@ -177,7 +177,37 @@ def momentum_scores(F, t, c, p=None):
     s = (z(F['r6m'].loc[t][el] / v) + z(F['r12m'].loc[t][el] / v)) / 2       # NSE Momentum Index method
     ok = (C > F['dma200'].loc[t][el]) & (F['dma50'].loc[t][el] > F['dma200'].loc[t][el]) \
         & (C >= R['near_high'] * F['hi52'].loc[t][el]) & (v <= v.quantile(R['max_vol_quantile']))
-    return s.where(ok).dropna().sort_values(ascending=False)
+    s = s.where(ok).dropna()
+    if p.get('ipo_min_days'):
+        s = pd.concat([s, ipo_scores(F, t, c, p, base & (F['adv'].loc[t] >= floor * 1e7))])
+    return s.sort_values(ascending=False)
+
+def ipo_scores(F, t, c, p, regular):
+    """Recent listings (ipo_min_days..249 trading days old) that the 1-year rule can't score yet (29 Nov 2026, PARESH; backtest/ipo_bt.py).
+    Score = return since listing (from day 5, max 6 months) / volatility since listing, put on the regular stocks' 6m z scale.
+    Same filters: price, liquidity floor, size rank (ranked together with regular stocks), above 50-day average (min 20 days),
+    within 25% of the high since listing, not above the regular 90% volatility cut."""
+    R = c['rule']; C = F['C']; d = C.index.get_loc(t); floor = p.get('min_turnover_cr', R['min_turnover_cr'])
+    if 'first' not in F:
+        nn = C.notna().to_numpy(); first = nn.argmax(axis=0); first = np.where(nn.any(axis=0), first, len(C))
+        F['first'] = pd.Series(first, index=C.columns)
+        r = C.pct_change(fill_method=None)
+        F['vol_short'] = r.rolling(252, min_periods=40).std() * math.sqrt(252)
+        F['hi_since'] = C.rolling(252, min_periods=1).max(); F['ma_short'] = C.rolling(50, min_periods=20).mean()
+    first = F['first']; age = d - first
+    ct = C.loc[t]; adv = F['adv'].loc[t]; vs = F['vol_short'].loc[t]
+    el = (first > 5) & (age >= p['ipo_min_days']) & (age < 250) & (ct >= R['min_price']) & (adv >= floor * 1e7) & vs.notna()
+    if not el.any(): return pd.Series(dtype=float)
+    idx = el[el].index; k0 = np.maximum(np.minimum(first[idx].to_numpy() + 5, d - 20), d - 126)
+    base_px = C.to_numpy()[k0, [C.columns.get_loc(x) for x in idx]]
+    ret = pd.Series(ct[idx].to_numpy() / base_px - 1, index=idx); v = vs[idx]
+    vcut = F['vol'].loc[t][regular].quantile(R['max_vol_quantile'])
+    ok = ret.notna() & (ct[idx] > F['ma_short'].loc[t][idx]) & (ct[idx] >= R['near_high'] * F['hi_since'].loc[t][idx]) & (v <= vcut)
+    if p.get('size_rank'):
+        lo, hi = p['size_rank']; rk = pd.concat([adv[regular], adv[idx]]).rank(ascending=False, method='first')
+        ok = ok & rk[idx].between(lo, hi)
+    x6 = (F['r6m'].loc[t] / F['vol'].loc[t])[regular]
+    return ((ret / v - x6.mean()) / x6.std())[ok]
 
 def exposure(F, t, c, p=None):
     """Share of capital in stocks. Market rule per portfolio (config 'regime', else rule.regime):
