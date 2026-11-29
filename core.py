@@ -154,6 +154,9 @@ def features(A, TV, I):
     F['n'] = Cf.notna().rolling(260, min_periods=1).sum()
     n50 = I['NIFTY50'].reindex(Cf.index).ffill()
     F['nifty'] = n50; F['nifty_dma200'] = n50.rolling(200, min_periods=180).mean()
+    # market breadth: % of the 500 most-traded stocks (>= 200 days of prices, price >= 20) above their 200-day average
+    top = F['adv'].where((F['n'] >= 200) & (Cf >= 20)).rank(axis=1, ascending=False) <= 500
+    F['br200'] = 100 * ((Cf > F['dma200']) & top).sum(axis=1) / top.sum(axis=1).replace(0, np.nan)
     return F
 
 def z(s): s = s.replace([np.inf, -np.inf], np.nan); return (s - s.mean()) / s.std()
@@ -176,21 +179,45 @@ def momentum_scores(F, t, c, p=None):
         & (C >= R['near_high'] * F['hi52'].loc[t][el]) & (v <= v.quantile(R['max_vol_quantile']))
     return s.where(ok).dropna().sort_values(ascending=False)
 
-def exposure(F, t, c):
-    if c['rule']['regime'] != 'nifty200_half': return 1.0
-    a, b = F['nifty'].loc[t], F['nifty_dma200'].loc[t]
-    return 1.0 if (pd.isna(b) or a > b) else 0.5
+def exposure(F, t, c, p=None):
+    """Share of capital in stocks. Market rule per portfolio (config 'regime', else rule.regime):
+    nifty200_half = NIFTY 50 below its 200-DMA -> 50%; breadth200_40 = under 40% of the 500 most-traded stocks above
+    their 200-DMA -> 50% (2015-2026 backtest: MID 10 kept its return and the biggest fall shrank from -36% to -29%); none = 100%."""
+    reg = (p or {}).get('regime', c['rule']['regime'])
+    if reg == 'nifty200_half':
+        a, b = F['nifty'].loc[t], F['nifty_dma200'].loc[t]
+        return 1.0 if (pd.isna(b) or a > b) else 0.5
+    if reg == 'breadth200_40':
+        v = F['br200'].loc[t]
+        return 1.0 if (pd.isna(v) or v >= 40) else 0.5
+    if reg == 'breadth200_twostep':   # 29 Nov 2026 test (with the rest in gold): 22.9%/yr vs 21.1%, same -29% worst fall, better in both halves
+        v = F['br200'].loc[t]
+        return 1.0 if (pd.isna(v) or v >= 40) else 0.5 if v >= 25 else 0.0
+    return 1.0
 
-def pick(ranked, held, c, fscore=None, p=None):
+_gold = {}
+def gold_price(t, sym='GOLDBEES'):
+    """Close of the gold ETF on or before day t (yfinance; NSE bhavcopy files here leave ETFs out). None if not available."""
+    if sym not in _gold:
+        try:
+            import yfinance as yf
+            y = yf.download(sym + '.NS', period='3mo', auto_adjust=False, progress=False)['Close'].squeeze().dropna()
+            y.index = pd.to_datetime(y.index).tz_localize(None); _gold[sym] = y
+        except Exception as e:
+            log.warning('gold price %s failed: %s', sym, e); _gold[sym] = pd.Series(dtype=float)
+    y = _gold[sym]; y = y[y.index <= pd.Timestamp(t)]
+    return float(y.iloc[-1]) if len(y) else None
+
+def pick(ranked, held, c, fscore=None, p=None, block=()):
     """Apply the optional Piotroski filter (only where fundamentals exist), then top-N with the keep-rank buffer.
-    A portfolio entry may set its own top_n / keep_rank."""
+    A portfolio entry may set its own top_n / keep_rank. `block`: stocks not to BUY (holdings are kept); the next-ranked comes up."""
     R = dict(c['rule']); R.update({k: v for k, v in (p or {}).items() if k in ('top_n', 'keep_rank')})
     if fscore is not None and R.get('piotroski_min', 0):
         f = fscore.reindex(ranked.index)
         ranked = ranked[f.isna() | (f >= R['piotroski_min'])]
     names = list(ranked.index); zone = set(names[:R['keep_rank']])
     keep = [s for s in held if s in zone]
-    return (keep + [s for s in names if s not in keep])[:R['top_n']], ranked
+    return (keep + [s for s in names if s not in keep and s not in block])[:R['top_n']], ranked
 
 # ───────────────────────── Quality blend (quality10 backtest, variant E) ─────────────────────────
 def quality_from_html(html, asof):
@@ -380,6 +407,29 @@ def fii_dii_info(c, sym):
         out[key] = f'{v[-1]:.1f}% ({f(v[-2] if len(v) > 1 else None)} / {f(v[-5] if len(v) > 4 else None)})'
     return out
 
+
+def weekly_supertrend(c, period=10, mult=3.0):
+    """Weekly SuperTrend(period, mult) on split-adjusted NSE High/Low/Close (Wilder ATR, TradingView method), last COMPLETED week only
+    (the current week counts once its Friday close is in; after a Friday holiday the week counts from the next run).
+    Returns {symbol: {'up': bool, 'level': SuperTrend line, 'week_end': date of that week's last close}}."""
+    X = build_ohlv(c, cal_days=int(c['data'].get('history_days', 600)))
+    C, Hh, Ll = X['Close'].ffill(limit=5), X['High'].ffill(limit=5), X['Low'].ffill(limit=5)
+    d = C.index; wk = d.to_period('W-FRI'); last = pd.Series(d, index=d).groupby(wk).max()
+    Wc, Wh, Wl = C.groupby(wk).last(), Hh.groupby(wk).max(), Ll.groupby(wk).min()
+    if d[-1].weekday() != 4: Wc, Wh, Wl, last = Wc.iloc[:-1], Wh.iloc[:-1], Wl.iloc[:-1], last.iloc[:-1]
+    pc = Wc.shift(1)
+    tr = np.fmax(np.fmax((Wh - Wl).to_numpy(), (Wh - pc).abs().to_numpy()), (Wl - pc).abs().to_numpy())
+    atr = pd.DataFrame(tr, index=Wc.index, columns=Wc.columns).ewm(alpha=1 / period, adjust=False, min_periods=period).mean().to_numpy()
+    hl2 = ((Wh + Wl) / 2).to_numpy(); wc = Wc.to_numpy(); ub0, lb0 = hl2 + mult * atr, hl2 - mult * atr
+    n, m = wc.shape; fu, fl = ub0[0].copy(), lb0[0].copy(); up = np.ones(m, bool)
+    for w in range(1, n):
+        pcw = wc[w - 1]
+        fu = np.where(np.isnan(fu) | (ub0[w] < fu) | (pcw > fu), ub0[w], fu)
+        fl = np.where(np.isnan(fl) | (lb0[w] > fl) | (pcw < fl), lb0[w], fl)
+        nu = np.where(up, ~(wc[w] < fl), wc[w] > fu)
+        up = np.where(np.isnan(wc[w]) | np.isnan(atr[w]), up, nu)
+    we = last.iloc[-1].date()
+    return {s: {'up': bool(up[i]), 'level': float(fl[i] if up[i] else fu[i]), 'week_end': we} for i, s in enumerate(Wc.columns) if not np.isnan(atr[-1][i])}
 
 def build_ohlv(c, cal_days=230):
     """Split/bonus-adjusted daily High, Low, Close and Volume (shares) for the last `cal_days` calendar days."""

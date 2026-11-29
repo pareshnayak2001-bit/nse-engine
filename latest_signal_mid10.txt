@@ -1,0 +1,22 @@
+MID 10 - Calm Trend MID caps (size rank 101-250), top 10, 15% trailing stop — signal 2026-11-27 (trade at the next trading day's close)
+Market filter: 62% of the 500 most-traded stocks above their 200-DMA (under 40% → half cash) → invest 100% in stocks
+Piotroski filter: off; 60 stocks pass the trend rules, 60 after the filter
+Each holding: 10.0% of capital
+
+SELL (0): —
+BUY (10): SBC, TFCILTD, SANSERA, WELSPUNLIV, SAILIFE, PVRINOX, SONACOMS, GLAND, ACUTAAS, AEGISLOG
+HOLD (0): —
+
+Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
+1  SBC  68.1  77.0  166.0  29.0  4  84.0  EPS4:No (2)  PE:85 vs 58 (+45%)
+2  TFCILTD  173.97  140.0  161.0  51.0  6  170.0  EPS4:No (0)  PE:94 vs 18 (+437%) ⚠ stretched
+3  SANSERA  4742.2  65.0  207.0  44.0  6  78.0  EPS4:Yes (6)  PE:70 vs 35 (+99%) ⚠ stretched
+4  WELSPUNLIV  285.52  106.0  103.0  49.0  5  159.0  EPS4:No (2)  PE:58 vs 24 (+148%) ⚠ stretched
+5  SAILIFE  1806.1  58.0  109.0  37.0  8  105.0  EPS4:Yes (5)  PE:101 vs 79 (+28%)
+6  PVRINOX  1679.1  74.0  51.0  33.0  8  132.0  EPS4:Yes (8)  PE:35 vs 41 (-14%)
+7  SONACOMS  879.0  45.0  80.0  32.0  5  165.0  EPS4:No (3)  PE:71 vs 72 (-0%)
+8  GLAND  3362.0  46.0  88.0  35.0  8  93.0  EPS4:No (2)  PE:43 vs 38 (+13%)
+9  ACUTAAS  4075.0  34.0  138.0  47.0  6  176.0  EPS4:Yes (10)  PE:72 vs 61 (+19%)
+10  AEGISLOG  1297.9  81.0  64.0  51.0  7  95.0  EPS4:No (2)  PE:33 vs 32 (+3%)
+
+Mechanical output of a backtested rule for paper trading — not investment advice.

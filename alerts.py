@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Evening alerts for the MID 10 stocks (holdings, or the pending buy list before the first fill), sent once each on Telegram
+and listed in the daily email:
+  🛑 near the exit level (weekly SuperTrend for MID 10; within 5%, then within 2%)
+  📅 results date announced, and a reminder the evening before the board meeting
+  💰 bulk / block deal in the stock (NSE bulk.csv / block.csv, also kept by collector.py)
+  🟢 promoter / big investor BUYING and ⚠ promoter SELLING (NSE SAST Reg 29 disclosures)
+  ⚠ promoter warning: promoter holding down >= 0.5 pts in the latest quarterly shareholding, or a pledge / encumbrance filing
+  ℹ insider-trading disclosure filed (Reg 7(2); NSE gives no free buy/sell detail, so the filing link is sent)
+Also writes state/stock_checks.csv (one row per stock) for the email's check table.
+ALERTS_DRY_RUN=true: compute and write the files, but send nothing and remember nothing (used by the email preview)."""
+import os, io, re, json, time, glob, datetime as dt
+import pandas as pd, numpy as np
+import core, outputs
+
+MAIN = 'mid10'; NEAR = (0.05, 0.02); KEEP_LOG_DAYS = 120
+UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
+      'Accept': 'application/json, text/plain, */*', 'Accept-Language': 'en-US,en;q=0.9',
+      'Referer': 'https://www.nseindia.com/companies-listing/corporate-filings-insider-trading'}
+DRY = os.environ.get('ALERTS_DRY_RUN') == 'true'
+
+class NSE:
+    """www.nseindia.com JSON API. The home page answers 403 to scripts, a filings page gives the cookies the API needs."""
+    def __init__(self):
+        import requests
+        self.s = requests.Session(); self.s.headers.update(UA); self.ok = False
+        try: self.ok = self.s.get('https://www.nseindia.com/companies-listing/corporate-filings-insider-trading', timeout=25).status_code == 200
+        except Exception as e: core.log.warning('nse session failed: %s', e)
+    def get(self, path, **q):
+        if not self.ok: return None
+        for a in range(3):
+            try:
+                r = self.s.get('https://www.nseindia.com/api/' + path, params=q, timeout=40); time.sleep(1)
+                if r.status_code == 200 and r.text.strip()[:1] in '[{': return r.json()
+            except Exception as e: core.log.info('nse %s retry (%s)', path, e)
+            time.sleep(3 * (a + 1))
+        core.log.warning('nse %s: no data', path); return None
+
+F = lambda d: d.strftime('%d-%m-%Y')
+def pdate(s, fmt=None):
+    try: return pd.to_datetime(str(s).strip()[:11], format=fmt or '%d-%b-%Y').date()
+    except Exception:
+        try: return pd.to_datetime(str(s).strip()[:11], dayfirst=True).date()
+        except Exception: return None
+
+def watched(c):
+    P = {p['id']: p for p in c.get('portfolios', [])}.get(MAIN, {})
+    hp = core.paper_path(core.paper_file(P, 'holdings.json'))
+    st = json.load(open(hp)) if os.path.exists(hp) else {}
+    syms = sorted(st.get('units', {})) or list((st.get('pending') or {}).get('target', []))
+    return P, st, syms
+
+def results_dates(nse, syms, today):
+    """Next board meeting per stock that mentions results (NSE board-meeting list, per-stock history and the event calendar)."""
+    rows = []
+    for j in [nse.get('corporate-board-meetings', index='equities'), nse.get('event-calendar')]:
+        for r in (j or []):
+            s = (r.get('bm_symbol') or r.get('symbol') or '').strip()
+            if s in syms: rows.append((s, pdate(r.get('bm_date') or r.get('date')), f"{r.get('bm_purpose') or r.get('purpose') or ''} {r.get('bm_desc') or ''}"))
+    for s in syms:
+        for r in (nse.get('corporate-board-meetings', index='equities', symbol=s) or [])[:6]:
+            rows.append((s, pdate(r.get('bm_date')), f"{r.get('bm_purpose', '')} {r.get('bm_desc', '')}"))
+    out = {}
+    for s, d, txt in rows:
+        if not d or d < today or d > today + dt.timedelta(days=120): continue
+        if not re.search(r'result|financial statement|quarter ended|half year', txt, re.I): continue
+        if s not in out or d < out[s][0]: out[s] = (d, re.sub(r'\s+', ' ', txt).strip()[:140])
+    return out
+
+def sast(nse, syms, today, days=90):
+    j = nse.get('corporate-sast-reg29', index='equities', from_date=F(today - dt.timedelta(days=days)), to_date=F(today))
+    rows = []
+    for r in ((j or {}).get('data') or []):
+        s = (r.get('symbol') or '').strip()
+        if s not in syms: continue
+        if re.search(r'inter.?se|gift|transmission|family|off.?market transfer', str(r.get('acquisitionMode')), re.I): continue   # moves inside the promoter family
+        sale = (r.get('acqSaleType') or '').lower().startswith('sale')
+        pct = r.get('totSaleShare') if sale else r.get('totAcqShare')
+        rows.append({'symbol': s, 'date': pdate(r.get('timestamp') or r.get('sysTime')), 'who': (r.get('acquirerName') or '')[:60],
+                     'promoter': (r.get('promoterType') or '').upper() == 'Y', 'sale': sale, 'pct': pct, 'after': r.get('totAftShare'),
+                     'mode': r.get('acquisitionMode') or '', 'app': r.get('application_no'), 'key': f"sast|{r.get('application_no')}|{r.get('acquirerName')}"})
+    X = pd.DataFrame(rows)
+    # one disclosure is often repeated once per promoter-group member with the same group total: count it once
+    return X.drop_duplicates(['symbol', 'date', 'sale', 'pct', 'promoter']) if len(X) else X
+
+def promoter_holding(nse, syms):
+    out = {}
+    for s in syms:
+        j = nse.get('corporate-share-holdings-master', index='equities', symbol=s) or []
+        q = []
+        for r in j:
+            try: q.append((pd.to_datetime(r['date'], format='%d-%b-%Y'), float(r['pr_and_prgrp']), r.get('broadcastDate', '')))
+            except Exception: pass
+        q = sorted(set(q))[::-1]
+        if q: out[s] = {'qtr': q[0][0].strftime('%b %Y'), 'now': q[0][1], 'prev': q[1][1] if len(q) > 1 else None, 'filed': pdate(q[0][2])}
+    return out
+
+def promoter_flags(syms, holding_drop=1.0, net_sold=1.0, today=None):
+    """{symbol: reason} for stocks whose promoter holding fell >= holding_drop pts in the latest quarterly shareholding,
+    or whose promoters net SOLD >= net_sold % of the company in the last 90 days (SAST; family transfers left out)."""
+    today = today or dt.date.today(); nse = NSE(); out = {}
+    if not nse.ok: raise RuntimeError('NSE session failed')
+    X = sast(nse, set(syms), today)
+    for s, h in promoter_holding(nse, syms).items():
+        if h['prev'] is not None and h['now'] - h['prev'] <= -holding_drop: out[s] = f"promoter holding {h['prev']:.1f}% → {h['now']:.1f}% ({h['qtr']})"
+    if len(X):
+        P_ = X[X['promoter']].copy(); P_['v'] = pd.to_numeric(P_['pct'], errors='coerce') * np.where(P_['sale'], -1, 1)
+        for s, v in P_.groupby('symbol')['v'].sum().items():
+            if v <= -net_sold: out[s] = (out[s] + '; ' if s in out else '') + f'promoters net sold {-v:.2f}% in 90 days'
+    return out
+
+def announcements(syms, since):
+    files = sorted(glob.glob(os.path.join(core.HERE, 'collect', 'announcements', '*.csv')))[-4:]
+    if not files: return pd.DataFrame()
+    a = pd.concat([pd.read_csv(f, dtype=str) for f in files], ignore_index=True)
+    a = a[a['symbol'].isin(syms)].copy()
+    a['d'] = a['pub'].map(lambda x: pdate(x, '%d-%b-%Y'))
+    return a[a['d'].notna() & (a['d'] >= since)]
+
+def deals(syms, since):
+    rows = []
+    for f in sorted(glob.glob(os.path.join(core.HERE, 'collect', 'deals', '*.csv')))[-2:]:
+        rows.append(pd.read_csv(f, dtype=str))
+    for kind in ['bulk', 'block']:   # today's file too, in case the collector has not run since the close
+        try:
+            raw = core.http_get(f'https://nsearchives.nseindia.com/content/equities/{kind}.csv', tries=2)
+            if raw:
+                d = pd.read_csv(io.BytesIO(raw), dtype=str); d.columns = [x.strip() for x in d.columns]; d['kind'] = kind
+                d['key'] = d.drop(columns=['kind']).astype(str).agg('|'.join, axis=1) + '|' + kind; rows.append(d)
+        except Exception as e: core.log.info('%s deals fetch: %s', kind, e)
+    if not rows: return pd.DataFrame()
+    D = pd.concat(rows, ignore_index=True).drop_duplicates('key')
+    D = D[D['Symbol'].str.strip().isin(syms)].copy()
+    D['d'] = D['Date'].map(lambda x: pdate(x.title(), '%d-%b-%Y'))
+    return D[D['d'].notna() & (D['d'] >= since)]
+
+def main():
+    c = core.cfg(); core.setup_logging(c, 'alerts')
+    P, st, syms = watched(c)
+    if not syms: core.log.info('alerts: no MID 10 stocks yet'); return
+    sp = core.paper_path('alerts_state.json'); S = json.load(open(sp)) if os.path.exists(sp) else {}
+    sent = S.setdefault('sent', {}); zone = S.setdefault('stop_zone', {})
+    today = dt.date.today(); new = []      # (symbol, kind, text)
+    def alert(key, sym, kind, text):
+        if key in sent: return
+        new.append((sym, kind, text)); sent[key] = str(today)
+    held = bool(st.get('units'))
+    # 🛑 near the trailing stop
+    A, TV = core.build_panel(c); px = A.ffill(limit=5).iloc[-1]; t = A.index[-1].date()
+    ts = float(P.get('trailing_stop') or 0); dist = {}
+    for s in st.get('units', {}):
+        cl, pk = px.get(s), (st.get('peak') or {}).get(s)
+        lvl = pk * (1 - ts) if (ts and pk) else (st.get('exit_level') or {}).get(s)
+        if not lvl or pd.isna(cl): continue
+        d = cl / lvl - 1; dist[s] = (d, lvl)
+        z = 2 if d <= NEAR[1] else 1 if d <= NEAR[0] else 0
+        if z > zone.get(s, 0):
+            new.append((s, 'stop', f"🛑 {s} is {100*d:.1f}% above its exit level (₹{lvl:,.2f}; close ₹{cl:,.2f}). " + ("It is sold if a close ends at or below the stop." if ts else "It is sold if the weekly SuperTrend turns down at Friday's close.")))
+        zone[s] = z if (z or d > NEAR[0] + 0.02) else zone.get(s, 0)
+    nse = NSE()
+    # 📅 results dates
+    rd = {}
+    try: rd = results_dates(nse, set(syms), today)
+    except Exception as e: core.log.warning('results dates failed: %s', e)
+    nxt = (pd.Timestamp(today) + pd.offsets.BDay(1)).date()
+    for s, (d, txt) in rd.items():
+        alert(f'res|{s}|{d}', s, 'results', f"📅 {s}: board meeting for results on {d:%a %d %b}. Expect a big move that day; the weekly SuperTrend exit still decides.")
+        if d <= nxt: alert(f'res-eve|{s}|{d}', s, 'results', f"📅 {s} results {'TODAY' if d == today else 'tomorrow'} ({d:%d %b}).")
+    # 💰 bulk / block deals (last 3 days, so a late file is not missed)
+    D = pd.DataFrame()
+    try: D = deals(set(syms), today - dt.timedelta(days=30))
+    except Exception as e: core.log.warning('deals failed: %s', e)
+    for _, r in D[D['d'] >= today - dt.timedelta(days=3)].iterrows() if len(D) else []:
+        try: val = float(r['Quantity Traded']) * float(r['Trade Price / Wght. Avg. Price']) / 1e7
+        except Exception: val = np.nan
+        alert('deal|' + r['key'], r['Symbol'].strip(), 'deal', f"💰 {r['Symbol'].strip()}: {r['kind']} deal {r['d']:%d %b}, {r['Client Name'].strip()[:50]} {r['Buy/Sell'].strip()} "
+              f"{int(float(r['Quantity Traded'])):,} sh @ ₹{r['Trade Price / Wght. Avg. Price']} (₹{val:,.1f} Cr)")
+    # 🟢 / ⚠ SAST: promoter and big-holder buying or selling
+    X = pd.DataFrame()
+    try: X = sast(nse, set(syms), today)
+    except Exception as e: core.log.warning('sast failed: %s', e)
+    for _, r in X.iterrows() if len(X) else []:
+        if r['date'] and r['date'] < today - dt.timedelta(days=7): continue
+        if re.search(r'inter.?se|gift|transmission|family', str(r['mode']), re.I): continue   # moves inside the promoter family
+        who = 'promoter' if r['promoter'] else 'large holder'
+        icon = ('⚠' if r['promoter'] else '🔸') if r['sale'] else '🟢'
+        alert(r['key'], r['symbol'], 'promoter' if r['promoter'] else 'holder',
+              f"{icon} {r['symbol']}: {who} {r['who']} {'SOLD' if r['sale'] else 'BOUGHT'} {r['pct'] or '?'}% ({r['mode']}), now holds {r['after'] or '?'}%.")
+    # ⚠ promoter holding change, pledge filings, ℹ insider disclosures
+    PH = {}
+    try: PH = promoter_holding(nse, syms)
+    except Exception as e: core.log.warning('shareholding failed: %s', e)
+    for s, h in PH.items():
+        if h['prev'] is not None and h['now'] - h['prev'] <= -0.5:
+            alert(f"shp|{s}|{h['qtr']}", s, 'promoter', f"⚠ {s}: promoter holding down {h['prev']:.2f}% → {h['now']:.2f}% ({h['qtr']} shareholding; promoter selling or new shares issued, check which).")
+    N = pd.DataFrame()
+    try: N = announcements(set(syms), today - dt.timedelta(days=90))
+    except Exception as e: core.log.warning('announcements failed: %s', e)
+    pledge = N[N['subject'].str.contains(r'pledge|encumbrance|Regulation 31', case=False, na=False) | N['category'].str.contains('pledge', na=False)] if len(N) else N
+    insider = N[N['subject'].str.contains(r'Regulation 7\s*\(2\)|Reg\.? ?7\(2\)|Insider Trading\)? Regulations.*disclos', case=False, na=False)
+                & ~N['subject'].str.contains('Trading Window', case=False, na=False)] if len(N) else N
+    for _, r in pledge.iterrows() if len(pledge) else []:
+        if r['d'] >= today - dt.timedelta(days=7): alert('pl|' + r['link'], r['symbol'], 'promoter', f"⚠ {r['symbol']}: pledge / encumbrance filing {r['d']:%d %b}. {r['link']}")
+    for _, r in insider.iterrows() if len(insider) else []:
+        if r['d'] >= today - dt.timedelta(days=7): alert('it|' + r['link'], r['symbol'], 'insider', f"ℹ {r['symbol']}: insider trade disclosure filed {r['d']:%d %b} (open to see buy/sell). {r['link']}")
+    # one row per stock for the email
+    rows = []
+    for s in syms:
+        x = X[X['symbol'] == s] if len(X) else X
+        # net % of the company bought (+) or sold (-), so transfers inside the promoter group cancel out
+        num = lambda v: pd.to_numeric(v, errors='coerce')
+        net = lambda m: round(float((num(x.loc[m, 'pct']) * np.where(x.loc[m, 'sale'], -1, 1)).sum()), 2) if len(x) and m.any() else 0.0
+        pb, ps = (net(x['promoter']), int(x.loc[x['promoter'], 'app'].nunique())) if len(x) else (0.0, 0)
+        ob, osl = (net(~x['promoter']), int(x.loc[~x['promoter'], 'app'].nunique())) if len(x) else (0.0, 0)
+        dd = D[D['Symbol'].str.strip() == s] if len(D) else D
+        buys = dd['Buy/Sell'].str.upper().str.startswith('B').sum() if len(dd) else 0
+        h = PH.get(s, {}); r_ = rd.get(s)
+        rows.append({'symbol': s, 'next_results': str(r_[0]) if r_ else '', 'promoter_%': h.get('now'), 'promoter_prev_%': h.get('prev'), 'shp_qtr': h.get('qtr', ''),
+                     'promoter_net_90d_%': pb, 'promoter_filings_90d': ps, 'holder_net_90d_%': ob, 'holder_filings_90d': osl,
+                     'pledge_filings_90d': len(pledge[pledge['symbol'] == s]) if len(pledge) else 0, 'insider_filings_90d': len(insider[insider['symbol'] == s]) if len(insider) else 0,
+                     'deals_30d_buy': int(buys), 'deals_30d_sell': int(len(dd) - buys), 'stop_dist_%': round(100 * dist[s][0], 1) if s in dist else None})
+    pd.DataFrame(rows).to_csv(core.paper_path('stock_checks.csv'), index=False)
+    # log + Telegram
+    lp = core.paper_path('alerts_log.csv')
+    L = pd.read_csv(lp, dtype=str) if os.path.exists(lp) else pd.DataFrame(columns=['date', 'symbol', 'kind', 'text'])
+    if new:
+        L = pd.concat([L, pd.DataFrame([{'date': str(t), 'symbol': s, 'kind': k, 'text': x} for s, k, x in new])], ignore_index=True)
+    L = L[pd.to_datetime(L['date']) >= pd.Timestamp(today - dt.timedelta(days=KEEP_LOG_DAYS))]
+    L.to_csv(lp, index=False)
+    core.log.info('alerts: %d new for %s (%s)', len(new), ', '.join(syms), 'holdings' if held else 'pending buy list')
+    for _, _, x in new: core.log.info('  %s', x)
+    if DRY: return
+    if new:
+        msg = f"🔔 MID 10 alerts after the {t:%d %b} close\n" + '\n'.join(x for _, _, x in new)
+        try: outputs.telegram(c, msg)
+        except Exception as e: core.log.error('telegram failed: %s', e)
+    S['sent'] = {k: v for k, v in sent.items() if v >= str(today - dt.timedelta(days=200))}
+    json.dump(S, open(sp, 'w'), indent=1)
+
+if __name__ == '__main__':
+    main()
