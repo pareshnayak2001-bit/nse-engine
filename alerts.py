@@ -73,6 +73,7 @@ def sast(nse, syms, today, days=90):
     for r in ((j or {}).get('data') or []):
         s = (r.get('symbol') or '').strip()
         if s not in syms: continue
+        if re.search(r'inter.?se|gift|transmission|family|off.?market transfer', str(r.get('acquisitionMode')), re.I): continue   # moves inside the promoter family
         sale = (r.get('acqSaleType') or '').lower().startswith('sale')
         pct = r.get('totSaleShare') if sale else r.get('totAcqShare')
         rows.append({'symbol': s, 'date': pdate(r.get('timestamp') or r.get('sysTime')), 'who': (r.get('acquirerName') or '')[:60],
