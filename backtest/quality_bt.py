@@ -174,7 +174,9 @@ for n_, d in enumerate(alld):
         RK[f'{k}_simple'][d] = [ci[x] for x in simp.index if M[d, ci[x]]][:60]
         mem = np.nonzero(M[d])[0]; RK[f'{k}_ew'][d] = [int(j) for j in mem[np.argsort(liq_rank.iloc[d].to_numpy()[mem])]][:50]
     if n_ % 100 == 0: sb.log('ranked', t.date(), {k: len(v.get(d, [])) for k, v in RK.items()})
-rk1 = json.load(open(os.path.join(sb.DATA, 'ranks_v1.json'))); RK['mid10'] = {int(d): v for d, v in rk1['mid'].items()}
+rp1 = os.path.join(sb.DATA, 'ranks_v1.json')
+if os.path.exists(rp1): RK['mid10'] = {int(d): v for d, v in json.load(open(rp1))['mid'].items()}
+else: RK['mid10'] = {d: [ci[x] for x in core.momentum_scores(F, dates[d], c, sb.UNIV['mid']).index[:60]] for d in alld}
 
 # ───────────── 4) simulate ─────────────
 Cx = A.to_numpy(); Ox = O.to_numpy(); Hx = H.to_numpy(); Lx = Lo.to_numpy()

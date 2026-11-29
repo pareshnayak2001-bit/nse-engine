@@ -38,6 +38,12 @@ jobs:
           restore-keys: bt-data-v1-
       - name: Download NSE bhavcopies since 2013 (skips cached days)
         run: python backtest/fetch_history.py
+      - name: Save NSE history cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: bt_data
+          key: bt-data-v1-${{ github.run_id }}-h
       - name: Quality list + momentum (fetches Screener pages first, cached)
         run: python backtest/quality_bt.py
       - name: Save cache with Screener pages
