@@ -380,10 +380,12 @@ def email_section(E, max_rows=12):
     mv = {'NEW': green, 'ADD': green, 'EXIT': red, 'CUT': red, 'HOLD': grey}
     inb = lambda s: badge(esc(s), amber) if s else ''
     tv = lambda s: f'<a href="https://www.tradingview.com/chart/?symbol=NSE:{esc(s)}">{esc(s)}</a>'
-    out = [f'<h3 style="margin:16px 0 4px">🧠 Smart money · quarter {esc(S["q_now"])} (big investors, mutual funds, deals)</h3>',
+    qlab = dt.date.fromisoformat(S['q_now']).strftime('%b %Y') if S.get('q_now') else ''
+    dd = lambda d: dt.date.fromisoformat(d).strftime('%d %b') if d and d != 'None' else ''
+    out = [f'<h3 style="margin:16px 0 4px">🧠 Smart money · {esc(qlab)} quarter (big investors, mutual funds, deals)</h3>',
            '<p style="margin:2px 0;font-size:12px;color:#555">Information only, MID 10 rule unchanged. From NSE shareholding filings (holders above 1%), '
            'SAST and bulk/block deals. NEW can mean "crossed 1%", EXIT "fell below 1%". Full lists: tab 🧠 SMART MONEY.</p>']
-    rows = [[tv(o['symbol']), esc(o['in']), esc(f1(o['mf'])), chg(o['mf_chg']), esc(f1(o['fii'])), chg(o['fii_chg']), chg(o['promoter_chg']),
+    rows = [[tv(o['symbol']), esc(', '.join(x for x in o['in'].split(', ') if x != 'MID 10')), esc(f1(o['mf'])), chg(o['mf_chg']), esc(f1(o['fii'])), chg(o['fii_chg']), chg(o['promoter_chg']),
              badge(esc(o['big']), green if any(x in o['big'] for x in ('NEW', 'ADD')) else red if any(x in o['big'] for x in ('EXIT', 'CUT')) else amber) if o['big'] else '',
              esc(o['deals'])] for o in S['overlap'] if 'MID 10' in o['in']]
     if rows: out += ['<p style="margin:6px 0 2px"><b>Your MID 10 stocks</b></p>',
@@ -397,7 +399,7 @@ def email_section(E, max_rows=12):
     dl = [d for d in S['deals'] if d['in'] or d['who'] != 'Mutual fund'][:max_rows - 4] + [d for d in S['deals'] if not d['in'] and d['who'] == 'Mutual fund'][:4]
     if dl: out += ['<p style="margin:6px 0 2px"><b>Deals by tracked investors and funds (last 35 days)</b></p>',
                    table(['Date', 'Stock', 'Who', 'Side', 'Type', '₹ Cr', 'In your portfolios'],
-                         [[esc(d['date'][5:]), tv(d['symbol']), esc(d['who'] if d['who'] != 'Mutual fund' else d['client'][:28]), badge(d['side'], green if d['side'] == 'BUY' else red),
+                         [[esc(dd(d['date'])), tv(d['symbol']), esc(d['who'] if d['who'] != 'Mutual fund' else d['client'][:28]), badge(d['side'], green if d['side'] == 'BUY' else red),
                            esc(d['kind']), esc(f1(d['cr'])), inb(d['in'])] for d in dl])]
     mu = S['mf_up'][:8]
     if mu: out += ['<p style="margin:6px 0 2px"><b>Mutual funds: biggest increases last quarter</b> (NIFTY Total Market)</p>',
