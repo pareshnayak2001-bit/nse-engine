@@ -112,7 +112,7 @@ def listings(n, meta):
 
 def parse(raw):
     x = raw.decode('utf-8', 'replace')
-    facts = lambda tag: dict(re.findall(rf'<in-bse-shp:{tag} contextRef="([^"]+)"[^>]*>([^<]*)<', x))
+    facts = lambda tag: dict(re.findall(rf'<[\w-]+:{tag} contextRef="([^"]+)"[^>]*>([^<]*)<', x))   # any namespace prefix (older filings)
     pct, names = facts('ShareholdingAsAPercentageOfTotalNumberOfShares'), facts('NameOfTheShareholder')
     f = lambda v: round(float(v) * 100, 2) if v not in (None, '') else ''
     cats = {k: f(pct.get(f'{v}_ContextI')) for k, v in CATS.items()}

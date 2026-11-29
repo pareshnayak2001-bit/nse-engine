@@ -1,0 +1,62 @@
+name: Research - smart-money filter on MID 10 (temporary, this branch only)
+on:
+  push:
+    branches: [claude/project-thread-8hvvtz]
+    paths: ['backtest/**', '.github/workflows/research-smart.yml']
+permissions:
+  contents: write
+concurrency:
+  group: research-8hvvtz
+  cancel-in-progress: true
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TZ: Asia/Kolkata
+      SM_BT_BUDGET_MIN: '210'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Restore NSE history cache
+        uses: actions/cache/restore@v4
+        with:
+          path: bt_data
+          key: bt-smart-${{ github.run_id }}
+          restore-keys: bt-smart-
+      - name: Download NSE bhavcopies since 2013 (skips cached days)
+        run: python backtest/fetch_history.py
+      - name: Save cache (prices)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: bt_data
+          key: bt-smart-${{ github.run_id }}-a
+      - name: Fetch shareholding filings of MID 10 candidates (resumable)
+        run: python backtest/smart_bt.py --fetch
+      - name: Save cache (filings)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: bt_data
+          key: bt-smart-${{ github.run_id }}-b
+      - name: Simulate (only when every filing is fetched)
+        run: |
+          cat backtest/results/smart_fetch_status.txt
+          if grep -q ' left 0$' backtest/results/smart_fetch_status.txt; then python backtest/smart_bt.py; else echo "fetch not finished: push again to continue"; fi
+      - name: Summary
+        if: always()
+        run: cat backtest/results/smart_*.md backtest/results/smart_fetch_status.txt >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest/results
+          git commit -m "research results $(date +%Y-%m-%d_%H%M) [skip ci]" || echo "nothing to commit"
+          git pull --rebase --quiet || true
+          git push
