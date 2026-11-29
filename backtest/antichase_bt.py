@@ -22,6 +22,7 @@ SURGE = (Cf / Cf.rolling(84, min_periods=60).min() - 1).to_numpy() # rise from t
 rk = json.load(open(os.path.join(sb.DATA, 'ranks_v1.json'))); base = {int(d): v for d, v in rk['mid'].items()}
 def rule(kind):
     if kind == 'base': return None
+    if kind == 'ema20_surge80': return lambda d: set(j for j in base.get(d, []) if EXT[d, j] > 0.2 or SURGE[d, j] > 0.8)
     if kind.startswith('ema'):
         x = int(kind[3:]) / 100
         return lambda d: set(j for j in base.get(d, []) if EXT[d, j] > x)
