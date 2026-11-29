@@ -408,6 +408,29 @@ def fii_dii_info(c, sym):
     return out
 
 
+def weekly_supertrend(c, period=10, mult=3.0):
+    """Weekly SuperTrend(period, mult) on split-adjusted NSE High/Low/Close (Wilder ATR, TradingView method), last COMPLETED week only
+    (the current week counts once its Friday close is in; after a Friday holiday the week counts from the next run).
+    Returns {symbol: {'up': bool, 'level': SuperTrend line, 'week_end': date of that week's last close}}."""
+    X = build_ohlv(c, cal_days=int(c['data'].get('history_days', 600)))
+    C, Hh, Ll = X['Close'].ffill(limit=5), X['High'].ffill(limit=5), X['Low'].ffill(limit=5)
+    d = C.index; wk = d.to_period('W-FRI'); last = pd.Series(d, index=d).groupby(wk).max()
+    Wc, Wh, Wl = C.groupby(wk).last(), Hh.groupby(wk).max(), Ll.groupby(wk).min()
+    if d[-1].weekday() != 4: Wc, Wh, Wl, last = Wc.iloc[:-1], Wh.iloc[:-1], Wl.iloc[:-1], last.iloc[:-1]
+    pc = Wc.shift(1)
+    tr = np.fmax(np.fmax((Wh - Wl).to_numpy(), (Wh - pc).abs().to_numpy()), (Wl - pc).abs().to_numpy())
+    atr = pd.DataFrame(tr, index=Wc.index, columns=Wc.columns).ewm(alpha=1 / period, adjust=False, min_periods=period).mean().to_numpy()
+    hl2 = ((Wh + Wl) / 2).to_numpy(); wc = Wc.to_numpy(); ub0, lb0 = hl2 + mult * atr, hl2 - mult * atr
+    n, m = wc.shape; fu, fl = ub0[0].copy(), lb0[0].copy(); up = np.ones(m, bool)
+    for w in range(1, n):
+        pcw = wc[w - 1]
+        fu = np.where(np.isnan(fu) | (ub0[w] < fu) | (pcw > fu), ub0[w], fu)
+        fl = np.where(np.isnan(fl) | (lb0[w] > fl) | (pcw < fl), lb0[w], fl)
+        nu = np.where(up, ~(wc[w] < fl), wc[w] > fu)
+        up = np.where(np.isnan(wc[w]) | np.isnan(atr[w]), up, nu)
+    we = last.iloc[-1].date()
+    return {s: {'up': bool(up[i]), 'level': float(fl[i] if up[i] else fu[i]), 'week_end': we} for i, s in enumerate(Wc.columns) if not np.isnan(atr[-1][i])}
+
 def build_ohlv(c, cal_days=230):
     """Split/bonus-adjusted daily High, Low, Close and Volume (shares) for the last `cal_days` calendar days."""
     cut = (dt.date.today() - dt.timedelta(days=cal_days + 5)).strftime('%Y%m%d')
