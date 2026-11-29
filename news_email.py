@@ -144,7 +144,7 @@ GENERIC = {'india', 'indian', 'the', 'new', 'national', 'bharat', 'hindustan', '
            'orient', 'oriental', 'western', 'eastern', 'southern', 'northern', 'continental', 'international', 'universal', 'gujarat', 'punjab',
            'kerala', 'bombay', 'delhi', 'mumbai', 'madras', 'bengal', 'rajasthan', 'maharashtra', 'karnataka', 'andhra', 'apollo', 'indo',
            'jain', 'shah', 'patel', 'gupta', 'agarwal', 'mehta', 'shiva', 'ganesh', 'laxmi', 'lakshmi', 'om', 'jai', 'ram', 'krishna', 'swan',
-           'cosmo', 'fine', 'best', 'top', 'big', 'all', 'one', 'max', 'ace', 'aim', 'key', 'core', 'deep', 'ever', 'pure', 'safe', 'true'}
+           'cosmo', 'fine', 'clean', 'happy', 'bright', 'swift', 'rapid', 'best', 'top', 'big', 'all', 'one', 'max', 'ace', 'aim', 'key', 'core', 'deep', 'ever', 'pure', 'safe', 'true'}
 STOP = {'of', 'and', '&', 'the', 'co', 'co.', '(india)', 'pvt', 'private'}
 
 def my_universe():
@@ -189,7 +189,7 @@ def name_aliases(U):
               if w.lower() not in STOP]
         rx = []
         if len(nm) >= 2: rx.append(re.escape(nm[0]) + r'\W+(?:(?:of|and|&)\W+)?' + re.escape(nm[1]))      # "Navin Fluorine", "Bank of Maharashtra"
-        if nm and nm[0].lower() not in GENERIC and len(nm[0]) >= 5: rx.append(re.escape(nm[0]))          # distinctive single word: "Sansera"
+        if nm and nm[0].lower() not in GENERIC and len(nm[0]) >= 6: rx.append('(?-i:' + re.escape(nm[0][0].upper() + nm[0][1:].lower()) + ')')   # distinctive single word, capitalised: "Sansera"
         rx += [re.escape(p) for p in pats]
         if len(s) >= 4 and s != 'NSE': rx.append(r'(?-i:' + re.escape(s) + r')')   # the NSE symbol, only in capitals ("SANSERA")
         if rx: out[s] = re.compile(r'(?<![A-Za-z])(' + '|'.join(dict.fromkeys(rx)) + r')(?![A-Za-z])', re.I)
