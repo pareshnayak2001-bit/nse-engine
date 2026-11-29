@@ -163,7 +163,15 @@ def make_signal(c, F, t, P, st, navp):
         if P.get('rank') == 'blend_quality':
             ranked, Q = core.blend_quality(c, ranked, t, P)
         fs = core.fscores(c, list(ranked.index[:max(80, 3 * c['rule']['keep_rank'])]), t)
-        target, ranked_f = core.pick(ranked, list(st['units']), c, fs, P)
+        blocked = {}
+        pf = P.get('promoter_filter')
+        if pf:   # 29 Nov 2026 test: skip NEW buys with a promoter warning, next-ranked comes up (MID 10 22.8%/yr vs 21.1%)
+            try:
+                import alerts
+                cand = [s for s in ranked.index[:3 * int(P.get('top_n', 10))] if s not in st['units']]
+                blocked = alerts.promoter_flags(cand, float(pf.get('holding_drop', 1)), float(pf.get('net_sold', 1)))
+            except Exception as e: core.log.error('promoter filter failed (no stock skipped): %s', e)
+        target, ranked_f = core.pick(ranked, list(st['units']), c, fs, P, block=set(blocked))
         expo = core.exposure(F, t, c, P)
         st['stopped'] = []
         held = set(st['units'])
@@ -182,6 +190,7 @@ def make_signal(c, F, t, P, st, navp):
                  f'Piotroski filter: {"F-score >= " + str(c["rule"]["piotroski_min"]) if c["rule"].get("piotroski_min") else "off"}; '
                  f'{len(ranked)} stocks pass the trend rules, {len(ranked_f)} after the filter',
                  f'Each holding: {expo * 100 / max(1, len(target)):.1f}% of capital']
+        if pf: lines.append('Promoter filter (new buys): ' + ('; '.join(f'{s} skipped ({w})' for s, w in blocked.items()) or 'no stock skipped'))
         if nav: lines.append(f"Paper since {st['start']}: {nav['paper_return_%']:+.1f}% vs NIFTY 500 {nav['nifty500_return_%']:+.1f}%, Momentum 30 {nav['mom30_return_%']:+.1f}%")
         lines += ['', f'SELL ({len(sells)}): ' + (', '.join(sells) or '—'), f'BUY ({len(buys)}): ' + (', '.join(buys) or '—'), f'HOLD ({len(holds)}): ' + (', '.join(holds) or '—'), '',
                   'Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median']
