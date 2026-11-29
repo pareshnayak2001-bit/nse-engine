@@ -1,18 +1,92 @@
-session True
-== SHP {'index': 'equities', 'from_date': '01-11-2026', 'to_date': '28-11-2026'} list 58 [{'broadcastDate': '27-NOV-2026 11:36:15', 'cgTimeStamp': None, 'countString': None, 'date': '18-NOV-2026', 'desc': 'NEW_1', 'employeeTrusts': '0', 'format': None, 'index': '-', 'industry': '-', 'isin': 'INE976R01017', 'name': 'Agi Infra Limited', 'newColumn': True, 'pr_and_prgrp': '65.83', 'promoterDematNotes': '', 'publicShareholdingNotes': '', 'public_val': '34.17', 'recordId': '216425', 'remarksWeb': 'N', 'revisedData': 'N', 'revisedDate': None, 'revisedRemark': None, 'revisedStatus': '-', 'revisionDate': None, 'revisionRemark': None, 'shareholdingPatternNotes': '', 'submissionDate': '27-N
-== SHP {'index': 'equities', 'period': 'Quarterly'} list 2378 [{'broadcastDate': '27-NOV-2026 11:57:01', 'cgTimeStamp': None, 'countString': None, 'date': '30-SEP-2026', 'desc': 'NEW_1', 'employeeTrusts': '0', 'format': None, 'index': '-', 'industry': '-', 'isin': 'INE0Y9J01020', 'name': 'HEG Limited', 'newColumn': True, 'pr_and_prgrp': '56.28', 'promoterDematNotes': '', 'publicShareholdingNotes': '', 'public_val': '43.72', 'recordId': '216427', 'remarksWeb': 'N', 'revisedData': 'N', 'revisedDate': None, 'revisedRemark': None, 'revisedStatus': '-', 'revisionDate': None, 'revisionRemark': None, 'shareholdingPatternNotes': '', 'submissionDate': '27-NOV-202
-== SHP {'index': 'equities'} list 2378 [{'broadcastDate': '27-NOV-2026 11:57:01', 'cgTimeStamp': None, 'countString': None, 'date': '30-SEP-2026', 'desc': 'NEW_1', 'employeeTrusts': '0', 'format': None, 'index': '-', 'industry': '-', 'isin': 'INE0Y9J01020', 'name': 'HEG Limited', 'newColumn': True, 'pr_and_prgrp': '56.28', 'promoterDematNotes': '', 'publicShareholdingNotes': '', 'public_val': '43.72', 'recordId': '216427', 'remarksWeb': 'N', 'revisedData': 'N', 'revisedDate': None, 'revisedRemark': None, 'revisedStatus': '-', 'revisionDate': None, 'revisionRemark': None, 'shareholdingPatternNotes': '', 'submissionDate': '27-NOV-202
-== bulk_deals 03-11-2026 03-11-2026 70 keys ['data'] [{'BD_DT_DATE': '03-NOV-2026', 'BD_DT_ORDER': '2026-11-02T18:30:00.000Z', 'BD_SYMBOL': 'AGIIL', 'BD_SCRIP_NAME': 'Agi Infra Limited', 'BD_CLIENT_NAME': 'ARIHANT CAPITAL MARKETS LIMITED', 'BD_BUY_SELL': 'SELL', 'BD_QTY_TRD': 1330449, 'BD_TP_WATP': 266.03, 'BD_REMARKS': '-'}]
-== bulk_deals 02-11-2026 08-11-2026 70 keys ['data'] [{'BD_DT_DATE': '02-NOV-2026', 'BD_DT_ORDER': '2026-11-01T18:30:00.000Z', 'BD_SYMBOL': 'AARTECH', 'BD_SCRIP_NAME': 'Aartech Solonics Limited', 'BD_CLIENT_NAME': 'KRISHNA AWTAR KABRA', 'BD_BUY_SELL': 'BUY', 'BD_QTY_TRD': 189020, 'BD_TP_WATP': 40.92, 'BD_REMARKS': '-'}]
-== bulk_deals 01-10-2026 31-10-2026 70 keys ['data'] [{'BD_DT_DATE': '01-OCT-2026', 'BD_DT_ORDER': '2026-09-30T18:30:00.000Z', 'BD_SYMBOL': 'ADVANCE', 'BD_SCRIP_NAME': 'Advance Agrolife Limited', 'BD_CLIENT_NAME': 'GROWVIA TRADE PRIVATE LIMITED', 'BD_BUY_SELL': 'BUY', 'BD_QTY_TRD': 350000, 'BD_TP_WATP': 116.75, 'BD_REMARKS': '-'}]
-== block_deals 03-11-2026 03-11-2026 2 keys ['data'] [{'BD_DT_DATE': '03-NOV-2026', 'BD_DT_ORDER': '2026-11-02T18:30:00.000Z', 'BD_SYMBOL': 'GALLANTT', 'BD_SCRIP_NAME': 'Gallantt Ispat Limited', 'BD_CLIENT_NAME': 'DINESH R AGARWAL', 'BD_BUY_SELL': 'SELL', 'BD_QTY_TRD': 5000000, 'BD_TP_WATP': 501, 'BD_REMARKS': None}]
-== block_deals 02-11-2026 08-11-2026 24 keys ['data'] [{'BD_DT_DATE': '03-NOV-2026', 'BD_DT_ORDER': '2026-11-02T18:30:00.000Z', 'BD_SYMBOL': 'GALLANTT', 'BD_SCRIP_NAME': 'Gallantt Ispat Limited', 'BD_CLIENT_NAME': 'DINESH R AGARWAL', 'BD_BUY_SELL': 'SELL', 'BD_QTY_TRD': 5000000, 'BD_TP_WATP': 501, 'BD_REMARKS': None}]
-== block_deals 01-10-2026 31-10-2026 48 keys ['data'] [{'BD_DT_DATE': '01-OCT-2026', 'BD_DT_ORDER': '2026-09-30T18:30:00.000Z', 'BD_SYMBOL': 'EDELWEISS', 'BD_SCRIP_NAME': 'Edelweiss Fin Serv Ltd', 'BD_CLIENT_NAME': 'PABRAI WAGONS ETF', 'BD_BUY_SELL': 'BUY', 'BD_QTY_TRD': 14572000, 'BD_TP_WATP': 142.73, 'BD_REMARKS': None}]
-sast n 605 [{'acqSaleType': 'Acquisition', 'acqType': 'Equity shares', 'acquirerDate': '17-NOV-2026 to 17-NOV-2026', 'acquirerName': 'Kalidindi Ravi', 'acquisitionMode': 'Open Market', 'application_no': '180916', 'attachement': 'https://nsearchives.nseindia.in/corporate/Dis6_11272026223751_54365.zip', 'company': 'NCL Industries Limited', 'noOfShareAcq': '2364', 'noOfShareAft': '3311121', 'noOfShareSale': None, 'promoterType': 'Y', 'regType': 'Reg29(2)', 'remarks': None, 'symbol': 'NCLIND', 'sysTime': '27-Nov-2026 22:37', 'time': '27-Nov-2026, 22-37', 'timeDifference': '00:00:03', 'timestamp': '27-Nov-2026 22:37', 'totAcqDiluted': '0', 'totAcqShare': '0.05', 'totAftDiluted': '0', 'totAftShare': '7.32', 'totSaleDiluted': None, 'totSaleShare': None}]
-KPITTECH 31 30-SEP-2026 220.44 KB
- xbrl bytes 225731 0.5 s
-ZAGGLE 15 30-SEP-2026 346.91 KB
- xbrl bytes 355236 0.4 s
-GAJA 2 30-SEP-2026 293.70 KB
- xbrl bytes 300751 0.4 s
-elapsed 5.5
+== ZAGGLE 38
+D_IndividualsOrHUF_Context15 | RAJ P NARAYANAM | 0.3433
+D_IndividualsOrHUF_Context16 | AVINASH RAMESH GODKHINDI | 0.0571
+D_IndividualsOrHUF_Context17 | SUMEDHA RAO | 0
+D_IndividualsOrHUF_Context18 | ANJANA  RAMESH THAKKER | 0
+D_IndividualsOrHUF_Context19 | BIMAL RAJ KANET | 0
+D_IndividualsOrHUF_Context20 | JAYACHANDRAN MADHAVI | 0
+D_IndividualsOrHUF_Context21 | KOLAR AMEER PASHA | 0
+D_IndividualsOrHUF_Context22 | MADHUSUDANA RAO NARAYANAM | 0
+D_IndividualsOrHUF_Context23 | MANISH GODKHINDI | 0
+D_IndividualsOrHUF_Context24 | MEGHNA RAMESH GODKHINDI | 0
+D_IndividualsOrHUF_Context25 | NIKHATH FATHIMA | 0
+D_IndividualsOrHUF_Context26 | RAJESHWARI RAMESH GODKHINDI | 0
+D_IndividualsOrHUF_Context27 | RAMESH DATTATRAYA GODKHINDI | 0
+D_IndividualsOrHUF_Context28 | RISHI RAJ KANET | 0
+D_IndividualsOrHUF_Context29 | ROSHAN AHAD GODKHINDI | 0
+D_IndividualsOrHUF_Context30 | SADIQA KHANUM | 0
+D_IndividualsOrHUF_Context31 | SHAIK NIZAMUDDIN | 0
+D_IndividualsOrHUF_Context32 | SHREYA RAJ NARAYANAM | 0
+D_IndividualsOrHUF_Context33 | SUKHDEV RAJ KANET | 0
+D_IndividualsOrHUF_Context34 | TAHERA KAUSER | 0
+D_IndividualsOrHUF_Context35 | VINITA RAJ NARAYANAM | 0
+D_IndividualsOrHUF_Context36 | ZAHARA NISHAT | 0
+D_IndividualsOrHUF_Context37 | PHANI RAJ NARAYANAM HUF | 0
+D_OthersIndianShareholders_Context15 | QUADIGO VENTURES LLP | 0.0392
+D_OthersIndianShareholders_Context16 | RAN VENTURES PRIVATE LIMITED | 0.0035
+D_OthersIndianShareholders_Context17 | DIGERATIE TCX PRIVATE LIMITED | 0
+D_OthersIndianShareholders_Context18 | DIGERATIE XP PRIVATE LIMITED | 0
+D_OthersIndianShareholders_Context19 | EYANTRA VENTURES LIMITED | 0
+D_OthersIndianShareholders_Context20 | NEURO AND SPINE ASSOCIATES PRIVATE LIMITED | 0
+D_OthersIndianShareholders_Context21 | NIKHATH DESIGN STUDIO | 0
+D_OthersIndianShareholders_Context22 | NPR AND DAUGHTERS TRUST | 0
+D_OthersIndianShareholders_Context23 | NRM AND SONS TRUST | 0
+D_OthersIndianShareholders_Context24 | PRISMBERRY TECHNOLOGIES PRIVATE LIMITED | 0
+D_OtherForeignShareholders_Context15 | EYANTRA VENTURES FZE | 0
+D_OtherForeignShareholders_Context16 | EYANTRA VENTURES INC | 0
+D_MutualFundsOrUTI_Context15 | BANK OF INDIA CONSERVATIVE HYBRID FUND | 0.0217
+D_DetailsOfSharesHeldByBodiesCorporate_Context15 | KEDIA SECURITIES PRIVATE LIMITED | 0.0149
+D_DetailsOfSharesHeldByBodiesCorporate_Context16 | ZUZU SOFTWARE SERVICES LLP | 0.0389
+ctx: none
+== SAFARI 23
+D_IndividualsOrHUF_Context15 | SUDHIR MOHANLAL JATIA | 0.3674
+D_IndividualsOrHUF_Context16 | NEETI SUDHIR JATIA | 0
+D_IndividualsOrHUF_Context17 | SHIVANI SUDHIR JATIA | 0
+D_IndividualsOrHUF_Context18 | TANISHA SUDHIR JATIA | 0
+D_OthersIndianShareholders_Context15 | SAFARI COMMERCIAL LLP | 0.0796
+D_OthersIndianShareholders_Context16 | BANYAN ROOTED LLP | 0
+D_OthersIndianShareholders_Context17 | STJ COMMERCIAL LLP | 0
+D_MutualFundsOrUTI_Context15 | Invesco India Flexi Cap Fund | 0.0367
+D_MutualFundsOrUTI_Context16 | DSP Small Cap Fund | 0.0265
+D_MutualFundsOrUTI_Context17 | ICICI Prudential Flexi Cap Fund | 0.0258
+D_MutualFundsOrUTI_Context18 | Canara Robeco Mutual Fund A/C Canara Robeco Small Cap Fund | 0.0242
+D_MutualFundsOrUTI_Context19 | Sundaram Mutual Fund A/C Sundaram Small Cap Fund | 0.0211
+D_MutualFundsOrUTI_Context20 | Bajaj Finserv Flexi Cap Fund | 0.0191
+D_MutualFundsOrUTI_Context21 | Mirae Asset Great Consumer Fund | 0.0163
+D_MutualFundsOrUTI_Context22 | HSBC Mutual Fund - HSBC ELSS Tax Saver Fund | 0.0113
+D_AlternativeInvestmentFunds_Context15 | Lighthouse India Fund IV AIF | 0.0308
+D_AlternativeInvestmentFunds_Context16 | PI Opportunities AIF V LLP | 0.022
+D_DetailsOfSharesHeldByInstitutionsForeignPortfolioInvestorOne_Context15 | Malabar India Fund Limited | 0.0516
+D_InsuranceCompanies_Context15 | SBI Life Insurance Co. Ltd | 0.015
+D_DetailsOfSharesHeldByInvestorEducationAndProtectionFund_Context15 | INVESTOR EDUCATION AND PROTECTION FUND AUTHORITY MINISTRY OF CORPORATE AFFAIRS | 0.0144
+D_DetailsOfSharesHeldByRelativesOfPromotersOtherThanPromoterGroup_Context15 | Shalini Sanjay Jatia | 0.0105
+D_DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context15 | ASHISH KACHOLIA | 0.0161
+D_OtherNonInstitutions_Context20 | Rajeev Chitrabhanu HUF | 0.0153
+ctx: onversionOfConvertibleSecuritiesWarrantsAndESOP contextRef="DetailsOfSharesHeldByRelativesOfPromotersOtherThanPromoterGroup_Context15" decimals="INF" unitRef="pure">0.0104</in-bse-shp:ShareholdingAsAPercentageAssumingFullConversionOfConvertibleSecuritiesWarrantsAndESOP><in-bse-shp:NumberOfEquitySharesHeldInDematerializedForm contextRef="DetailsOfSharesHeldByRelativesOfPromotersOtherThanPromoterGroup_Context15" decimals="INF" unitRef="shares">512421</in-bse-shp:NumberOfEquitySharesHeldInDematerializedForm><in-bse-shp:NumberOfSharesUnderSubCategoryOne contextRef="DetailsOfSharesHeldByRelativesOfPromotersOtherThanPromoterGroup_Context15" decimals="INF" unitRef="shares">0</in-bse-shp:NumberOfSharesUnderSubCategoryOne><in-bse-shp:NumberOfSharesUnderSubCategoryTwo contextRef="DetailsOfSharesHeldByRelativesOfPromotersOtherThanPromoterGroup_Context15" decimals="INF" unitRef="shares">0</in-bse-shp:NumberOfSharesUnderSubCategoryTwo><in-bse-shp:NumberOfSharesUnderSubCategoryThree contextRef="DetailsOfSharesHeldByRelativesOfPromotersOtherThanPromoterGroup_Context15" decimals="INF" unitRef="shares">0</in-bse-shp:NumberOfSharesUnderSubCategoryThree><in-bse-shp:NumberOfShareholders contextRef="DetailsOfSharesHeldByRelativesOfPromotersOtherThanPromoterGroup_Context15" decimals="INF" unitRef="pure">1</in-bse-shp:NumberOfShareholders><in-bse-shp:NameOfTheShareholder contextRef="D_DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context15">ASHISH KACHOLIA</in-bse-shp:NameOfTheShareholder><in-bse-shp:PermanentAccountNumberOfShareholder contextRef="D_DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context15">******</in-bse-shp:PermanentAccountNumberOfShareholder><in-bse-shp:NumberOfFullyPaidUpEquityShares contextRef="DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context15" decimals="INF" unitRef="shares">790000</in-bse-shp:NumberOfFullyPaidUpEquityShares><in-bse-shp:NumberOfShares contextRef="DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context15" decimals="INF" unitRef="shares">790000</in-bse-shp:NumberOfShares><in-bse-shp:ShareholdingAsAPercentageOfTotalNumberOfShares contextRef="DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context15" decimals="INF" unitRef="pure">0.0161</in-bse-shp:ShareholdingAsAPercentageOfTotalNumberOfShares><in-bse-shp:NumberOfVotingRightsHeldBySameClassOfSecurities contextRef="DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context15" decimals="INF" unitRef="pure">790000</in-bse-shp:NumberOfVotingRightsHeldBySameClassOfSecurities><in-bse-shp:NumberOfVotingRights contextRef="DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context15" decimals="INF" unitRef="pure">790000</in-bse-shp:NumberOfVotingRight
+== TFCILTD 25
+D_IndianFinancialInstitutionsOrBanks_Context15 | LICI ASM NON PAR | 0.0292
+D_IndianFinancialInstitutionsOrBanks_Context16 | THE ORIENTAL INSURANCE COMPANY LIMITED | 0.0093
+D_DetailsOfSharesHeldByInstitutionsForeignPortfolioInvestorOne_Context15 | MAYBANK SECURITIES PTE LTD - ODI | 0.0268
+D_DetailsOfSharesHeldByBodiesCorporate_Context15 | F3 ADVISORS PRIVATE LIMITED | 0.0318
+D_DetailsOfSharesHeldByBodiesCorporate_Context16 | CLIFF TREXIM PRIVATE LIMITED | 0.0302
+D_DetailsOfSharesHeldByBodiesCorporate_Context17 | GARG BROTHERS PRIVATE LIMITED | 0.018
+D_DetailsOfSharesHeldByBodiesCorporate_Context18 | SETU SECURITIES PVT LTD | 0.0178
+D_DetailsOfSharesHeldByBodiesCorporate_Context19 | SAHASTRAA ADVISORS PRIVATE LIMITED | 0.0164
+D_DetailsOfSharesHeldByBodiesCorporate_Context20 | ELUHIM LIMITED | 0.0111
+D_DetailsOfSharesHeldByBodiesCorporate_Context21 | L7 HITECH PRIVATE LIMITED | 0.0107
+D_DetailsOfSharesHeldByBodiesCorporate_Context22 | CELESTIAL GROVE LLP | 0.0101
+D_DetailsOfSharesHeldByForeignCompanies_Context15 | PRANSATREE HOLDINGS PTE. LIMITED | 0.04
+D_DetailsOfSharesHeldByInvestorEducationAndProtectionFund_Context15 | INVESTOR EDUCATION AND PROTECTION FUND AUTHORITY MINISTRY OF CORPORATE AFFAIRS | 0.0152
+D_DetailsOfSharesHeldByDirectorsAndDirectorsRelatives_Context15 | ADITYA KUMAR HALWASIYA | 0.0203
+D_DetailsOfSharesHeldByInstitutionsForeignPortfolioInvestorTwo_Context15 | QUADRATURE CAPITAL VECTOR SP LIMITED | 0.0183
+D_DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context15 | SHRUTI MOHTA | 0.0304
+D_DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context16 | NITN KAPOOR | 0.0248
+D_DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context17 | UNITBHAI SHANTILAL MEHTA | 0.0168
+D_DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context18 | ANIRUDH  DAMANI | 0.0121
+D_DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context19 | SULOCHAN HEMENDRA SHAH | 0.011
+D_DetailsOfSharesHeldByResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakh_Context20 | ASHA DEVI MOHTA | 0.0102
+D_OtherNonInstitutions_Context17 | HEMENDRA V SHAH (HUF) . | 0.0126
+D_OtherNonInstitutions_Context18 | THAKKAR NILESHKUMAR FARSHURAM (HUF) | 0.0115
+D_OtherNonInstitutions_Context19 | NITN KAPOOR AND HUF | 0.0114
+D_OtherNonInstitutions_Context21 | MANSI SHARE &amp; STOCK BROKING PRIVATE LIMITED | 0.0103
+ctx: none
