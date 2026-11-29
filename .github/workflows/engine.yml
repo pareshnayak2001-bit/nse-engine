@@ -91,6 +91,7 @@ jobs:
           if [ "${{ inputs.force }}" = "true" ]; then python run_monthly.py --force; else python run_monthly.py; fi
 
       - name: Market monitor (breadth signal, sheet tab, chart, Telegram on signal change)
+        id: monitor
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         env:
@@ -98,11 +99,13 @@ jobs:
         run: python market_monitor.py
 
       - name: CRASH ENGINE sheet (VIX + variance of DMA, rebuilt here)
+        id: crash
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         run: python crash_sheet.py
 
       - name: Daily email (market signal, MID 10, scoreboard)
+        id: email
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         env:
@@ -110,11 +113,13 @@ jobs:
         run: python daily_email.py
 
       - name: Watchlists (IPO tracker, VCP breakouts info tab, NSE Ltd on BSE)
+        id: watch
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         run: python watchlists.py
 
       - name: BSE-only watch tab (stocks on BSE but not NSE)
+        id: bse
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         run: python bse_watch.py
@@ -146,3 +151,20 @@ jobs:
           name: logs-${{ github.run_id }}
           path: data/logs
           retention-days: 14
+
+      - name: Telegram alert if anything failed
+        if: always()
+        env:
+          JOB: ${{ job.status }}
+          FAILED: ${{ steps.monitor.outcome == 'failure' && 'market monitor, ' || '' }}${{ steps.crash.outcome == 'failure' && 'crash sheet, ' || '' }}${{ steps.email.outcome == 'failure' && 'daily email, ' || '' }}${{ steps.watch.outcome == 'failure' && 'watchlists, ' || '' }}${{ steps.bse.outcome == 'failure' && 'BSE-only tab, ' || '' }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$JOB" != "success" ] || [ -n "$FAILED" ]; then
+            what="${FAILED%, }"; [ "$JOB" != "success" ] && what="main run ($JOB)${what:+, $what}"
+            msg="⚠ NSE engine run failed: $what. $(date '+%d %b %H:%M') IST. Details: $URL"
+            if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+              curl -s -o /dev/null -w '%{http_code}\n' "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+                --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=${msg}"
+            fi
+            echo "$msg"
+          else echo "all steps ok"; fi
