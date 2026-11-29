@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""Morning news email (8:45 AM IST, every day): replaces the newspaper.
+
+Part 1 - Markets: Zee Business, CNBC Awaaz (+ CNBC-TV18, ET, Business Standard, Mint), filtered to what matters to PARESH:
+          his MID 10 portfolio + watch list (engine candidates, other paper portfolios), NSE Ltd + new IPOs, his mutual funds,
+          macro (crude, rupee, FII/DII, RBI, Fed ...) and market-moving news. Plus overnight global cues (numbers) and
+          NSE filings for his stocks since yesterday.
+Part 2 - The day's important general news: India + world (Google News top stories, The Hindu, BBC).
+
+Summaries are extractive (each source's own one-line description, trimmed): no API key needed.
+  python news_email.py                  # send (once per day; a back-up run the same day does nothing)
+  python news_email.py --preview f.html # only write the HTML
+Needs GMAIL_USER / GMAIL_APP_PASSWORD (same secrets as the evening email); optional EMAIL_TO."""
+import os, re, sys, json, html, time, smtplib, ssl, argparse, datetime as dt, email.utils, io
+import urllib.request, xml.etree.ElementTree as ET
+from email.message import EmailMessage
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+STATE = os.path.join(HERE, 'state')
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+UA = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'}
+SEND_AT = (8, 45)          # IST: an early run waits until this time
+MAX_HTML = 95_000          # Gmail clips at ~102 KB
+GN = 'https://news.google.com/rss'
+
+# (label, url, kind) - kind: market | india | world
+FEEDS = [
+    ('Zee Business', 'https://www.zeebiz.com/latest.xml', 'market'),
+    ('Zee Business', 'https://www.zeebiz.com/hindi/rss/latest.xml', 'market'),
+    ('Zee Business', f'{GN}/search?q=site:zeebiz.com+when:1d&hl=en-IN&gl=IN&ceid=IN:en', 'market'),
+    ('Zee Business', 'https://www.youtube.com/feeds/videos.xml?channel_id=UCkXopQ3ubd-rnXnStZqCl2w', 'market'),
+    ('CNBC Awaaz', f'{GN}/search?q=site:hindi.cnbctv18.com+when:1d&hl=hi&gl=IN&ceid=IN:hi', 'market'),
+    ('CNBC Awaaz', 'https://www.youtube.com/feeds/videos.xml?channel_id=UCQIycDaLsBpMKjOCeaKUYVg', 'market'),
+    ('CNBC-TV18', 'https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml', 'market'),
+    ('ET Markets', 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms', 'market'),
+    ('Business Standard', 'https://www.business-standard.com/rss/markets-106.rss', 'market'),
+    ('Mint', 'https://www.livemint.com/rss/markets', 'market'),
+    ('Google News', f'{GN}/headlines/section/topic/BUSINESS?hl=en-IN&gl=IN&ceid=IN:en', 'market'),
+    ('Google News', f'{GN}/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en', 'india'),
+    ('Google News', f'{GN}?hl=en-IN&gl=IN&ceid=IN:en', 'india'),
+    ('The Hindu', 'https://www.thehindu.com/news/national/feeder/default.rss', 'india'),
+    ('Google News', f'{GN}/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en', 'world'),
+    ('BBC', 'https://feeds.bbci.co.uk/news/world/rss.xml', 'world'),
+]
+SRC_COLOR = {'Zee Business': '#ffd8a8', 'CNBC Awaaz': '#ffc9c9', 'CNBC-TV18': '#ffe3e3', 'ET Markets': '#d0ebff',
+             'Business Standard': '#e5dbff', 'Mint': '#d3f9d8', 'NSE filing': '#c3fae8'}
+
+MF = {  # PARESH's funds (project memory, 28 Nov 2026): fund-house phrase -> label
+    r'invesco india (mid|small)': 'Invesco MF', r'bandhan small': 'Bandhan Small Cap', r'hdfc (flexi|mid ?cap|short duration)': 'HDFC MF',
+    r'parag parikh|ppfas': 'Parag Parikh', r'icici pru\w* flexi': 'ICICI Flexi', r'motilal oswal s&p ?500|s&p 500 (fund|fof)': 'Motilal S&P 500',
+    r'\bmutual funds?\b|\bsips?\b|\bamfi\b|\bnfo\b|\bamc\b|म्यूचुअल फंड|एसआईपी': 'Mutual funds'}
+MACRO = [r'\bcrude\b|\bbrent\b|\boil prices?\b|कच्चा तेल|क्रूड', r'\brupee\b|\bdollar\b|\binr\b|रुपया|रुपये', r'\bf[pi]is?\b|\bdiis?\b|foreign (portfolio )?investors|विदेशी निवेशक',
+         r'\brbi\b|repo rate|monetary policy|\bmpc\b|आरबीआई', r'\bfed\b|federal reserve|powell|us bond|treasury yield', r'\binflation\b|\bcpi\b|\bgdp\b|\biip\b|महंगाई|जीडीपी',
+         r'\bgift nifty\b|गिफ्ट निफ्टी', r'\bsebi\b|सेबी', r'\btariffs?\b|trade deal|टैरिफ', r'\bgold\b|\bsilver\b|सोना|चांदी', r'\bbudget\b|\bgst\b|\btax\b',
+         r'wall street|\bnasdaq\b|\bdow\b|s&p 500|us markets?|asian markets?|\bnikkei\b']
+MARKET = r'\bnifty\b|\bsensex\b|निफ्टी|सेंसेक्स|stocks? to (watch|buy)|शेयर|stock|\bmid ?caps?\b|\bsmall ?caps?\b|\bipo\b|आईपीओ|q[1-4] results|results|नतीजे|order|ऑर्डर|block deal|bulk deal|target price|upgrade|downgrade|brokerage|\bbuy\b|rally|market'
+JUNK = r'horoscope|rashifal|राशिफल|cricket|bollywood|recipe|lifestyle|smartphone|iphone|launch(ed)? in india|how to|kaise|कैसे|जानें|ठग|scam alert|weather|मौसम|gadget|car review|bike|celebrity|web series|ott'
+NSE_KEEP = {'results', 'order_win', 'bonus_split', 'buyback', 'acquisition', 'fund_raise', 'rating', 'insolvency', 'pledge', 'dividend', 'mgmt_change'}
+
+def log(*a): print(dt.datetime.now(IST).strftime('%H:%M:%S'), *a, flush=True)
+def esc(x): return html.escape(str(x), quote=True)
+def clean(t): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t or ''))).strip()
+
+def get(url, timeout=20):
+    for a in range(2):
+        try: return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+        except Exception as e: err = e; time.sleep(2)
+    raise err
+
+def parse_date(s):
+    if not s: return None
+    s = s.strip()
+    try: d = email.utils.parsedate_to_datetime(s)
+    except Exception:
+        try: d = dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
+        except Exception: return None
+    return d if d.tzinfo else d.replace(tzinfo=IST)
+
+def first_sentence(t, words=30):
+    t = clean(t)
+    if not t: return ''
+    s = re.split(r'(?<=[.!?।])\s', t)[0]
+    w = s.split()
+    return ' '.join(w[:words]) + ('…' if len(w) > words else '')
+
+def fetch(feed):
+    label, url, kind = feed
+    try: raw = get(url)
+    except Exception as e: return feed, [], f'{type(e).__name__}: {str(e)[:60]}'
+    try: root = ET.fromstring(raw)
+    except Exception as e: return feed, [], f'bad XML: {e}'
+    out = []
+    ns = {'a': 'http://www.w3.org/2005/Atom', 'm': 'http://search.yahoo.com/mrss/'}
+    items = root.findall('.//item') or root.findall('.//a:entry', ns)
+    for rank, it in enumerate(items):
+        g = lambda tag: (it.findtext(tag) or it.findtext('a:' + tag, namespaces=ns) or '')
+        title = clean(g('title')); link = g('link').strip()
+        if not link:
+            le = it.find('a:link', ns); link = le.get('href') if le is not None else ''
+        desc = g('description') or g('summary') or (it.findtext('.//m:description', namespaces=ns) or '')
+        pub = parse_date(g('pubDate') or g('published') or g('updated'))
+        src = label
+        if label == 'Google News' or 'news.google' in url:
+            m = re.match(r'(.*) - ([^-]+)$', title)
+            if m: title, gsrc = m.group(1).strip(), m.group(2).strip()
+            else: gsrc = ''
+            desc = ''   # Google's description is just the same headline + related links
+            if label == 'Google News': src = gsrc or 'Google News'
+        if 'youtube.com' in url:
+            desc = ''; src = label + ' (video)'
+        if not title: continue
+        out.append({'title': title, 'link': link, 'sum': first_sentence(desc), 'pub': pub, 'src': src, 'brand': label,
+                    'kind': kind, 'rank': rank})
+    return feed, out, None
+
+# ───────────── what is "relevant to me" ─────────────
+def norm(s): return re.sub(r'[^a-z0-9]', '', re.sub(r'\b(limited|ltd)\b\.?', '', str(s).lower()))
+GENERIC = {'india', 'indian', 'the', 'new', 'national', 'bharat', 'hindustan', 'tata', 'bajaj', 'adani', 'reliance', 'mahindra', 'birla',
+           'state', 'bank', 'power', 'capital', 'finance', 'global', 'united', 'jsw', 'hdfc', 'icici', 'sbi', 'kotak', 'aditya', 'shree', 'sri'}
+
+def my_universe():
+    """symbol -> (tier label, colour). tier: MID 10 > other paper portfolios > watch list > IPO / NSE Ltd."""
+    U = {}
+    def add(syms, label, col):
+        for s in syms:
+            s = str(s).strip().upper()
+            if s and s not in U: U[s] = (label, col)
+    def hold(f):
+        p = os.path.join(STATE, f)
+        if not os.path.exists(p): return []
+        s = json.load(open(p)); return list(s.get('units', {})) + list((s.get('pending') or {}).get('target', []))
+    add(hold('holdings_mid10.json'), 'MID 10', '#b2f2bb')
+    add(['NSE'], 'NSE Ltd', '#c5f6fa')
+    for f in ['holdings_q10.json', 'holdings_mid.json', 'holdings_midsmall.json', 'holdings.json']: add(hold(f), 'Paper', '#d0ebff')
+    try:
+        import csv
+        with open(os.path.join(STATE, 'candidates.csv')) as fh: add([r['symbol'] for r in csv.DictReader(fh)], 'Watch', '#fff3bf')
+        with open(os.path.join(STATE, 'ipo_tracker.csv')) as fh: add([r['symbol'] for r in csv.DictReader(fh)], 'New IPO', '#e5dbff')
+    except Exception as e: log('universe:', e)
+    return U
+
+def name_aliases(U):
+    """Regex per symbol from the official NSE company list (EQUITY_L.csv) + the symbol itself."""
+    names = {}
+    try:
+        import csv
+        raw = get('https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv', 30).decode('utf-8', 'ignore')
+        for r in csv.DictReader(io.StringIO(raw)):
+            r = {k.strip(): v for k, v in r.items()}
+            names[r['SYMBOL'].strip()] = r['NAME OF COMPANY'].strip()
+    except Exception as e: log('EQUITY_L not reachable:', e)
+    names.setdefault('NSE', 'National Stock Exchange')
+    extra = {'PVRINOX': ['PVR INOX', 'PVR'], 'SONACOMS': ['Sona BLW', 'Sona Comstar'], 'NSE': ['NSE IPO', 'NSE share', 'NSE listing', 'NSE के शेयर', 'एनएसई'],
+             'TFCILTD': ['Tourism Finance'], 'WELSPUNLIV': ['Welspun Living'], 'SAILIFE': ['Sai Life'], 'GLAND': ['Gland Pharma'],
+             'AEGISLOG': ['Aegis Logistics'], 'ACUTAAS': ['Acutaas'], 'SBC': ['SBC Exports']}
+    out = {}
+    for s in U:
+        pats = list(extra.get(s, []))
+        nm = re.sub(r'\b(limited|ltd\.?|ltd|india|the|industries|company|corporation|enterprises)\b', ' ', names.get(s, ''), flags=re.I).split()
+        if nm:
+            if len(nm) >= 2 and (nm[0].lower() in GENERIC or len(nm[0]) < 5): pats.append(' '.join(nm[:2]))
+            elif nm[0].lower() not in GENERIC and len(nm[0]) >= 4: pats.append(nm[0])
+        if len(s) >= 4 and s != 'NSE': pats.append(s)
+        if pats: out[s] = re.compile(r'(?<![A-Za-z])(' + '|'.join(re.escape(p) for p in dict.fromkeys(pats)) + r')(?![A-Za-z])', re.I)
+    return out, names
+
+def score(it, U, AL):
+    text = it['title'] + ' ' + it['sum']; low = text.lower()
+    it['tags'] = []; sc = 0
+    for s, rx in AL.items():
+        if rx.search(text):
+            it['tags'].append(s); sc += {'MID 10': 12, 'NSE Ltd': 8, 'New IPO': 7, 'Paper': 6, 'Watch': 6}[U[s][0]]
+    it['mf'] = sorted({lab for rx, lab in MF.items() if re.search(rx, low)})
+    if it['mf']: sc += 6 if it['mf'] != ['Mutual funds'] else 3
+    it['macro'] = sum(bool(re.search(rx, low)) for rx in MACRO); sc += min(6, 3 * it['macro'])
+    if re.search(MARKET, low): sc += 2
+    if re.search(JUNK, low) and not it['tags']: sc -= 8
+    if it['brand'] in ('Zee Business', 'CNBC Awaaz'): sc += 1      # the two channels PARESH asked for
+    it['score'] = sc
+    return it
+
+def toks(t): return {w for w in re.findall(r'\w+', t.lower()) if len(w) > 2}
+def dedupe(items):
+    keep = []
+    for it in items:
+        tk = toks(it['title'])
+        if any(len(tk & k['_tk']) / max(1, min(len(tk), len(k['_tk']))) > .6 for k in keep): continue
+        it['_tk'] = tk; keep.append(it)
+    return keep
+
+def nse_filings(U, since):
+    """NSE announcements (from the collector) for MID 10 / watch / IPO stocks since yesterday morning."""
+    import glob, csv
+    rows = []
+    for f in sorted(glob.glob(os.path.join(HERE, 'collect', 'announcements', '*.csv')))[-2:]:
+        with open(f) as fh:
+            for r in csv.DictReader(fh):
+                s = (r.get('symbol') or '').strip().upper()
+                if s not in U: continue
+                cats = set((r.get('category') or '').split(','))
+                if not (cats & NSE_KEEP): continue
+                try: p = dt.datetime.strptime(r['pub'], '%d-%b-%Y %H:%M:%S').replace(tzinfo=IST)
+                except Exception: continue
+                if p < since: continue
+                subj = re.sub(r'^.*?has informed the Exchange (about|regarding)\s*', '', r.get('subject', ''), flags=re.I).split('|')[0].strip()
+                rows.append({'sym': s, 'pub': p, 'subj': subj[:140], 'cat': ', '.join(sorted(cats & NSE_KEEP)).replace('_', ' '), 'link': r.get('link', '')})
+    rows.sort(key=lambda r: ({'MID 10': 0, 'NSE Ltd': 1, 'Paper': 2, 'New IPO': 3, 'Watch': 4}[U[r['sym']][0]], -r['pub'].timestamp()))
+    return rows[:12]
+
+# ───────────── overnight global cues (numbers) ─────────────
+CUES = [('S&P 500', '^GSPC'), ('Nasdaq', '^IXIC'), ('Dow', '^DJI'), ('Nikkei', '^N225'), ('Hang Seng', '^HSI'), ('Brent $', 'BZ=F'),
+        ('USD/INR', 'INR=X'), ('Gold $', 'GC=F'), ('US 10Y %', '^TNX'), ('Dollar idx', 'DX-Y.NYB'), ('NIFTY 50', '^NSEI'), ('India VIX', '^INDIAVIX')]
+BAD_UP = {'Brent $', 'USD/INR', 'US 10Y %', 'Dollar idx', 'India VIX'}   # rising = bad for Indian stocks -> show red
+
+def cues():
+    try:
+        import yfinance as yf
+        d = yf.download([t for _, t in CUES], period='10d', interval='1d', auto_adjust=False, progress=False, threads=True)['Close']
+    except Exception as e: log('cues:', e); return []
+    out = []
+    for lab, t in CUES:
+        try:
+            s = d[t].dropna()
+            if len(s) < 2: continue
+            out.append((lab, float(s.iloc[-1]), (s.iloc[-1] / s.iloc[-2] - 1) * 100, s.index[-1].strftime('%d %b')))
+        except Exception: pass
+    return out
+
+def tint(chg, invert=False):
+    v = -chg if invert else chg
+    if v >= 1: return '#8ce99a'
+    if v >= .25: return '#d3f9d8'
+    if v > -.25: return '#f1f3f5'
+    if v > -1: return '#ffe3e3'
+    return '#ffa8a8'
+
+# ───────────── HTML ─────────────
+def chip(t, bg): return f'<span style="background:{bg};padding:0 4px;border-radius:3px;font-size:11px;white-space:nowrap">{esc(t)}</span>'
+def ago(p, now):
+    if not p: return ''
+    h = (now - p).total_seconds() / 3600
+    return f'{max(1, int(h * 60))}m ago' if h < 1 else f'{int(h)}h ago'
+
+def item_html(it, U, now, show_src=True):
+    chips = ''.join(chip(s, U[s][1]) + ' ' for s in it.get('tags', [])[:3])
+    chips += ''.join(chip('MF: ' + m, '#fcc2d7') + ' ' for m in it.get('mf', [])[:1] if m != 'Mutual funds')
+    src = chip(it['src'], SRC_COLOR.get(it['brand'], '#e9ecef')) if show_src else esc(it['src'])
+    s = f'<div style="color:#555;font-size:12px">{esc(it["sum"])}</div>' if it['sum'] and it['sum'].lower()[:40] != it['title'].lower()[:40] else ''
+    return (f'<tr><td style="padding:5px 4px;border-bottom:1px solid #eee">{chips}<a href="{esc(it["link"])}" style="color:#1c1c1c;text-decoration:none;font-weight:bold">{esc(it["title"])}</a>'
+            f'{s}<div style="font-size:11px;color:#888">{src} · {ago(it["pub"], now)}</div></td></tr>')
+
+def section(title, color, rows_html, note=''):
+    if not rows_html: return ''
+    n = f'<div style="font-size:11px;color:#666;padding:2px 6px">{note}</div>' if note else ''
+    return (f'<h3 style="margin:16px 0 4px;padding:6px 8px;background:{color};border-radius:4px;font-size:15px">{title}</h3>{n}'
+            f'<table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px">{"".join(rows_html)}</table>')
+
+def build(now, preview=False):
+    since_mkt = now - dt.timedelta(hours=18)    # since ~2:45 PM yesterday
+    since_gen = now - dt.timedelta(hours=14)
+    with ThreadPoolExecutor(8) as ex: res = list(ex.map(fetch, FEEDS))
+    status = []
+    allit = []
+    for (lab, url, kind), items, err in res:
+        status.append((lab, kind, len(items), err))
+        allit += items
+    log('feeds:', ', '.join(f'{l}/{k}={n}' + (f' ERR {e}' if e else '') for l, k, n, e in status))
+    U = my_universe(); AL, names = name_aliases(U)
+
+    mkt = [score(it, U, AL) for it in allit if it['kind'] == 'market' and (it['pub'] is None or it['pub'] >= since_mkt)]
+    mkt.sort(key=lambda i: (-i['score'], -(i['pub'].timestamp() if i['pub'] else 0)))
+    mkt = dedupe(mkt)
+    mine = [i for i in mkt if i['tags'] or (i['mf'] and i['mf'] != ['Mutual funds'])][:10]
+    used = {id(i) for i in mine}
+    macro = [i for i in mkt if id(i) not in used and i['macro'] and i['score'] >= 4][:7]
+    used |= {id(i) for i in macro}
+    # make sure both channels PARESH asked for are always represented
+    rest = [i for i in mkt if id(i) not in used and i['score'] >= 3]
+    top = []
+    for b in ('Zee Business', 'CNBC Awaaz'):
+        top += [i for i in rest if i['brand'] == b][:4]
+    top += [i for i in rest if i not in top][:max(0, 14 - len(top))]
+    top.sort(key=lambda i: -i['score'])
+    mf_gen = [i for i in mkt if id(i) not in used and i not in top and i['mf'] == ['Mutual funds'] and i['score'] >= 4][:3]
+
+    def gen(kind, n):
+        g = [it for it in allit if it['kind'] == kind and (it['pub'] is None or it['pub'] >= since_gen) and not re.search(JUNK, it['title'].lower())]
+        g.sort(key=lambda i: (i['brand'] != 'Google News', i['rank']))   # Google's own top-story order first
+        return dedupe(g)[:n]
+    india, world = gen('india', 7), gen('world', 5)
+    filings = nse_filings(U, now - dt.timedelta(hours=24))
+    cue = cues()
+
+    day = now.strftime('%a %d %b %Y')
+    P = [f'<div style="font-family:Arial,sans-serif;max-width:720px;color:#1c1c1c">',
+         f'<div style="background:#1864ab;color:#fff;padding:10px 12px;border-radius:6px"><b style="font-size:18px">☀️ Morning brief · {day}</b>'
+         f'<div style="font-size:12px;opacity:.9">Markets for your portfolio first, then India and world. Chips: '
+         f'{chip("MID 10", "#b2f2bb")} {chip("Paper", "#d0ebff")} {chip("Watch", "#fff3bf")} {chip("New IPO", "#e5dbff")} {chip("NSE Ltd", "#c5f6fa")}</div></div>']
+    if cue:
+        cells = ''.join(f'<td bgcolor="{tint(c, lab in BAD_UP)}" align="center" style="padding:4px;font-size:11px;border:1px solid #fff">'
+                        f'{esc(lab)}<br><b style="font-size:13px">{v:,.2f}</b><br>{c:+.2f}%</td>' + ('</tr><tr>' if k == 5 else '')
+                        for k, (lab, v, c, d) in enumerate(cue))
+        P.append(f'<h3 style="margin:14px 0 4px;font-size:15px">🌏 Overnight cues <span style="font-size:11px;color:#777;font-weight:normal">'
+                 f'last close vs previous; red = bad for Indian stocks (for crude, rupee, yields, VIX a rise is red)</span></h3>'
+                 f'<table width="100%" cellspacing="0" cellpadding="0"><tr>{cells}</tr></table>')
+    P.append('<div style="margin-top:14px;font-size:17px;font-weight:bold;border-bottom:3px solid #1864ab">PART 1 · Markets</div>')
+    P.append(section('⭐ Your stocks & funds in the news', '#d3f9d8', [item_html(i, U, now) for i in mine],
+                     '' if mine else ''))
+    if filings:
+        fr = [f'<tr><td style="padding:4px;border-bottom:1px solid #eee">{chip(r["sym"], U[r["sym"]][1])} {chip(r["cat"], "#c3fae8")} '
+              f'<a href="{esc(r["link"])}" style="color:#1c1c1c;text-decoration:none">{esc(r["subj"])}</a> '
+              f'<span style="font-size:11px;color:#888">{r["pub"]:%d %b %H:%M}</span></td></tr>' for r in filings]
+        P.append(section('🗂 NSE filings for your stocks (last 24h)', '#c3fae8', fr))
+    P.append(section('🛢 Macro: RBI, Fed, crude, rupee, FII/DII', '#ffec99', [item_html(i, U, now) for i in macro]))
+    P.append(section('📈 Market news (Zee Business, CNBC Awaaz and others)', '#ffd8a8', [item_html(i, U, now) for i in top]))
+    P.append(section('💰 Mutual funds', '#fcc2d7', [item_html(i, U, now) for i in mf_gen]))
+    P.append('<div style="margin-top:18px;font-size:17px;font-weight:bold;border-bottom:3px solid #495057">PART 2 · Today\'s important news</div>')
+    P.append(section('🇮🇳 India', '#e7f5ff', [item_html(i, U, now, False) for i in india]))
+    P.append(section('🌍 World', '#f3f0ff', [item_html(i, U, now, False) for i in world]))
+    bad = [f'{l} ({k})' for l, k, n, e in status if e]
+    P.append('<div style="font-size:10px;color:#999;margin-top:14px">Sources: Zee Business (site, Hindi site, YouTube), CNBC Awaaz (Hindi site via Google News, YouTube), '
+             'CNBC-TV18, ET Markets, Business Standard, Mint, Google News, The Hindu, BBC; NSE filings; prices from Yahoo Finance. '
+             'RedboxGlobal is not included: it publishes on X / a paid app, no free feed.'
+             + (f' Not reachable today: {esc(", ".join(bad))}.' if bad else '') + '</div></div>')
+    body = ''.join(P)
+    counts = dict(mine=len(mine), filings=len(filings), macro=len(macro), market=len(top), mf=len(mf_gen), india=len(india), world=len(world), cues=len(cue))
+    return body, counts
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--preview'); ap.add_argument('--force', action='store_true'); a = ap.parse_args()
+    now = dt.datetime.now(IST); today = now.strftime('%Y-%m-%d')
+    sent = os.path.join(STATE, 'news_sent.txt')
+    force = a.force or os.environ.get('FORCE_NEWS') == 'true'
+    if not a.preview:
+        if os.path.exists(sent) and open(sent).read().strip() == today and not force: log('morning email already sent today'); return
+        user, pw = os.environ.get('GMAIL_USER'), os.environ.get('GMAIL_APP_PASSWORD')
+        if not user or not pw: log('GMAIL_USER / GMAIL_APP_PASSWORD not set'); return
+    body, counts = build(now)
+    if len(body.encode()) > MAX_HTML: log('WARNING: email is %.0f KB' % (len(body.encode()) / 1024))
+    log('morning email: %.0f KB, %s' % (len(body.encode()) / 1024, counts))
+    if a.preview:
+        open(a.preview, 'w').write('<!doctype html><meta charset="utf-8"><body style="margin:0;padding:12px;background:#fff">' + body + '</body>'); return
+    if not force:   # an early (on-time) run waits for 8:45 so the email lands at the same time every day
+        t = now.replace(hour=SEND_AT[0], minute=SEND_AT[1], second=0)
+        w = (t - dt.datetime.now(IST)).total_seconds()
+        if 0 < w < 20 * 60: log(f'waiting {w / 60:.0f} min until 8:45'); time.sleep(w)
+    to = os.environ.get('EMAIL_TO') or user
+    msg = EmailMessage(); msg['From'] = user; msg['To'] = to
+    msg['Subject'] = f"☀️ Morning brief {now:%d %b}: {counts['mine']} on your stocks · {counts['macro']} macro · {counts['india'] + counts['world']} India/world"
+    msg.set_content('Open this email in HTML view.'); msg.add_alternative(body, subtype='html')
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context()) as s:
+        s.login(user, pw); s.send_message(msg)
+    os.makedirs(STATE, exist_ok=True); open(sent, 'w').write(today); log('morning email sent to', to)
+
+if __name__ == '__main__':
+    main()
