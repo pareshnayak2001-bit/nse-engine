@@ -1,0 +1,21 @@
+name: X probe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-1im2ce]
+    paths: ['.github/workflows/xprobe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for h in nitter.mie.foundation nitter.netbub.com nitter.pp.ua nitter.ip6arpa.uk nitter.kareem.one nitter.jaydenha.uk shitter.thepixora.com twiiit.com nitter.privacyredirect.com nitter.poast.org xcancel.com nitter.tiekoetter.com nitter.space lightbrd.com nitter.privacydev.net; do
+            for u in REDBOXINDIA RedboxGlobal; do
+              code=$(curl -s -L -m 20 -A "Mozilla/5.0 (Macintosh)" -o r.xml -w "%{http_code}" https://$h/$u/rss)
+              n=$(grep -c "<item>" r.xml || true)
+              t=$(grep -o "<title>[^<]*" r.xml | sed -n '1p;3p' | tr '\n' '|')
+              d=$(grep -o "<pubDate>[^<]*" r.xml | head -1)
+              echo "$h $u http=$code items=$n $t $d"
+            done
+          done
+          curl -s -m 20 -A "Mozilla/5.0" "https://syndication.twitter.com/srv/timeline-profile/screen-name/REDBOXINDIA" -o s.html -w "syndication http=%{http_code} bytes=%{size_download}\n"; grep -o '"full_text":"[^"]\{0,80\}' s.html | head -3; grep -o '"created_at":"[^"]*' s.html | head -3
