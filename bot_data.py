@@ -151,7 +151,7 @@ def mid10_text(c, F, t, P):
         L.append(f"Pending orders from the {pend.get('signal_date')} signal (fill at the next trading day's close), stocks share {f(pend.get('exposure'), 0, True)}%: "
                  + ', '.join(f"{s} (rank {pend.get('ranks', {}).get(s, '?')})" for s in pend.get('target', [])))
     sig = os.path.join(core.HERE, core.paper_file(P, 'latest_signal.txt'))
-    if os.path.exists(sig): L += ['', 'Latest MID 10 signal message:', open(sig).read().strip()]
+    if os.path.exists(sig): L += ['', 'Latest MID 10 signal message (as sent on its date; if its stop % or market rule differ from RULES, RULES is current):', open(sig).read().strip()]
     ck = read_csv(core.paper_path('stock_checks.csv'))
     if len(ck):
         L += ['', 'MID 10 stock checks (from NSE filings; promoter_% = latest quarter, *_net_90d_% = % of company bought (+) or sold (-) in 90 days, deals_30d = bulk/block deals):',
