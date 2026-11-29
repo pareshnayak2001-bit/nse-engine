@@ -70,6 +70,7 @@ GEN_GOOD = (r'government|cabinet|parliament|lok sabha|rajya sabha|bill\b|\bact\b
             r'\bpm\b|modi|president|budget|tax|gst|economy|gdp|inflation|rbi|reserve bank|trade|tariff|export|import|defence|army|border|'
             r'china|pakistan|\bus\b|u\.s\.|america|russia|ukraine|israel|iran|gaza|nato|\bun\b|g20|summit|treaty|sanction|isro|space|'
             r'\bai\b|semiconductor|chip|vaccine|outbreak|pandemic|who\b|climate|monsoon|power|energy|oil|reform|scheme|delimitation|census')
+DEV = re.compile('[\u0900-\u097F]')   # Devanagari (Hindi)
 NSE_KEEP = {'results', 'order_win', 'bonus_split', 'buyback', 'acquisition', 'fund_raise', 'rating', 'insolvency', 'pledge', 'dividend', 'mgmt_change'}
 
 def log(*a): print(dt.datetime.now(IST).strftime('%H:%M:%S'), *a, flush=True)
@@ -277,7 +278,8 @@ def ai_summaries(groups, cue):
               "watches NIFTY, crude, rupee, FII/DII, RBI, Fed). Below are numbered news items (some headlines in Hindi) and overnight market numbers.\n"
               "Return JSON: {\"brief\": [5 short bullet strings: the 5 most important things to know today, market-relevant first, "
               "each max 22 words, plain English, include numbers when given], \"items\": {\"<id>\": \"one crisp English sentence, max 20 words, "
-              "saying what happened and why it matters; no hype, do not invent facts beyond the item\"}}. Cover every id.\n\n"
+              "saying what happened and why it matters; no hype, do not invent facts beyond the item\"}, \"titles\": {\"<id>\": \"English translation of the headline, "
+              "ONLY for items whose headline is in Hindi\"}}. Cover every id. Everything must be in English.\n\n"
               f"Overnight numbers: {cues_txt}\n\nItems:\n" + '\n'.join(lines))
     body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                        'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}).encode()
@@ -288,6 +290,8 @@ def ai_summaries(groups, cue):
             txt = json.loads(r.read())['candidates'][0]['content']['parts'][0]['text']
             j = json.loads(re.sub(r'^```(json)?|```$', '', txt.strip()))
             got = {int(k): clean(v) for k, v in (j.get('items') or {}).items() if str(k).isdigit()}
+            for k, v in (j.get('titles') or {}).items():
+                if str(k).isdigit() and int(k) < len(items) and v and not DEV.search(v): items[int(k)]['title_en'] = clean(v)
             log(f'AI summaries: {model}, {len(got)}/{len(items)} items')
             return [clean(b) for b in (j.get('brief') or [])][:5], got
         except Exception as e:
@@ -325,6 +329,8 @@ def build(now, preview=False):
     for (lab, url, kind), items, err in res:
         status.append((lab, kind, len(items), err))
         allit += items
+    if not os.environ.get('GEMINI_API_KEY', '').strip():   # PARESH wants English only: without AI translation, drop Hindi stories
+        allit = [i for i in allit if not DEV.search(i['title'])]
     log('feeds:', ', '.join(f'{l}/{k}={n}' + (f' ERR {e}' if e else '') for l, k, n, e in status))
     U = my_universe(); AL, names = name_aliases(U)
 
@@ -362,7 +368,13 @@ def build(now, preview=False):
     cue = cues()
     brief, ai = ai_summaries([mine, macro, top, mf_gen, india, world, other], cue)
     for g in (mine, macro, top, mf_gen, india, world, other):
-        for it in g: it['ai'] = ai.get(it.get('id'))
+        for it in g:
+            it['ai'] = ai.get(it.get('id'))
+            if it['ai'] and DEV.search(it['ai']): it['ai'] = None
+            if DEV.search(it['title']) and it.get('title_en'): it['title'] = it['title_en']
+            if DEV.search(it['sum']): it['sum'] = ''
+    # English only: anything still in Hindi (AI off or failed) is left out
+    mine, macro, top, mf_gen, india, world, other = [[i for i in g if not DEV.search(i['title'])] for g in (mine, macro, top, mf_gen, india, world, other)]
 
     day = now.strftime('%a %d %b %Y')
     P = [f'<div style="font-family:Arial,sans-serif;max-width:720px;color:#1c1c1c">',
@@ -396,7 +408,7 @@ def build(now, preview=False):
     P.append(section('🌍 World', '#f3f0ff', [item_html(i, U, now, False) for i in world]))
     P.append(section('🔬 Science, tech & health', '#e6fcf5', [item_html(i, U, now, False) for i in other]))
     bad = [f'{l} ({k})' for l, k, n, e in status if e]
-    P.append('<div style="font-size:10px;color:#999;margin-top:14px">Sources: Zee Business (site, Hindi site, YouTube), CNBC Awaaz (Hindi site via Google News, YouTube), '
+    P.append('<div style="font-size:10px;color:#999;margin-top:14px">Sources: Zee Business (site, Hindi site, YouTube), CNBC Awaaz (Hindi stories appear only when AI translation is on), '
              'CNBC-TV18, ET Markets, Business Standard, Mint, Google News, The Hindu, AIR NewsOnAir, BBC; NSE filings; prices from Yahoo Finance. ' + ('🧠 lines are AI summaries (Google Gemini); check the source before acting. ' if ai else '') +
              'RedboxGlobal is not included: it publishes on X / a paid app, no free feed.'
              + (f' Not reachable today: {esc(", ".join(bad))}.' if bad else '') + '</div></div>')
