@@ -74,13 +74,14 @@ def sast(nse, syms, today, days=90):
         s = (r.get('symbol') or '').strip()
         if s not in syms: continue
         if re.search(r'inter.?se|gift|transmission|family|off.?market transfer', str(r.get('acquisitionMode')), re.I): continue   # moves inside the promoter family
-        core.log.info("sast %s %s %s %s %s", s, r.get("acquisitionMode"), r.get("acqSaleType"), r.get("totAcqShare"), r.get("totSaleShare"))
         sale = (r.get('acqSaleType') or '').lower().startswith('sale')
         pct = r.get('totSaleShare') if sale else r.get('totAcqShare')
         rows.append({'symbol': s, 'date': pdate(r.get('timestamp') or r.get('sysTime')), 'who': (r.get('acquirerName') or '')[:60],
                      'promoter': (r.get('promoterType') or '').upper() == 'Y', 'sale': sale, 'pct': pct, 'after': r.get('totAftShare'),
                      'mode': r.get('acquisitionMode') or '', 'app': r.get('application_no'), 'key': f"sast|{r.get('application_no')}|{r.get('acquirerName')}"})
-    return pd.DataFrame(rows)
+    X = pd.DataFrame(rows)
+    # one disclosure is often repeated once per promoter-group member with the same group total: count it once
+    return X.drop_duplicates(['symbol', 'date', 'sale', 'pct', 'promoter']) if len(X) else X
 
 def promoter_holding(nse, syms):
     out = {}
