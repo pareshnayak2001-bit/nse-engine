@@ -50,9 +50,15 @@ def pdate(s):
         try: return pd.to_datetime(str(s).strip()[:11], dayfirst=True).date()
         except Exception: return None
 
+FOREIGN = set()
 def investors(c):
-    inv = (c.get('smart_money') or {}).get('investors') or {}
+    sm = c.get('smart_money') or {}
+    inv = dict(sm.get('investors') or {})
+    for k, v in (sm.get('foreign') or {}).items(): FOREIGN.add(k); inv[k] = v
     return {k: re.compile(v, re.I) for k, v in inv.items()}
+def no_alert(c, client):
+    rx = (c.get('smart_money') or {}).get('no_deal_alerts')
+    return bool(rx and re.search(rx, str(client), re.I))
 def who(name, INV):
     for k, rx in INV.items():
         if rx.search(str(name)): return k
@@ -66,6 +72,11 @@ def portfolios(c):
         if not os.path.exists(hp): continue
         st = json.load(open(hp))
         syms = list(st.get('units', {})) or list((st.get('pending') or {}).get('target', []))
+        if not syms:   # restarted portfolio: the last signal's buy list until the next fill
+            sp = os.path.join(core.HERE, core.paper_file(pf, 'latest_signal.txt'))
+            if os.path.exists(sp):
+                m = re.search(r'^BUY \(\d+\): (.+)$', open(sp).read(), re.M)
+                syms = [x.strip() for x in m.group(1).split(',') if x.strip() and x.strip() != '—'] if m else []
         for s in syms: out.setdefault(s, []).append(pf.get('sheet_tab', pf['id']).replace('🚀 ', ''))
     return out
 
@@ -246,7 +257,7 @@ def summarise(c, INV):
         elif now - prev >= 0.1: st = 'ADD'
         elif prev - now >= 0.1: st = 'CUT'
         else: st = 'HOLD'
-        moves.append({'who': w, 'symbol': s, 'qtr': qn, 'now': round(now, 2), 'prev': None if prev is None else round(prev, 2), 'status': st,
+        moves.append({'who': w, 'foreign': w in FOREIGN, 'symbol': s, 'qtr': qn, 'now': round(now, 2), 'prev': None if prev is None else round(prev, 2), 'status': st,
                       'sector': sec.get(s, ''), 'in': ', '.join(held.get(s, []))})
     order = {'NEW': 0, 'ADD': 1, 'EXIT': 2, 'CUT': 3, 'HOLD': 4}
     moves.sort(key=lambda m: (m['in'] == '', order[m['status']], -(m['now'] or m['prev'] or 0)))
@@ -273,10 +284,10 @@ def summarise(c, INV):
     deals = []
     for r in (D[D['date'] >= cut].itertuples() if len(D) else []):
         q, px = num(r.qty), num(r.price)
-        deals.append({'date': r.date, 'symbol': r.symbol, 'who': r.who, 'client': r.client[:50], 'side': r.side, 'kind': r.kind,
+        deals.append({'date': r.date, 'symbol': r.symbol, 'who': r.who, 'client': r.client[:50], 'side': r.side, 'kind': r.kind, 'broker': no_alert(c, r.client),
                       'cr': round(q * px / 1e7, 2) if q and px else None, 'price': px, 'in': ', '.join(held.get(r.symbol, []))})
     for r in (S[S['date'] >= cut].itertuples() if len(S) else []):
-        deals.append({'date': r.date, 'symbol': r.symbol, 'who': r.who, 'client': r.acquirer[:50], 'side': r.side, 'kind': f'SAST {r.pct}% → {r.after}%',
+        deals.append({'date': r.date, 'symbol': r.symbol, 'who': r.who, 'broker': False, 'client': r.acquirer[:50], 'side': r.side, 'kind': f'SAST {r.pct}% → {r.after}%',
                       'cr': None, 'price': None, 'in': ', '.join(held.get(r.symbol, []))})
     deals.sort(key=lambda d: (d['in'] == '', d['who'] == 'Mutual fund', d['date']), reverse=False)
     deals = sorted(deals, key=lambda d: d['date'], reverse=True); deals.sort(key=lambda d: (d['in'] == '', d['who'] == 'Mutual fund'))
@@ -284,7 +295,7 @@ def summarise(c, INV):
     over = []
     for s, tabs in sorted(held.items(), key=lambda kv: ('MID 10' not in kv[1], kv[0])):
         k = cat.get(s, {})
-        big = [f"{m['who']} {m['now']:.1f}% {m['status']}" if m['now'] else f"{m['who']} {m['status']}" for m in moves if m['symbol'] == s]
+        big = [f"{'🌍 ' if m['foreign'] else ''}{m['who']} {m['now']:.1f}% {m['status']}" if m['now'] else f"{'🌍 ' if m['foreign'] else ''}{m['who']} {m['status']}" for m in moves if m['symbol'] == s]
         dl = [f"{d['who']} {d['side']}" for d in deals if d['symbol'] == s]
         over.append({'symbol': s, 'in': ', '.join(tabs), 'qtr': k.get('qtr'), 'mf': k.get('mf'), 'mf_chg': k.get('mf_chg'), 'fii': k.get('fii'), 'fii_chg': k.get('fii_chg'),
                      'promoter_chg': k.get('promoter_chg'), 'schemes': schemes.get(s, (None, None)), 'big': '; '.join(big), 'deals': '; '.join(dict.fromkeys(dl))})
@@ -310,9 +321,9 @@ def write_sheet(c, S):
     for o in S['overlap']:
         rows.append([link(o['symbol']), scr(o['symbol']), o['in'], o['qtr'] or '', f1(o['mf']), f1(o['mf_chg'], 2, True), str((o['schemes'] or [''])[0] or ''),
                      f1(o['fii']), f1(o['fii_chg'], 2, True), f1(o['promoter_chg'], 2, True), o['big'], o['deals']])
-    rows += [[], ['BIG INVESTORS: LATEST QUARTER vs PREVIOUS'], ['Investor', 'Stock', '🔍', 'Sector', 'Quarter', 'Stake %', 'Before %', 'Move', 'In your portfolios']]
+    rows += [[], ['BIG INVESTORS: LATEST QUARTER vs PREVIOUS (🌍 = foreign)'], ['Investor', 'Stock', '🔍', 'Sector', 'Quarter', 'Stake %', 'Before %', 'Move', 'In your portfolios']]
     for m in S['moves']:
-        rows.append([m['who'], link(m['symbol']), scr(m['symbol']), m['sector'], m['qtr'], f1(m['now'], 2), f1(m['prev'], 2), m['status'], m['in']])
+        rows.append([('🌍 ' if m.get('foreign') else '') + m['who'], link(m['symbol']), scr(m['symbol']), m['sector'], m['qtr'], f1(m['now'], 2), f1(m['prev'], 2), m['status'], m['in']])
     rows += [[], ['DEALS + SAST (last 35 days, tracked investors and mutual funds)'], ['Date', 'Stock', 'Who', 'Client name', 'Buy/Sell', 'Type', '₹ Cr', 'Price', 'In your portfolios']]
     for d in S['deals']:
         rows.append([d['date'], link(d['symbol']), d['who'], d['client'], d['side'], d['kind'], f1(d['cr'], 2), f1(d['price'], 2), d['in']])
@@ -358,9 +369,9 @@ def telegram(c, S):
             k = f"m|{m['who']}|{m['symbol']}|{m['qtr']}|{m['status']}"
             if k not in sent:
                 ch = f"{m['prev'] or 0:.2f}% → {m['now']:.2f}%"
-                msgs.append(f"🧠 {m['who']} {m['status']} in {m['symbol']} ({ch}, quarter {m['qtr']}) · you hold it in {m['in']}"); keys.append(k)
+                msgs.append(f"🧠 {'🌍 ' if m.get('foreign') else ''}{m['who']} {m['status']} in {m['symbol']} ({ch}, quarter {m['qtr']}) · you hold it in {m['in']}"); keys.append(k)
     for d in S['deals']:
-        if d['in'] and d['who'] != 'Mutual fund':
+        if d['in'] and d['who'] != 'Mutual fund' and not d.get('broker'):
             k = f"d|{d['date']}|{d['symbol']}|{d['client']}|{d['side']}|{d['kind']}"
             if k not in sent:
                 msgs.append(f"🧠 {d['who']} {d['side']} {d['symbol']} ({d['kind']}{', ₹%.1f Cr' % d['cr'] if d['cr'] else ''}, {d['date']}) · in {d['in']}"); keys.append(k)
@@ -390,13 +401,16 @@ def email_section(E, max_rows=12):
              esc(o['deals'])] for o in S['overlap'] if 'MID 10' in o['in']]
     if rows: out += ['<p style="margin:6px 0 2px"><b>Your MID 10 stocks</b></p>',
                      table(['Stock', 'Also in', 'MF %', 'MF chg', 'FII %', 'FII chg', 'Promoter chg', 'Big investors', 'Deals 35d'], rows)]
-    ov = [m for m in S['moves'] if m['in'] and m['status'] != 'HOLD']
+    big_move = lambda m: m['status'] in ('NEW', 'EXIT') or abs((m['now'] or 0) - (m['prev'] or 0)) >= 0.3   # small trims stay in the sheet
+    ov = [m for m in S['moves'] if m['in'] and m['status'] != 'HOLD' and big_move(m)][:6]
     rest = [m for m in S['moves'] if not m['in'] and m['status'] in ('NEW', 'ADD')]
-    sel = (ov + rest)[:max_rows]
-    if sel: out += ['<p style="margin:6px 0 2px"><b>Big investors: new and added stakes last quarter</b> (your portfolio stocks first)</p>',
+    ri, rf = [m for m in rest if not m.get('foreign')], [m for m in rest if m.get('foreign')]
+    rest = [m for pair in zip(ri, rf) for m in pair] + ri[len(rf):] + rf[len(ri):]   # Indian and foreign names alternate
+    sel = (ov + rest)[:max_rows + 2]
+    if sel: out += ['<p style="margin:6px 0 2px"><b>Big investors (Indian and 🌍 foreign): new and added stakes last quarter</b> (your portfolio stocks first)</p>',
                     table(['Investor', 'Stock', 'Sector', 'Stake', 'Before', 'Move', 'In your portfolios'],
-                          [[esc(m['who']), tv(m['symbol']), esc(m['sector'][:22]), esc(f1(m['now'], 2)), esc(f1(m['prev'], 2)), badge(m['status'], mv[m['status']]), inb(m['in'])] for m in sel])]
-    dl = [d for d in S['deals'] if d['in'] or d['who'] != 'Mutual fund'][:max_rows - 4] + [d for d in S['deals'] if not d['in'] and d['who'] == 'Mutual fund'][:4]
+                          [[('🌍 ' if m.get('foreign') else '') + esc(m['who']), tv(m['symbol']), esc(m['sector'][:22]), esc(f1(m['now'], 2)), esc(f1(m['prev'], 2)), badge(m['status'], mv[m['status']]), inb(m['in'])] for m in sel])]
+    dl = [d for d in S['deals'] if (d['in'] or d['who'] != 'Mutual fund') and not d.get('broker')][:max_rows - 4] + [d for d in S['deals'] if not d['in'] and d['who'] == 'Mutual fund'][:4]
     if dl: out += ['<p style="margin:6px 0 2px"><b>Deals by tracked investors and funds (last 35 days)</b></p>',
                    table(['Date', 'Stock', 'Who', 'Side', 'Type', '₹ Cr', 'In your portfolios'],
                          [[esc(dd(d['date'])), tv(d['symbol']), esc(d['who'] if d['who'] != 'Mutual fund' else d['client'][:28]), badge(d['side'], green if d['side'] == 'BUY' else red),
