@@ -5,6 +5,9 @@ on:
   push:
     branches: [backtest-stops]
     paths: ['backtest/**', '.github/workflows/backtest-stops.yml']
+  pull_request:                  # research PRs into backtest-stops reuse its NSE history cache
+    branches: [backtest-stops]
+    paths: ['backtest/**', '.github/workflows/backtest-stops.yml']
   workflow_dispatch:
 
 permissions:
@@ -22,6 +25,8 @@ jobs:
       TZ: Asia/Kolkata
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -50,8 +55,10 @@ jobs:
         run: if [ -f backtest/results/combo_summary.md ]; then echo "already done"; else python backtest/combo_bt.py; fi
       - name: Mostly mid + a few small caps (skipped if already committed)
         run: if [ -f backtest/results/mix_summary.md ]; then echo "already done"; else python backtest/mix_bt.py; fi
-      - name: Sector leadership on MID 10
-        run: python backtest/sector_bt.py
+      - name: Sector leadership on MID 10 (skipped if already committed)
+        run: if [ -f backtest/results/sector_summary.md ]; then echo "already done"; else python backtest/sector_bt.py; fi
+      - name: Anti-chase (extension) entry rule on MID 10
+        run: python backtest/antichase_bt.py
       - name: Save cache with rankings
         if: always()
         uses: actions/cache/save@v4
