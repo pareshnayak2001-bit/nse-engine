@@ -197,7 +197,8 @@ def sector_chart(c):
     a.axvline(0, color='#9aa3b5', lw=.8); a.grid(axis='x', color='#e6e9f0'); a.set_axisbelow(True)
     for sp in ['top', 'right']: a.spines[sp].set_visible(False)
     a.set_title(f'Sector strength · median stock return (strongest at top) · {t:%d %b}', loc='left', fontsize=12, fontweight='bold', color='#1b2033')
-    a.legend(loc='lower right', fontsize=8, frameon=False)
+    from matplotlib.patches import Patch
+    a.legend(handles=[Patch(color='#57bb8a', label='3 months (dark; red if negative)'), Patch(color='#a8dcc0', label='1 month (light)')], loc='lower right', fontsize=8, frameon=False)
     fig.tight_layout(); p = core.paper_path('chart_sectors.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig)
     return p
 
