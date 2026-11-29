@@ -91,8 +91,14 @@ def watch150(c, F, t, mid10):
 
 def esc(x): return html.escape(str(x))
 
+class Badge(str):
+    """A coloured value. Inside table() it becomes a cell background (bgcolor: tiny HTML, survives Gmail);
+    used on its own it renders as a coloured span."""
+    def __new__(cls, txt, bg):
+        o = super().__new__(cls, f'<span style="background:{bg};padding:1px 5px;font-weight:bold">{txt}</span>'); o.txt, o.bg = txt, bg; return o
+
 def badge(txt, bg, fg='#111'):
-    return f'<span style="display:inline-block;padding:2px 7px;border-radius:4px;background:{bg};color:{fg};font-weight:bold;white-space:nowrap">{txt}</span>'
+    return Badge(txt, bg)
 
 def tint(v, lo, hi):
     """red (v<=lo) -> yellow -> green (v>=hi)"""
@@ -106,9 +112,14 @@ def cpct(v, d=1, lo=-10, hi=10):
     return '' if v is None or pd.isna(v) else badge(f'{v:+.{d}f}%', tint(v, lo, hi))
 
 def table(hdr, rows):
-    th = ''.join(f'<th style="text-align:left;padding:4px 8px;border-bottom:1px solid #ccc;font-size:12px">{esc(h)}</th>' for h in hdr)
-    tr = ''.join('<tr>' + ''.join(f'<td style="padding:4px 8px;border-bottom:1px solid #eee;font-size:13px">{c}</td>' for c in r) + '</tr>' for r in rows)
-    return f'<table style="border-collapse:collapse">{th and "<tr>" + th + "</tr>"}{tr}</table>'
+    """Compact HTML (Gmail cuts emails over ~102 KB): attributes instead of per-cell styles."""
+    td = lambda c: f'<td bgcolor="{c.bg}"><b>{c.txt}</b></td>' if isinstance(c, Badge) else f'<td>{c}</td>'
+    th = ''.join(f'<th bgcolor="#eeeeee" align="left">{esc(h)}</th>' for h in hdr)
+    tr = ''.join('<tr>' + ''.join(td(c) for c in r) + '</tr>' for r in rows)
+    return (f'<table border="1" cellpadding="3" cellspacing="0" bordercolor="#dddddd" style="border-collapse:collapse;font-size:12px">'
+            f'{th and "<tr>" + th + "</tr>"}{tr}</table>')
+
+MAX_HTML = 95_000   # Gmail clips the message body at ~102 KB; past that the rest (and its colours) is hidden
 
 def main():
     c = core.cfg(); core.setup_logging(c, 'daily_email')
@@ -221,13 +232,38 @@ def main():
         parts.append(f"<p>Paper value ₹{val:,.0f} (cash ₹{st.get('cash', 0):,.0f}). Closest to the stop first.</p>")
         parts.append(table(['Stock', 'Bought', 'Close', 'Highest close', f'Stop ({int(ts * 100)}% below high)', 'Above stop', 'Value'], rows))
     elif not st.get('pending'): parts.append('<p>No holdings yet.</p>')
+    # 🆕 new listings + NSE Ltd (BSE) — written by watchlists.py
+    nse_png = core.paper_path('chart_nseltd.png'); has_nse = os.path.exists(nse_png)
+    ip = core.paper_path('ipo_tracker.csv')
+    if os.path.exists(ip) or has_nse:
+        parts.append('<h2 style="margin:16px 0 4px">🆕 NSE Ltd + new listings (IPOs of the last 12 months)</h2>')
+        parts.append('<p style="margin:2px 0;font-size:12px;color:#555">Watch only. These are not in MID 10 yet because the momentum rule needs about a year of prices; '
+                     'NSE Ltd trades only on BSE (an exchange cannot list on itself). 🚀 = closing at its highest since listing (IPO-base breakout), '
+                     '📈 = above its first-10-day high, 🔻 = below issue price.</p>')
+        if has_nse: parts.append('<p><img src="cid:nseltd" style="max-width:100%"></p>')
+        if os.path.exists(ip):
+            I = pd.read_csv(ip)
+            I['o'] = I['signal'].fillna('').map(lambda f: 0 if '🚀' in f else 1 if '📈' in f else 3 if '🔻' in f else 2)
+            I.loc[I['exch'] == 'BSE', 'o'] = -1
+            I = I.sort_values(['o', 'gain_pct'], ascending=[True, False])
+            shown = I.head(30)
+            fb = lambda f: badge(esc(f), '#7bd389' if '🚀' in f else '#c8ecc4' if '📈' in f else '#f8857a') if isinstance(f, str) and f else ''
+            num = lambda v, d=2: '' if pd.isna(v) else f'{v:,.{d}f}'
+            ir = [[f'<a href="https://www.tradingview.com/chart/?symbol={r["exch"]}:{esc(r["symbol"])}">{esc(r["symbol"])}</a> '
+                   f'<a href="https://www.screener.in/company/{esc(r["symbol"])}/">🔍</a>', esc(r['exch']), esc(r['listed']), int(r['days']),
+                   num(r['issue']), num(r['close']), cpct(r['gain_pct'], 0, -30, 80) if pd.notna(r['gain_pct']) else '',
+                   cpct(r['list_gain_pct'], 0, -20, 50) if pd.notna(r['list_gain_pct']) else '', cpct(r['from_high_pct'], 1, -30, 0),
+                   badge(num(r['cr_day'], 1), tint(r['cr_day'], 2, 50)) if pd.notna(r['cr_day']) else '', fb(r['signal'])] for _, r in shown.iterrows()]
+            parts.append(table(['Stock (📈 · 🔍)', 'Exch', 'Listed', 'Days', 'Issue ₹', 'Close ₹', 'Gain vs issue*', 'Listing-day gain', 'From high', '₹ Cr/day', 'Signal'], ir))
+            parts.append(f'<p style="margin:2px 0;font-size:12px;color:#555">Showing {len(shown)} of {len(I)} (breakouts first). *NSE Ltd: gain vs its first BSE close. '
+                         'Full list: tab 🆕 IPO TRACKER in sheet 3.</p>')
     # one watch list of up to 150 from the engine + all 3 sheets
     mid10 = list(st['pending']['target']) if st.get('pending') else sorted(st.get('units', {}))
-    W, csv_bytes = [], None
+    W, csv_bytes, wr = [], None, []
     try: W, L, fr = watch150(c, F, t, mid10)
     except Exception as e: core.log.error('watch list failed: %s', e); L, fr = {}, {}
     if W:
-        scr = lambda s: f'<a href="https://www.screener.in/company/{esc(s)}/consolidated/">🔍</a>'
+        scr = lambda s: f'<a href="https://www.screener.in/company/{esc(s)}/">🔍</a>'
         pc = lambda x, d=1: '' if x is None or pd.isna(x) else f'{x:+.{d}f}%'
         nstrong = sum(r['tier'] == 1 for r in W)
         fresh = lambda x: 'not read' if x is None else ('✅ updated today' if x >= .6 else '⚠ looks stale (prices are not today\'s close; open the sheet\'s Auto-Run)')
@@ -243,7 +279,8 @@ def main():
         wr = [[str(i), tv(r['sym']) + ' ' + scr(r['sym']), badge(esc(r['verdict']), vbg[r['tier']]), esc(r['sector']), f"{r['close']:,.2f}" if r['close'] else '',
                cpct(r['from_hi'], 1, -25, 0), cpct(r['m1'], 1, -10, 10), r['eng'] or '', r['top100'] or '', (str(r['power']) + ' ' + esc(r['action'])) if r['power'] else '', esc(r['when'])]
               for i, r in enumerate(W, 1)]
-        parts.append(table(['#', 'Stock (📈 TradingView · 🔍 Screener)', 'Verdict', 'Sector', 'Close', 'From 52w high', '1 month', 'Engine rank', 'TOP 100 rank', 'POWER rank / action', 'When to buy (sheet)'], wr))
+        whdr = ['#', 'Stock (📈 TradingView · 🔍 Screener)', 'Verdict', 'Sector', 'Close', 'From 52w high', '1 month', 'Engine rank', 'TOP 100 rank', 'POWER rank / action', 'When to buy (sheet)']
+        parts.append('@@WATCH@@')
         import io, csv
         b = io.StringIO(); w = csv.writer(b)
         w.writerow(['rank', 'symbol', 'verdict', 'sector', 'close', 'from_52w_high_%', '1m_%', 'engine_rank', 'top100_rank', 'power_rank', 'power_action', 'frameworks_agree', 'when_to_buy', 'tradingview', 'screener'])
@@ -305,12 +342,23 @@ def main():
                      '(so a rising VIX, dollar, crude, gold or US yield shows red; rising NIFTY vs its 500-DMA, reserves or silver shows green). '
                      'Macro columns are % away from their own 50-day average. Full history: tab 🤖 VIX+Variance (auto) in your CRASH ENGINE sheet.</p>')
         parts.append('<div style="overflow-x:auto">' + table(['Date', 'NIFTY 500'] + [lab for _, lab, _, _ in spec], rows) + '</div>')
+    # fit under Gmail's clip limit: show as many WATCH rows as fit (all 150 are always in the attached CSV)
+    if '@@WATCH@@' in parts:
+        i = parts.index('@@WATCH@@'); base = len(''.join(p for p in parts if p != '@@WATCH@@').encode()) + 3000
+        k = len(wr)
+        while k > 20 and base + len(table(whdr, wr[:k]).encode()) > MAX_HTML: k -= 10
+        note = '' if k >= len(wr) else (f'<p style="margin:2px 0;font-size:12px;color:#555">Top {k} shown (email size limit); '
+                                         f'all {len(wr)} with links are in the attached watch150 CSV.</p>')
+        parts[i] = table(whdr, wr[:k]) + note
     parts.append('<p style="color:#777;font-size:11px">Mechanical output of backtested rules from the nse-engine on GitHub. Paper trading; not investment advice.</p>')
     msg = EmailMessage(); msg['Subject'] = f"NSE engine {day}: {S.get('signal', '')} | MID 10"; msg['From'] = user; msg['To'] = to
     msg.set_content('Open this email in HTML view.')
-    msg.add_alternative('<div style="font-family:Arial,sans-serif;max-width:760px">' + ''.join(parts) + '</div>', subtype='html')
+    body = '<div style="font-family:Arial,sans-serif;max-width:760px">' + ''.join(parts) + '</div>'
+    core.log.info('daily email HTML size: %.0f KB (Gmail clips above ~102 KB)', len(body.encode()) / 1024)
+    msg.add_alternative(body, subtype='html')
     if has_chart:
         msg.get_payload()[1].add_related(open(core.paper_path('market_chart.png'), 'rb').read(), 'image', 'png', cid='<chart>')
+    if has_nse: msg.get_payload()[1].add_related(open(nse_png, 'rb').read(), 'image', 'png', cid='<nseltd>')
     for k, f in atlas:
         msg.get_payload()[1].add_related(open(f, 'rb').read(), 'image', 'png', cid=f'<{k}>')
     if csv_bytes: msg.add_attachment(csv_bytes, subtype='csv', filename=f'watch150_{day}.csv')

@@ -104,14 +104,6 @@ jobs:
         continue-on-error: true
         run: python crash_sheet.py
 
-      - name: Daily email (market signal, MID 10, scoreboard)
-        id: email
-        if: github.event.schedule != '37 4 * * 6'
-        continue-on-error: true
-        env:
-          FORCE_EMAIL: ${{ inputs.force_email }}
-        run: python daily_email.py
-
       - name: Watchlists (IPO tracker, VCP breakouts info tab, NSE Ltd on BSE)
         id: watch
         if: github.event.schedule != '37 4 * * 6'
@@ -123,6 +115,14 @@ jobs:
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         run: python bse_watch.py
+
+      - name: Daily email (market signal, MID 10, scoreboard)
+        id: email
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        env:
+          FORCE_EMAIL: ${{ inputs.force_email }}
+        run: python daily_email.py
 
       - name: NSE history into the main sheet (Close / High / Low / Volume)
         if: github.event.schedule != '37 4 * * 6'
