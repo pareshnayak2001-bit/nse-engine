@@ -1,0 +1,36 @@
+name: Research - smart-money probe (temporary, this branch only)
+on:
+  push:
+    branches: [claude/project-thread-8hvvtz]
+    paths: ['research/**', '.github/workflows/research-sm.yml']
+permissions:
+  contents: write
+concurrency:
+  group: research-8hvvtz
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run
+        run: python research/${RUN_SCRIPT:-sm_probe.py}
+        env:
+          RUN_SCRIPT: ${{ vars.SM_SCRIPT }}
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research state || true
+          git commit -m "research output $(date +%Y-%m-%d_%H%M) [skip ci]" || echo "nothing to commit"
+          git pull --rebase --quiet || true
+          git push
