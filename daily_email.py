@@ -119,6 +119,93 @@ def table(hdr, rows):
     return (f'<table border="1" cellpadding="3" cellspacing="0" bordercolor="#dddddd" style="border-collapse:collapse;font-size:12px">'
             f'{th and "<tr>" + th + "</tr>"}{tr}</table>')
 
+def alerts_section(day):
+    """🔔 today's alerts (alerts.py) + one check row per MID 10 stock: results date, promoter holding, pledges, insider filings, deals, stop distance."""
+    out = ['<h3 style="margin:16px 0 4px">🔔 Alerts and checks (MID 10 stocks)</h3>']
+    lp = core.paper_path('alerts_log.csv')
+    L = pd.read_csv(lp, dtype=str) if os.path.exists(lp) else pd.DataFrame(columns=['date', 'text'])
+    today = L[L['date'] == day]
+    if len(today): out.append('<p style="margin:2px 0">' + '<br>'.join(esc(x) for x in today['text']) + '</p>')
+    else: out.append('<p style="margin:2px 0;color:#555">No new alerts today (each alert is also sent once on Telegram).</p>')
+    cp = core.paper_path('stock_checks.csv')
+    if not os.path.exists(cp): return out
+    K = pd.read_csv(cp, dtype={'next_results': str}).fillna({'next_results': ''})
+    green, red, amber, grey = '#7bd389', '#f8857a', '#ffe08a', '#eeeeee'
+    def nb(v, bad):   # count cell: 0 = plain, >0 coloured
+        v = int(v) if pd.notna(v) else 0
+        return badge(str(v), red if bad else green) if v else '0'
+    rows = []
+    for _, r in K.iterrows():
+        nr = r['next_results']; soon = ''
+        if nr:
+            dd = (pd.Timestamp(nr) - pd.Timestamp(day)).days
+            soon = badge(pd.Timestamp(nr).strftime('%d %b'), amber if dd <= 7 else grey)
+        ch = (r['promoter_%'] - r['promoter_prev_%']) if pd.notna(r.get('promoter_%')) and pd.notna(r.get('promoter_prev_%')) else None
+        prom = '' if pd.isna(r.get('promoter_%')) else f"{r['promoter_%']:.1f}% ({esc(r['shp_qtr'])})"
+        chc = '' if ch is None else badge(f'{ch:+.2f}', red if ch <= -0.5 else green if ch >= 0.5 else grey)
+        sd = r.get('stop_dist_%')
+        sdc = '' if pd.isna(sd) else badge(f'{sd:.1f}%', red if sd <= 2 else amber if sd <= 5 else green)
+        rows.append([f'<a href="https://www.tradingview.com/chart/?symbol=NSE:{esc(r["symbol"])}">{esc(r["symbol"])}</a>', soon or '—', prom, chc,
+                     nb(r['promoter_buys_90d'], False), nb(r['promoter_sales_90d'], True), nb(r['pledge_filings_90d'], True),
+                     str(int(r['insider_filings_90d'])), f"{int(r['deals_30d_buy'])} / {int(r['deals_30d_sell'])}", sdc])
+    out.append(table(['Stock', 'Next results', 'Promoter holding', 'Change vs last qtr', 'Promoter buys 90d', 'Promoter sales 90d', 'Pledge filings 90d',
+                      'Insider filings 90d', 'Bulk/block buy / sell 30d', 'Above stop'], rows))
+    out.append('<p style="margin:2px 0;font-size:12px;color:#555">Information only: none of this changes the tested rule (it never sells on news). '
+               'Red = worth a look before adding money: promoter holding down ≥0.5 pts, promoter selling, a pledge filing, or within 2% of the stop. '
+               'Sources: NSE board meetings, SAST disclosures, shareholding patterns, announcements, bulk/block deals.</p>')
+    return out
+
+def sector_section(day, held, has_png):
+    """Weekly (Friday) sector map: strongest sectors by 3-month median stock return, this week's move and rank change."""
+    hp = core.paper_path('sector_history.csv')
+    if not os.path.exists(hp): return []
+    Hs = pd.read_csv(hp); Hs = Hs[Hs['date'] == Hs['date'].max()].sort_values('rank')
+    sec = {}
+    try: sec = pd.read_csv(core.paper_path('sectors.csv')).set_index('symbol')['sector'].to_dict()
+    except Exception: pass
+    mine = {}
+    for s in held: mine.setdefault(sec.get(s, ''), []).append(s)
+    rows = []
+    for _, r in Hs.iterrows():
+        mv = (r['rank_week_ago'] - r['rank']) if pd.notna(r.get('rank_week_ago')) else None
+        mvc = '' if mv is None else badge(('▲' if mv > 0 else '▼' if mv < 0 else '=') + (f' {abs(int(mv))}' if mv else ''), '#7bd389' if mv >= 3 else '#f8857a' if mv <= -3 else '#eeeeee')
+        rows.append([str(int(r['rank'])), esc(r['sector']), str(int(r['n'])), cpct(r.get('r1w'), 1, -4, 4), cpct(r['r1'], 1, -8, 8), cpct(r['r3'], 1, -15, 15), mvc,
+                     esc(', '.join(mine.get(r['sector'], [])))])
+    out = [f'<h3 style="margin:16px 0 4px">🗺 Weekly sector strength map · {esc(Hs["date"].iloc[0])}</h3>',
+           '<p style="margin:2px 0;font-size:12px;color:#555">Median return of each sector\'s stocks (NIFTY Total Market). Ranked by 3 months; '
+           '▲/▼ = places moved since last week. Information only: the sector-leadership backtest added nothing to MID 10, momentum already picks the strong groups.</p>']
+    if has_png: out.append('<p><img src="cid:sectors" style="max-width:100%"></p>')
+    out.append(table(['#', 'Sector', 'Stocks', '1 week', '1 month', '3 months', 'Rank move', 'Your MID 10 stocks'], rows))
+    return out
+
+def scorecard(P):
+    """Monthly scorecard (first trading day of the month): each paper portfolio vs NIFTY 500 since its start, month by month."""
+    rows, mon = [], {}
+    for pid, p in P.items():
+        f = os.path.join(core.HERE, core.paper_file(p, 'paper_nav.csv'))
+        if not os.path.exists(f): continue
+        N = pd.read_csv(f, parse_dates=['date']).dropna(subset=['paper_value_rs'])
+        if N.empty: continue
+        v = pd.concat([pd.Series([1.0], index=[N['date'].iloc[0] - pd.Timedelta(days=1)]), N.set_index('date')['paper_value_rs'] / 1_000_000])
+        b = pd.concat([pd.Series([1.0], index=[v.index[0]]), 1 + N.set_index('date')['nifty500_return_%'].fillna(0) / 100])
+        me, be = v.resample('ME').last(), b.resample('ME').last()
+        mr, br = (me / me.shift(1).fillna(1.0) - 1) * 100, (be / be.shift(1).fillna(1.0) - 1) * 100
+        for d, x in mr.items(): mon.setdefault(d, {})[p.get('sheet_tab', pid)] = (x, br.get(d))
+        tot, btot = (v.iloc[-1] - 1) * 100, (b.iloc[-1] - 1) * 100
+        dd = (v / v.cummax() - 1).min() * 100
+        lp = os.path.join(core.HERE, core.paper_file(p, 'paper_log.csv'))
+        stops = int(pd.read_csv(lp)['action'].astype(str).str.startswith('STOP').sum()) if os.path.exists(lp) else 0
+        ahead = sum(1 for d in mr.index if pd.notna(br.get(d)) and mr[d] > br[d])
+        last = mr.index[-1]
+        rows.append([esc(p.get('sheet_tab', pid)), esc(N['date'].iloc[0].date()), cpct(tot, 1, -10, 10), cpct(btot, 1, -10, 10), cpct(tot - btot, 1, -5, 5),
+                     cpct(mr[last], 1, -5, 5), cpct(br.get(last), 1, -5, 5), f'{ahead} of {len(mr)}', cpct(dd, 1, -20, 0), str(stops)])
+    if not rows: return []
+    out = ['<h3 style="margin:16px 0 4px">📅 Monthly scorecard: paper portfolios vs NIFTY 500</h3>',
+           table(['Portfolio', 'Started', 'Return since start', 'NIFTY 500 same period', 'Ahead by', 'Last month', 'NIFTY 500 last month', 'Months ahead', 'Biggest fall', 'Stops hit'], rows),
+           '<p style="margin:2px 0;font-size:12px;color:#555">Paper trading after 0.3% costs per trade, before tax. A few months prove little: the backtest had losing years '
+           '(MID 10 worst year about −20%). The real test is whether MID 10 keeps beating NIFTY 500 over 12+ months.</p>']
+    return out
+
 MAX_HTML = 95_000   # Gmail clips the message body at ~102 KB; past that the rest (and its colours) is hidden
 
 def main():
@@ -153,7 +240,7 @@ def main():
     has_chart = os.path.exists(core.paper_path('market_chart.png'))
     if has_chart: parts.append('<p><img src="cid:chart" style="max-width:100%"></p>')
     # breadth charts in the Atlas/Chartink style (all ~1,900 liquid NSE stocks)
-    atlas = [(k, core.paper_path(f'chart_{k}.png')) for k in ['ma4', 'velocity', 'q25', 'stockbee', 'sma20', 'sectors']]
+    atlas = [(k, core.paper_path(f'chart_{k}.png')) for k in ['ma4', 'velocity', 'stockbee', 'sma20']]   # Q25 chart dropped (same numbers as the Q25 columns below); sectors: weekly section
     atlas = [(k, f) for k, f in atlas if os.path.exists(f)]
     if atlas:
         parts.append('<h3 style="margin:16px 0 4px">📊 Market breadth (all NSE stocks)</h3>')
@@ -232,6 +319,14 @@ def main():
         parts.append(f"<p>Paper value ₹{val:,.0f} (cash ₹{st.get('cash', 0):,.0f}). Closest to the stop first.</p>")
         parts.append(table(['Stock', 'Bought', 'Close', 'Highest close', f'Stop ({int(ts * 100)}% below high)', 'Above stop', 'Value'], rows))
     elif not st.get('pending'): parts.append('<p>No holdings yet.</p>')
+    held_syms = sorted(st.get('units', {})) or list((st.get('pending') or {}).get('target', []))
+    try: parts += alerts_section(day)
+    except Exception as e: core.log.warning('alerts section failed: %s', e)
+    weekly = pd.Timestamp(day).weekday() == 4 or os.environ.get('FORCE_WEEKLY') == 'true'
+    sec_png = core.paper_path('chart_sectors.png'); has_sec = weekly and os.path.exists(sec_png)
+    if weekly:
+        try: parts += sector_section(day, held_syms, has_sec)
+        except Exception as e: core.log.warning('sector section failed: %s', e)
     # 🆕 new listings + NSE Ltd (BSE) — written by watchlists.py
     nse_png = core.paper_path('chart_nseltd.png'); has_nse = os.path.exists(nse_png)
     ip = core.paper_path('ipo_tracker.csv')
@@ -311,7 +406,17 @@ def main():
         if not os.path.exists(f): continue
         r = pd.read_csv(f).iloc[-1]
         sb.append([esc(p.get('sheet_tab', pid)), esc(r['date']), cpct(r['paper_return_%'], 1, -5, 5), cpct(r['nifty500_return_%'], 1, -5, 5), int(r['holdings'])])
-    if sb: parts += ['<h3 style="margin:16px 0 4px">Paper portfolios since start</h3>', table(['Portfolio', 'As of', 'Return', 'NIFTY 500 same period', 'Stocks'], sb)]
+    monthly = os.environ.get('FORCE_SCORECARD') == 'true'
+    try:
+        H_ = pd.read_csv(core.paper_path('market_monitor.csv'))['date'].astype(str)
+        monthly = monthly or (len(H_) > 1 and H_.iloc[-1] == day and H_.iloc[-1][:7] != H_.iloc[-2][:7])
+    except Exception: pass
+    sc = []
+    if monthly:
+        try: sc = scorecard(P)
+        except Exception as e: core.log.warning('scorecard failed: %s', e)
+    if sc: parts += sc
+    elif sb: parts += ['<h3 style="margin:16px 0 4px">Paper portfolios since start</h3>', table(['Portfolio', 'As of', 'Return', 'NIFTY 500 same period', 'Stocks'], sb)]
     sid = os.environ.get('SHEET_ID')
     if sid: parts.append(f'<p><a href="https://docs.google.com/spreadsheets/d/{esc(sid)}">Open the Google Sheet</a> (only if you want more detail: 🚨 MARKET MONITOR, 🚀 MID 10, 🚀 MID 10 STOPS).</p>')
     # CRASH ENGINE sheet, last 30 rows (built in GitHub by crash_sheet.py)
@@ -361,6 +466,17 @@ def main():
     if has_nse: msg.get_payload()[1].add_related(open(nse_png, 'rb').read(), 'image', 'png', cid='<nseltd>')
     for k, f in atlas:
         msg.get_payload()[1].add_related(open(f, 'rb').read(), 'image', 'png', cid=f'<{k}>')
+    if has_sec: msg.get_payload()[1].add_related(open(sec_png, 'rb').read(), 'image', 'png', cid='<sectors>')
+    pv = os.environ.get('EMAIL_PREVIEW')
+    if pv:   # write the email as a web page (images next to it) instead of sending
+        import shutil; os.makedirs(pv, exist_ok=True)
+        imgs = {'chart': core.paper_path('market_chart.png'), 'nseltd': nse_png, 'sectors': sec_png, **dict(atlas)}
+        page = body
+        for k, f in imgs.items():
+            if f'cid:{k}"' in page and os.path.exists(f): shutil.copy(f, os.path.join(pv, f'{k}.png')); page = page.replace(f'cid:{k}"', f'{k}.png"')
+        open(os.path.join(pv, 'daily_email.html'), 'w').write(f'<html><head><meta charset="utf-8"><title>{esc(msg["Subject"])}</title></head><body>'
+                                                         f'<p style="font:12px Arial;color:#777">Subject: {esc(msg["Subject"])} · HTML size {len(body.encode())/1024:.0f} KB</p>{page}</body></html>')
+        core.log.info('preview written to %s (not sent)', pv); return
     if csv_bytes: msg.add_attachment(csv_bytes, subtype='csv', filename=f'watch150_{day}.csv')
     with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context()) as s:
         s.login(user, pw); s.send_message(msg)

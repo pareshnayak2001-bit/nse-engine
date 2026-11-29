@@ -1,0 +1,59 @@
+name: Email preview (temporary, this branch only)
+on:
+  push:
+    branches: [claude/project-thread-znuvjr]
+    paths: ['daily_email.py', 'alerts.py', 'market_monitor.py', '.github/workflows/email-preview.yml']
+permissions:
+  contents: write
+concurrency:
+  group: email-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Kolkata
+      SHEET_ID: ${{ secrets.SHEET_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Restore price cache (from the live engine)
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - name: Google key (read-only use here)
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+        run: |
+          if [ -n "$GOOGLE_SA_KEY" ]; then printf '%s' "$GOOGLE_SA_KEY" > "$RUNNER_TEMP/sa.json"; echo "GOOGLE_SA_JSON=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"; fi
+      - name: Sector map data
+        run: python -c "import core, market_monitor as m; c = core.cfg(); core.setup_logging(c, 'preview'); m.sector_chart(c)"
+      - name: Alerts (dry run, nothing sent)
+        env:
+          ALERTS_DRY_RUN: 'true'
+        run: python alerts.py
+      - name: Email as a web page (nothing sent)
+        env:
+          EMAIL_PREVIEW: previews
+          FORCE_EMAIL: 'true'
+          FORCE_WEEKLY: 'true'
+          FORCE_SCORECARD: 'true'
+          GMAIL_USER: preview
+          GMAIL_APP_PASSWORD: preview
+        run: python daily_email.py
+      - name: Commit preview
+        run: |
+          cp state/stock_checks.csv state/alerts_log.csv state/sector_history.csv previews/ 2>/dev/null || true
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add previews
+          git commit -m "email preview $(date +%Y-%m-%d_%H%M) [skip ci]" || echo "nothing"
+          git pull --rebase --quiet || true
+          git push
