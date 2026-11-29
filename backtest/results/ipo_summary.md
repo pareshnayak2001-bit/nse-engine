@@ -15,3 +15,11 @@ Average number of IPO stocks in the top 10 on signal days: MID 10 + IPOs listed 
 
 Today's top 10, MID 10 + IPOs listed 3+ months: SBC, TFCILTD, SANSERA, WELSPUNLIV, SAILIFE, PVRINOX, SONACOMS, GLAND, SHADOWFAX (IPO), ACUTAAS
 Today's top 10, MID 10 + IPOs listed 6+ months: SBC, TFCILTD, SANSERA, WELSPUNLIV, SAILIFE, PVRINOX, SONACOMS, GLAND, SHADOWFAX (IPO), ACUTAAS
+
+## On the live exits (weekly SuperTrend + two-step gold; from the run 46290873483 log)
+
+| Portfolio | %/yr | worst start | 2015-20 | 2021-now | worst fall avg / worst | worst year | win rate |
+|---|---|---|---|---|---|---|---|
+| MID 10 (today: needs 1 year of prices) | 24.2 | 22.3 | 19.3 | 29.2 | -29.8 / -32.6 | -18.9 | 47.1 |
+| MID 10 + IPOs listed 3+ months | 24.7 | 22.5 | 21.1 | 28.2 | -30.1 / -33.5 | -19.1 | 47.4 |
+| MID 10 + IPOs listed 6+ months | 25.5 | 23.3 | 21.0 | 30.0 | -29.9 / -32.5 | -19.4 | 47.9 |
