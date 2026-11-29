@@ -63,7 +63,7 @@
    "prev": 1.42,
    "status": "HOLD",
    "sector": "Textiles",
-   "in": "MID 20, MID 10"
+   "in": "MID 20"
   },
   {
    "who": "Akash Bhanshali",
@@ -4310,7 +4310,7 @@
  "overlap": [
   {
    "symbol": "ACUTAAS",
-   "in": "MID 20, QUALITY 10, MID 10",
+   "in": "MID 20, QUALITY 10",
    "qtr": "2026-09-30",
    "mf": 14.44,
    "mf_chg": 0.27,
@@ -4326,7 +4326,7 @@
   },
   {
    "symbol": "AEGISLOG",
-   "in": "MID 20, MID 10",
+   "in": "MID 20",
    "qtr": "2026-09-30",
    "mf": 3.59,
    "mf_chg": 0.3,
@@ -4338,134 +4338,6 @@
     1
    ],
    "big": "",
-   "deals": ""
-  },
-  {
-   "symbol": "GLAND",
-   "in": "MID 20, MID 10",
-   "qtr": "2026-09-30",
-   "mf": 29.52,
-   "mf_chg": 1.29,
-   "fii": 10.36,
-   "fii_chg": 1.62,
-   "promoter_chg": -6.02,
-   "schemes": [
-    10,
-    7
-   ],
-   "big": "",
-   "deals": ""
-  },
-  {
-   "symbol": "PVRINOX",
-   "in": "MID 20, MID+SMALL 20, MID 10",
-   "qtr": "2026-09-30",
-   "mf": 28.21,
-   "mf_chg": -2.26,
-   "fii": 19.12,
-   "fii_chg": 1.04,
-   "promoter_chg": -0.51,
-   "schemes": [
-    7,
-    6
-   ],
-   "big": "",
-   "deals": ""
-  },
-  {
-   "symbol": "SAILIFE",
-   "in": "MID 20, MID+SMALL 20, QUALITY 10, MID 10",
-   "qtr": "2026-09-30",
-   "mf": 29.56,
-   "mf_chg": 0.09,
-   "fii": 19.91,
-   "fii_chg": 0.26,
-   "promoter_chg": -0.03,
-   "schemes": [
-    5,
-    7
-   ],
-   "big": "",
-   "deals": ""
-  },
-  {
-   "symbol": "SANSERA",
-   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, MID 10",
-   "qtr": "2026-09-30",
-   "mf": 21.45,
-   "mf_chg": -1.47,
-   "fii": 22.96,
-   "fii_chg": 1.44,
-   "promoter_chg": -0.17,
-   "schemes": [
-    6,
-    6
-   ],
-   "big": "",
-   "deals": ""
-  },
-  {
-   "symbol": "SBC",
-   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, QUALITY 10, MID 10",
-   "qtr": "2026-09-30",
-   "mf": 0.0,
-   "mf_chg": 0.0,
-   "fii": 2.96,
-   "fii_chg": 0.17,
-   "promoter_chg": 0.69,
-   "schemes": [
-    0,
-    0
-   ],
-   "big": "",
-   "deals": ""
-  },
-  {
-   "symbol": "SONACOMS",
-   "in": "MID 20, MID+SMALL 20, MID 10",
-   "qtr": "2026-09-30",
-   "mf": 37.74,
-   "mf_chg": 1.06,
-   "fii": 23.87,
-   "fii_chg": 0.26,
-   "promoter_chg": -0.1,
-   "schemes": [
-    8,
-    8
-   ],
-   "big": "",
-   "deals": ""
-  },
-  {
-   "symbol": "TFCILTD",
-   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, MID 10",
-   "qtr": "2026-09-30",
-   "mf": 0.22,
-   "mf_chg": 0.22,
-   "fii": 9.46,
-   "fii_chg": 4.0,
-   "promoter_chg": 0.0,
-   "schemes": [
-    0,
-    0
-   ],
-   "big": "",
-   "deals": ""
-  },
-  {
-   "symbol": "WELSPUNLIV",
-   "in": "MID 20, MID 10",
-   "qtr": "2026-09-30",
-   "mf": 6.37,
-   "mf_chg": 1.11,
-   "fii": 9.07,
-   "fii_chg": 3.86,
-   "promoter_chg": -2.59,
-   "schemes": [
-    2,
-    2
-   ],
-   "big": "Akash Bhanshali 1.4% HOLD",
    "deals": ""
   },
   {
@@ -4613,6 +4485,22 @@
    "deals": ""
   },
   {
+   "symbol": "GLAND",
+   "in": "MID 20",
+   "qtr": "2026-09-30",
+   "mf": 29.52,
+   "mf_chg": 1.29,
+   "fii": 10.36,
+   "fii_chg": 1.62,
+   "promoter_chg": -6.02,
+   "schemes": [
+    10,
+    7
+   ],
+   "big": "",
+   "deals": ""
+  },
+  {
    "symbol": "KARURVYSYA",
    "in": "MID 20",
    "qtr": "2026-09-30",
@@ -4741,6 +4629,22 @@
    "deals": ""
   },
   {
+   "symbol": "PVRINOX",
+   "in": "MID 20, MID+SMALL 20",
+   "qtr": "2026-09-30",
+   "mf": 28.21,
+   "mf_chg": -2.26,
+   "fii": 19.12,
+   "fii_chg": 1.04,
+   "promoter_chg": -0.51,
+   "schemes": [
+    7,
+    6
+   ],
+   "big": "",
+   "deals": ""
+  },
+  {
    "symbol": "RADICO",
    "in": "MID 20",
    "qtr": "2026-09-30",
@@ -4800,6 +4704,54 @@
    "schemes": [
     6,
     3
+   ],
+   "big": "",
+   "deals": ""
+  },
+  {
+   "symbol": "SAILIFE",
+   "in": "MID 20, MID+SMALL 20, QUALITY 10",
+   "qtr": "2026-09-30",
+   "mf": 29.56,
+   "mf_chg": 0.09,
+   "fii": 19.91,
+   "fii_chg": 0.26,
+   "promoter_chg": -0.03,
+   "schemes": [
+    5,
+    7
+   ],
+   "big": "",
+   "deals": ""
+  },
+  {
+   "symbol": "SANSERA",
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20",
+   "qtr": "2026-09-30",
+   "mf": 21.45,
+   "mf_chg": -1.47,
+   "fii": 22.96,
+   "fii_chg": 1.44,
+   "promoter_chg": -0.17,
+   "schemes": [
+    6,
+    6
+   ],
+   "big": "",
+   "deals": ""
+  },
+  {
+   "symbol": "SBC",
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, QUALITY 10",
+   "qtr": "2026-09-30",
+   "mf": 0.0,
+   "mf_chg": 0.0,
+   "fii": 2.96,
+   "fii_chg": 0.17,
+   "promoter_chg": 0.69,
+   "schemes": [
+    0,
+    0
    ],
    "big": "",
    "deals": ""
@@ -4869,6 +4821,22 @@
    "deals": ""
   },
   {
+   "symbol": "SONACOMS",
+   "in": "MID 20, MID+SMALL 20",
+   "qtr": "2026-09-30",
+   "mf": 37.74,
+   "mf_chg": 1.06,
+   "fii": 23.87,
+   "fii_chg": 0.26,
+   "promoter_chg": -0.1,
+   "schemes": [
+    8,
+    8
+   ],
+   "big": "",
+   "deals": ""
+  },
+  {
    "symbol": "SOUTHBANK",
    "in": "MID 20",
    "qtr": "2026-09-30",
@@ -4917,6 +4885,22 @@
    "deals": ""
   },
   {
+   "symbol": "TFCILTD",
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20",
+   "qtr": "2026-09-30",
+   "mf": 0.22,
+   "mf_chg": 0.22,
+   "fii": 9.46,
+   "fii_chg": 4.0,
+   "promoter_chg": 0.0,
+   "schemes": [
+    0,
+    0
+   ],
+   "big": "",
+   "deals": ""
+  },
+  {
    "symbol": "THELEELA",
    "in": "MID+SMALL 20",
    "qtr": "2026-09-30",
@@ -4930,6 +4914,22 @@
     2
    ],
    "big": "Sunil Singhania 1.4% NEW",
+   "deals": ""
+  },
+  {
+   "symbol": "WELSPUNLIV",
+   "in": "MID 20",
+   "qtr": "2026-09-30",
+   "mf": 6.37,
+   "mf_chg": 1.11,
+   "fii": 9.07,
+   "fii_chg": 3.86,
+   "promoter_chg": -2.59,
+   "schemes": [
+    2,
+    2
+   ],
+   "big": "Akash Bhanshali 1.4% HOLD",
    "deals": ""
   }
  ]
