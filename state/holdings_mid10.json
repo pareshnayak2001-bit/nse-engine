@@ -1,59 +1,7 @@
 {
  "cash": 1000000.0,
  "units": {},
- "pending": {
-  "signal_date": "2026-11-27",
-  "target": [
-   "SBC",
-   "TFCILTD",
-   "SANSERA",
-   "WELSPUNLIV",
-   "SAILIFE",
-   "PVRINOX",
-   "SONACOMS",
-   "GLAND",
-   "ACUTAAS",
-   "AEGISLOG"
-  ],
-  "exposure": 1.0,
-  "ranks": {
-   "SBC": 1,
-   "TFCILTD": 2,
-   "SANSERA": 3,
-   "WELSPUNLIV": 4,
-   "SAILIFE": 5,
-   "PVRINOX": 6,
-   "SONACOMS": 7,
-   "GLAND": 8,
-   "ACUTAAS": 9,
-   "AEGISLOG": 10
-  },
-  "fscores": {
-   "SBC": 4,
-   "TFCILTD": 6,
-   "SANSERA": 6,
-   "WELSPUNLIV": 5,
-   "SAILIFE": 8,
-   "PVRINOX": 8,
-   "SONACOMS": 5,
-   "GLAND": 8,
-   "ACUTAAS": 6,
-   "AEGISLOG": 7
-  },
-  "last": {
-   "SBC": 68.0999984741211,
-   "SAILIFE": 1806.0999755859375,
-   "SANSERA": 4742.2001953125,
-   "WELSPUNLIV": 285.5199890136719,
-   "PVRINOX": 1679.0999755859375,
-   "TFCILTD": 173.97000122070312,
-   "SONACOMS": 879.0,
-   "AEGISLOG": 1297.9000244140625,
-   "GLAND": 3362.0,
-   "ACUTAAS": 4075.0
-  }
- },
+ "pending": null,
  "start": null,
- "bench0": null,
- "stopped": []
+ "bench0": null
 }
