@@ -40,6 +40,8 @@ FEEDS = [
     ('Google News', f'{GN}/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en', 'india'),
     ('Google News', f'{GN}?hl=en-IN&gl=IN&ceid=IN:en', 'india'),
     ('The Hindu', 'https://www.thehindu.com/news/national/feeder/default.rss', 'india'),
+    ('AIR News', 'https://www.newsonair.gov.in/feed/', 'india'),          # All India Radio (NewsOnAir)
+    ('AIR News', f'{GN}/search?q=site:newsonair.gov.in+when:1d&hl=en-IN&gl=IN&ceid=IN:en', 'india'),
     ('Google News', f'{GN}/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en', 'world'),
     ('BBC', 'https://feeds.bbci.co.uk/news/world/rss.xml', 'world'),
 ]
@@ -334,7 +336,9 @@ def build(now, preview=False):
         g = [it for it in allit if it['kind'] == kind and (it['pub'] is None or it['pub'] >= since_gen) and not re.search(JUNK, it['title'].lower())]
         g.sort(key=lambda i: (i['brand'] != 'Google News', i['rank']))   # Google's own top-story order first
         return dedupe(g)[:n]
-    india = gen('india', 7)
+    india = gen('india', 6)
+    air = [i for i in gen('india', 40) if i['brand'] == 'AIR News' and i not in india][:3]   # PARESH asked for NewsOnAir (AIR) too
+    india = india + air
     it_tk = [i['_tk'] for i in india]
     world = [w for w in gen('world', 9) if not any(len(w['_tk'] & k) / max(1, min(len(w['_tk']), len(k))) > .6 for k in it_tk)][:5]
     filings = nse_filings(U, now - dt.timedelta(hours=24))
@@ -375,7 +379,7 @@ def build(now, preview=False):
     P.append(section('🌍 World', '#f3f0ff', [item_html(i, U, now, False) for i in world]))
     bad = [f'{l} ({k})' for l, k, n, e in status if e]
     P.append('<div style="font-size:10px;color:#999;margin-top:14px">Sources: Zee Business (site, Hindi site, YouTube), CNBC Awaaz (Hindi site via Google News, YouTube), '
-             'CNBC-TV18, ET Markets, Business Standard, Mint, Google News, The Hindu, BBC; NSE filings; prices from Yahoo Finance. ' + ('🧠 lines are AI summaries (Google Gemini); check the source before acting. ' if ai else '') +
+             'CNBC-TV18, ET Markets, Business Standard, Mint, Google News, The Hindu, AIR NewsOnAir, BBC; NSE filings; prices from Yahoo Finance. ' + ('🧠 lines are AI summaries (Google Gemini); check the source before acting. ' if ai else '') +
              'RedboxGlobal is not included: it publishes on X / a paid app, no free feed.'
              + (f' Not reachable today: {esc(", ".join(bad))}.' if bad else '') + '</div></div>')
     body = ''.join(P)
