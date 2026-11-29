@@ -2,7 +2,7 @@ name: Research - smart-money probe (temporary, this branch only)
 on:
   push:
     branches: [claude/project-thread-8hvvtz]
-    paths: ['research/**', '.github/workflows/research-sm.yml']
+    paths: ['research/**', 'smart_money.py', '.github/workflows/research-sm.yml']
 permissions:
   contents: write
 concurrency:
@@ -11,7 +11,7 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     env:
       TZ: Asia/Kolkata
     steps:
@@ -21,16 +21,16 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Run
-        run: python research/${RUN_SCRIPT:-sm_probe.py}
+      - name: Smart-money backfill (all NSE filings, last 2 quarters; resumable)
+        run: python smart_money.py --no-outputs
         env:
-          RUN_SCRIPT: ${{ vars.SM_SCRIPT }}
+          SM_BUDGET_MIN: '240'
       - name: Commit results
         if: always()
         run: |
           git config user.name "nse-engine bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add research state || true
+          git add research state/smart_money || true
           git commit -m "research output $(date +%Y-%m-%d_%H%M) [skip ci]" || echo "nothing to commit"
           git pull --rebase --quiet || true
           git push
