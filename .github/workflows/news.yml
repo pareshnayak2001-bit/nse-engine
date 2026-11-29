@@ -1,0 +1,55 @@
+name: Morning news email
+
+on:
+  schedule:
+    # 8:45 AM IST every day. GitHub runs schedules late (and sometimes skips them), so: an early run that waits
+    # until 8:45, plus two back-ups that send at once if nothing went out yet (the script sends only once a day).
+    - cron: '1 3 * * *'      # 08:31 IST: on-time run, waits until 8:45 then sends
+    - cron: '29 3 * * *'     # 08:59 IST: back-up (sends only if the first run was skipped or late)
+    - cron: '3 4 * * *'      # 09:33 IST: second back-up
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Send now (even if already sent today)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nse-engine            # commits state/news_sent.txt to the repo, like the other jobs
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Kolkata
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      FORCE_NEWS: ${{ inputs.force }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q yfinance pandas
+      - name: Send
+        id: send
+        run: python news_email.py
+      - name: Commit sent marker
+        run: |
+          git config user.name "nse-engine bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/news_sent.txt 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; else
+            git commit -qm "news sent $(date +%Y-%m-%d)" && (git pull --rebase --quiet || true) && git push; fi
+      - name: Telegram alert if it failed
+        if: failure()
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] && curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=⚠ Morning news email failed $(date '+%d %b %H:%M') IST: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
