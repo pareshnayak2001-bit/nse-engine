@@ -93,3 +93,63 @@ L += [f"| {r.portfolio} | {r.stop} | {p(r.cagr)} | {p(r.cmin)} | {p(r.a)} | {p(r
 L += ['', 'Average number of IPO stocks in the top 10 on signal days: ' + ', '.join(f"{k}: {np.mean(v):.2f}" for k, v in ipo_in_top10.items() if v), '']
 for k, v in today.items(): L.append(f"Today's top 10, {k}: " + ', '.join(s + (' (IPO)' if f else '') for s, f in v))
 open(os.path.join(sb.RES, 'ipo_summary.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+
+
+# ───────────── confirm on the LIVE exits: weekly SuperTrend(10,3) + two-step gold (promoter filter left out: same for all) ─────────────
+nD, nS = A.shape
+Cf, Hf, Lf = A.ffill(limit=5), H.ffill(limit=5), Lo.ffill(limit=5)
+wkey = dates.to_period('W-FRI'); last_day = pd.Series(range(nD), index=dates).groupby(wkey).max()
+Wc = Cf.groupby(wkey).last(); Wh = Hf.groupby(wkey).max(); Wl = Lf.groupby(wkey).min(); pc = Wc.shift(1)
+TRW = pd.concat([(Wh - Wl), (Wh - pc).abs(), (Wl - pc).abs()]).groupby(level=0).max().reindex(Wc.index)
+atr10 = TRW.ewm(alpha=1 / 10, adjust=False, min_periods=10).mean().to_numpy()
+hl2 = ((Wh + Wl) / 2).to_numpy(); wc = Wc.to_numpy(); nW = len(Wc)
+ub0, lb0 = hl2 + 3 * atr10, hl2 - 3 * atr10
+fu = np.full((nW, nS), np.nan); fl_ = np.full((nW, nS), np.nan); up = np.ones((nW, nS), bool)
+for w in range(nW):
+    if w == 0: fu[w], fl_[w] = ub0[w], lb0[w]; continue
+    pu, pl, pcw = fu[w - 1], fl_[w - 1], wc[w - 1]
+    fu[w] = np.where(np.isnan(pu) | (ub0[w] < pu) | (pcw > pu), ub0[w], pu)
+    fl_[w] = np.where(np.isnan(pl) | (lb0[w] > pl) | (pcw < pl), lb0[w], pl)
+    prev = up[w - 1]; up[w] = np.where(prev, ~(wc[w] < fl_[w]), wc[w] > fu[w])
+    up[w] = np.where(np.isnan(wc[w]) | np.isnan(atr10[w]), prev, up[w])
+STDOWN = np.zeros((nD, nS), bool); STDOWN[last_day.to_numpy()] = ~up
+B = rb.breadth(A, H, Lo, TV); br = B['br200'].reindex(dates)
+weak = (br < 40).fillna(False).to_numpy(); vweak = (br < 25).fillna(False).to_numpy()
+e = np.where(vweak, 0., np.where(weak, .5, 1.))
+gp = os.path.join(sb.DATA, 'gold.csv')
+if not os.path.exists(gp):
+    import yfinance as yf
+    g = yf.download('GOLDBEES.NS', start='2012-01-01', auto_adjust=True, progress=False)['Close'].squeeze()
+    if len(g) < 2000:
+        a_ = yf.download('GC=F', start='2012-01-01', auto_adjust=True, progress=False)['Close'].squeeze()
+        b_ = yf.download('INR=X', start='2012-01-01', auto_adjust=True, progress=False)['Close'].squeeze()
+        g = (a_ * b_.reindex(a_.index).ffill()).dropna()
+    g.index = pd.to_datetime(g.index).tz_localize(None); g.name = 'gold'; g.to_frame().to_csv(gp)
+G = pd.read_csv(gp, index_col=0, parse_dates=True)['gold'].reindex(dates).ffill()
+gret = (G / G.shift(1)).fillna(1.0).to_numpy()
+days = np.r_[0, np.diff(dates.values).astype('timedelta64[D]').astype(float)]
+GROW = np.where(weak, gret, 1.06 ** (days / 365.25))
+chg = set(int(i) for i in np.nonzero(np.diff(e) != 0)[0] + 1)
+import inspect
+src = inspect.getsource(sb.simulate)
+src = src.replace('if cash_rate and d > start and cash > 0: cash *= (1 + cash_rate) ** ((dates[d] - dates[d - 1]).days / 365.25)', 'if d > start and cash > 0: cash *= GROW[d]')
+src = src.replace("if stop[0] == 'trail' and cl <= lvl:", "if STDOWN[d, j]:")
+assert 'GROW[d]' in src and 'STDOWN[d, j]' in src
+ns = dict(sb.__dict__); ns.update(GROW=GROW, STDOWN=STDOWN); exec(src, ns)
+sig2 = {k: set(int(v) for v in mk.groupby([dates.year, dates.month]).nth(k).values) | chg for k in sb.OFFSETS}
+# ranks on every new signal day (two-step changes add days)
+for d in sorted(set().union(*sig2.values())):
+    if dates[d] < pd.Timestamp('2014-12-15'): continue
+    for k, ma in VAR.items():
+        if d not in RK[k]: RK[k][d] = [ci[s] for s in scores(d, ma)[:60]]
+rows2 = []
+for key in VAR:
+    for k in sb.OFFSETS:
+        nav, tr, nst, _ = ns['simulate'](dates, Cx, Ox, Hx, Lx, None, RK[key], e, sig2[k], 10, ('trail', .20), False, True, cash_rate=0.06)
+        st_, y = sb.stats(nav); rows2.append({'portfolio': key, 'offset': k, **st_, 'win_rate': np.mean(np.array(tr) > 0) if tr else np.nan})
+    sb.log('live', key, f'{time.time()-t0:.0f}s')
+S2 = pd.DataFrame(rows2).groupby('portfolio', sort=False).agg(cagr=('cagr', 'mean'), cmin=('cagr', 'min'), dd=('maxdd', 'mean'), ddw=('maxdd', 'min'),
+        wy=('worst_year', 'mean'), a=('cagr_2015_20', 'mean'), b=('cagr_2021_now', 'mean'), win=('win_rate', 'mean')).reset_index()
+L += ['', '## On the live exits (weekly SuperTrend + two-step gold)', '', '| Portfolio | %/yr | worst start | 2015-20 | 2021-now | worst fall avg / worst | worst year | win rate |', '|---|---|---|---|---|---|---|---|']
+L += [f"| {r.portfolio} | {p(r.cagr)} | {p(r.cmin)} | {p(r.a)} | {p(r.b)} | {p(r.dd)} / {p(r.ddw)} | {p(r.wy)} | {p(r.win)} |" for r in S2.itertuples()]
+open(os.path.join(sb.RES, 'ipo_summary.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L[-6:]))
