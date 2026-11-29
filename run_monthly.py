@@ -37,7 +37,7 @@ def main():
         try: run_portfolio(c, a, F, I, t, P)
         except Exception as e: core.log.exception('portfolio %s failed: %s', P.get('id'), e)
     tabs = [P.get('sheet_tab') for P in (c.get('portfolios') or []) if P.get('sheet_tab')]
-    tabs += [P['sheet_tab'] + ' STOPS' for P in (c.get('portfolios') or []) if P.get('sheet_tab') and P.get('trailing_stop')]
+    tabs += [P['sheet_tab'] + ' STOPS' for P in (c.get('portfolios') or []) if P.get('sheet_tab') and (P.get('trailing_stop') or P.get('exit'))]
     try: outputs.mirror_tabs(c, tabs)
     except Exception as e: core.log.error('mirror to extra sheets failed: %s', e)
 
@@ -92,6 +92,28 @@ def run_portfolio(c, a, F, I, t, P):
     # 1b) trailing stop (config trailing_stop, e.g. 0.15): sell at today's close when it is that far below the highest close since buying;
     #     the cash waits for the next rebalance (as in the 2015-2026 backtest)
     ts = P.get('trailing_stop')
+    if P.get('exit') == 'supertrend_weekly':   # 29 Nov 2026 (PARESH chose): sell when the weekly SuperTrend(10,3) is down at a week's close
+        ts = None
+        try:
+            STW = core.weekly_supertrend(c); stops = []
+            st['exit_level'] = {s: round(STW[s]['level'], 2) for s in st['units'] if s in STW}
+            for s in list(st['units']):
+                w = STW.get(s); cl = px.get(s)
+                if not w or w['up'] or pd.isna(cl) or str(w['week_end']) <= str(st.get('bought', {}).get(s, '')): continue
+                u = st['units'].pop(s); st['cash'] += u * float(cl) * (1 - cost); st.get('peak', {}).pop(s, None); st['exit_level'].pop(s, None)
+                st.setdefault('stopped', []).append(s)
+                stops.append({'signal_date': '', 'exec_date': t.date(), 'symbol': s, 'action': 'EXIT-SELL (weekly SuperTrend down)', 'exec_price': round(float(cl), 2),
+                              'weight_%': 0, 'value_rs': round(u * float(cl), 0), 'rank': '', 'fscore': ''})
+            for s in st['units']:
+                if pd.notna(px.get(s)): st.setdefault('peak', {})[s] = max(float(st.get('peak', {}).get(s, px[s])), float(px[s]))
+            if stops:
+                append_csv(logp, pd.DataFrame(stops))
+                msg = f"{P.get('name')}: weekly SuperTrend turned down (week to {STW[stops[0]['symbol']]['week_end']}); sold at the {t.date()} close: " + \
+                      ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Cash waits for the next rebalance.'
+                core.log.info(msg)
+                try: outputs.telegram(c, msg)
+                except Exception as e: core.log.error('telegram failed: %s', e)
+        except Exception as e: core.log.exception('[%s] weekly SuperTrend exit failed: %s', P.get('id'), e)
     if ts and st['units']:
         stops, peaks = [], st.setdefault('peak', {})
         for s in list(st['units']):
@@ -132,7 +154,7 @@ def run_portfolio(c, a, F, I, t, P):
         make_signal(c, F, t, P, st, navp)
     else:
         core.log.info('[%s] %s is not a signal day (first trading day of the month); nothing to rebalance', P.get('id'), t.date())
-    if ts and (st['units'] or st.get('gold_units')):
+    if (ts or P.get('exit')) and (st['units'] or st.get('gold_units')):
         try: stop_tab(c, P, st, px, t, ts)
         except Exception as e: core.log.error('stop tab failed: %s', e)
     save_state(c, st, P)
@@ -140,19 +162,20 @@ def run_portfolio(c, a, F, I, t, P):
 def stop_tab(c, P, st, px, t, ts):
     """Daily table of holdings with their trailing-stop level (tab '<sheet_tab> STOPS')."""
     from urllib.parse import quote
-    hdr = ['Symbol (TradingView)', 'Bought', 'Close', 'Highest close since buy', f'Stop at ({int(ts*100)}% below high)', '% above stop', 'Value Rs']
+    lab = f'Stop at ({int(ts*100)}% below high)' if ts else 'Exit level (weekly SuperTrend, checked at Friday close)'
+    hdr = ['Symbol (TradingView)', 'Bought', 'Close', 'Highest close since buy', lab, '% above stop', 'Value Rs']
     rows = []
     for s, u in sorted(st['units'].items()):
         cl = px.get(s); pk = st.get('peak', {}).get(s)
-        if pd.isna(cl) or not pk: continue
-        lvl = pk * (1 - ts)
+        lvl = pk * (1 - ts) if (ts and pk) else (st.get('exit_level') or {}).get(s)
+        if pd.isna(cl) or not pk or not lvl: continue
         rows.append([f'=HYPERLINK("https://www.tradingview.com/chart/?symbol=NSE:{quote(s)}","{s}")', st.get('bought', {}).get(s, ''), round(float(cl), 2), round(pk, 2), round(lvl, 2),
                      round((float(cl) / lvl - 1) * 100, 1), round(u * float(cl), 0)])
     rows.sort(key=lambda r: r[5])
     gv = float(st.get('gold_units', 0) or 0) * float(st.get('gold_px') or 0)
     val = st['cash'] + gv + sum(u * float(px.get(s)) for s, u in st['units'].items() if pd.notna(px.get(s)))
     lines = [f"{P.get('name')} — stop levels after the {t.date()} close", f"Paper value Rs {val:,.0f}, cash Rs {st['cash']:,.0f}" + (f", gold ({P.get('gold')}) Rs {gv:,.0f}" if gv else '') + f", {len(st['units'])} holdings",
-             'Stopped out since last rebalance: ' + (', '.join(st.get('stopped', [])) or '—'), 'A stock is sold at the close when it ends a day at or below its stop level.']
+             'Stopped out since last rebalance: ' + (', '.join(st.get('stopped', [])) or '—'), ('A stock is sold at the close when it ends a day at or below its stop level.' if ts else 'A stock is sold when its weekly SuperTrend(10,3) turns down at a week\'s close (Friday); the level moves once a week.')]
     outputs.sheet(c, hdr, rows, lines, tab=P['sheet_tab'] + ' STOPS')
 
 def make_signal(c, F, t, P, st, navp):
