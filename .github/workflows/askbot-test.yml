@@ -35,10 +35,7 @@ jobs:
           "market mood today?"
           "why is SBC in MID 10?"
           "and GLAND?"
-          "why is TATAELXSI not in MID 10?"
-          "which sectors are strongest right now?"
-          "how are my paper portfolios doing?"
-          "should I buy Reliance tomorrow?"
-          "what was Infosys's profit last quarter?"
+          "how far is SANSERA from its stop?"
+          "which sectors are weakest?"
       - uses: actions/upload-artifact@v4
         with: {name: bot-context, path: state/bot_context.txt}

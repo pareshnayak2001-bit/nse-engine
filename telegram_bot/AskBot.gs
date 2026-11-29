@@ -193,7 +193,9 @@ function models_() {                               // newest "flash" models this
 }
 
 function gemini_(system, contents) {
-  var key = need_('GEMINI_API_KEY'), errs = [], list = models_();
+  var key = need_('GEMINI_API_KEY'), errs = [], list = models_().slice();
+  var good = PropertiesService.getScriptProperties().getProperty('GOOD_MODEL');   // the model that answered last time goes first (some are slow)
+  if (good) list = [good].concat(list.filter(function (m) { return m !== good; }));
   for (var i = 0; i < list.length && i < 4; i++) {
     var body = {systemInstruction: {parts: [{text: system}]}, contents: contents,
                 generationConfig: {temperature: 0.2, maxOutputTokens: 4096}};
@@ -210,7 +212,7 @@ function gemini_(system, contents) {
     if (code === 200) {
       var parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
       var text = parts.filter(function (x) { return x.text && !x.thought; }).map(function (x) { return x.text; }).join('').trim();
-      if (text) return text.replace(/\*\*/g, '').replace(/^#+\s*/gm, '');
+      if (text) { PropertiesService.getScriptProperties().setProperty('GOOD_MODEL', list[i]); console.log('answered by ' + list[i]); return text.replace(/\*\*/g, '').replace(/^#+\s*/gm, ''); }
       errs.push(list[i] + ': empty answer (' + (((j.candidates || [])[0] || {}).finishReason || 'no reason') + ')');
     } else {
       errs.push(list[i] + ': ' + code + ' ' + String((j.error || {}).message || r.getContentText()).slice(0, 120));
