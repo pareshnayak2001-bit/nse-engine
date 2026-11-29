@@ -26,7 +26,7 @@ const sandbox = {
         if (/sendMessage$/.test(url)) sent.push(o.payload.text);
         return { getResponseCode: () => 200, getContentText: () => '{"ok":true,"result":{}}' };
       }
-      const args = ['-sS', '--max-time', '90', '-w', '\n%{http_code}', '-X', 'POST', url, '-H', 'Content-Type: application/json'];
+      const args = ['-sS', '--max-time', '60', '-w', '\n%{http_code}', '-X', 'POST', url, '-H', 'Content-Type: application/json'];
       Object.entries(o.headers || {}).forEach(([k, v]) => args.push('-H', `${k}: ${v}`));
       args.push('--data-binary', '@-');
       const out = execFileSync('curl', args, { input: o.payload, maxBuffer: 1 << 26 }).toString();

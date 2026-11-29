@@ -29,7 +29,7 @@
 
 var SHEET_ID = '1Q6qNcEnMXqM3m4ak04ElXMd-2acKK7O68nqRe3Rnvbs';   // NIFTY ML PRO (the sheet the engine writes to)
 var TAB = '🤖 BOT DATA';
-var MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
+var MODELS = ['gemini-flash-latest', 'gemini-2.5-flash'];   // fallback if the model list cannot be read
 var TEST_QUESTION = 'Market mood today, and what should the MID 10 system do?';
 var HISTORY_TURNS = 3;    // remembers your last 3 questions for 30 minutes, so "and GLAND?" works
 
@@ -170,27 +170,55 @@ function answer_(q) {
   return a;
 }
 
+function models_() {                               // newest "flash" models this key can use (Google retires old ones often)
+  var p = PropertiesService.getScriptProperties(), c = CacheService.getScriptCache();
+  if (p.getProperty('GEMINI_MODEL')) return [p.getProperty('GEMINI_MODEL')];
+  var hit = c.get('models'); if (hit) return JSON.parse(hit);
+  var list = [];
+  try {
+    var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',
+                              {headers: {'x-goog-api-key': need_('GEMINI_API_KEY')}, muteHttpExceptions: true});
+    (JSON.parse(r.getContentText()).models || []).forEach(function (m) {
+      var n = String(m.name).replace('models/', '');
+      if ((m.supportedGenerationMethods || []).indexOf('generateContent') < 0) return;
+      if (!/^gemini-[\d.]+-flash(-latest)?$|^gemini-flash-latest$/.test(n)) return;   // plain flash models only (no lite / image / tts / preview)
+      list.push(n);
+    });
+  } catch (e) {}
+  var ver = function (n) { var m = n.match(/gemini-([\d.]+)/); return m ? parseFloat(m[1]) : 0; };
+  list.sort(function (a, b) { return ver(b) - ver(a); });
+  list = list.concat(MODELS.filter(function (m) { return list.indexOf(m) < 0; }));
+  c.put('models', JSON.stringify(list), 21600);
+  return list;
+}
+
 function gemini_(system, contents) {
-  var key = need_('GEMINI_API_KEY'), last = '';
-  for (var i = 0; i < MODELS.length; i++) {
+  var key = need_('GEMINI_API_KEY'), errs = [], list = models_();
+  for (var i = 0; i < list.length && i < 4; i++) {
     var body = {systemInstruction: {parts: [{text: system}]}, contents: contents,
-                generationConfig: {temperature: 0.2, maxOutputTokens: 2048}};
-    if (/2\.5|latest/.test(MODELS[i])) body.generationConfig.thinkingConfig = {thinkingBudget: 512};
-    var r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + MODELS[i] + ':generateContent',
-      {method: 'post', contentType: 'application/json', headers: {'x-goog-api-key': key}, payload: JSON.stringify(body), muteHttpExceptions: true});
+                generationConfig: {temperature: 0.2, maxOutputTokens: 4096}};
+    var v = parseFloat((list[i].match(/gemini-([\d.]+)/) || [0, 0])[1]);
+    if (v >= 3 || /latest/.test(list[i])) body.generationConfig.thinkingConfig = {thinkingLevel: 'low'};
+    else if (v >= 2.5) body.generationConfig.thinkingConfig = {thinkingBudget: 512};
+    var r;
+    try {
+      r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + list[i] + ':generateContent',
+        {method: 'post', contentType: 'application/json', headers: {'x-goog-api-key': key}, payload: JSON.stringify(body), muteHttpExceptions: true});
+    } catch (e) { errs.push(list[i] + ': ' + String(e.message || e).slice(0, 80)); continue; }
     var code = r.getResponseCode(), j = {};
     try { j = JSON.parse(r.getContentText()); } catch (e) {}
     if (code === 200) {
       var parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
       var text = parts.filter(function (x) { return x.text && !x.thought; }).map(function (x) { return x.text; }).join('').trim();
       if (text) return text.replace(/\*\*/g, '').replace(/^#+\s*/gm, '');
-      last = 'empty answer (' + (((j.candidates || [])[0] || {}).finishReason || 'no reason') + ')';
+      errs.push(list[i] + ': empty answer (' + (((j.candidates || [])[0] || {}).finishReason || 'no reason') + ')');
     } else {
-      last = code + ' ' + ((j.error || {}).message || r.getContentText().slice(0, 200));
-      if (code === 400 || code === 403) break;        // bad key: other models will fail the same way
+      errs.push(list[i] + ': ' + code + ' ' + String((j.error || {}).message || r.getContentText()).slice(0, 120));
+      if (code === 400 && /API key/i.test(r.getContentText())) break;   // bad key: other models fail the same way
+      if (code === 404) CacheService.getScriptCache().remove('models');
     }
   }
-  throw new Error('Gemini: ' + last);
+  throw new Error('Gemini: ' + errs.join(' | '));
 }
 
 function readData_() {
