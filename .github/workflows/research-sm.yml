@@ -22,7 +22,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Smart-money backfill (all NSE filings, last 2 quarters; resumable)
-        run: python research/sm_probe.py
+        run: python smart_money.py --no-outputs
         env:
           SM_BUDGET_MIN: '240'
       - name: Commit results

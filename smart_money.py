@@ -108,8 +108,11 @@ def parse(raw):
     hold = []
     for ctx, nm in names.items():
         k = ctx[2:] if ctx.startswith('D_') else ctx; cat = k.split('_Context')[0]
+        if cat.startswith('DetailsOfSharesHeldBy'): cat = cat[len('DetailsOfSharesHeldBy'):]   # most public categories are written this way
+        cat = {'InstitutionsForeignPortfolioInvestorOne': 'InstitutionsForeignPortfolioInvestorCategoryOne',
+               'InstitutionsForeignPortfolioInvestorTwo': 'InstitutionsForeignPortfolioInvestorCategoryTwo'}.get(cat, cat)
         v = pct.get(k)
-        if cat not in PUBLIC or v in (None, ''): continue
+        if cat not in PUBLIC or cat == 'InvestorEducationAndProtectionFund' or v in (None, ''): continue
         v = f(v)
         if v and v > 0: hold.append({'cat': cat, 'holder': html.unescape(nm).strip()[:90], 'pct': v})
     return cats, hold
