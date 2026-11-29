@@ -26,10 +26,11 @@ const sandbox = {
         if (/sendMessage$/.test(url)) sent.push(o.payload.text);
         return { getResponseCode: () => 200, getContentText: () => '{"ok":true,"result":{}}' };
       }
-      const args = ['-sS', '--max-time', '60', '-w', '\n%{http_code}', '-X', 'POST', url, '-H', 'Content-Type: application/json'];
+      o = o || {}; const post = o.method === 'post';
+      const args = ['-sS', '--max-time', '60', '-w', '\n%{http_code}', url];
+      if (post) args.push('-X', 'POST', '-H', 'Content-Type: application/json', '--data-binary', '@-');
       Object.entries(o.headers || {}).forEach(([k, v]) => args.push('-H', `${k}: ${v}`));
-      args.push('--data-binary', '@-');
-      const out = execFileSync('curl', args, { input: o.payload, maxBuffer: 1 << 26 }).toString();
+      const out = execFileSync('curl', args, { input: post ? o.payload : '', maxBuffer: 1 << 26 }).toString();
       const i = out.lastIndexOf('\n');
       return { getResponseCode: () => Number(out.slice(i + 1)), getContentText: () => out.slice(0, i) };
     }
@@ -52,4 +53,5 @@ for (const q of qs) {
   if (sent.length - n !== 1) throw new Error(`expected 1 reply, got ${sent.length - n}`);
   console.log(`\n### Q: ${q}  (${((Date.now() - t0) / 1000).toFixed(1)} s, ${sent[sent.length - 1].split(/\s+/).length} words)\n${sent[sent.length - 1]}`);
 }
+console.log('models tried first:', sandbox.models_().slice(0, 4).join(', '));
 console.log(`\ncontext ${ctx.length} chars; ${qs.length} questions OK`);
