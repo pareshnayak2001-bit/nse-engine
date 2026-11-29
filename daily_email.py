@@ -142,7 +142,7 @@ def main():
     has_chart = os.path.exists(core.paper_path('market_chart.png'))
     if has_chart: parts.append('<p><img src="cid:chart" style="max-width:100%"></p>')
     # breadth charts in the Atlas/Chartink style (all ~1,900 liquid NSE stocks)
-    atlas = [(k, core.paper_path(f'chart_{k}.png')) for k in ['ma4', 'velocity', 'sma20']]
+    atlas = [(k, core.paper_path(f'chart_{k}.png')) for k in ['ma4', 'velocity', 'stockbee', 'sma20']]
     atlas = [(k, f) for k, f in atlas if os.path.exists(f)]
     if atlas:
         parts.append('<h3 style="margin:16px 0 4px">📊 Market breadth (all NSE stocks)</h3>')
@@ -266,17 +266,30 @@ def main():
     cp = core.paper_path('crash_auto.csv')
     if os.path.exists(cp):
         X = pd.read_csv(cp).dropna(subset=['NIFTY 500', '500 DMA']).tail(30).iloc[::-1]
-        lo, hi = X['500 DMA'].min(), X['500 DMA'].max()
-        def shade(v):          # red (lowest of the 30 days) -> yellow -> green (highest)
-            f = 0.5 if hi == lo else (v - lo) / (hi - lo)
-            r, g = (255, int(80 + 175 * f / .5)) if f < .5 else (int(255 - 175 * (f - .5) / .5), int(255 - 55 * (f - .5) / .5))
-            return f'#{r:02x}{min(g, 255):02x}70'
-        rows = [[esc(r['date']), f"{r['NIFTY 500']:,.0f}",
-                 f'<span style="display:inline-block;min-width:64px;padding:2px 8px;border-radius:4px;background:{shade(r["500 DMA"])};font-weight:bold">{r["500 DMA"]:+.2f}%</span>']
-                for _, r in X.iterrows()]
-        parts.append('<h3 style="margin:16px 0 4px">🚨 CRASH ENGINE: NIFTY 500 vs its 500-day average (last 30 days, newest first)</h3>')
-        parts.append(f'<p style="margin:2px 0;font-size:12px;color:#555">% the NIFTY 500 is above (+) or below (−) its 500-day average. Colour runs from red (lowest of these 30 days, {lo:+.2f}%) to green (highest, {hi:+.2f}%). Full history: tab 🤖 VIX+Variance (auto) in your CRASH ENGINE sheet.</p>')
-        parts.append(table(['Date', 'NIFTY 500', '500 DMA'], rows))
+        # column, label, decimals, +1 = higher is better (green), -1 = higher is worse (red)
+        spec = [('500 DMA', '500 DMA %', 2, 1), ('DMA chg 4d', '500 DMA chg 4d', 2, 1), ('SIGNAL', 'Signal', None, 0),
+                ('Dollar/INR', 'USD/INR vs 50d %', 2, -1), ('FOREX', 'Forex reserves chg', 1, 1), ('Mean Dev', 'Reserves − $600bn', 1, 1),
+                ('Dollar index', 'Dollar index vs 50d %', 2, -1), ('Bond yield', 'US 10Y vs 50d %', 2, -1), ('Crude', 'Crude vs 50d %', 2, -1),
+                ('Gold', 'Gold vs 50d %', 2, -1), ('Silver', 'Silver vs 50d %', 2, 1), ('VIX', 'India VIX', 2, -1), ('VIX change %', 'VIX chg %', 1, -1),
+                ('TREND (dist. days 25d)', 'Distribution days (25d)', 0, -1), ('GSR', 'Gold/Silver ratio', 0, -1), ('GSR risk', 'GSR risk', None, 0)]
+        spec = [x for x in spec if x[0] in X.columns]
+        rng = {k: (X[k].min(), X[k].max()) for k, _, d, _ in spec if d is not None}
+        def cell(k, d, way, v):
+            if pd.isna(v): return ''
+            if k == 'SIGNAL': return badge(esc(v), '#7bd389' if v == 'BUY' else '#f8857a') if v in ('BUY', 'SELL') else ''
+            if k == 'GSR risk':
+                bg = '#f8857a' if 'EXTREME' in v else '#ffb27a' if 'HIGH' in v else '#ffe08a' if 'ELEVATED' in v else '#7bd389'
+                return badge(esc(v), bg)
+            lo, hi = rng[k]
+            if way < 0: lo, hi = hi, lo
+            txt = f'{v:,.{d}f}' if d else f'{int(round(v)):,}'
+            return badge(txt, tint(v, lo, hi) if lo != hi else '#eeeeee')
+        rows = [[esc(r['date']), f"{r['NIFTY 500']:,.0f}"] + [cell(k, d, w, r[k]) for k, _, d, w in spec] for _, r in X.iterrows()]
+        parts.append('<h3 style="margin:16px 0 4px">🚨 CRASH ENGINE: 500 DMA + macro (last 30 days, newest first)</h3>')
+        parts.append('<p style="margin:2px 0;font-size:12px;color:#555">Each column is coloured within these 30 days: <b>green = good for stocks, red = bad</b> '
+                     '(so a rising VIX, dollar, crude, gold or US yield shows red; rising NIFTY vs its 500-DMA, reserves or silver shows green). '
+                     'Macro columns are % away from their own 50-day average. Full history: tab 🤖 VIX+Variance (auto) in your CRASH ENGINE sheet.</p>')
+        parts.append('<div style="overflow-x:auto">' + table(['Date', 'NIFTY 500'] + [lab for _, lab, _, _ in spec], rows) + '</div>')
     parts.append('<p style="color:#777;font-size:11px">Mechanical output of backtested rules from the nse-engine on GitHub. Paper trading; not investment advice.</p>')
     msg = EmailMessage(); msg['Subject'] = f"NSE engine {day}: {S.get('signal', '')} | MID 10"; msg['From'] = user; msg['To'] = to
     msg.set_content('Open this email in HTML view.')

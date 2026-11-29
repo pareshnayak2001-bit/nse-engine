@@ -130,6 +130,17 @@ def atlas_charts(M):
     style(a, '10% +/- from 10DEMA', [Patch(color='#6cbfe9', label='10%+ above 10ema (up)'), Patch(color='#e2729b', label='10%+ below 10ema (down)')])
     for a in ax: a.set_xlim(x[0], x[-1]); a.xaxis.set_major_locator(mdates.WeekdayLocator(interval=2))
     fig.tight_layout(); p = core.paper_path('chart_velocity.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig); out.append(p)
+    fig, ax = plt.subplots(2, 1, figsize=(10, 5.6), sharex=True, gridspec_kw={'height_ratios': [1.3, 1]})
+    a = ax[0]; a.bar(x, m['sb_4up'], color='#9bd29b', width=1); a.bar(x, -m['sb_4dn'], color='#e6958f', width=1); a.axhline(0, color='#9aa3b5', lw=.8)
+    style(a, 'Stockbee Market Monitor · stocks up / down 4% in a day', [Patch(color='#9bd29b', label='4% up'), Patch(color='#e6958f', label='4% down')])
+    a = ax[1]; a.plot(x, m['sb_ratio5'], color='#6cbfe9', lw=1.8); a.plot(x, m['sb_ratio10'], color='#f0a050', lw=1.8)
+    a.axhline(1, color='#9aa3b5', lw=.8, ls=':'); a.axhspan(1.5, max(2.5, float(m['sb_ratio5'].max()) + .2), color='#e8f5e9', zorder=0); a.axhspan(0, .7, color='#fdecea', zorder=0)
+    a.set_ylim(0, max(2.5, float(m['sb_ratio5'].max()) + .2)); a.set_title('5-day and 10-day ratio (green zone above 1.5 = strong buying, red under 0.7 = heavy selling)', loc='left', fontsize=9, color='#5b6478')
+    a.legend(handles=[Patch(color='#6cbfe9', label='5-day ratio'), Patch(color='#f0a050', label='10-day ratio')], loc='upper left', fontsize=8, frameon=False, ncol=2)
+    for b_ in ax:
+        for sp in ['top', 'right']: b_.spines[sp].set_visible(False)
+        b_.set_xlim(x[0], x[-1]); b_.xaxis.set_major_formatter(mdates.DateFormatter('%b %-d')); b_.tick_params(labelsize=8)
+    fig.tight_layout(); p = core.paper_path('chart_stockbee.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig); out.append(p)
     m2 = M.iloc[-105:]; x2 = m2.index
     fig, a = plt.subplots(figsize=(7, 4.2))
     a.plot(x2, M['all_n_above20'].rolling(20).mean().loc[x2], color='#7cc0ea', lw=2); a.plot(x2, m2['all_n_above20'], color='#f6cd8b', lw=1.8)
