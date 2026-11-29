@@ -237,6 +237,21 @@ def main():
                         round(r['m1'], 1) if r['m1'] is not None else '', r['eng'] or '', r['top100'] or '', r['power'] or '', r['action'], r['agree'], r['when'],
                         f"https://www.tradingview.com/chart/?symbol=NSE:{r['sym']}", f"https://www.screener.in/company/{r['sym']}/consolidated/"])
         csv_bytes = '\ufeff' + b.getvalue()
+    # BSE-only top 10 (watch only)
+    bp = core.paper_path('bse_only_top.csv')
+    if os.path.exists(bp):
+        B = pd.read_csv(bp, dtype={'code': str}).head(10)
+        if len(B):
+            from urllib.parse import quote
+            br = [[str(r['rank']), f'<a href="https://www.tradingview.com/chart/?symbol=BSE:{quote(str(r["symbol"]))}">{esc(r["symbol"])}</a> '
+                   f'<a href="https://www.screener.in/company/{esc(r["code"])}/">🔍</a>', esc(str(r['name'])[:30]), esc(r['group']), f"{r['price']:,.2f}",
+                   badge(f"{r['cr_per_day']:.1f}", tint(r['cr_per_day'], 1, 10)), cpct(r['vs_200dma_%'], 1, -10, 30),
+                   badge('Yes', '#7bd389') if r['calm'] == 'Yes' else badge('No', '#eeeeee'), cpct(r['r6m_%'], 0, -20, 60), cpct(r['r12m_%'], 0, -20, 100)]
+                  for _, r in B.iterrows()]
+            parts.append(f'<h3 style="margin:16px 0 4px">🏦 BSE-ONLY top 10 (not listed on NSE) · close {esc(B["date"].iloc[0])}</h3>')
+            parts.append('<p style="margin:2px 0;font-size:12px;color:#555">Watch only, ranked by the same momentum rule. Backtest: adding these did not improve the system '
+                         'and deepened falls. Most trade thinly, so check ₹ Cr/day before any trade.</p>')
+            parts.append(table(['#', 'Stock (📈 · 🔍)', 'Name', 'Group', 'Price', '₹ Cr/day', 'vs 200-DMA', 'Trend OK', '6 months', '12 months'], br))
     # scoreboard
     sb = []
     for pid, p in P.items():

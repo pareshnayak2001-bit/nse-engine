@@ -111,6 +111,12 @@ def main():
              'Watch only — not in any paper portfolio. Backtest 2015-now: adding them changed CAGR by +0.1 (top 20) / +1.7 (Quality 10) pts but deepened the max drawdown; gains only in 2015-20.',
              'Most are BSE SME (group M/MT) stocks: thin trading, wide spreads, circuit limits. Check liquidity before any trade.']
     print('\n'.join(lines)); core.log.info('BSE-only: %d rows', len(rows))
+    try:   # plain copy for the daily email (top of the list)
+        import re
+        pd.DataFrame([[r[0], re.search(r'"([^"]*)"\)$', r[1]).group(1), r[3], r[4], r[5], r[6], r[7], r[10], r[11], r[12], r[13]] for r in rows[:30]],
+                     columns=['rank', 'symbol', 'code', 'name', 'group', 'price', 'cr_per_day', 'vs_200dma_%', 'calm', 'r6m_%', 'r12m_%']
+                     ).assign(date=str(t.date())).to_csv(core.paper_path('bse_only_top.csv'), index=False)
+    except Exception as e: core.log.warning('BSE-only csv not saved: %s', e)
     outputs.sheet(c, hdr, rows, lines, tab=TAB)
 
 if __name__ == '__main__':
