@@ -7,6 +7,9 @@ and listed in the daily email:
   🟢 promoter / big investor BUYING and ⚠ promoter SELLING (NSE SAST Reg 29 disclosures)
   ⚠ promoter warning: promoter holding down >= 0.5 pts in the latest quarterly shareholding, or a pledge / encumbrance filing
   ℹ insider-trading disclosure filed (Reg 7(2); NSE gives no free buy/sell detail, so the filing link is sent)
+  🚨 MID-WEEK EMERGENCY (29 Nov 2026, PARESH asked): a holding fell >= 12% in one day or >= 20% in 3 days, or filed a red-flag
+     announcement (fraud, forensic audit, SEBI/ED/CBI action, auditor resigns, default, insolvency, trading suspension, rating cut).
+     Not an automatic sell (the weekly SuperTrend exit tested better than daily stops): read the news, sell yourself only if it is serious.
 Also writes state/stock_checks.csv (one row per stock) for the email's check table.
 ALERTS_DRY_RUN=true: compute and write the files, but send nothing and remember nothing (used by the email preview)."""
 import os, io, re, json, time, glob, datetime as dt
@@ -14,6 +17,10 @@ import pandas as pd, numpy as np
 import core, outputs
 
 MAIN = 'mid10'; NEAR = (0.05, 0.02); KEEP_LOG_DAYS = 120
+CRASH_1D, CRASH_3D = 0.12, 0.20
+RED_FLAG = re.compile(r'fraud|forensic|SEBI.{0,40}(order|show.?cause|investigat)|show.?cause|search.{0,10}seizure|\braid|Enforcement Directorate|\bCBI\b|'
+                      r'resignation of (the )?(statutory )?auditor|auditor.{0,30}resign|\bdefault|insolvency|\bNCLT\b|CIRP|suspension of trading|'
+                      r'qualified (audit )?opinion|downgrad', re.I)
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
       'Accept': 'application/json, text/plain, */*', 'Accept-Language': 'en-US,en;q=0.9',
       'Referer': 'https://www.nseindia.com/companies-listing/corporate-filings-insider-trading'}
@@ -157,6 +164,15 @@ def main():
         if z > zone.get(s, 0):
             new.append((s, 'stop', f"🛑 {s} is {100*d:.1f}% above its exit level (₹{lvl:,.2f}; close ₹{cl:,.2f}). " + ("It is sold if a close ends at or below the stop." if ts else "It is sold if the weekly SuperTrend turns down at Friday's close.")))
         zone[s] = z if (z or d > NEAR[0] + 0.02) else zone.get(s, 0)
+    # 🚨 mid-week emergency: one-day / three-day crash in a holding
+    Cf = A.ffill(limit=5)
+    for s in st.get('units', {}):
+        if s not in Cf.columns or len(Cf) < 5: continue
+        c0, c1, c3 = Cf[s].iloc[-1], Cf[s].iloc[-2], Cf[s].iloc[-4]
+        r1, r3 = c0 / c1 - 1, c0 / c3 - 1
+        if r1 <= -CRASH_1D or r3 <= -CRASH_3D:
+            alert(f'crash|{s}|{t}', s, 'emergency', f"🚨 {s} CRASHED {100*r1:+.1f}% today ({100*r3:+.1f}% in 3 days), close ₹{c0:,.2f}. Check the news now. "
+                  "Sell yourself only for serious news (fraud, regulator, auditor quits, default); otherwise the Friday SuperTrend rule decides.")
     nse = NSE()
     # 📅 results dates
     rd = {}
@@ -199,6 +215,11 @@ def main():
     pledge = N[N['subject'].str.contains(r'pledge|encumbrance|Regulation 31', case=False, na=False) | N['category'].str.contains('pledge', na=False)] if len(N) else N
     insider = N[N['subject'].str.contains(r'Regulation 7\s*\(2\)|Reg\.? ?7\(2\)|Insider Trading\)? Regulations.*disclos', case=False, na=False)
                 & ~N['subject'].str.contains('Trading Window', case=False, na=False)] if len(N) else N
+    flags = N[N['subject'].str.contains(RED_FLAG, na=False)] if len(N) else N
+    for _, r in flags.iterrows() if len(flags) else []:
+        if r['d'] >= today - dt.timedelta(days=3):
+            alert('rf|' + r['link'], r['symbol'], 'emergency', f"🚨 {r['symbol']}: RED-FLAG filing {r['d']:%d %b}: {str(r['subject'])[:160]} {r['link']} "
+                  "Read it; if it is real fraud / regulator action / auditor resignation / default, selling now is common sense.")
     for _, r in pledge.iterrows() if len(pledge) else []:
         if r['d'] >= today - dt.timedelta(days=7): alert('pl|' + r['link'], r['symbol'], 'promoter', f"⚠ {r['symbol']}: pledge / encumbrance filing {r['d']:%d %b}. {r['link']}")
     for _, r in insider.iterrows() if len(insider) else []:
@@ -231,7 +252,8 @@ def main():
     for _, _, x in new: core.log.info('  %s', x)
     if DRY: return
     if new:
-        msg = f"🔔 MID 10 alerts after the {t:%d %b} close\n" + '\n'.join(x for _, _, x in new)
+        urgent = [x for _, k, x in new if k == 'emergency']
+        msg = (f"🚨 MID 10 EMERGENCY after the {t:%d %b} close\n" + '\n'.join(urgent) + '\n\n' if urgent else '') + f"🔔 MID 10 alerts after the {t:%d %b} close\n" + '\n'.join(x for _, k, x in new if k != 'emergency')
         try: outputs.telegram(c, msg)
         except Exception as e: core.log.error('telegram failed: %s', e)
     S['sent'] = {k: v for k, v in sent.items() if v >= str(today - dt.timedelta(days=200))}
