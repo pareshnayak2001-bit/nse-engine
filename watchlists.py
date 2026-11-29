@@ -106,11 +106,33 @@ def nse_ltd(c):
                  'It will be eligible for the momentum rules after about 12 months of trading history. Not investment advice.']
         rows = hist.iloc[::-1].values.tolist()
         outputs.sheet(c, list(hist.columns), rows, lines, tab=NSE_TAB)
+        try: nse_chart(hist)
+        except Exception as e: core.log.warning('NSE Ltd chart failed: %s', e)
     else:
         lines = [f'National Stock Exchange of India Ltd: not listed yet. Last BSE daily file checked: {checked or "none published in the last 6 days"} (checked {dt.date.today()}).',
                  'An exchange cannot list on itself, so it will list on BSE only. The engine checks every evening; when it appears, prices are saved here and Telegram is told.']
         outputs.sheet(c, ['status'], [['waiting for listing']], lines, tab=NSE_TAB)
     core.log.info('NSE Ltd watch: %d rows saved, %d new', len(hist), found)
+
+def nse_chart(hist):
+    """Daily candles + volume for NSE Ltd since its BSE listing -> state/chart_nseltd.png (shown in the daily email)."""
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    h = hist.copy(); h['date'] = pd.to_datetime(h['date'])
+    for k in ('open', 'high', 'low', 'close', 'volume'): h[k] = h[k].astype(float)
+    h = h.sort_values('date').reset_index(drop=True); x = np.arange(len(h))
+    up = h['close'] >= h['open']; col = np.where(up, '#26a69a', '#ef5350')
+    fig, (a, b) = plt.subplots(2, 1, figsize=(10, 5.2), sharex=True, gridspec_kw={'height_ratios': [3, 1]})
+    a.vlines(x, h['low'], h['high'], color=col, lw=1)
+    a.bar(x, (h['close'] - h['open']).abs().clip(lower=h['close'] * 0.002), bottom=np.minimum(h['open'], h['close']), color=col, width=0.7)
+    hi = h['close'].max(); a.axhline(hi, color='#999', ls=':', lw=1); a.axhline(h['close'].iloc[0], color='#bbb', ls='--', lw=0.8)
+    if len(h) >= 20: a.plot(x, h['close'].rolling(20).mean(), color='#1e88e5', lw=1.2, label='20-day average')
+    last = h.iloc[-1]
+    a.set_title(f"National Stock Exchange of India Ltd (BSE: NSE) · daily since listing · close ₹{last['close']:,.2f} on {last['date']:%d %b} "
+                f"({(last['close'] / h['close'].iloc[0] - 1) * 100:+.0f}% vs listing-day close, {(last['close'] / hi - 1) * 100:+.1f}% from high)", fontsize=10)
+    a.grid(alpha=.25); a.legend(loc='upper left', fontsize=8)
+    b.bar(x, h['volume'] / 1e6, color=col, width=0.7); b.set_ylabel('Volume (mn)', fontsize=8); b.grid(alpha=.25)
+    step = max(1, len(h) // 10); b.set_xticks(x[::step]); b.set_xticklabels([d.strftime('%d %b') for d in h['date'][::step]], fontsize=8)
+    fig.tight_layout(); fig.savefig(core.paper_path('chart_nseltd.png'), dpi=90); plt.close(fig)
 
 def ipo(c, days=365):
     """Every mainboard stock that started trading on NSE in the last `days` days (first appearance in the bhavcopy;
@@ -124,7 +146,7 @@ def ipo(c, days=365):
     cut = pd.Timestamp(dt.date.today() - dt.timedelta(days=days))
     new = first[(first > start) & (first >= cut) & ~first.index.isin(renamed)]
     A, TV = core.build_panel(c); Cf = A.ffill(limit=5); t = Cf.index[-1]
-    rows = []
+    rows, recs = [], []
     for s, d0 in new.sort_values(ascending=False).items():
         r0 = L[(L['SYMBOL'] == s) & (L['date'] == d0)].iloc[0]
         if s not in Cf.columns or not (r0['TOTTRDVAL'] >= 2e8): continue         # real IPOs trade >= Rs 20 Cr on day 1 (drops SME migrations, relistings)
@@ -142,6 +164,10 @@ def ipo(c, days=365):
                      round((float(px.iloc[0]) / issue - 1) * 100, 1) if issue else '—', round(now, 2),
                      round((now / issue - 1) * 100, 1) if issue else '—', round(hi, 2), round((now / hi - 1) * 100, 1),
                      round(adv, 1) if adv and adv == adv else '—', flag])
+        recs.append(dict(symbol=s, exch='NSE', kind=kind, listed=str(d0.date()), days=n, issue=round(issue, 2) if issue else None,
+                         list_close=round(float(px.iloc[0]), 2), list_gain_pct=round((float(px.iloc[0]) / issue - 1) * 100, 1) if issue else None,
+                         close=round(now, 2), gain_pct=round((now / issue - 1) * 100, 1) if issue else None, high=round(hi, 2),
+                         from_high_pct=round((now / hi - 1) * 100, 1), cr_day=round(adv, 1) if adv and adv == adv else None, signal=flag))
     # BSE-only listings we track (NSE Ltd)
     p = core.paper_path('nse_ltd_bse.csv')
     if os.path.exists(p):
@@ -150,12 +176,17 @@ def ipo(c, days=365):
             rows.insert(0, ['NSE (BSE only)', '=HYPERLINK("https://www.screener.in/company/NSE/","Screener")', 'IPO (BSE)', h['date'].iloc[0], len(h), '—',
                             round(cl.iloc[0], 2), '—', round(cl.iloc[-1], 2), '—', round(cl.max(), 2), round((cl.iloc[-1] / cl.max() - 1) * 100, 1),
                             round(h['value_rs'].astype(float).tail(20).median() / 1e7, 1), '🚀 new post-listing high' if cl.iloc[-1] >= cl.max() and len(h) >= 15 else ''])
+            recs.insert(0, dict(symbol='NSE', exch='BSE', kind='IPO (BSE only)', listed=h['date'].iloc[0], days=len(h), issue=None, list_close=round(cl.iloc[0], 2),
+                                list_gain_pct=None, close=round(cl.iloc[-1], 2), gain_pct=round((cl.iloc[-1] / cl.iloc[0] - 1) * 100, 1), high=round(cl.max(), 2),
+                                from_high_pct=round((cl.iloc[-1] / cl.max() - 1) * 100, 1), cr_day=round(h['value_rs'].astype(float).tail(20).median() / 1e7, 1),
+                                signal=rows[0][-1], date=h['date'].iloc[-1]))
     hdr = ['Symbol (TradingView)', 'Screener', 'Type', 'Listing day', 'Trading days', 'Issue price', 'Listing-day close', 'Listing gain %', 'Close',
            'Gain vs issue %', 'High since listing', '% from high', 'Rs Cr/day', 'Signal']
     lines = [f'IPO tracker — mainboard stocks that listed in the last {days} days (newest first). Data to {t.date()}. INFO ONLY — not a portfolio.',
              'Issue price = NSE\'s "previous close" on the listing day. "🚀 new post-listing high" = closing at its highest level since listing after 15+ days '
              '(the classic IPO-base breakout); "📈 above first-10-day high" = broke above its early range.',
              'SME IPOs are not included. Recent IPOs need ~12 months of history before the momentum portfolios can rank them. Not investment advice.']
+    R = pd.DataFrame(recs); R['data_to'] = str(t.date()); R.to_csv(core.paper_path('ipo_tracker.csv'), index=False)
     core.log.info('IPO tracker: %d listings', len(rows))
     outputs.sheet(c, hdr, rows, lines, tab=IPO_TAB)
 
