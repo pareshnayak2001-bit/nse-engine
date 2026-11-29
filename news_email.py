@@ -410,6 +410,10 @@ def build(now, preview=False):
                  '<b style="font-size:15px">🧠 5 things to know today</b><ol style="margin:4px 0 2px 18px;padding:0;font-size:13px">'
                  + ''.join(f'<li style="margin:2px 0">{esc(b)}</li>' for b in brief) + '</ol></div>')
     P.append('<div style="margin-top:14px;font-size:17px;font-weight:bold;border-bottom:3px solid #1864ab">PART 1 · Markets</div>')
+    try:
+        import fii_dii
+        fh, fc = fii_dii.html(esc); P.append(fh); log('FII/DII:', fc)
+    except Exception as e: log('FII/DII section failed:', e)
     P.append(section('⭐ Your stocks & funds in the news', '#d3f9d8', [item_html(i, U, now) for i in mine],
                      '' if mine else ''))
     if filings:
