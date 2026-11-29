@@ -110,6 +110,11 @@ jobs:
         continue-on-error: true
         run: python watchlists.py
 
+      - name: Quality list watch tab (info only; Screener fundamentals refreshed on Saturdays)
+        id: quality
+        continue-on-error: true
+        run: python quality_list.py
+
       - name: BSE-only watch tab (stocks on BSE but not NSE)
         id: bse
         if: github.event.schedule != '37 4 * * 6'
