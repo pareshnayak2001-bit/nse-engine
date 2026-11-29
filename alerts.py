@@ -163,6 +163,7 @@ def main():
     except Exception as e: core.log.warning('sast failed: %s', e)
     for _, r in X.iterrows() if len(X) else []:
         if r['date'] and r['date'] < today - dt.timedelta(days=7): continue
+        if re.search(r'inter.?se|gift|transmission|family', str(r['mode']), re.I): continue   # moves inside the promoter family
         who = 'promoter' if r['promoter'] else 'large holder'
         icon = ('⚠' if r['promoter'] else '🔸') if r['sale'] else '🟢'
         alert(r['key'], r['symbol'], 'promoter' if r['promoter'] else 'holder',
@@ -188,14 +189,16 @@ def main():
     rows = []
     for s in syms:
         x = X[X['symbol'] == s] if len(X) else X
-        nf = lambda m: int(x.loc[m, 'app'].nunique()) if len(x) else 0      # filings, not rows (one filing lists each promoter-group member)
-        pb, ps = (nf(x['promoter'] & ~x['sale']), nf(x['promoter'] & x['sale'])) if len(x) else (0, 0)
-        ob, osl = (nf(~x['promoter'] & ~x['sale']), nf(~x['promoter'] & x['sale'])) if len(x) else (0, 0)
+        # net % of the company bought (+) or sold (-), so transfers inside the promoter group cancel out
+        num = lambda v: pd.to_numeric(v, errors='coerce')
+        net = lambda m: round(float((num(x.loc[m, 'pct']) * np.where(x.loc[m, 'sale'], -1, 1)).sum()), 2) if len(x) and m.any() else 0.0
+        pb, ps = (net(x['promoter']), int(x.loc[x['promoter'], 'app'].nunique())) if len(x) else (0.0, 0)
+        ob, osl = (net(~x['promoter']), int(x.loc[~x['promoter'], 'app'].nunique())) if len(x) else (0.0, 0)
         dd = D[D['Symbol'].str.strip() == s] if len(D) else D
         buys = dd['Buy/Sell'].str.upper().str.startswith('B').sum() if len(dd) else 0
         h = PH.get(s, {}); r_ = rd.get(s)
         rows.append({'symbol': s, 'next_results': str(r_[0]) if r_ else '', 'promoter_%': h.get('now'), 'promoter_prev_%': h.get('prev'), 'shp_qtr': h.get('qtr', ''),
-                     'promoter_buys_90d': pb, 'promoter_sales_90d': ps, 'holder_buys_90d': ob, 'holder_sales_90d': osl,
+                     'promoter_net_90d_%': pb, 'promoter_filings_90d': ps, 'holder_net_90d_%': ob, 'holder_filings_90d': osl,
                      'pledge_filings_90d': len(pledge[pledge['symbol'] == s]) if len(pledge) else 0, 'insider_filings_90d': len(insider[insider['symbol'] == s]) if len(insider) else 0,
                      'deals_30d_buy': int(buys), 'deals_30d_sell': int(len(dd) - buys), 'stop_dist_%': round(100 * dist[s][0], 1) if s in dist else None})
     pd.DataFrame(rows).to_csv(core.paper_path('stock_checks.csv'), index=False)

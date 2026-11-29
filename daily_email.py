@@ -145,13 +145,15 @@ def alerts_section(day):
         chc = '' if ch is None else badge(f'{ch:+.2f}', red if ch <= -0.5 else green if ch >= 0.5 else grey)
         sd = r.get('stop_dist_%')
         sdc = '' if pd.isna(sd) else badge(f'{sd:.1f}%', red if sd <= 2 else amber if sd <= 5 else green)
+        pn, hn = r.get('promoter_net_90d_%', 0) or 0, r.get('holder_net_90d_%', 0) or 0
+        netc = lambda v: badge(f'{v:+.2f}%', green if v > 0 else red) if abs(v) >= 0.01 else '0'
         rows.append([f'<a href="https://www.tradingview.com/chart/?symbol=NSE:{esc(r["symbol"])}">{esc(r["symbol"])}</a>', soon or '—', prom, chc,
-                     nb(r['promoter_buys_90d'], False), nb(r['promoter_sales_90d'], True), nb(r['pledge_filings_90d'], True),
+                     netc(pn), netc(hn), nb(r['pledge_filings_90d'], True),
                      str(int(r['insider_filings_90d'])), f"{int(r['deals_30d_buy'])} / {int(r['deals_30d_sell'])}", sdc])
-    out.append(table(['Stock', 'Next results', 'Promoter holding (latest qtr)', 'Change vs qtr before', 'Promoter buy filings 90d', 'Promoter sale filings 90d', 'Pledge filings 90d',
+    out.append(table(['Stock', 'Next results', 'Promoter holding (latest qtr)', 'Change vs qtr before', 'Promoter net buy/sell 90d', 'Big holders (5%+) net 90d', 'Pledge filings 90d',
                       'Insider filings 90d', 'Bulk/block buy / sell 30d', 'Above stop'], rows))
     out.append('<p style="margin:2px 0;font-size:12px;color:#555">Information only: none of this changes the tested rule (it never sells on news). '
-               'Red = worth a look before adding money: promoter holding down ≥0.5 pts, promoter selling, a pledge filing, or within 2% of the stop. '
+               'Red = worth a look before adding money: promoter holding down ≥0.5 pts (selling or new shares), promoters or 5%+ holders net sellers (% of the company, SAST filings), a pledge filing, or within 2% of the stop. '
                'Sources: NSE board meetings, SAST disclosures, shareholding patterns, announcements, bulk/block deals.</p>')
     return out
 
