@@ -51,9 +51,68 @@ portfolios:                      # each runs as its own paper portfolio with its
     fundamentals_top_k: 120      # fetch missing/stale (> 90 days) Screener pages for the top-120 momentum names
     seed_signal: '2026-11-25'    # paper start: the 25 Nov signal, filled at the next close
     sheet_tab: "🚀 QUALITY 10"
+  - id: mid10                    # PARESH's live candidate (28 Nov 2026): mid caps only, 10 stocks, 20% trailing stop, breadth market rule
+    name: MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit
+    min_turnover_cr: 5
+    size_rank: [101, 250]
+    top_n: 10
+    keep_rank: 20
+    exit: supertrend_weekly      # 29 Nov 2026 (PARESH chose; replaces the 20% trailing stop): sell when weekly SuperTrend(10,3) is down at a week's close (25.8%/yr vs 24.2%, same -29.6% worst fall); cash waits for the next rebalance
+    regime: breadth200_twostep   # 29 Nov 2026 (PARESH chose): under 40% of the 500 most-traded stocks above their 200-DMA -> 50% stocks, under 25% -> 0%
+    gold: GOLDBEES               # the part not in stocks is held in this gold ETF instead of cash
+    promoter_filter:             # 29 Nov 2026 (PARESH chose): skip NEW buys whose promoter holding fell >= 1 pt last quarter or whose promoters net sold >= 1% in 90 days
+      holding_drop: 1
+      net_sold: 1
+    regime_daily: true           # re-rank on the day the market rule flips (not only on the 1st)
+    seed_signal: '2026-11-27'    # paper start: the 27 Nov signal, filled at the 30 Nov close
+    sheet_tab: "🚀 MID 10"
 prices:                          # separate Google Sheet with 300 days of NSE closes for the Sheet's Apps Script
   sheet_id: 17anK7IWM34QHgNxDmHqE4Cec6VqxOu2_f5fAG4kggMY
   days: 300
   top: 1000
 sheet_history:                   # NSE Close/High/Low/Volume written into the main sheet's history columns
   manual_backup_confirmed: '2026-11-25 owner copied NIFTY ML PRO; old sheet 1Dvvp…ljw kept as backup'
+smart_money:                     # smart_money.py: names matched (case-insensitive regex) in NSE shareholding filings, SAST and deals
+  investors:
+    Ashish Kacholia: 'KACHOLIA|BENGAL FINANCE (AND|&) INVESTMENT'
+    Vijay Kedia: 'VIJAY KISHANLAL KEDIA|VIJAY KEDIA|KEDIA SECURITIES|KEDIA CAPITAL'
+    Dolly Khanna: 'DOLLY KHANNA|RAJIV KHANNA'
+    Mukul Agrawal: 'MUKUL MAHAVIR AGRAWAL|MUKUL AGRAWAL|PARAM CAPITAL'
+    Radhakishan Damani: 'RADHAKISHAN (SHIVKISHAN )?DAMANI|GOPIKISHAN (SHIVKISHAN )?DAMANI|DERIVE TRADING|BRIGHT STAR INVESTMENTS'
+    Ramesh Damani: 'RAMESH (SHRICHAND )?DAMANI'
+    Rekha Jhunjhunwala: 'JHUNJHUNWALA|RARE ENTERPRISES'
+    Sunil Singhania: 'ABAKKUS|SUNIL SINGHANIA'
+    Madhusudan Kela: 'MADHUSUDAN (MURLIDHAR )?KELA|MADHURI MADHUSUDAN KELA|SINGULARITY (EQUITY|HOLDINGS|LARGE)'
+    Ashish Dhawan: 'ASHISH (RAMESHCHANDRA )?DHAWAN'
+    Porinju Veliyath: 'PORINJU|EQUITY INTELLIGENCE INDIA'
+    Akash Bhanshali: 'AKASH (PRAKASH )?BHANSHALI'
+    Anil Kumar Goel: 'ANIL KUMAR GOEL'
+    Nemish Shah: 'NEMISH (SHANTILAL |S\.? )?SHAH|ENAM (INVESTMENT|SECURITIES|HOLDINGS)'
+    Mohnish Pabrai: 'PABRAI|DALAL STREET,? LLC'
+    Satpal Khattar: 'SATPAL KHATTAR|KHATTAR HOLDINGS'
+    Vikas Khemani: 'CARNELIAN'
+    Sanjay Dangi: 'SANJAY (KUMAR )?DANGI|AVANTIS'
+  foreign:                       # big foreign holders (shown with 🌍); same >1% filings, SAST and deals
+    MIT endowment: 'MASSACHUSETTS INSTITUTE'
+    Norway oil fund: 'GOVERNMENT PENSION FUND GLOBAL|NORGES BANK'
+    Singapore GIC: 'GOVERNMENT OF SINGAPORE|MONETARY AUTHORITY OF SINGAPORE'
+    Temasek: 'TEMASEK|MACRITCHIE INVESTMENTS|KAMBALA INVESTMENTS'
+    Abu Dhabi Investment Authority: 'ABU DHABI INVESTMENT AUTHORITY'
+    Kuwait Investment Authority: 'KUWAIT INVESTMENT AUTHORITY'
+    Capital Group: 'SMALL ?CAP WORLD FUND|NEW WORLD FUND|AMERICAN FUNDS|CAPITAL GROUP|EUROPACIFIC GROWTH|NEW PERSPECTIVE FUND'
+    Vanguard: 'VANGUARD'
+    BlackRock / iShares: 'BLACKROCK|ISHARES'
+    Fidelity: 'FIDELITY'
+    T. Rowe Price: 'T\.? ?ROWE PRICE'
+    Goldman Sachs funds: 'GOLDMAN SACHS (FUNDS|INDIA)'
+    Morgan Stanley: 'MORGAN STANLEY'
+    Societe Generale: 'SOCIETE GENERALE'
+    Nomura: 'NOMURA'
+    Nalanda Capital: 'NALANDA INDIA'
+    Amansa Capital: 'AMANSA'
+    Malabar Investments: 'MALABAR INDIA'
+    Acacia Partners: 'ACACIA (PARTNERS|INSTITUTIONAL|CONSERVATION|BANYAN)'
+    Jupiter India: 'JUPITER (INDIA|SOUTH ASIA)'
+    Matthews: 'MATTHEWS'
+    IFC (World Bank): 'INTERNATIONAL FINANCE CORPORATION'
+  no_deal_alerts: 'MORGAN STANLEY|SOCIETE GENERALE|NOMURA|GOLDMAN SACHS'   # these trade daily as brokers / market makers: their deals stay in the sheet only

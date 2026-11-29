@@ -1,0 +1,63 @@
+name: Smart money (big investors + mutual funds)
+
+on:
+  schedule:
+    - cron: '47 3 * * 0'     # Sunday 09:17 IST: new NSE shareholding filings, SAST, deals -> 🧠 SMART MONEY tab + Telegram (portfolio stocks only)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Do not send Telegram'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nse-engine            # never at the same time as the engine / collector (all commit to the repo)
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TZ: Asia/Kolkata
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      SHEET_ID: ${{ secrets.SHEET_ID }}
+      SM_BUDGET_MIN: '60'
+      SM_DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Google service-account key (only if the secret is set)
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+        run: |
+          if [ -n "$GOOGLE_SA_KEY" ]; then
+            printf '%s' "$GOOGLE_SA_KEY" > "$RUNNER_TEMP/sa.json"
+            echo "GOOGLE_SA_JSON=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"
+          fi
+      - name: Smart money
+        run: python smart_money.py
+      - name: Commit state
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state/smart_money
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m "smart money $(date +%Y-%m-%d)" && (git pull --rebase --quiet || true) && git push; fi
+      - name: Telegram alert if it failed
+        if: failure()
+        env:
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=⚠ Smart-money run failed. Details: $URL"
+          fi
