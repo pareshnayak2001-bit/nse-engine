@@ -142,7 +142,7 @@ def main():
     has_chart = os.path.exists(core.paper_path('market_chart.png'))
     if has_chart: parts.append('<p><img src="cid:chart" style="max-width:100%"></p>')
     # breadth charts in the Atlas/Chartink style (all ~1,900 liquid NSE stocks)
-    atlas = [(k, core.paper_path(f'chart_{k}.png')) for k in ['ma4', 'velocity', 'stockbee', 'sma20']]
+    atlas = [(k, core.paper_path(f'chart_{k}.png')) for k in ['ma4', 'velocity', 'stockbee', 'sma20', 'sectors']]
     atlas = [(k, f) for k, f in atlas if os.path.exists(f)]
     if atlas:
         parts.append('<h3 style="margin:16px 0 4px">📊 Market breadth (all NSE stocks)</h3>')
