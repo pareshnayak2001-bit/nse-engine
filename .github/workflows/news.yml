@@ -32,6 +32,7 @@ jobs:
       EMAIL_TO: ${{ secrets.EMAIL_TO }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       FORCE_NEWS: ${{ inputs.force }}
     steps:
       - uses: actions/checkout@v4

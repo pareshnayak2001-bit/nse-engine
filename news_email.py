@@ -249,6 +249,37 @@ def tint(chg, invert=False):
     if v > -1: return '#ffe3e3'
     return '#ffa8a8'
 
+# ───────────── optional AI summaries (Google Gemini free tier; secret GEMINI_API_KEY) ─────────────
+def ai_summaries(groups, cue):
+    """One Gemini call: a crisp English line per story (also for Hindi headlines) + '5 things to know today'.
+    Returns (brief list, {id: line}); empty when no key or on any error, and the email falls back to the sources' own first lines."""
+    key = os.environ.get('GEMINI_API_KEY', '').strip()
+    if not key: return [], {}
+    items = [it for g in groups for it in g]
+    for n, it in enumerate(items): it['id'] = n
+    lines = [f'{it["id"]}. [{it["src"]}]' + (f' (about: {", ".join(it.get("tags", []))})' if it.get('tags') else '') + f' {it["title"]} :: {it["sum"]}' for it in items]
+    cues_txt = '; '.join(f'{lab} {v:,.2f} ({c:+.2f}%)' for lab, v, c, d in cue)
+    prompt = ("You write a morning news brief for an Indian retail investor (momentum stock portfolio of mid caps, mutual fund SIPs, "
+              "watches NIFTY, crude, rupee, FII/DII, RBI, Fed). Below are numbered news items (some headlines in Hindi) and overnight market numbers.\n"
+              "Return JSON: {\"brief\": [5 short bullet strings: the 5 most important things to know today, market-relevant first, "
+              "each max 22 words, plain English, include numbers when given], \"items\": {\"<id>\": \"one crisp English sentence, max 20 words, "
+              "saying what happened and why it matters; no hype, do not invent facts beyond the item\"}}. Cover every id.\n\n"
+              f"Overnight numbers: {cues_txt}\n\nItems:\n" + '\n'.join(lines))
+    body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
+                       'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}).encode()
+    for model in dict.fromkeys([os.environ.get('GEMINI_MODEL') or 'gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash']):
+        try:
+            url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+            r = urllib.request.urlopen(urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=90)
+            txt = json.loads(r.read())['candidates'][0]['content']['parts'][0]['text']
+            j = json.loads(re.sub(r'^```(json)?|```$', '', txt.strip()))
+            got = {int(k): clean(v) for k, v in (j.get('items') or {}).items() if str(k).isdigit()}
+            log(f'AI summaries: {model}, {len(got)}/{len(items)} items')
+            return [clean(b) for b in (j.get('brief') or [])][:5], got
+        except Exception as e:
+            log(f'AI summaries via {model} failed: {type(e).__name__} {str(e)[:120]}')
+    return [], {}
+
 # ───────────── HTML ─────────────
 def chip(t, bg): return f'<span style="background:{bg};padding:0 4px;border-radius:3px;font-size:11px;white-space:nowrap">{esc(t)}</span>'
 def ago(p, now):
@@ -260,7 +291,8 @@ def item_html(it, U, now, show_src=True):
     chips = ''.join(chip(s, U[s][1]) + ' ' for s in it.get('tags', [])[:3])
     chips += ''.join(chip('MF: ' + m, '#fcc2d7') + ' ' for m in it.get('mf', [])[:1] if m != 'Mutual funds')
     src = chip(it['src'], SRC_COLOR.get(it['brand'], '#e9ecef')) if show_src else esc(it['src'])
-    s = f'<div style="color:#555;font-size:12px">{esc(it["sum"])}</div>' if it['sum'] and it['sum'].lower()[:40] != it['title'].lower()[:40] else ''
+    line = it.get('ai') or it['sum']
+    s = f'<div style="color:#444;font-size:12px">{"🧠 " if it.get("ai") else ""}{esc(line)}</div>' if line and line.lower()[:40] != it['title'].lower()[:40] else ''
     return (f'<tr><td style="padding:5px 4px;border-bottom:1px solid #eee">{chips}<a href="{esc(it["link"])}" style="color:#1c1c1c;text-decoration:none;font-weight:bold">{esc(it["title"])}</a>'
             f'{s}<div style="font-size:11px;color:#888">{src} · {ago(it["pub"], now)}</div></td></tr>')
 
@@ -307,6 +339,9 @@ def build(now, preview=False):
     world = [w for w in gen('world', 9) if not any(len(w['_tk'] & k) / max(1, min(len(w['_tk']), len(k))) > .6 for k in it_tk)][:5]
     filings = nse_filings(U, now - dt.timedelta(hours=24))
     cue = cues()
+    brief, ai = ai_summaries([mine, macro, top, mf_gen, india, world], cue)
+    for g in (mine, macro, top, mf_gen, india, world):
+        for it in g: it['ai'] = ai.get(it.get('id'))
 
     day = now.strftime('%a %d %b %Y')
     P = [f'<div style="font-family:Arial,sans-serif;max-width:720px;color:#1c1c1c">',
@@ -320,6 +355,10 @@ def build(now, preview=False):
         P.append(f'<h3 style="margin:14px 0 4px;font-size:15px">🌏 Overnight cues <span style="font-size:11px;color:#777;font-weight:normal">'
                  f'last close vs previous; red = bad for Indian stocks (for crude, rupee, yields, VIX a rise is red)</span></h3>'
                  f'<table width="100%" cellspacing="0" cellpadding="0"><tr>{cells}</tr></table>')
+    if brief:
+        P.append('<div style="margin-top:12px;background:#fff9db;border-left:5px solid #fab005;padding:6px 10px;border-radius:4px">'
+                 '<b style="font-size:15px">🧠 5 things to know today</b><ol style="margin:4px 0 2px 18px;padding:0;font-size:13px">'
+                 + ''.join(f'<li style="margin:2px 0">{esc(b)}</li>' for b in brief) + '</ol></div>')
     P.append('<div style="margin-top:14px;font-size:17px;font-weight:bold;border-bottom:3px solid #1864ab">PART 1 · Markets</div>')
     P.append(section('⭐ Your stocks & funds in the news', '#d3f9d8', [item_html(i, U, now) for i in mine],
                      '' if mine else ''))
@@ -336,11 +375,11 @@ def build(now, preview=False):
     P.append(section('🌍 World', '#f3f0ff', [item_html(i, U, now, False) for i in world]))
     bad = [f'{l} ({k})' for l, k, n, e in status if e]
     P.append('<div style="font-size:10px;color:#999;margin-top:14px">Sources: Zee Business (site, Hindi site, YouTube), CNBC Awaaz (Hindi site via Google News, YouTube), '
-             'CNBC-TV18, ET Markets, Business Standard, Mint, Google News, The Hindu, BBC; NSE filings; prices from Yahoo Finance. '
+             'CNBC-TV18, ET Markets, Business Standard, Mint, Google News, The Hindu, BBC; NSE filings; prices from Yahoo Finance. ' + ('🧠 lines are AI summaries (Google Gemini); check the source before acting. ' if ai else '') +
              'RedboxGlobal is not included: it publishes on X / a paid app, no free feed.'
              + (f' Not reachable today: {esc(", ".join(bad))}.' if bad else '') + '</div></div>')
     body = ''.join(P)
-    counts = dict(mine=len(mine), filings=len(filings), macro=len(macro), market=len(top), mf=len(mf_gen), india=len(india), world=len(world), cues=len(cue))
+    counts = dict(mine=len(mine), filings=len(filings), macro=len(macro), market=len(top), mf=len(mf_gen), india=len(india), world=len(world), cues=len(cue), ai=len(ai))
     return body, counts
 
 def main():
