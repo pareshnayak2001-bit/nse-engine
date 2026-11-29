@@ -44,6 +44,9 @@ FEEDS = [
     ('AIR News', f'{GN}/search?q=site:newsonair.gov.in+when:1d&hl=en-IN&gl=IN&ceid=IN:en', 'india'),
     ('Google News', f'{GN}/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en', 'world'),
     ('BBC', 'https://feeds.bbci.co.uk/news/world/rss.xml', 'world'),
+    ('Google News', f'{GN}/headlines/section/topic/TECHNOLOGY?hl=en-IN&gl=IN&ceid=IN:en', 'other'),
+    ('Google News', f'{GN}/headlines/section/topic/SCIENCE?hl=en-IN&gl=IN&ceid=IN:en', 'other'),
+    ('Google News', f'{GN}/headlines/section/topic/HEALTH?hl=en-IN&gl=IN&ceid=IN:en', 'other'),
 ]
 SRC_COLOR = {'Zee Business': '#ffd8a8', 'CNBC Awaaz': '#ffc9c9', 'CNBC-TV18': '#ffe3e3', 'ET Markets': '#d0ebff',
              'Business Standard': '#e5dbff', 'Mint': '#d3f9d8', 'NSE filing': '#c3fae8'}
@@ -58,6 +61,16 @@ MACRO = [r'\bcrude\b|\bbrent\b|\boil prices?\b|कच्चा तेल|क्�
          r'wall street|\bnasdaq\b|\bdow\b|s&p 500|us markets?|asian markets?|\bnikkei\b']
 MARKET = r'\bnifty\b|\bsensex\b|निफ्टी|सेंसेक्स|stocks? to (watch|buy)|शेयर|stock|\bmid ?caps?\b|\bsmall ?caps?\b|\bipo\b|आईपीओ|q[1-4] results|results|नतीजे|order|ऑर्डर|block deal|bulk deal|target price|upgrade|downgrade|brokerage|\bbuy\b|rally|market'
 JUNK = r'horoscope|rashifal|राशिफल|cricket|bollywood|recipe|lifestyle|smartphone|iphone|launch(ed)? in india|how to|kaise|कैसे|जानें|ठग|scam alert|weather|मौसम|gadget|car review|bike|celebrity|web series|ott|temple|मंदिर|चढ़ाया|bigg boss|live updates|market live|live tv|livestream'
+# general news: PARESH wants only news that matters (policy, economy, big national / world events), not accidents or crime
+GEN_SKIP = (r'accident|crash(es|ed)? (into|on)|collision|killed|kills|dead\b|dies\b|died|death toll|injured|murder|stabb|shot dead|rape|molest|'
+            r'arrest|police|fir\b|kidnap|suicide|robbery|theft|gang|drown|fire breaks|blaze|stampede|bus fall|car (falls|plunges)|'
+            r'actor|actress|film|movie|box office|star kid|wedding|divorce|dating|viral video|tiktok|instagram|influencer|ipl|cricket|'
+            r'football|match|tournament|wins title|horoscope|astrology|zodiac|lottery|recipe|weather|rain alert|smartphone|price in india|'
+            r'deal on|discount|sale\b|review:|unboxing|leak(ed|s)? (renders|images)|quiz|wordle|crossword|video:')
+GEN_GOOD = (r'government|cabinet|parliament|lok sabha|rajya sabha|bill\b|\bact\b|policy|supreme court|high court|verdict|election|polls|vote|minister|'
+            r'\bpm\b|modi|president|budget|tax|gst|economy|gdp|inflation|rbi|reserve bank|trade|tariff|export|import|defence|army|border|'
+            r'china|pakistan|\bus\b|u\.s\.|america|russia|ukraine|israel|iran|gaza|nato|\bun\b|g20|summit|treaty|sanction|isro|space|'
+            r'\bai\b|semiconductor|chip|vaccine|outbreak|pandemic|who\b|climate|monsoon|power|energy|oil|reform|scheme|delimitation|census')
 NSE_KEEP = {'results', 'order_win', 'bonus_split', 'buyback', 'acquisition', 'fund_raise', 'rating', 'insolvency', 'pledge', 'dividend', 'mgmt_change'}
 
 def log(*a): print(dt.datetime.now(IST).strftime('%H:%M:%S'), *a, flush=True)
@@ -333,18 +346,23 @@ def build(now, preview=False):
     mf_gen = [i for i in mkt if id(i) not in used and i not in top and i['mf'] == ['Mutual funds'] and i['score'] >= 4][:3]
 
     def gen(kind, n):
-        g = [it for it in allit if it['kind'] == kind and (it['pub'] is None or it['pub'] >= since_gen) and not re.search(JUNK, it['title'].lower())]
-        g.sort(key=lambda i: (i['brand'] != 'Google News', i['rank']))   # Google's own top-story order first
+        g = [it for it in allit if it['kind'] == kind and (it['pub'] is None or it['pub'] >= since_gen)
+             and not re.search(JUNK, it['title'].lower()) and not re.search(GEN_SKIP, it['title'].lower())]
+        # important topics first (policy, economy, big events), then Google's own top-story order
+        g.sort(key=lambda i: (not re.search(GEN_GOOD, (i['title'] + ' ' + i['sum']).lower()), i['brand'] != 'Google News', i['rank']))
         return dedupe(g)[:n]
     india = gen('india', 6)
     air = [i for i in gen('india', 40) if i['brand'] == 'AIR News' and i not in india][:3]   # PARESH asked for NewsOnAir (AIR) too
     india = india + air
     it_tk = [i['_tk'] for i in india]
     world = [w for w in gen('world', 9) if not any(len(w['_tk'] & k) / max(1, min(len(w['_tk']), len(k))) > .6 for k in it_tk)][:5]
+    seen_tk = [i['_tk'] for i in india + world]
+    other = [o for o in gen('other', 12) if re.search(GEN_GOOD, (o['title'] + ' ' + o['sum']).lower())
+             and not any(len(o['_tk'] & k) / max(1, min(len(o['_tk']), len(k))) > .6 for k in seen_tk)][:3]
     filings = nse_filings(U, now - dt.timedelta(hours=24))
     cue = cues()
-    brief, ai = ai_summaries([mine, macro, top, mf_gen, india, world], cue)
-    for g in (mine, macro, top, mf_gen, india, world):
+    brief, ai = ai_summaries([mine, macro, top, mf_gen, india, world, other], cue)
+    for g in (mine, macro, top, mf_gen, india, world, other):
         for it in g: it['ai'] = ai.get(it.get('id'))
 
     day = now.strftime('%a %d %b %Y')
@@ -377,13 +395,14 @@ def build(now, preview=False):
     P.append('<div style="margin-top:18px;font-size:17px;font-weight:bold;border-bottom:3px solid #495057">PART 2 · Today\'s important news</div>')
     P.append(section('🇮🇳 India', '#e7f5ff', [item_html(i, U, now, False) for i in india]))
     P.append(section('🌍 World', '#f3f0ff', [item_html(i, U, now, False) for i in world]))
+    P.append(section('🔬 Science, tech & health', '#e6fcf5', [item_html(i, U, now, False) for i in other]))
     bad = [f'{l} ({k})' for l, k, n, e in status if e]
     P.append('<div style="font-size:10px;color:#999;margin-top:14px">Sources: Zee Business (site, Hindi site, YouTube), CNBC Awaaz (Hindi site via Google News, YouTube), '
              'CNBC-TV18, ET Markets, Business Standard, Mint, Google News, The Hindu, AIR NewsOnAir, BBC; NSE filings; prices from Yahoo Finance. ' + ('🧠 lines are AI summaries (Google Gemini); check the source before acting. ' if ai else '') +
              'RedboxGlobal is not included: it publishes on X / a paid app, no free feed.'
              + (f' Not reachable today: {esc(", ".join(bad))}.' if bad else '') + '</div></div>')
     body = ''.join(P)
-    counts = dict(mine=len(mine), filings=len(filings), macro=len(macro), market=len(top), mf=len(mf_gen), india=len(india), world=len(world), cues=len(cue), ai=len(ai))
+    counts = dict(mine=len(mine), filings=len(filings), macro=len(macro), market=len(top), mf=len(mf_gen), india=len(india), world=len(world), other=len(other), cues=len(cue), ai=len(ai))
     return body, counts
 
 def main():
