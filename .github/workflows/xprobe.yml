@@ -2,16 +2,14 @@ name: X probe (temporary)
 on:
   push:
     branches: [claude/project-thread-1im2ce]
-    paths: ['.github/workflows/xprobe.yml']
+    paths: ['.github/workflows/xprobe.yml', 'x_to_telegram/**']
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: |
-          set +e
-          for h in nitter.netbub.com nitter.mie.foundation nitter.pp.ua nitter.ip6arpa.uk nitter.kareem.one nitter.jaydenha.uk shitter.thepixora.com nitter.tiekoetter.com nitter.privacyredirect.com; do
-            code=$(curl -s -m 20 -A "Mozilla/5.0 (Macintosh)" -o r_$h.xml -w "%{http_code}" https://$h/REDBOXINDIA/rss)
-            echo "== $h http=$code items=$(grep -c '<item>' r_$h.xml) cache=$(curl -sI -m 15 https://$h/REDBOXINDIA/rss | grep -i 'cache\|age:' | tr '\n' ' ')"
-          done
-          echo "=====SAMPLE"; head -c 6000 r_nitter.netbub.com.xml | base64 -w0; echo
+      - uses: actions/checkout@v4
+      - run: node x_to_telegram/gh_test.js
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
