@@ -26,7 +26,7 @@ const sandbox = {
         if (/sendMessage$/.test(url)) sent.push(o.payload.text);
         return { getResponseCode: () => 200, getContentText: () => '{"ok":true,"result":{}}' };
       }
-      const args = ['-s', '-w', '\n%{http_code}', '-X', 'POST', url, '-H', 'Content-Type: application/json'];
+      const args = ['-sS', '--max-time', '90', '-w', '\n%{http_code}', '-X', 'POST', url, '-H', 'Content-Type: application/json'];
       Object.entries(o.headers || {}).forEach(([k, v]) => args.push('-H', `${k}: ${v}`));
       args.push('--data-binary', '@-');
       const out = execFileSync('curl', args, { input: o.payload, maxBuffer: 1 << 26 }).toString();
@@ -48,7 +48,7 @@ for (const q of qs) {
   id++;
   const t0 = Date.now(); const n = sent.length;
   const u = { parameter: { k: 'k' }, postData: { contents: JSON.stringify({ update_id: id + 10, message: { message_id: id, chat: { id: 42 }, text: q } }) } };
-  sandbox.doPost(u); sandbox.doPost(u);         // second copy = Telegram retry
+  console.log(`asking: ${q}`); sandbox.doPost(u); sandbox.doPost(u);         // second copy = Telegram retry
   if (sent.length - n !== 1) throw new Error(`expected 1 reply, got ${sent.length - n}`);
   console.log(`\n### Q: ${q}  (${((Date.now() - t0) / 1000).toFixed(1)} s, ${sent[sent.length - 1].split(/\s+/).length} words)\n${sent[sent.length - 1]}`);
 }
