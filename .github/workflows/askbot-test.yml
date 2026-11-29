@@ -6,7 +6,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     env:
       TZ: Asia/Kolkata
       SHEET_ID: ${{ secrets.SHEET_ID }}
@@ -26,6 +26,7 @@ jobs:
       - name: Build bot data and write the hidden sheet tab
         run: python bot_data.py && wc -c state/bot_context.txt && head -c 6000 state/bot_context.txt && grep -n "^SBC\|^GLAND\|^TATAELXSI\|^RELIANCE" state/bot_context.txt
       - name: Ask the bot (real Gemini, Telegram mocked)
+        timeout-minutes: 8
         run: >
           node telegram_bot/test_askbot.js
           "market mood today?"
