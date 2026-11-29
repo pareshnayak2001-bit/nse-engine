@@ -39,7 +39,7 @@ def compute(c):
     M['death_cross'] = d50 < d200
     # --- Atlas-style dashboards (Stockbee Market Monitor, MBM 2.0, Moving-average breadth) ---
     M['above_5dma_%'] = pct(Cf > Cf.rolling(5).mean())
-    U = (F['n'] >= 60) & (Cf >= 20) & (F['adv'] >= 1e7)          # all liquid NSE stocks (>= Rs 1 Cr/day, price >= 20): Stockbee counts
+    U = (F['n'] >= 65) & (Cf >= 10) & (F['adv'] >= 1e6)          # broad NSE universe (>= Rs 10 lakh/day, price >= 10): Stockbee counts, like Atlas
     cntU = lambda m: (m & U).sum(axis=1)
     ch = lambda n: Cf / Cf.shift(n) - 1
     q, m1, m34, d5 = ch(65), ch(22), ch(34), ch(5)
@@ -55,6 +55,7 @@ def compute(c):
     M['mbm_net_%'] = M['mbm_4adv_%'] - M['mbm_4dec_%']
     M['mbm_15up5d_%'] = 100 * cntU(d5 >= .15) / nU; M['mbm_10dn5d_%'] = 100 * cntU(d5 <= -.10) / nU
     M['nh_nl'] = nh - nl
+    M['sb_q25_ratio'] = M['sb_q25up'] / M['sb_q25dn'].replace(0, np.nan)
     # Atlas MBM-style breadth on ALL liquid NSE stocks (>= 200 days of prices, price >= 20; ~1,900 stocks: closest match to Atlas)
     W = (F['n'] >= 200) & (Cf >= 20); nW = W.sum(axis=1).replace(0, np.nan)
     pw = lambda m: 100 * (m & W).sum(axis=1) / nW
@@ -143,6 +144,14 @@ def atlas_charts(M):
         for sp in ['top', 'right']: b_.spines[sp].set_visible(False)
         b_.set_xlim(x[0], x[-1]); b_.xaxis.set_major_formatter(mdates.DateFormatter('%b %-d')); b_.tick_params(labelsize=8)
     fig.tight_layout(); p = core.paper_path('chart_stockbee.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig); out.append(p)
+    q = M['sb_q25_ratio'].dropna(); q = q[q.index >= q.index[-1] - pd.Timedelta(days=560)]
+    if len(q) > 20:
+        fig, a = plt.subplots(figsize=(10, 3.6))
+        a.fill_between(q.index, 0, q.clip(upper=60), color='#7cc0ea', lw=0); a.set_xlim(q.index[0], q.index[-1]); a.set_ylim(bottom=0)
+        a.axhline(1, color='#9aa3b5', lw=.8, ls=':')
+        style(a, f'Q25 primary breadth ratio  ·  {q.iloc[-1]:.2f}  (stocks up 25%+ in a quarter ÷ stocks down 25%+)')
+        a.xaxis.set_major_locator(mdates.MonthLocator(interval=2)); a.xaxis.set_major_formatter(mdates.DateFormatter('%b %Y'))
+        fig.tight_layout(); p = core.paper_path('chart_q25.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig); out.append(p)
     m2 = M.iloc[-105:]; x2 = m2.index
     fig, a = plt.subplots(figsize=(7, 4.2))
     a.plot(x2, M['all_n_above20'].rolling(20).mean().loc[x2], color='#7cc0ea', lw=2); a.plot(x2, m2['all_n_above20'], color='#f6cd8b', lw=1.8)

@@ -142,25 +142,40 @@ def main():
     has_chart = os.path.exists(core.paper_path('market_chart.png'))
     if has_chart: parts.append('<p><img src="cid:chart" style="max-width:100%"></p>')
     # breadth charts in the Atlas/Chartink style (all ~1,900 liquid NSE stocks)
-    atlas = [(k, core.paper_path(f'chart_{k}.png')) for k in ['ma4', 'velocity', 'stockbee', 'sma20', 'sectors']]
+    atlas = [(k, core.paper_path(f'chart_{k}.png')) for k in ['ma4', 'velocity', 'q25', 'stockbee', 'sma20', 'sectors']]
     atlas = [(k, f) for k, f in atlas if os.path.exists(f)]
     if atlas:
         parts.append('<h3 style="margin:16px 0 4px">📊 Market breadth (all NSE stocks)</h3>')
         parts.append('<p style="margin:2px 0;font-size:12px;color:#555">How to read: most stocks above their 10/20/50/200-day averages = healthy; under 20% = washout (often near a bottom); '
                      'red spikes (many stocks −10% in 5 days, many below their 10-day average) = panic selling; new highs beating new lows = trend is strong.</p>')
-    for k, f in atlas: parts.append(f'<p><img src="cid:{k}" style="max-width:100%"></p>')
+    for k, f in atlas:
+        parts.append(f'<p><img src="cid:{k}" style="max-width:100%"></p>')
+        if k == 'stockbee':
+            try:
+                H = pd.read_csv(core.paper_path('market_monitor.csv')).tail(10).iloc[::-1]
+                cols = [('sb_4up', '4% bull', 0, 1), ('sb_4dn', '4% bear', 0, -1), ('sb_ratio5', '5-day ratio', 2, 1), ('sb_ratio10', '10-day ratio', 2, 1),
+                        ('sb_q25up', 'Q25 bull', 0, 1), ('sb_q25dn', 'Q25 bear', 0, -1), ('sb_m25up', 'M25 bull', 0, 1), ('sb_m25dn', 'M25 bear', 0, -1),
+                        ('sb_m50up', 'M50 bull', 0, 1), ('sb_m50dn', 'M50 bear', 0, -1), ('sb_34_13up', '34/13 bull', 0, 1), ('sb_34_13dn', '34/13 bear', 0, -1)]
+                cols = [x for x in cols if x[0] in H.columns]
+                def sbcell(k, d, w, v):
+                    if pd.isna(v): return ''
+                    if k in ('sb_ratio5', 'sb_ratio10'): bg = tint(v, .7, 1.5)
+                    else:
+                        lo, hi = H[k].min(), H[k].max()
+                        bg = tint(v, lo, hi) if w > 0 else tint(v, hi, lo)
+                        if lo == hi: bg = '#eeeeee'
+                    return badge(f'{v:.{d}f}' if d else f'{int(round(v))}', bg)
+                parts.append(table(['Date'] + [lab for _, lab, _, _ in cols], [[esc(r['date'])] + [sbcell(k, d, w, r[k]) for k, _, d, w in cols] for _, r in H.iterrows()]))
+                parts.append('<p style="margin:2px 0;font-size:12px;color:#555">Stockbee: bull columns green when high, bear columns green when low (within these 10 days). '
+                             'Ratios: green above 1.5, red under 0.7. Q25/M25/M50 = up or down 25% in a quarter, 25% in a month, 50% in a month; 34/13 = 13% in 34 days.</p>')
+            except Exception as e: core.log.warning('stockbee table failed: %s', e)
     # other readings in one coloured table (today vs 5 days ago)
     mp = core.paper_path('market_monitor.csv')
     if os.path.exists(mp):
         H = pd.read_csv(mp)
         if 'sb_ratio10' in H.columns and len(H) > 6:
             t0, t5 = H.iloc[-1], H.iloc[-6]
-            spec = [('4% up vs 4% down, 10-day ratio (Stockbee)', 'sb_ratio10', 2, .7, 1.5, 'above 1.5 strong buying, under 0.7 heavy selling'),
-                    ('4% up vs 4% down, 5-day ratio', 'sb_ratio5', 2, .7, 1.5, 'short-term version of the above'),
-                    ('Stocks up 25%+ in a quarter (Q25 bull)', 'sb_q25up', 0, None, None, 'compare with the row below'),
-                    ('Stocks down 25%+ in a quarter (Q25 bear)', 'sb_q25dn', 0, None, None, 'bull above bear = healthy trend'),
-                    ('Stocks up 13%+ in 34 days', 'sb_34_13up', 0, None, None, 'compare with the row below'),
-                    ('Stocks down 13%+ in 34 days', 'sb_34_13dn', 0, None, None, 'up above down = momentum is positive'),
+            spec = [
                     ('% stocks above 5-day average', 'above_5dma_%', 1, 25, 75, 'under 25 oversold, over 75 overbought'),
                     ('Hindenburg Omen in last 30 days', 'hindenburg_30d', None, None, None, 'warning sign of a top'),
                     ('Zweig breadth thrust in last 60 days', 'zweig_thrust_60d', None, None, None, 'rare, strong "safe to buy" sign')]
