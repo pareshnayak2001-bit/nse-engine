@@ -8,7 +8,7 @@ The ACTION signal is the rule that passed the 2015-2026 backtest (backtest-stops
 All other numbers are WARNINGS (shown, not acted on): NIFTY below its 200-DMA, new lows beating new highs, weak 4% ratio,
 Hindenburg Omen in the last 30 days, 50/200 'death cross'. Zweig breadth thrust = strong 'safe to buy' signal.
 Mutual funds: SIPs never stop. Reserve (HDFC Short Duration) is deployed into mid/small cap funds when NIFTY is 25%+ below its high."""
-import os, json, math
+import os, io, json, math
 import numpy as np, pandas as pd
 import core, outputs
 
@@ -151,6 +151,47 @@ def atlas_charts(M):
     fig.tight_layout(); p = core.paper_path('chart_sma20.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig); out.append(p)
     return out
 
+def sector_map():
+    """NSE 'Industry' for ~750 NIFTY Total Market stocks; cached in state/ for a week."""
+    import time
+    p = core.paper_path('sectors.csv')
+    if os.path.exists(p) and time.time() - os.path.getmtime(p) < 7 * 86400:
+        return pd.read_csv(p).set_index('symbol')['sector'].to_dict()
+    sec = {}
+    for url in ['https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv', 'https://www.niftyindices.com/IndexConstituent/ind_niftytotalmarket_list.csv',
+                'https://nsearchives.nseindia.com/content/indices/ind_niftymicrocap250_list.csv']:
+        try:
+            x = pd.read_csv(io.BytesIO(core.http_get(url, tries=3))); x.columns = [k.strip() for k in x.columns]
+            for _, r in x.iterrows(): sec.setdefault(str(r['Symbol']).strip(), str(r['Industry']).strip())
+        except Exception as e: core.log.warning('sector list %s failed: %s', url, e)
+    if sec: pd.DataFrame({'symbol': list(sec), 'sector': list(sec.values())}).to_csv(p, index=False)
+    elif os.path.exists(p): return pd.read_csv(p).set_index('symbol')['sector'].to_dict()
+    return sec
+
+def sector_chart(c):
+    """Median 1-month and 3-month return of each sector's stocks (>= 4 stocks with prices), sorted by 3 months."""
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    sec = sector_map()
+    if not sec: core.log.warning('sector chart: no sector list'); return None
+    A, TV = core.build_panel(c); C = A.ffill(limit=5); t = C.index[-1]
+    r1, r3 = C.loc[t] / C.shift(21).loc[t] - 1, C.loc[t] / C.shift(63).loc[t] - 1
+    d = pd.DataFrame({'sector': pd.Series(sec), 'r1': r1, 'r3': r3}).dropna()
+    g = d.groupby('sector').agg(n=('r3', 'size'), r1=('r1', 'median'), r3=('r3', 'median'))
+    g = g[g['n'] >= 4].sort_values('r3') * [1, 100, 100]
+    g.round(2).to_csv(core.paper_path('sector_strength.csv'))
+    fig, a = plt.subplots(figsize=(10, max(5, .32 * len(g) + 1.2)))
+    y = np.arange(len(g)); h = .38
+    col3 = ['#57bb8a' if v >= 0 else '#e67c73' for v in g['r3']]; col1 = ['#a8dcc0' if v >= 0 else '#f2b8b2' for v in g['r1']]
+    a.barh(y + h / 2, g['r3'], height=h, color=col3, label='3 months'); a.barh(y - h / 2, g['r1'], height=h, color=col1, label='1 month')
+    a.set_yticks(y); a.set_yticklabels([f'{s}  ({int(n)})' for s, n in zip(g.index, g['n'])], fontsize=8)
+    for yy, v in zip(y, g['r3']): a.text(v + (.3 if v >= 0 else -.3), yy + h / 2, f'{v:+.1f}%', va='center', ha='left' if v >= 0 else 'right', fontsize=7, color='#333')
+    a.axvline(0, color='#9aa3b5', lw=.8); a.grid(axis='x', color='#e6e9f0'); a.set_axisbelow(True)
+    for sp in ['top', 'right']: a.spines[sp].set_visible(False)
+    a.set_title(f'Sector strength · median stock return (strongest at top) · {t:%d %b}', loc='left', fontsize=12, fontweight='bold', color='#1b2033')
+    a.legend(loc='lower right', fontsize=8, frameon=False)
+    fig.tight_layout(); p = core.paper_path('chart_sectors.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig)
+    return p
+
 def main():
     c = core.cfg(); core.setup_logging(c, 'market_monitor')
     M = compute(c); last = M.iloc[-1]; t = M.index[-1]
@@ -165,6 +206,8 @@ def main():
     except Exception as e: core.log.warning('chart failed: %s', e)
     try: atlas_charts(M)
     except Exception as e: core.log.warning('atlas charts failed: %s', e)
+    try: sector_chart(c)
+    except Exception as e: core.log.warning('sector chart failed: %s', e)
     text = '\n'.join([f'🚨 MARKET MONITOR {t.date()}: {sig}', act, mf] + (['Warnings: ' + '; '.join(warn)] if warn else []))
     print(text)
     if os.environ.get('TEST_ALERT') == 'true':
