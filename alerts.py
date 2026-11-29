@@ -95,6 +95,20 @@ def promoter_holding(nse, syms):
         if q: out[s] = {'qtr': q[0][0].strftime('%b %Y'), 'now': q[0][1], 'prev': q[1][1] if len(q) > 1 else None, 'filed': pdate(q[0][2])}
     return out
 
+def promoter_flags(syms, holding_drop=1.0, net_sold=1.0, today=None):
+    """{symbol: reason} for stocks whose promoter holding fell >= holding_drop pts in the latest quarterly shareholding,
+    or whose promoters net SOLD >= net_sold % of the company in the last 90 days (SAST; family transfers left out)."""
+    today = today or dt.date.today(); nse = NSE(); out = {}
+    if not nse.ok: raise RuntimeError('NSE session failed')
+    X = sast(nse, set(syms), today)
+    for s, h in promoter_holding(nse, syms).items():
+        if h['prev'] is not None and h['now'] - h['prev'] <= -holding_drop: out[s] = f"promoter holding {h['prev']:.1f}% → {h['now']:.1f}% ({h['qtr']})"
+    if len(X):
+        P_ = X[X['promoter']].copy(); P_['v'] = pd.to_numeric(P_['pct'], errors='coerce') * np.where(P_['sale'], -1, 1)
+        for s, v in P_.groupby('symbol')['v'].sum().items():
+            if v <= -net_sold: out[s] = (out[s] + '; ' if s in out else '') + f'promoters net sold {-v:.2f}% in 90 days'
+    return out
+
 def announcements(syms, since):
     files = sorted(glob.glob(os.path.join(core.HERE, 'collect', 'announcements', '*.csv')))[-4:]
     if not files: return pd.DataFrame()

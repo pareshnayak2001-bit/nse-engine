@@ -55,7 +55,9 @@ def run_portfolio(c, a, F, I, t, P):
     # 1) execute pending orders at today's close (only if the signal came from an earlier day)
     if st['pending'] and pd.Timestamp(st['pending']['signal_date']) < t:
         p = st['pending']; units = {k: float(v) for k, v in st['units'].items()}
-        value = st['cash'] + sum(u * px.get(s, np.nan) if pd.notna(px.get(s)) else u * p['last'].get(s, 0) for s, u in units.items())
+        gsym = P.get('gold'); gpx = core.gold_price(t, gsym) if gsym else None; gu = float(st.get('gold_units', 0) or 0)
+        if gu and not gpx: gpx = float(st.get('gold_px') or 0)
+        value = st['cash'] + gu * (gpx or 0) + sum(u * px.get(s, np.nan) if pd.notna(px.get(s)) else u * p['last'].get(s, 0) for s, u in units.items())
         tgt = [s for s in p['target'] if pd.notna(px.get(s))]
         w = p['exposure'] / len(tgt) if tgt else 0
         new_units, traded, rows = {}, 0.0, []
@@ -70,6 +72,13 @@ def run_portfolio(c, a, F, I, t, P):
                          'rank': p['ranks'].get(s, ''), 'fscore': p['fscores'].get(s, '')})
         invested = sum(new_units[s] * (px.get(s) if pd.notna(px.get(s)) else p['last'][s]) for s in new_units)
         st['cash'] = value - invested - traded * cost; st['units'] = new_units; st['pending'] = None
+        if gsym and gpx:   # the part not in stocks goes into the gold ETF (old gold counted in value above, so it is 'sold' into cash first)
+            gval = value * (1 - p['exposure']) * (1 - cost); st['cash'] -= gval + abs(gval - gu * gpx) * cost
+            if abs(gval - gu * gpx) > 1:
+                rows.append({'signal_date': p['signal_date'], 'exec_date': t.date(), 'symbol': gsym, 'action': 'BUY' if gval > gu * gpx else 'SELL' if gval < 1 else 'HOLD/REBALANCE',
+                             'exec_price': round(gpx, 2), 'weight_%': round(100 * (1 - p['exposure']), 2), 'value_rs': round(gval, 0), 'rank': 'gold', 'fscore': ''})
+            st['gold_units'] = gval / gpx; st['gold_px'] = gpx
+        elif gsym: core.log.warning('[%s] gold price not available; the non-stock part stays in cash', P.get('id'))
         st['exposure'] = p['exposure']
         old_peak = st.get('peak', {})
         st['peak'] = {s: max(float(old_peak.get(s, 0) or 0), float(px.get(s))) if s in units and s in old_peak else float(px.get(s) if pd.notna(px.get(s)) else p['last'].get(s))
@@ -102,8 +111,12 @@ def run_portfolio(c, a, F, I, t, P):
             except Exception as e: core.log.error('telegram failed: %s', e)
 
     # 2) mark to market
-    if st['units']:
-        value = st['cash'] + sum(u * (px.get(s) if pd.notna(px.get(s)) else 0) for s, u in st['units'].items())
+    gu = float(st.get('gold_units', 0) or 0)
+    if gu:
+        g = core.gold_price(t, P.get('gold', 'GOLDBEES'))
+        if g: st['gold_px'] = g
+    if st['units'] or gu:
+        value = st['cash'] + gu * float(st.get('gold_px') or 0) + sum(u * (px.get(s) if pd.notna(px.get(s)) else 0) for s, u in st['units'].items())
         b = {k: (float(I[k].dropna().iloc[-1]) / st['bench0'][k] - 1) * 100 for k in (st['bench0'] or {}) if k in I}
         row = {'date': t.date(), 'paper_value_rs': round(value, 0), 'paper_return_%': round((value / c['portfolio']['capital'] - 1) * 100, 2),
                'nifty500_return_%': round(b.get('NIFTY500', np.nan), 2), 'mom30_return_%': round(b.get('MOM30', np.nan), 2), 'holdings': len(st['units'])}
@@ -119,7 +132,7 @@ def run_portfolio(c, a, F, I, t, P):
         make_signal(c, F, t, P, st, navp)
     else:
         core.log.info('[%s] %s is not a signal day (first trading day of the month); nothing to rebalance', P.get('id'), t.date())
-    if ts:
+    if ts and (st['units'] or st.get('gold_units')):
         try: stop_tab(c, P, st, px, t, ts)
         except Exception as e: core.log.error('stop tab failed: %s', e)
     save_state(c, st, P)
@@ -136,8 +149,9 @@ def stop_tab(c, P, st, px, t, ts):
         rows.append([f'=HYPERLINK("https://www.tradingview.com/chart/?symbol=NSE:{quote(s)}","{s}")', st.get('bought', {}).get(s, ''), round(float(cl), 2), round(pk, 2), round(lvl, 2),
                      round((float(cl) / lvl - 1) * 100, 1), round(u * float(cl), 0)])
     rows.sort(key=lambda r: r[5])
-    val = st['cash'] + sum(u * float(px.get(s)) for s, u in st['units'].items() if pd.notna(px.get(s)))
-    lines = [f"{P.get('name')} — stop levels after the {t.date()} close", f"Paper value Rs {val:,.0f}, cash Rs {st['cash']:,.0f}, {len(st['units'])} holdings",
+    gv = float(st.get('gold_units', 0) or 0) * float(st.get('gold_px') or 0)
+    val = st['cash'] + gv + sum(u * float(px.get(s)) for s, u in st['units'].items() if pd.notna(px.get(s)))
+    lines = [f"{P.get('name')} — stop levels after the {t.date()} close", f"Paper value Rs {val:,.0f}, cash Rs {st['cash']:,.0f}" + (f", gold ({P.get('gold')}) Rs {gv:,.0f}" if gv else '') + f", {len(st['units'])} holdings",
              'Stopped out since last rebalance: ' + (', '.join(st.get('stopped', [])) or '—'), 'A stock is sold at the close when it ends a day at or below its stop level.']
     outputs.sheet(c, hdr, rows, lines, tab=P['sheet_tab'] + ' STOPS')
 
@@ -149,7 +163,15 @@ def make_signal(c, F, t, P, st, navp):
         if P.get('rank') == 'blend_quality':
             ranked, Q = core.blend_quality(c, ranked, t, P)
         fs = core.fscores(c, list(ranked.index[:max(80, 3 * c['rule']['keep_rank'])]), t)
-        target, ranked_f = core.pick(ranked, list(st['units']), c, fs, P)
+        blocked = {}
+        pf = P.get('promoter_filter')
+        if pf:   # 29 Nov 2026 test: skip NEW buys with a promoter warning, next-ranked comes up (MID 10 22.8%/yr vs 21.1%)
+            try:
+                import alerts
+                cand = [s for s in ranked.index[:3 * int(P.get('top_n', 10))] if s not in st['units']]
+                blocked = alerts.promoter_flags(cand, float(pf.get('holding_drop', 1)), float(pf.get('net_sold', 1)))
+            except Exception as e: core.log.error('promoter filter failed (no stock skipped): %s', e)
+        target, ranked_f = core.pick(ranked, list(st['units']), c, fs, P, block=set(blocked))
         expo = core.exposure(F, t, c, P)
         st['stopped'] = []
         held = set(st['units'])
@@ -161,10 +183,14 @@ def make_signal(c, F, t, P, st, navp):
         nav = pd.read_csv(navp).iloc[-1].to_dict() if os.path.exists(navp) else None
         lines = [f'{P.get("name", "NSE Calm Trend Momentum")} — signal {t.date()} (trade at the next trading day\'s close)',
                  (f'Market filter: {F["br200"].loc[t]:.0f}% of the 500 most-traded stocks above their 200-DMA (under 40% → half cash) → invest {int(expo * 100)}% in stocks'
-                  if P.get('regime') == 'breadth200_40' else f'Market filter: NIFTY 50 {n50:,.0f} vs 200-DMA {d200:,.0f} → invest {int(expo * 100)}% in stocks'),
+                  if P.get('regime') == 'breadth200_40' else
+                  f'Market filter: {F["br200"].loc[t]:.0f}% of the 500 most-traded stocks above their 200-DMA (under 40% → 50% stocks, under 25% → 0%) → invest {int(expo * 100)}% in stocks'
+                  + (f', {100 - int(expo * 100)}% in {P["gold"]}' if P.get('gold') and expo < 1 else '')
+                  if P.get('regime') == 'breadth200_twostep' else f'Market filter: NIFTY 50 {n50:,.0f} vs 200-DMA {d200:,.0f} → invest {int(expo * 100)}% in stocks'),
                  f'Piotroski filter: {"F-score >= " + str(c["rule"]["piotroski_min"]) if c["rule"].get("piotroski_min") else "off"}; '
                  f'{len(ranked)} stocks pass the trend rules, {len(ranked_f)} after the filter',
                  f'Each holding: {expo * 100 / max(1, len(target)):.1f}% of capital']
+        if pf: lines.append('Promoter filter (new buys): ' + ('; '.join(f'{s} skipped ({w})' for s, w in blocked.items()) or 'no stock skipped'))
         if nav: lines.append(f"Paper since {st['start']}: {nav['paper_return_%']:+.1f}% vs NIFTY 500 {nav['nifty500_return_%']:+.1f}%, Momentum 30 {nav['mom30_return_%']:+.1f}%")
         lines += ['', f'SELL ({len(sells)}): ' + (', '.join(sells) or '—'), f'BUY ({len(buys)}): ' + (', '.join(buys) or '—'), f'HOLD ({len(holds)}): ' + (', '.join(holds) or '—'), '',
                   'Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median']

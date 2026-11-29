@@ -4,7 +4,7 @@ Run after run_monthly.py. Writes state/market_monitor.csv (history), the Google 
 and state/market_chart.png (used by the daily email).
 
 The ACTION signal is the rule that passed the 2015-2026 backtest (backtest-stops branch, regime_bt.py / combo_bt.py):
-  % of the 500 most-traded stocks above their 200-day average < 40%  ->  🔴 stock system 50% cash
+  % of the 500 most-traded stocks above their 200-day average < 40%  ->  🔴 MID 10 50% stocks + 50% gold; < 25% -> all gold
 All other numbers are WARNINGS (shown, not acted on): NIFTY below its 200-DMA, new lows beating new highs, weak 4% ratio,
 Hindenburg Omen in the last 30 days, 50/200 'death cross'. Zweig breadth thrust = strong 'safe to buy' signal.
 Mutual funds: SIPs never stop. Reserve (HDFC Short Duration) is deployed into mid/small cap funds when NIFTY is 25%+ below its high."""
@@ -75,8 +75,10 @@ def verdict(row):
     if row['ratio_10d'] < 0.8: warn.append('4% decliners beat advancers (10-day ratio under 0.8)')
     if row['hindenburg_30d']: warn.append('Hindenburg Omen in the last 30 days')
     if row['death_cross']: warn.append('NIFTY 50-day average below 200-day (death cross)')
-    if row['above_200dma_%'] < 40:
-        sig, act = '🔴 RISK OFF', 'Stock system: hold 50% cash (rule triggered: under 40% of stocks above their 200-day average).'
+    if row['above_200dma_%'] < 25:
+        sig, act = '🔴🔴 RISK OFF (deep)', 'MID 10: 0% stocks, 100% gold (GOLDBEES) (under 25% of stocks above their 200-day average).'
+    elif row['above_200dma_%'] < 40:
+        sig, act = '🔴 RISK OFF', 'MID 10: 50% stocks, 50% gold (GOLDBEES) (rule triggered: under 40% of stocks above their 200-day average).'
     elif warn:
         sig, act = '🟡 CAUTION', 'Stock system: stay fully invested (the tested rule has not triggered). Watch the warnings.'
     else:
@@ -239,7 +241,7 @@ def main():
     f = lambda v, d=1: '' if pd.isna(v) else round(float(v), d)
     lines = [f'🚨 MARKET MONITOR — {t.date()} close:  {sig}', act, mf,
              'Warnings: ' + ('; '.join(warn) if warn else 'none'),
-             'Tested rule (2015-2026): under 40% of the 500 most-traded stocks above their 200-DMA → stock system 50% cash. Everything else is a warning only.']
+             'Tested rule (2015-2026): under 40% of the 500 most-traded stocks above their 200-DMA → MID 10 50% stocks + 50% gold; under 25% → all gold. Everything else is a warning only.']
     hdr = ['Date', 'Signal', '% above 10-DMA', '% above 20-DMA', '% above 50-DMA', '% above 200-DMA', '4% up', '4% down', '5-day ratio', '10-day ratio',
            'New 52w highs', 'New 52w lows', 'NH-NL (20 days)', 'NIFTY 50', 'NIFTY 200-DMA', 'NIFTY from 52w high %', 'Hindenburg (30d)', 'Zweig thrust (60d)', 'Death cross',
            '% above 5-DMA', 'Stockbee 4% bull', '4% bear', 'SB 5-day ratio', 'SB 10-day ratio', 'Q25 bull', 'Q25 bear', 'M25 bull', 'M25 bear', 'M50 bull', 'M50 bear',
