@@ -184,10 +184,20 @@ def sector_chart(c):
     if not sec: core.log.warning('sector chart: no sector list'); return None
     A, TV = core.build_panel(c); C = A.ffill(limit=5); t = C.index[-1]
     r1, r3 = C.loc[t] / C.shift(21).loc[t] - 1, C.loc[t] / C.shift(63).loc[t] - 1
-    d = pd.DataFrame({'sector': pd.Series(sec), 'r1': r1, 'r3': r3}).dropna()
-    g = d.groupby('sector').agg(n=('r3', 'size'), r1=('r1', 'median'), r3=('r3', 'median'))
-    g = g[g['n'] >= 4].sort_values('r3') * [1, 100, 100]
-    g.round(2).to_csv(core.paper_path('sector_strength.csv'))
+    r1w = C.loc[t] / C.shift(5).loc[t] - 1
+    d = pd.DataFrame({'sector': pd.Series(sec), 'r1': r1, 'r3': r3, 'r1w': r1w}).dropna()
+    g = d.groupby('sector').agg(n=('r3', 'size'), r1=('r1', 'median'), r3=('r3', 'median'), r1w=('r1w', 'median'))
+    g = g[g['n'] >= 4].sort_values('r3') * [1, 100, 100, 100]
+    g[['n', 'r1', 'r3']].round(2).to_csv(core.paper_path('sector_strength.csv'))
+    # history for the weekly sector map in the email (rank 1 = strongest by 3-month median return)
+    hp = core.paper_path('sector_history.csv')
+    t5 = C.index[-6]; r3p = (C.loc[t5] / C.shift(63).loc[t5] - 1)
+    gp = pd.DataFrame({'sector': pd.Series(sec), 'r3': r3p}).dropna().groupby('sector')['r3'].median().reindex(g.index)
+    h = g.round(2).reset_index().assign(date=str(t.date()), rank=lambda x: x['r3'].rank(ascending=False, method='first').astype(int),
+                                         rank_week_ago=gp.rank(ascending=False, method='first').values)
+    old = pd.read_csv(hp) if os.path.exists(hp) else pd.DataFrame()
+    if len(old): old = old[old['date'] != str(t.date())]
+    pd.concat([old, h], ignore_index=True).to_csv(hp, index=False)
     fig, a = plt.subplots(figsize=(10, max(5, .32 * len(g) + 1.2)))
     y = np.arange(len(g)); h = .38
     col3 = ['#57bb8a' if v >= 0 else '#e67c73' for v in g['r3']]; col1 = ['#a8dcc0' if v >= 0 else '#f2b8b2' for v in g['r1']]

@@ -116,6 +116,12 @@ jobs:
         continue-on-error: true
         run: python bse_watch.py
 
+      - name: MID 10 alerts on Telegram (near stop, results date, bulk/block deals, promoter / insider filings)
+        id: alerts
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python alerts.py
+
       - name: Daily email (market signal, MID 10, scoreboard)
         id: email
         if: github.event.schedule != '37 4 * * 6'
