@@ -36,6 +36,56 @@
    "in": "MID+SMALL 20"
   },
   {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "KARURVYSYA",
+   "qtr": "2026-09-30",
+   "now": 4.16,
+   "prev": 4.16,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": "MID 20"
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "FEDERALBNK",
+   "qtr": "2026-09-30",
+   "now": 2.41,
+   "prev": 2.42,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": "MID 20"
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "WELSPUNLIV",
+   "qtr": "2026-09-30",
+   "now": 1.42,
+   "prev": 1.42,
+   "status": "HOLD",
+   "sector": "Textiles",
+   "in": "MID 20, MID 10"
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "LAURUSLABS",
+   "qtr": "2026-09-30",
+   "now": 1.32,
+   "prev": 1.32,
+   "status": "HOLD",
+   "sector": "Healthcare",
+   "in": "MOMENTUM 20"
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "EQUITASBNK",
+   "qtr": "2026-09-30",
+   "now": 4.1,
+   "prev": 0.0,
+   "status": "NEW",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
    "who": "Madhusudan Kela",
    "symbol": "MAXIND",
    "qtr": "2026-09-30",
@@ -66,6 +116,16 @@
    "in": ""
   },
   {
+   "who": "Ashish Kacholia",
+   "symbol": "SGFIN",
+   "qtr": "2026-09-30",
+   "now": 2.34,
+   "prev": 0.0,
+   "status": "NEW",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Mukul Agrawal",
    "symbol": "PRAKASH",
    "qtr": "2026-09-30",
@@ -73,6 +133,16 @@
    "prev": 0.0,
    "status": "NEW",
    "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Dolly Khanna",
+   "symbol": "RAIN",
+   "qtr": "2026-09-30",
+   "now": 1.72,
+   "prev": 0.0,
+   "status": "NEW",
+   "sector": "Chemicals",
    "in": ""
   },
   {
@@ -90,6 +160,36 @@
    "symbol": "KIRLPNU",
    "qtr": "2026-09-30",
    "now": 1.56,
+   "prev": 0.0,
+   "status": "NEW",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
+   "who": "Satpal Khattar",
+   "symbol": "GAYAPROJ",
+   "qtr": "2026-09-30",
+   "now": 1.55,
+   "prev": 0.0,
+   "status": "NEW",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Vijay Kedia",
+   "symbol": "ZAGGLE",
+   "qtr": "2026-09-30",
+   "now": 1.49,
+   "prev": 0.0,
+   "status": "NEW",
+   "sector": "Information Technology",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "TEGA",
+   "qtr": "2026-09-30",
+   "now": 1.33,
    "prev": 0.0,
    "status": "NEW",
    "sector": "Capital Goods",
@@ -116,6 +216,16 @@
    "in": ""
   },
   {
+   "who": "Anil Kumar Goel",
+   "symbol": "PONNIERODE",
+   "qtr": "2026-09-30",
+   "now": 1.3,
+   "prev": 0.0,
+   "status": "NEW",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Sunil Singhania",
    "symbol": "AETHER",
    "qtr": "2026-09-30",
@@ -136,6 +246,16 @@
    "in": ""
   },
   {
+   "who": "Dolly Khanna",
+   "symbol": "RPPL",
+   "qtr": "2026-09-30",
+   "now": 1.05,
+   "prev": 0.0,
+   "status": "NEW",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Sunil Singhania",
    "symbol": "ZFCVINDIA",
    "qtr": "2026-09-30",
@@ -143,6 +263,46 @@
    "prev": 0.0,
    "status": "NEW",
    "sector": "Automobile and Auto Components",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "GULPOLY",
+   "qtr": "2026-09-30",
+   "now": 1.01,
+   "prev": 0.0,
+   "status": "NEW",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Porinju Veliyath",
+   "symbol": "TTKHLTCARE",
+   "qtr": "2026-09-30",
+   "now": 1.01,
+   "prev": 0.0,
+   "status": "NEW",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "RELIGARE",
+   "qtr": "2026-09-30",
+   "now": 7.33,
+   "prev": 5.24,
+   "status": "ADD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "STOVEKRAFT",
+   "qtr": "2026-09-30",
+   "now": 3.84,
+   "prev": 1.74,
+   "status": "ADD",
+   "sector": "",
    "in": ""
   },
   {
@@ -156,6 +316,26 @@
    "in": ""
   },
   {
+   "who": "Porinju Veliyath",
+   "symbol": "SUNDRMBRAK",
+   "qtr": "2026-09-30",
+   "now": 2.03,
+   "prev": 1.68,
+   "status": "ADD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "IVALUE",
+   "qtr": "2026-09-30",
+   "now": 2.01,
+   "prev": 1.47,
+   "status": "ADD",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Sunil Singhania",
    "symbol": "HERITGFOOD",
    "qtr": "2026-09-30",
@@ -163,6 +343,46 @@
    "prev": 1.4,
    "status": "ADD",
    "sector": "Fast Moving Consumer Goods",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "ARIS",
+   "qtr": "2026-09-30",
+   "now": 1.71,
+   "prev": 1.59,
+   "status": "ADD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "MPSLTD",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 4.46,
+   "status": "EXIT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "GREENLAM",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 4.44,
+   "status": "EXIT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "DIGITIDE",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 4.09,
+   "status": "EXIT",
+   "sector": "",
    "in": ""
   },
   {
@@ -176,6 +396,16 @@
    "in": ""
   },
   {
+   "who": "Ashish Kacholia",
+   "symbol": "ZAGGLE",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 3.88,
+   "status": "EXIT",
+   "sector": "Information Technology",
+   "in": ""
+  },
+  {
    "who": "Vikas Khemani",
    "symbol": "SCODATUBES",
    "qtr": "2026-09-30",
@@ -183,6 +413,16 @@
    "prev": 3.28,
    "status": "EXIT",
    "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Nemish Shah",
+   "symbol": "MRF",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 2.59,
+   "status": "EXIT",
+   "sector": "Automobile and Auto Components",
    "in": ""
   },
   {
@@ -217,12 +457,32 @@
   },
   {
    "who": "Ashish Kacholia",
-   "symbol": "ZAGGLE",
+   "symbol": "FCL",
    "qtr": "2026-09-30",
    "now": 0.0,
-   "prev": 1.72,
+   "prev": 2.06,
    "status": "EXIT",
-   "sector": "Information Technology",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "SGFIN",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 1.44,
+   "status": "EXIT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "VIDHIING",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 1.38,
+   "status": "EXIT",
+   "sector": "",
    "in": ""
   },
   {
@@ -236,6 +496,16 @@
    "in": ""
   },
   {
+   "who": "Ashish Kacholia",
+   "symbol": "YUKEN",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 1.18,
+   "status": "EXIT",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Madhusudan Kela",
    "symbol": "NORTHARC",
    "qtr": "2026-09-30",
@@ -243,6 +513,16 @@
    "prev": 1.15,
    "status": "EXIT",
    "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "RAYMONDLSL",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 1.15,
+   "status": "EXIT",
+   "sector": "Textiles",
    "in": ""
   },
   {
@@ -266,6 +546,26 @@
    "in": ""
   },
   {
+   "who": "Ashish Dhawan",
+   "symbol": "M&MFIN",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 1.05,
+   "status": "EXIT",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "JAINREC",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 1.05,
+   "status": "EXIT",
+   "sector": "Metals & Mining",
+   "in": ""
+  },
+  {
    "who": "Vijay Kedia",
    "symbol": "PRECAM",
    "qtr": "2026-09-30",
@@ -286,11 +586,111 @@
    "in": ""
   },
   {
+   "who": "Porinju Veliyath",
+   "symbol": "KOKUYOCMLN",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 1.0,
+   "status": "EXIT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Vijay Kedia",
+   "symbol": "AFFORDABLE",
+   "qtr": "2026-09-30",
+   "now": 6.56,
+   "prev": 7.01,
+   "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "WINDMACHIN",
+   "qtr": "2026-09-30",
+   "now": 6.3,
+   "prev": 6.4,
+   "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Porinju Veliyath",
+   "symbol": "AURUM",
+   "qtr": "2026-09-30",
+   "now": 5.23,
+   "prev": 6.05,
+   "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "BETA",
+   "qtr": "2026-09-30",
+   "now": 4.43,
+   "prev": 4.91,
+   "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Porinju Veliyath",
+   "symbol": "ORIENTBELL",
+   "qtr": "2026-09-30",
+   "now": 3.82,
+   "prev": 4.67,
+   "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Sunil Singhania",
    "symbol": "IGCL",
    "qtr": "2026-09-30",
    "now": 3.48,
    "prev": 4.02,
+   "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "YASHO",
+   "qtr": "2026-09-30",
+   "now": 3.12,
+   "prev": 4.07,
+   "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "CARYSIL",
+   "qtr": "2026-09-30",
+   "now": 2.72,
+   "prev": 3.52,
+   "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "KMEW",
+   "qtr": "2026-09-30",
+   "now": 2.27,
+   "prev": 2.89,
+   "status": "CUT",
+   "sector": "Services",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "XPROINDIA",
+   "qtr": "2026-09-30",
+   "now": 2.01,
+   "prev": 3.91,
    "status": "CUT",
    "sector": "",
    "in": ""
@@ -306,6 +706,16 @@
    "in": ""
   },
   {
+   "who": "Dolly Khanna",
+   "symbol": "PRAKASH",
+   "qtr": "2026-09-30",
+   "now": 1.78,
+   "prev": 2.12,
+   "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Madhusudan Kela",
    "symbol": "GANESHCP",
    "qtr": "2026-09-30",
@@ -313,6 +723,16 @@
    "prev": 2.93,
    "status": "CUT",
    "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "SAFARI",
+   "qtr": "2026-09-30",
+   "now": 1.61,
+   "prev": 1.84,
+   "status": "CUT",
+   "sector": "Consumer Durables",
    "in": ""
   },
   {
@@ -326,12 +746,82 @@
    "in": ""
   },
   {
+   "who": "Mukul Agrawal",
+   "symbol": "KRN",
+   "qtr": "2026-09-30",
+   "now": 1.37,
+   "prev": 1.53,
+   "status": "CUT",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
    "who": "Madhusudan Kela",
    "symbol": "UTKARSHBNK",
    "qtr": "2026-09-30",
    "now": 1.26,
    "prev": 1.61,
    "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "BOMDYEING",
+   "qtr": "2026-09-30",
+   "now": 1.25,
+   "prev": 1.52,
+   "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "RPTECH",
+   "qtr": "2026-09-30",
+   "now": 1.19,
+   "prev": 1.76,
+   "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "INTELLECT",
+   "qtr": "2026-09-30",
+   "now": 1.07,
+   "prev": 1.28,
+   "status": "CUT",
+   "sector": "Information Technology",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "ADVAIT",
+   "qtr": "2026-09-30",
+   "now": 1.05,
+   "prev": 1.82,
+   "status": "CUT",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Dolly Khanna",
+   "symbol": "CHENNPETRO",
+   "qtr": "2026-09-30",
+   "now": 1.02,
+   "prev": 1.28,
+   "status": "CUT",
+   "sector": "Oil Gas & Consumable Fuels",
+   "in": ""
+  },
+  {
+   "who": "Radhakishan Damani",
+   "symbol": "VSTIND",
+   "qtr": "2026-09-30",
+   "now": 29.1,
+   "prev": 29.1,
+   "status": "HOLD",
    "sector": "",
    "in": ""
   },
@@ -346,11 +836,241 @@
    "in": ""
   },
   {
+   "who": "Vijay Kedia",
+   "symbol": "ATULAUTO",
+   "qtr": "2026-09-30",
+   "now": 20.91,
+   "prev": 20.91,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "METROBRAND",
+   "qtr": "2026-09-30",
+   "now": 14.37,
+   "prev": 14.37,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "NCC",
+   "qtr": "2026-09-30",
+   "now": 12.48,
+   "prev": 12.48,
+   "status": "HOLD",
+   "sector": "Construction",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "DBOL",
+   "qtr": "2026-09-30",
+   "now": 9.04,
+   "prev": 9.04,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Nemish Shah",
+   "symbol": "LMW",
+   "qtr": "2026-09-30",
+   "now": 8.56,
+   "prev": 8.56,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "WABAG",
+   "qtr": "2026-09-30",
+   "now": 8.0,
+   "prev": 8.02,
+   "status": "HOLD",
+   "sector": "Utilities",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "TCPLPACK",
+   "qtr": "2026-09-30",
+   "now": 7.69,
+   "prev": 7.69,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "ZOTA",
+   "qtr": "2026-09-30",
+   "now": 7.27,
+   "prev": 7.27,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "CHOICEIN",
+   "qtr": "2026-09-30",
+   "now": 7.21,
+   "prev": 7.21,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "GEOJITFSL",
+   "qtr": "2026-09-30",
+   "now": 7.2,
+   "prev": 7.2,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "SUDARSCHEM",
+   "qtr": "2026-09-30",
+   "now": 7.04,
+   "prev": 7.13,
+   "status": "HOLD",
+   "sector": "Chemicals",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "BELLACASA",
+   "qtr": "2026-09-30",
+   "now": 6.85,
+   "prev": 6.85,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "SINGERIND",
+   "qtr": "2026-09-30",
+   "now": 6.83,
+   "prev": 6.83,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "CAPACITE",
+   "qtr": "2026-09-30",
+   "now": 6.62,
+   "prev": 6.62,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "JUBLPHARMA",
+   "qtr": "2026-09-30",
+   "now": 6.43,
+   "prev": 6.43,
+   "status": "HOLD",
+   "sector": "Healthcare",
+   "in": ""
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "BLUSPRING",
+   "qtr": "2026-09-30",
+   "now": 6.42,
+   "prev": 6.42,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Vijay Kedia",
+   "symbol": "REPRO",
+   "qtr": "2026-09-30",
+   "now": 6.32,
+   "prev": 6.32,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Sunil Singhania",
    "symbol": "ALLTIME",
    "qtr": "2026-09-30",
    "now": 6.16,
    "prev": 6.16,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "ESDS",
+   "qtr": "2026-09-30",
+   "now": 6.0,
+   "prev": null,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Nemish Shah",
+   "symbol": "ASAHIINDIA",
+   "qtr": "2026-09-30",
+   "now": 5.68,
+   "prev": 5.68,
+   "status": "HOLD",
+   "sector": "Automobile and Auto Components",
+   "in": ""
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "PALREDTEC",
+   "qtr": "2026-09-30",
+   "now": 5.54,
+   "prev": 5.54,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "DCAL",
+   "qtr": "2026-09-30",
+   "now": 5.5,
+   "prev": 5.5,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "FAZE3Q",
+   "qtr": "2026-09-30",
+   "now": 5.36,
+   "prev": 5.42,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "AVADHSUGAR",
+   "qtr": "2026-09-30",
+   "now": 5.35,
+   "prev": 5.44,
    "status": "HOLD",
    "sector": "",
    "in": ""
@@ -366,6 +1086,176 @@
    "in": ""
   },
   {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "TITAN",
+   "qtr": "2026-09-30",
+   "now": 5.31,
+   "prev": 5.31,
+   "status": "HOLD",
+   "sector": "Consumer Durables",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "DALMIASUG",
+   "qtr": "2026-09-30",
+   "now": 5.23,
+   "prev": 5.23,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "IRIS",
+   "qtr": "2026-09-30",
+   "now": 5.21,
+   "prev": 5.21,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "CRISIL",
+   "qtr": "2026-09-30",
+   "now": 5.19,
+   "prev": 5.19,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "NAHARSPING",
+   "qtr": "2026-09-30",
+   "now": 5.14,
+   "prev": 5.14,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "SUNDROP",
+   "qtr": "2026-09-30",
+   "now": 4.94,
+   "prev": 4.94,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "QUESS",
+   "qtr": "2026-09-30",
+   "now": 4.89,
+   "prev": 4.9,
+   "status": "HOLD",
+   "sector": "Services",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "SANGAMIND",
+   "qtr": "2026-09-30",
+   "now": 4.86,
+   "prev": 4.86,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Vijay Kedia",
+   "symbol": "GLOBALVECT",
+   "qtr": "2026-09-30",
+   "now": 4.86,
+   "prev": 4.86,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "VHL",
+   "qtr": "2026-09-30",
+   "now": 4.79,
+   "prev": 4.79,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "AGI",
+   "qtr": "2026-09-30",
+   "now": 4.79,
+   "prev": 4.79,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "FLUOROCHEM",
+   "qtr": "2026-09-30",
+   "now": 4.75,
+   "prev": 4.75,
+   "status": "HOLD",
+   "sector": "Chemicals",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "ADVENTHTL",
+   "qtr": "2026-09-30",
+   "now": 4.63,
+   "prev": 4.63,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "DBREALTY",
+   "qtr": "2026-09-30",
+   "now": 4.61,
+   "prev": 4.61,
+   "status": "HOLD",
+   "sector": "Realty",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "DIAMONDYD",
+   "qtr": "2026-09-30",
+   "now": 4.6,
+   "prev": 4.6,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "LAXMIINDIA",
+   "qtr": "2026-09-30",
+   "now": 4.58,
+   "prev": 4.58,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "MAGADSUGAR",
+   "qtr": "2026-09-30",
+   "now": 4.44,
+   "prev": 4.44,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Sunil Singhania",
    "symbol": "SEJALLTD",
    "qtr": "2026-09-30",
@@ -376,13 +1266,63 @@
    "in": ""
   },
   {
-   "who": "Nemish Shah",
-   "symbol": "ASAHIINDIA",
+   "who": "Madhusudan Kela",
+   "symbol": "KNAGRI",
    "qtr": "2026-09-30",
-   "now": 4.36,
-   "prev": 4.36,
+   "now": 4.38,
+   "prev": 4.38,
    "status": "HOLD",
-   "sector": "Automobile and Auto Components",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "EXCELSOFT",
+   "qtr": "2026-09-30",
+   "now": 4.34,
+   "prev": 4.34,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "AEROFLEX",
+   "qtr": "2026-09-30",
+   "now": 4.33,
+   "prev": 4.33,
+   "status": "HOLD",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "AGARIND",
+   "qtr": "2026-09-30",
+   "now": 4.33,
+   "prev": 4.33,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "KMSUGAR",
+   "qtr": "2026-09-30",
+   "now": 4.33,
+   "prev": 4.39,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "MVELECTRO",
+   "qtr": "2026-09-30",
+   "now": 4.22,
+   "prev": null,
+   "status": "HOLD",
+   "sector": "",
    "in": ""
   },
   {
@@ -391,6 +1331,86 @@
    "qtr": "2026-09-30",
    "now": 4.17,
    "prev": null,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "FORTIS",
+   "qtr": "2026-09-30",
+   "now": 4.02,
+   "prev": 4.02,
+   "status": "HOLD",
+   "sector": "Healthcare",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "AYMSYNTEX",
+   "qtr": "2026-09-30",
+   "now": 3.91,
+   "prev": 3.92,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Nemish Shah",
+   "symbol": "ZODIACLOTH",
+   "qtr": "2026-09-30",
+   "now": 3.9,
+   "prev": 3.9,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "ARMANFIN",
+   "qtr": "2026-09-30",
+   "now": 3.79,
+   "prev": 3.8,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "GREENLAM",
+   "qtr": "2026-09-30",
+   "now": 3.77,
+   "prev": 3.77,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "GANESHBE",
+   "qtr": "2026-09-30",
+   "now": 3.75,
+   "prev": 3.75,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "RPSGVENT",
+   "qtr": "2026-09-30",
+   "now": 3.73,
+   "prev": 3.73,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "UTTAMSUGAR",
+   "qtr": "2026-09-30",
+   "now": 3.67,
+   "prev": 3.67,
    "status": "HOLD",
    "sector": "",
    "in": ""
@@ -426,11 +1446,171 @@
    "in": ""
   },
   {
-   "who": "Nemish Shah",
-   "symbol": "LMW",
+   "who": "Anil Kumar Goel",
+   "symbol": "TRIVENI",
+   "qtr": "2026-09-30",
+   "now": 3.54,
+   "prev": 3.54,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "PRECOT",
+   "qtr": "2026-09-30",
+   "now": 3.53,
+   "prev": 3.53,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "KDDL",
+   "qtr": "2026-09-30",
+   "now": 3.44,
+   "prev": 3.44,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "GAUDIUMIVF",
+   "qtr": "2026-09-30",
+   "now": 3.43,
+   "prev": 3.43,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "APOLLOPIPE",
+   "qtr": "2026-09-30",
+   "now": 3.41,
+   "prev": 3.41,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "SPORTKING",
+   "qtr": "2026-09-30",
+   "now": 3.36,
+   "prev": 3.34,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Radhakishan Damani",
+   "symbol": "BHAGCHEM",
    "qtr": "2026-09-30",
    "now": 3.32,
    "prev": 3.32,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "REPRO",
+   "qtr": "2026-09-30",
+   "now": 3.31,
+   "prev": 3.31,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "STYLEBAAZA",
+   "qtr": "2026-09-30",
+   "now": 3.28,
+   "prev": 3.33,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "BAJAJINDEF",
+   "qtr": "2026-09-30",
+   "now": 3.26,
+   "prev": 3.26,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "SHAILY",
+   "qtr": "2026-09-30",
+   "now": 3.22,
+   "prev": 3.22,
+   "status": "HOLD",
+   "sector": "Consumer Durables",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "KRBL",
+   "qtr": "2026-09-30",
+   "now": 3.18,
+   "prev": 3.18,
+   "status": "HOLD",
+   "sector": "Fast Moving Consumer Goods",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "NEULANDLAB",
+   "qtr": "2026-09-30",
+   "now": 3.12,
+   "prev": 3.12,
+   "status": "HOLD",
+   "sector": "Healthcare",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "INFOBEAN",
+   "qtr": "2026-09-30",
+   "now": 3.09,
+   "prev": 3.09,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "MANINDS",
+   "qtr": "2026-09-30",
+   "now": 3.04,
+   "prev": 3.04,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "JUBLINGREA",
+   "qtr": "2026-09-30",
+   "now": 2.97,
+   "prev": 2.97,
+   "status": "HOLD",
+   "sector": "Chemicals",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "ALLCARGO",
+   "qtr": "2026-09-30",
+   "now": 2.94,
+   "prev": 2.94,
    "status": "HOLD",
    "sector": "",
    "in": ""
@@ -486,6 +1666,16 @@
    "in": ""
   },
   {
+   "who": "Mukul Agrawal",
+   "symbol": "SURYODAY",
+   "qtr": "2026-09-30",
+   "now": 2.82,
+   "prev": 2.82,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Sunil Singhania",
    "symbol": "DCMSRIND",
    "qtr": "2026-09-30",
@@ -496,11 +1686,151 @@
    "in": ""
   },
   {
+   "who": "Anil Kumar Goel",
+   "symbol": "DTIL",
+   "qtr": "2026-09-30",
+   "now": 2.79,
+   "prev": 2.79,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "SARLAPOLY",
+   "qtr": "2026-09-30",
+   "now": 2.73,
+   "prev": 2.73,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "BALUFORGE",
+   "qtr": "2026-09-30",
+   "now": 2.71,
+   "prev": 2.75,
+   "status": "HOLD",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
    "who": "Vikas Khemani",
    "symbol": "PYRAMID",
    "qtr": "2026-09-30",
    "now": 2.68,
    "prev": 2.68,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Nemish Shah",
+   "symbol": "BANARISUG",
+   "qtr": "2026-09-30",
+   "now": 2.59,
+   "prev": 2.59,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "ARDEE",
+   "qtr": "2026-09-30",
+   "now": 2.58,
+   "prev": null,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "JKIL",
+   "qtr": "2026-09-30",
+   "now": 2.55,
+   "prev": 2.55,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Nemish Shah",
+   "symbol": "RANEHOLDIN",
+   "qtr": "2026-09-30",
+   "now": 2.53,
+   "prev": 2.53,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "MPIMANIPAL",
+   "qtr": "2026-09-30",
+   "now": 2.52,
+   "prev": null,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "SIRCA",
+   "qtr": "2026-09-30",
+   "now": 2.52,
+   "prev": 2.52,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Porinju Veliyath",
+   "symbol": "APOLSINHOT",
+   "qtr": "2026-09-30",
+   "now": 2.52,
+   "prev": 2.52,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "NAHARCAP",
+   "qtr": "2026-09-30",
+   "now": 2.5,
+   "prev": 2.5,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "WENDT",
+   "qtr": "2026-09-30",
+   "now": 2.5,
+   "prev": 2.5,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Vijay Kedia",
+   "symbol": "OMINFRAL",
+   "qtr": "2026-09-30",
+   "now": 2.49,
+   "prev": 2.49,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "TRIVENIPT",
+   "qtr": "2026-09-30",
+   "now": 2.48,
+   "prev": null,
    "status": "HOLD",
    "sector": "",
    "in": ""
@@ -526,11 +1856,61 @@
    "in": ""
   },
   {
+   "who": "Anil Kumar Goel",
+   "symbol": "KAMATHOTEL",
+   "qtr": "2026-09-30",
+   "now": 2.44,
+   "prev": 2.44,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "DCMNVL",
+   "qtr": "2026-09-30",
+   "now": 2.38,
+   "prev": 2.38,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "PDSL",
+   "qtr": "2026-09-30",
+   "now": 2.38,
+   "prev": 2.38,
+   "status": "HOLD",
+   "sector": "Textiles",
+   "in": ""
+  },
+  {
+   "who": "Radhakishan Damani",
+   "symbol": "SUNDARMFIN",
+   "qtr": "2026-09-30",
+   "now": 2.37,
+   "prev": 2.37,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
    "who": "Mukul Agrawal",
    "symbol": "PPL",
    "qtr": "2026-09-30",
    "now": 2.36,
    "prev": 2.36,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "GUJAPOLLO",
+   "qtr": "2026-09-30",
+   "now": 2.29,
+   "prev": 2.29,
    "status": "HOLD",
    "sector": "",
    "in": ""
@@ -546,11 +1926,41 @@
    "in": ""
   },
   {
+   "who": "Madhusudan Kela",
+   "symbol": "IBULLSLTD",
+   "qtr": "2026-09-30",
+   "now": 2.21,
+   "prev": 2.21,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "KINGFA",
+   "qtr": "2026-09-30",
+   "now": 2.21,
+   "prev": 2.21,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Sunil Singhania",
    "symbol": "TIIL",
    "qtr": "2026-09-30",
    "now": 2.21,
    "prev": 2.28,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "DCM",
+   "qtr": "2026-09-30",
+   "now": 2.2,
+   "prev": 2.2,
    "status": "HOLD",
    "sector": "",
    "in": ""
@@ -563,6 +1973,116 @@
    "prev": null,
    "status": "HOLD",
    "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "RKFORGE",
+   "qtr": "2026-09-30",
+   "now": 2.18,
+   "prev": 2.22,
+   "status": "HOLD",
+   "sector": "Automobile and Auto Components",
+   "in": ""
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "NORTHARC",
+   "qtr": "2026-09-30",
+   "now": 2.16,
+   "prev": 2.17,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Satpal Khattar",
+   "symbol": "GAYAHWS",
+   "qtr": "2026-09-30",
+   "now": 2.16,
+   "prev": 2.16,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "PRAXIS",
+   "qtr": "2026-09-30",
+   "now": 2.14,
+   "prev": 2.14,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "TATVA",
+   "qtr": "2026-09-30",
+   "now": 2.14,
+   "prev": 2.14,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Satpal Khattar",
+   "symbol": "NATHBIOGEN",
+   "qtr": "2026-09-30",
+   "now": 2.1,
+   "prev": 2.1,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "INDOSTAR",
+   "qtr": "2026-09-30",
+   "now": 2.09,
+   "prev": 2.09,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "THOMASCOTT",
+   "qtr": "2026-09-30",
+   "now": 2.07,
+   "prev": 2.1,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "NRAIL",
+   "qtr": "2026-09-30",
+   "now": 2.06,
+   "prev": 2.06,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "ESDS",
+   "qtr": "2026-09-30",
+   "now": 2.05,
+   "prev": null,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Vijay Kedia",
+   "symbol": "VAIBHAVGBL",
+   "qtr": "2026-09-30",
+   "now": 2.04,
+   "prev": 2.05,
+   "status": "HOLD",
+   "sector": "Consumer Durables",
    "in": ""
   },
   {
@@ -586,6 +2106,36 @@
    "in": ""
   },
   {
+   "who": "Mukul Agrawal",
+   "symbol": "AJMERA",
+   "qtr": "2026-09-30",
+   "now": 1.93,
+   "prev": 1.93,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "CSLFINANCE",
+   "qtr": "2026-09-30",
+   "now": 1.91,
+   "prev": 1.91,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "HCC",
+   "qtr": "2026-09-30",
+   "now": 1.91,
+   "prev": 1.91,
+   "status": "HOLD",
+   "sector": "Construction",
+   "in": ""
+  },
+  {
    "who": "Madhusudan Kela",
    "symbol": "BUILDPRO",
    "qtr": "2026-09-30",
@@ -606,23 +2156,23 @@
    "in": ""
   },
   {
-   "who": "Vijay Kedia",
-   "symbol": "GLOBALVECT",
+   "who": "Radhakishan Damani",
+   "symbol": "TSFINV",
    "qtr": "2026-09-30",
-   "now": 1.86,
-   "prev": 1.86,
+   "now": 1.88,
+   "prev": 1.88,
    "status": "HOLD",
    "sector": "",
    "in": ""
   },
   {
-   "who": "Rekha Jhunjhunwala",
-   "symbol": "NCC",
+   "who": "Mukul Agrawal",
+   "symbol": "TRACXN",
    "qtr": "2026-09-30",
-   "now": 1.85,
-   "prev": 1.85,
+   "now": 1.87,
+   "prev": 1.87,
    "status": "HOLD",
-   "sector": "Construction",
+   "sector": "",
    "in": ""
   },
   {
@@ -636,6 +2186,16 @@
    "in": ""
   },
   {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "UMESLTD",
+   "qtr": "2026-09-30",
+   "now": 1.81,
+   "prev": 1.81,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Vijay Kedia",
    "symbol": "SPMLINFRA",
    "qtr": "2026-09-30",
@@ -643,6 +2203,46 @@
    "prev": 1.78,
    "status": "HOLD",
    "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "INOXWIND",
+   "qtr": "2026-09-30",
+   "now": 1.75,
+   "prev": 1.75,
+   "status": "HOLD",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "WOCKPHARMA",
+   "qtr": "2026-09-30",
+   "now": 1.75,
+   "prev": 1.75,
+   "status": "HOLD",
+   "sector": "Healthcare",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "KOPRAN",
+   "qtr": "2026-09-30",
+   "now": 1.72,
+   "prev": 1.72,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Nemish Shah",
+   "symbol": "ELGIEQUIP",
+   "qtr": "2026-09-30",
+   "now": 1.69,
+   "prev": 1.69,
+   "status": "HOLD",
+   "sector": "Capital Goods",
    "in": ""
   },
   {
@@ -656,6 +2256,36 @@
    "in": ""
   },
   {
+   "who": "Mukul Agrawal",
+   "symbol": "THEJO",
+   "qtr": "2026-09-30",
+   "now": 1.66,
+   "prev": 1.66,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Satpal Khattar",
+   "symbol": "RPPINFRA",
+   "qtr": "2026-09-30",
+   "now": 1.61,
+   "prev": 1.61,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Satpal Khattar",
+   "symbol": "STAR",
+   "qtr": "2026-09-30",
+   "now": 1.6,
+   "prev": 1.6,
+   "status": "HOLD",
+   "sector": "Healthcare",
+   "in": ""
+  },
+  {
    "who": "Sunil Singhania",
    "symbol": "SIYSIL",
    "qtr": "2026-09-30",
@@ -666,11 +2296,181 @@
    "in": ""
   },
   {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "TATACOMM",
+   "qtr": "2026-09-30",
+   "now": 1.58,
+   "prev": 1.58,
+   "status": "HOLD",
+   "sector": "Telecommunication",
+   "in": ""
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "DISHTV",
+   "qtr": "2026-09-30",
+   "now": 1.57,
+   "prev": 1.57,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "DBREALTY",
+   "qtr": "2026-09-30",
+   "now": 1.57,
+   "prev": 1.57,
+   "status": "HOLD",
+   "sector": "Realty",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "QUADFUTURE",
+   "qtr": "2026-09-30",
+   "now": 1.55,
+   "prev": 1.55,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "LUXIND",
+   "qtr": "2026-09-30",
+   "now": 1.55,
+   "prev": 1.55,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mohnish Pabrai",
+   "symbol": "EDELWEISS",
+   "qtr": "2026-09-30",
+   "now": 1.54,
+   "prev": 1.54,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "ESCORTS",
+   "qtr": "2026-09-30",
+   "now": 1.53,
+   "prev": 1.53,
+   "status": "HOLD",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "APTUS",
+   "qtr": "2026-09-30",
+   "now": 1.52,
+   "prev": 1.52,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "VIKRAN",
+   "qtr": "2026-09-30",
+   "now": 1.52,
+   "prev": 1.52,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "KTKBANK",
+   "qtr": "2026-09-30",
+   "now": 1.51,
+   "prev": 1.51,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "ICIL",
+   "qtr": "2026-09-30",
+   "now": 1.51,
+   "prev": 1.51,
+   "status": "HOLD",
+   "sector": "Textiles",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "J&KBANK",
+   "qtr": "2026-09-30",
+   "now": 1.5,
+   "prev": 1.5,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
    "who": "Vikas Khemani",
    "symbol": "CRIZAC",
    "qtr": "2026-09-30",
    "now": 1.49,
    "prev": 1.49,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "UNIECOM",
+   "qtr": "2026-09-30",
+   "now": 1.48,
+   "prev": 1.48,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Nemish Shah",
+   "symbol": "PDSL",
+   "qtr": "2026-09-30",
+   "now": 1.48,
+   "prev": 1.48,
+   "status": "HOLD",
+   "sector": "Textiles",
+   "in": ""
+  },
+  {
+   "who": "Radhakishan Damani",
+   "symbol": "3MINDIA",
+   "qtr": "2026-09-30",
+   "now": 1.48,
+   "prev": 1.48,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "PROTEAN",
+   "qtr": "2026-09-30",
+   "now": 1.47,
+   "prev": 1.48,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "GANESHCP",
+   "qtr": "2026-09-30",
+   "now": 1.46,
+   "prev": 1.46,
    "status": "HOLD",
    "sector": "",
    "in": ""
@@ -686,6 +2486,86 @@
    "in": ""
   },
   {
+   "who": "Mukul Agrawal",
+   "symbol": "WSTCSTPAPR",
+   "qtr": "2026-09-30",
+   "now": 1.44,
+   "prev": 1.44,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Porinju Veliyath",
+   "symbol": "GEOJITFSL",
+   "qtr": "2026-09-30",
+   "now": 1.43,
+   "prev": 1.43,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Porinju Veliyath",
+   "symbol": "RKSWAMY",
+   "qtr": "2026-09-30",
+   "now": 1.43,
+   "prev": 1.44,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "PRECWIRE",
+   "qtr": "2026-09-30",
+   "now": 1.42,
+   "prev": 1.42,
+   "status": "HOLD",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "HIRECT",
+   "qtr": "2026-09-30",
+   "now": 1.41,
+   "prev": 1.45,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "MARKOLINES",
+   "qtr": "2026-09-30",
+   "now": 1.39,
+   "prev": 1.4,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "CANBK",
+   "qtr": "2026-09-30",
+   "now": 1.38,
+   "prev": 1.42,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "SCHNEIDER",
+   "qtr": "2026-09-30",
+   "now": 1.35,
+   "prev": 1.35,
+   "status": "HOLD",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
    "who": "Madhusudan Kela",
    "symbol": "JSFB",
    "qtr": "2026-09-30",
@@ -696,11 +2576,101 @@
    "in": ""
   },
   {
+   "who": "Mukul Agrawal",
+   "symbol": "NUVAMA",
+   "qtr": "2026-09-30",
+   "now": 1.35,
+   "prev": 1.37,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Nemish Shah",
+   "symbol": "UFO",
+   "qtr": "2026-09-30",
+   "now": 1.35,
+   "prev": 1.35,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "KILITCH",
+   "qtr": "2026-09-30",
+   "now": 1.34,
+   "prev": 1.34,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "IIFL",
+   "qtr": "2026-09-30",
+   "now": 1.33,
+   "prev": 1.33,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "SUDEEPPHRM",
+   "qtr": "2026-09-30",
+   "now": 1.33,
+   "prev": 1.33,
+   "status": "HOLD",
+   "sector": "Chemicals",
+   "in": ""
+  },
+  {
    "who": "Vikas Khemani",
    "symbol": "MONTECARLO",
    "qtr": "2026-09-30",
    "now": 1.33,
    "prev": 1.33,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "TMCV",
+   "qtr": "2026-09-30",
+   "now": 1.32,
+   "prev": 1.32,
+   "status": "HOLD",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "TMPV",
+   "qtr": "2026-09-30",
+   "now": 1.32,
+   "prev": 1.33,
+   "status": "HOLD",
+   "sector": "Automobile and Auto Components",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "DBL",
+   "qtr": "2026-09-30",
+   "now": 1.3,
+   "prev": 1.29,
+   "status": "HOLD",
+   "sector": "Construction",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "LGBBROSLTD",
+   "qtr": "2026-09-30",
+   "now": 1.3,
+   "prev": 1.3,
    "status": "HOLD",
    "sector": "",
    "in": ""
@@ -716,6 +2686,26 @@
    "in": ""
   },
   {
+   "who": "Vijay Kedia",
+   "symbol": "SUDARSCHEM",
+   "qtr": "2026-09-30",
+   "now": 1.26,
+   "prev": 1.27,
+   "status": "HOLD",
+   "sector": "Chemicals",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "PERNIASPOP",
+   "qtr": "2026-09-30",
+   "now": 1.25,
+   "prev": null,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Sunil Singhania",
    "symbol": "IIFLCAPS",
    "qtr": "2026-09-30",
@@ -723,6 +2713,156 @@
    "prev": 1.24,
    "status": "HOLD",
    "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "PAYTM",
+   "qtr": "2026-09-30",
+   "now": 1.23,
+   "prev": 1.24,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "IFBIND",
+   "qtr": "2026-09-30",
+   "now": 1.23,
+   "prev": 1.23,
+   "status": "HOLD",
+   "sector": "Consumer Durables",
+   "in": ""
+  },
+  {
+   "who": "Radhakishan Damani",
+   "symbol": "UBL",
+   "qtr": "2026-09-30",
+   "now": 1.23,
+   "prev": 1.23,
+   "status": "HOLD",
+   "sector": "Fast Moving Consumer Goods",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "RELTD",
+   "qtr": "2026-09-30",
+   "now": 1.22,
+   "prev": 1.22,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ramesh Damani",
+   "symbol": "PANAMAPET",
+   "qtr": "2026-09-30",
+   "now": 1.22,
+   "prev": 1.16,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "SIMPLEXINF",
+   "qtr": "2026-09-30",
+   "now": 1.21,
+   "prev": 1.21,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "GENUSPOWER",
+   "qtr": "2026-09-30",
+   "now": 1.19,
+   "prev": 1.19,
+   "status": "HOLD",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "DEEPAKFERT",
+   "qtr": "2026-09-30",
+   "now": 1.19,
+   "prev": 1.19,
+   "status": "HOLD",
+   "sector": "Chemicals",
+   "in": ""
+  },
+  {
+   "who": "Radhakishan Damani",
+   "symbol": "BLUEDART",
+   "qtr": "2026-09-30",
+   "now": 1.19,
+   "prev": 1.19,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Vijay Kedia",
+   "symbol": "WEBELSOLAR",
+   "qtr": "2026-09-30",
+   "now": 1.19,
+   "prev": 1.1,
+   "status": "HOLD",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "NAHARPOLY",
+   "qtr": "2026-09-30",
+   "now": 1.18,
+   "prev": 1.17,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Kacholia",
+   "symbol": "ASIANENE",
+   "qtr": "2026-09-30",
+   "now": 1.18,
+   "prev": 1.18,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Radhakishan Damani",
+   "symbol": "HORIZONIND",
+   "qtr": "2026-09-30",
+   "now": 1.16,
+   "prev": null,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "AMBER",
+   "qtr": "2026-09-30",
+   "now": 1.15,
+   "prev": 1.15,
+   "status": "HOLD",
+   "sector": "Consumer Durables",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "STARPAPER",
+   "qtr": "2026-09-30",
+   "now": 1.15,
+   "prev": 1.15,
+   "status": "HOLD",
+   "sector": "",
    "in": ""
   },
   {
@@ -736,6 +2876,46 @@
    "in": ""
   },
   {
+   "who": "Mukul Agrawal",
+   "symbol": "SARDAEN",
+   "qtr": "2026-09-30",
+   "now": 1.14,
+   "prev": 1.14,
+   "status": "HOLD",
+   "sector": "Metals & Mining",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "YATHARTH",
+   "qtr": "2026-09-30",
+   "now": 1.14,
+   "prev": 1.14,
+   "status": "HOLD",
+   "sector": "Healthcare",
+   "in": ""
+  },
+  {
+   "who": "Nemish Shah",
+   "symbol": "JSWSTEEL",
+   "qtr": "2026-09-30",
+   "now": 1.14,
+   "prev": 1.14,
+   "status": "HOLD",
+   "sector": "Metals & Mining",
+   "in": ""
+  },
+  {
+   "who": "Nemish Shah",
+   "symbol": "STYRENIX",
+   "qtr": "2026-09-30",
+   "now": 1.14,
+   "prev": 1.14,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Vijay Kedia",
    "symbol": "ADVAIT",
    "qtr": "2026-09-30",
@@ -743,6 +2923,36 @@
    "prev": 1.14,
    "status": "HOLD",
    "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ramesh Damani",
+   "symbol": "TRANSWORLD",
+   "qtr": "2026-09-30",
+   "now": 1.13,
+   "prev": 1.13,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "LTFOODS",
+   "qtr": "2026-09-30",
+   "now": 1.12,
+   "prev": 1.12,
+   "status": "HOLD",
+   "sector": "Fast Moving Consumer Goods",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "STAR",
+   "qtr": "2026-09-30",
+   "now": 1.12,
+   "prev": 1.12,
+   "status": "HOLD",
+   "sector": "Healthcare",
    "in": ""
   },
   {
@@ -756,6 +2966,96 @@
    "in": ""
   },
   {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "ISFT",
+   "qtr": "2026-09-30",
+   "now": 1.09,
+   "prev": 1.09,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "EMKAY",
+   "qtr": "2026-09-30",
+   "now": 1.08,
+   "prev": 1.06,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Anil Kumar Goel",
+   "symbol": "PANAMAPET",
+   "qtr": "2026-09-30",
+   "now": 1.07,
+   "prev": 1.07,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "IMFA",
+   "qtr": "2026-09-30",
+   "now": 1.07,
+   "prev": 1.07,
+   "status": "HOLD",
+   "sector": "Metals & Mining",
+   "in": ""
+  },
+  {
+   "who": "Mukul Agrawal",
+   "symbol": "PTCIL",
+   "qtr": "2026-09-30",
+   "now": 1.07,
+   "prev": 1.07,
+   "status": "HOLD",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
+   "who": "Satpal Khattar",
+   "symbol": "DCM",
+   "qtr": "2026-09-30",
+   "now": 1.07,
+   "prev": 1.07,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Madhusudan Kela",
+   "symbol": "APTECHT",
+   "qtr": "2026-09-30",
+   "now": 1.06,
+   "prev": 1.06,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ramesh Damani",
+   "symbol": "PROTEAN",
+   "qtr": "2026-09-30",
+   "now": 1.05,
+   "prev": 1.05,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Nemish Shah",
+   "symbol": "SPARC",
+   "qtr": "2026-09-30",
+   "now": 1.04,
+   "prev": 1.04,
+   "status": "HOLD",
+   "sector": "Healthcare",
+   "in": ""
+  },
+  {
    "who": "Vikas Khemani",
    "symbol": "MANINDS",
    "qtr": "2026-09-30",
@@ -763,6 +3063,36 @@
    "prev": 1.02,
    "status": "HOLD",
    "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Akash Bhanshali",
+   "symbol": "NATCOPHARM",
+   "qtr": "2026-09-30",
+   "now": 1.01,
+   "prev": 1.01,
+   "status": "HOLD",
+   "sector": "Healthcare",
+   "in": ""
+  },
+  {
+   "who": "Radhakishan Damani",
+   "symbol": "BFUTILITIE",
+   "qtr": "2026-09-30",
+   "now": 1.01,
+   "prev": 1.01,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Vijay Kedia",
+   "symbol": "NEULANDLAB",
+   "qtr": "2026-09-30",
+   "now": 1.01,
+   "prev": 1.01,
+   "status": "HOLD",
+   "sector": "Healthcare",
    "in": ""
   },
   {
@@ -776,8 +3106,68 @@
    "in": ""
   },
   {
+   "who": "Anil Kumar Goel",
+   "symbol": "SANGHVIMOV",
+   "qtr": "2026-09-30",
+   "now": 1.0,
+   "prev": 1.01,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Ashish Dhawan",
+   "symbol": "AGL",
+   "qtr": "2026-09-30",
+   "now": 1.0,
+   "prev": null,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Madhusudan Kela",
    "symbol": "TRUALT",
+   "qtr": "2026-09-30",
+   "now": 1.0,
+   "prev": 1.0,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Rekha Jhunjhunwala",
+   "symbol": "INDHOTEL",
+   "qtr": "2026-09-30",
+   "now": 1.0,
+   "prev": 1.0,
+   "status": "HOLD",
+   "sector": "Consumer Services",
+   "in": ""
+  },
+  {
+   "who": "Vijay Kedia",
+   "symbol": "ELECON",
+   "qtr": "2026-09-30",
+   "now": 1.0,
+   "prev": 1.0,
+   "status": "HOLD",
+   "sector": "Capital Goods",
+   "in": ""
+  },
+  {
+   "who": "Vijay Kedia",
+   "symbol": "MHRIL",
+   "qtr": "2026-09-30",
+   "now": 1.0,
+   "prev": 1.0,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
+   "who": "Vijay Kedia",
+   "symbol": "SIYSIL",
    "qtr": "2026-09-30",
    "now": 1.0,
    "prev": 1.0,
@@ -2075,7 +4465,7 @@
     2,
     2
    ],
-   "big": "",
+   "big": "Akash Bhanshali 1.4% HOLD",
    "deals": ""
   },
   {
@@ -2187,7 +4577,7 @@
     11,
     14
    ],
-   "big": "",
+   "big": "Rekha Jhunjhunwala 2.4% HOLD",
    "deals": ""
   },
   {
@@ -2235,7 +4625,7 @@
     8,
     8
    ],
-   "big": "",
+   "big": "Rekha Jhunjhunwala 4.2% HOLD",
    "deals": ""
   },
   {
@@ -2267,7 +4657,7 @@
     1,
     1
    ],
-   "big": "",
+   "big": "Akash Bhanshali 1.3% HOLD",
    "deals": ""
   },
   {
