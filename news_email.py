@@ -55,7 +55,7 @@ MACRO = [r'\bcrude\b|\bbrent\b|\boil prices?\b|कच्चा तेल|क्�
          r'\bgift nifty\b|गिफ्ट निफ्टी', r'\bsebi\b|सेबी', r'\btariffs?\b|trade deal|टैरिफ', r'\bgold\b|\bsilver\b|सोना|चांदी', r'\bbudget\b|\bgst\b|\btax\b',
          r'wall street|\bnasdaq\b|\bdow\b|s&p 500|us markets?|asian markets?|\bnikkei\b']
 MARKET = r'\bnifty\b|\bsensex\b|निफ्टी|सेंसेक्स|stocks? to (watch|buy)|शेयर|stock|\bmid ?caps?\b|\bsmall ?caps?\b|\bipo\b|आईपीओ|q[1-4] results|results|नतीजे|order|ऑर्डर|block deal|bulk deal|target price|upgrade|downgrade|brokerage|\bbuy\b|rally|market'
-JUNK = r'horoscope|rashifal|राशिफल|cricket|bollywood|recipe|lifestyle|smartphone|iphone|launch(ed)? in india|how to|kaise|कैसे|जानें|ठग|scam alert|weather|मौसम|gadget|car review|bike|celebrity|web series|ott|temple|मंदिर|चढ़ाया|bigg boss'
+JUNK = r'horoscope|rashifal|राशिफल|cricket|bollywood|recipe|lifestyle|smartphone|iphone|launch(ed)? in india|how to|kaise|कैसे|जानें|ठग|scam alert|weather|मौसम|gadget|car review|bike|celebrity|web series|ott|temple|मंदिर|चढ़ाया|bigg boss|live updates|market live|live tv|livestream'
 NSE_KEEP = {'results', 'order_win', 'bonus_split', 'buyback', 'acquisition', 'fund_raise', 'rating', 'insolvency', 'pledge', 'dividend', 'mgmt_change'}
 
 def log(*a): print(dt.datetime.now(IST).strftime('%H:%M:%S'), *a, flush=True)
@@ -302,7 +302,9 @@ def build(now, preview=False):
         g = [it for it in allit if it['kind'] == kind and (it['pub'] is None or it['pub'] >= since_gen) and not re.search(JUNK, it['title'].lower())]
         g.sort(key=lambda i: (i['brand'] != 'Google News', i['rank']))   # Google's own top-story order first
         return dedupe(g)[:n]
-    india, world = gen('india', 7), gen('world', 5)
+    india = gen('india', 7)
+    it_tk = [i['_tk'] for i in india]
+    world = [w for w in gen('world', 9) if not any(len(w['_tk'] & k) / max(1, min(len(w['_tk']), len(k))) > .6 for k in it_tk)][:5]
     filings = nse_filings(U, now - dt.timedelta(hours=24))
     cue = cues()
 
