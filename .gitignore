@@ -6,3 +6,4 @@ __pycache__/
 *.json.key
 sa.json
 .env
+bt_data/
