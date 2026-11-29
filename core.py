@@ -190,18 +190,34 @@ def exposure(F, t, c, p=None):
     if reg == 'breadth200_40':
         v = F['br200'].loc[t]
         return 1.0 if (pd.isna(v) or v >= 40) else 0.5
+    if reg == 'breadth200_twostep':   # 29 Nov 2026 test (with the rest in gold): 22.9%/yr vs 21.1%, same -29% worst fall, better in both halves
+        v = F['br200'].loc[t]
+        return 1.0 if (pd.isna(v) or v >= 40) else 0.5 if v >= 25 else 0.0
     return 1.0
 
-def pick(ranked, held, c, fscore=None, p=None):
+_gold = {}
+def gold_price(t, sym='GOLDBEES'):
+    """Close of the gold ETF on or before day t (yfinance; NSE bhavcopy files here leave ETFs out). None if not available."""
+    if sym not in _gold:
+        try:
+            import yfinance as yf
+            y = yf.download(sym + '.NS', period='3mo', auto_adjust=False, progress=False)['Close'].squeeze().dropna()
+            y.index = pd.to_datetime(y.index).tz_localize(None); _gold[sym] = y
+        except Exception as e:
+            log.warning('gold price %s failed: %s', sym, e); _gold[sym] = pd.Series(dtype=float)
+    y = _gold[sym]; y = y[y.index <= pd.Timestamp(t)]
+    return float(y.iloc[-1]) if len(y) else None
+
+def pick(ranked, held, c, fscore=None, p=None, block=()):
     """Apply the optional Piotroski filter (only where fundamentals exist), then top-N with the keep-rank buffer.
-    A portfolio entry may set its own top_n / keep_rank."""
+    A portfolio entry may set its own top_n / keep_rank. `block`: stocks not to BUY (holdings are kept); the next-ranked comes up."""
     R = dict(c['rule']); R.update({k: v for k, v in (p or {}).items() if k in ('top_n', 'keep_rank')})
     if fscore is not None and R.get('piotroski_min', 0):
         f = fscore.reindex(ranked.index)
         ranked = ranked[f.isna() | (f >= R['piotroski_min'])]
     names = list(ranked.index); zone = set(names[:R['keep_rank']])
     keep = [s for s in held if s in zone]
-    return (keep + [s for s in names if s not in keep])[:R['top_n']], ranked
+    return (keep + [s for s in names if s not in keep and s not in block])[:R['top_n']], ranked
 
 # ───────────────────────── Quality blend (quality10 backtest, variant E) ─────────────────────────
 def quality_from_html(html, asof):

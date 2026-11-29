@@ -316,8 +316,9 @@ def main():
     rows.sort(key=lambda r: r[5] if r[5] is not None else 99)
     for r in rows: r[5] = cpct(r[5], 1, 2, 20) if r[5] is not None else ''
     if rows:
-        val = st.get('cash', 0) + sum(u * float(px.get(s)) for s, u in st['units'].items() if pd.notna(px.get(s)))
-        parts.append(f"<p>Paper value ₹{val:,.0f} (cash ₹{st.get('cash', 0):,.0f}). Closest to the stop first.</p>")
+        gv = float(st.get('gold_units', 0) or 0) * float(st.get('gold_px') or 0)
+        val = st.get('cash', 0) + gv + sum(u * float(px.get(s)) for s, u in st['units'].items() if pd.notna(px.get(s)))
+        parts.append(f"<p>Paper value ₹{val:,.0f} (cash ₹{st.get('cash', 0):,.0f}" + (f", gold {esc(p10.get('gold', ''))} ₹{gv:,.0f}" if gv else '') + "). Closest to the stop first.</p>")
         parts.append(table(['Stock', 'Bought', 'Close', 'Highest close', f'Stop ({int(ts * 100)}% below high)', 'Above stop', 'Value'], rows))
     elif not st.get('pending'): parts.append('<p>No holdings yet.</p>')
     held_syms = sorted(st.get('units', {})) or list((st.get('pending') or {}).get('target', []))
