@@ -40,8 +40,7 @@ FEEDS = [
     ('Google News', f'{GN}/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en', 'india'),
     ('Google News', f'{GN}?hl=en-IN&gl=IN&ceid=IN:en', 'india'),
     ('The Hindu', 'https://www.thehindu.com/news/national/feeder/default.rss', 'india'),
-    ('AIR News', 'https://www.newsonair.gov.in/feed/', 'india'),          # All India Radio (NewsOnAir)
-    ('AIR News', f'{GN}/search?q=site:newsonair.gov.in+when:1d&hl=en-IN&gl=IN&ceid=IN:en', 'india'),
+    ('AIR News', f'{GN}/search?q=site:newsonair.gov.in+when:1d&hl=en-IN&gl=IN&ceid=IN:en', 'india'),   # All India Radio (NewsOnAir); its own feed times out from GitHub
     ('Google News', f'{GN}/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en', 'world'),
     ('BBC', 'https://feeds.bbci.co.uk/news/world/rss.xml', 'world'),
     ('Google News', f'{GN}/headlines/section/topic/TECHNOLOGY?hl=en-IN&gl=IN&ceid=IN:en', 'other'),
@@ -103,7 +102,7 @@ def fetch(feed):
     label, url, kind = feed
     try: raw = get(url)
     except Exception as e: return feed, [], f'{type(e).__name__}: {str(e)[:60]}'
-    try: root = ET.fromstring(raw)
+    try: root = ET.fromstring(raw.strip())
     except Exception as e: return feed, [], f'bad XML: {e}'
     out = []
     ns = {'a': 'http://www.w3.org/2005/Atom', 'm': 'http://search.yahoo.com/mrss/'}
