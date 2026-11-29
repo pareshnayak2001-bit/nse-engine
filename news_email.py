@@ -55,7 +55,7 @@ MACRO = [r'\bcrude\b|\bbrent\b|\boil prices?\b|कच्चा तेल|क्�
          r'\bgift nifty\b|गिफ्ट निफ्टी', r'\bsebi\b|सेबी', r'\btariffs?\b|trade deal|टैरिफ', r'\bgold\b|\bsilver\b|सोना|चांदी', r'\bbudget\b|\bgst\b|\btax\b',
          r'wall street|\bnasdaq\b|\bdow\b|s&p 500|us markets?|asian markets?|\bnikkei\b']
 MARKET = r'\bnifty\b|\bsensex\b|निफ्टी|सेंसेक्स|stocks? to (watch|buy)|शेयर|stock|\bmid ?caps?\b|\bsmall ?caps?\b|\bipo\b|आईपीओ|q[1-4] results|results|नतीजे|order|ऑर्डर|block deal|bulk deal|target price|upgrade|downgrade|brokerage|\bbuy\b|rally|market'
-JUNK = r'horoscope|rashifal|राशिफल|cricket|bollywood|recipe|lifestyle|smartphone|iphone|launch(ed)? in india|how to|kaise|कैसे|जानें|ठग|scam alert|weather|मौसम|gadget|car review|bike|celebrity|web series|ott'
+JUNK = r'horoscope|rashifal|राशिफल|cricket|bollywood|recipe|lifestyle|smartphone|iphone|launch(ed)? in india|how to|kaise|कैसे|जानें|ठग|scam alert|weather|मौसम|gadget|car review|bike|celebrity|web series|ott|temple|मंदिर|चढ़ाया|bigg boss'
 NSE_KEEP = {'results', 'order_win', 'bonus_split', 'buyback', 'acquisition', 'fund_raise', 'rating', 'insolvency', 'pledge', 'dividend', 'mgmt_change'}
 
 def log(*a): print(dt.datetime.now(IST).strftime('%H:%M:%S'), *a, flush=True)
@@ -117,7 +117,19 @@ def fetch(feed):
 # ───────────── what is "relevant to me" ─────────────
 def norm(s): return re.sub(r'[^a-z0-9]', '', re.sub(r'\b(limited|ltd)\b\.?', '', str(s).lower()))
 GENERIC = {'india', 'indian', 'the', 'new', 'national', 'bharat', 'hindustan', 'tata', 'bajaj', 'adani', 'reliance', 'mahindra', 'birla',
-           'state', 'bank', 'power', 'capital', 'finance', 'global', 'united', 'jsw', 'hdfc', 'icici', 'sbi', 'kotak', 'aditya', 'shree', 'sri'}
+           'state', 'bank', 'power', 'capital', 'finance', 'global', 'united', 'jsw', 'hdfc', 'icici', 'sbi', 'kotak', 'aditya', 'shree', 'sri',
+           # ordinary English words that start company names and would match unrelated headlines
+           'central', 'federal', 'south', 'north', 'east', 'west', 'action', 'asset', 'first', 'union', 'future', 'market', 'gold', 'golden',
+           'silver', 'energy', 'steel', 'paper', 'solar', 'life', 'health', 'home', 'digital', 'great', 'royal', 'prime', 'super', 'smart',
+           'green', 'metro', 'ocean', 'pacific', 'asian', 'world', 'modern', 'standard', 'general', 'premier', 'supreme', 'trust', 'value',
+           'credit', 'money', 'equity', 'housing', 'infra', 'motor', 'motors', 'chemical', 'chemicals', 'pharma', 'foods', 'sugar', 'cement',
+           'textiles', 'agro', 'oil', 'gas', 'coal', 'water', 'house', 'media', 'network', 'systems', 'technologies', 'tech', 'software',
+           'precision', 'quality', 'focus', 'vision', 'alpha', 'delta', 'omega', 'star', 'sun', 'sunrise', 'crown', 'diamond', 'pearl', 'jewel',
+           'orient', 'oriental', 'western', 'eastern', 'southern', 'northern', 'continental', 'international', 'universal', 'gujarat', 'punjab',
+           'kerala', 'bombay', 'delhi', 'mumbai', 'madras', 'bengal', 'rajasthan', 'maharashtra', 'karnataka', 'andhra', 'apollo', 'indo',
+           'jain', 'shah', 'patel', 'gupta', 'agarwal', 'mehta', 'shiva', 'ganesh', 'laxmi', 'lakshmi', 'om', 'jai', 'ram', 'krishna', 'swan',
+           'cosmo', 'fine', 'best', 'top', 'big', 'all', 'one', 'max', 'ace', 'aim', 'key', 'core', 'deep', 'ever', 'pure', 'safe', 'true'}
+STOP = {'of', 'and', '&', 'the', 'co', 'co.', '(india)', 'pvt', 'private'}
 
 def my_universe():
     """symbol -> (tier label, colour). tier: MID 10 > other paper portfolios > watch list > IPO / NSE Ltd."""
@@ -157,12 +169,14 @@ def name_aliases(U):
     out = {}
     for s in U:
         pats = list(extra.get(s, []))
-        nm = re.sub(r'\b(limited|ltd\.?|ltd|india|the|industries|company|corporation|enterprises)\b', ' ', names.get(s, ''), flags=re.I).split()
-        if nm:
-            if len(nm) >= 2 and (nm[0].lower() in GENERIC or len(nm[0]) < 5): pats.append(' '.join(nm[:2]))
-            elif nm[0].lower() not in GENERIC and len(nm[0]) >= 4: pats.append(nm[0])
-        if len(s) >= 4 and s != 'NSE': pats.append(s)
-        if pats: out[s] = re.compile(r'(?<![A-Za-z])(' + '|'.join(re.escape(p) for p in dict.fromkeys(pats)) + r')(?![A-Za-z])', re.I)
+        nm = [w for w in re.sub(r'\b(limited|ltd\.?|ltd|india|industries|company|corporation|enterprises)\b|[(),.]', ' ', names.get(s, ''), flags=re.I).split()
+              if w.lower() not in STOP]
+        rx = []
+        if len(nm) >= 2: rx.append(re.escape(nm[0]) + r'\W+(?:(?:of|and|&)\W+)?' + re.escape(nm[1]))      # "Navin Fluorine", "Bank of Maharashtra"
+        if nm and nm[0].lower() not in GENERIC and len(nm[0]) >= 5: rx.append(re.escape(nm[0]))          # distinctive single word: "Sansera"
+        rx += [re.escape(p) for p in pats]
+        if len(s) >= 4 and s != 'NSE': rx.append(r'(?-i:' + re.escape(s) + r')')   # the NSE symbol, only in capitals ("SANSERA")
+        if rx: out[s] = re.compile(r'(?<![A-Za-z])(' + '|'.join(dict.fromkeys(rx)) + r')(?![A-Za-z])', re.I)
     return out, names
 
 def score(it, U, AL):
