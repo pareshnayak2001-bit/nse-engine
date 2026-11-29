@@ -131,7 +131,9 @@ def atlas_charts(M):
     for a in ax: a.set_xlim(x[0], x[-1]); a.xaxis.set_major_locator(mdates.WeekdayLocator(interval=2))
     fig.tight_layout(); p = core.paper_path('chart_velocity.png'); fig.savefig(p, dpi=100, facecolor='white'); plt.close(fig); out.append(p)
     fig, ax = plt.subplots(2, 1, figsize=(10, 5.6), sharex=True, gridspec_kw={'height_ratios': [1.3, 1]})
-    a = ax[0]; a.bar(x, m['sb_4up'], color='#9bd29b', width=1); a.bar(x, -m['sb_4dn'], color='#e6958f', width=1); a.axhline(0, color='#9aa3b5', lw=.8)
+    a = ax[0]; bw = np.diff(mdates.date2num(x)).min() * .85 if len(x) > 1 else 1
+    gap = np.r_[np.diff(mdates.date2num(x)), 1]; bw = np.minimum(gap, 3) * .8          # bars fill weekends instead of leaving holes
+    a.bar(x, m['sb_4up'], color='#9bd29b', width=bw, align='edge'); a.bar(x, -m['sb_4dn'], color='#e6958f', width=bw, align='edge'); a.axhline(0, color='#9aa3b5', lw=.8)
     style(a, 'Stockbee Market Monitor · stocks up / down 4% in a day', [Patch(color='#9bd29b', label='4% up'), Patch(color='#e6958f', label='4% down')])
     a = ax[1]; a.plot(x, m['sb_ratio5'], color='#6cbfe9', lw=1.8); a.plot(x, m['sb_ratio10'], color='#f0a050', lw=1.8)
     a.axhline(1, color='#9aa3b5', lw=.8, ls=':'); a.axhspan(1.5, max(2.5, float(m['sb_ratio5'].max()) + .2), color='#e8f5e9', zorder=0); a.axhspan(0, .7, color='#fdecea', zorder=0)
