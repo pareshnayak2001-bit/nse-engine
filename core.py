@@ -190,7 +190,23 @@ def exposure(F, t, c, p=None):
     if reg == 'breadth200_40':
         v = F['br200'].loc[t]
         return 1.0 if (pd.isna(v) or v >= 40) else 0.5
+    if reg == 'breadth200_twostep':   # 29 Nov 2026 test (with the rest in gold): 22.9%/yr vs 21.1%, same -29% worst fall, better in both halves
+        v = F['br200'].loc[t]
+        return 1.0 if (pd.isna(v) or v >= 40) else 0.5 if v >= 25 else 0.0
     return 1.0
+
+_gold = {}
+def gold_price(t, sym='GOLDBEES'):
+    """Close of the gold ETF on or before day t (yfinance; NSE bhavcopy files here leave ETFs out). None if not available."""
+    if sym not in _gold:
+        try:
+            import yfinance as yf
+            y = yf.download(sym + '.NS', period='3mo', auto_adjust=False, progress=False)['Close'].squeeze().dropna()
+            y.index = pd.to_datetime(y.index).tz_localize(None); _gold[sym] = y
+        except Exception as e:
+            log.warning('gold price %s failed: %s', sym, e); _gold[sym] = pd.Series(dtype=float)
+    y = _gold[sym]; y = y[y.index <= pd.Timestamp(t)]
+    return float(y.iloc[-1]) if len(y) else None
 
 def pick(ranked, held, c, fscore=None, p=None):
     """Apply the optional Piotroski filter (only where fundamentals exist), then top-N with the keep-rank buffer.
