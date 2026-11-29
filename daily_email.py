@@ -2,7 +2,7 @@
 """Daily email after the evening run: market signal (🚨 MARKET MONITOR) + chart, the 🚀 MID 10 portfolio with stop levels,
 today's stop hits / rebalance orders, and a scoreboard of all paper portfolios.
 Needs GitHub secrets GMAIL_USER and GMAIL_APP_PASSWORD (a Google app password); optional EMAIL_TO (default: GMAIL_USER)."""
-import os, json, html, smtplib, ssl, datetime as dt
+import os, sys, json, html, smtplib, ssl, datetime as dt
 from email.message import EmailMessage
 import pandas as pd
 import core
@@ -419,6 +419,10 @@ def main():
         except Exception as e: core.log.warning('scorecard failed: %s', e)
     if sc: parts += sc
     elif sb: parts += ['<h3 style="margin:16px 0 4px">Paper portfolios since start</h3>', table(['Portfolio', 'As of', 'Return', 'NIFTY 500 same period', 'Stocks'], sb)]
+    if monthly or os.environ.get('FORCE_SMART') == 'true':   # 🧠 smart money (smart_money.py, weekly refresh), monthly in the email
+        try:
+            import smart_money; parts += smart_money.email_section(sys.modules[__name__])
+        except Exception as e: core.log.warning('smart money section failed: %s', e)
     sid = os.environ.get('SHEET_ID')
     if sid: parts.append(f'<p><a href="https://docs.google.com/spreadsheets/d/{esc(sid)}">Open the Google Sheet</a> (only if you want more detail: 🚨 MARKET MONITOR, 🚀 MID 10, 🚀 MID 10 STOPS).</p>')
     # CRASH ENGINE sheet, last 30 rows (built in GitHub by crash_sheet.py)

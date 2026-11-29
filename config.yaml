@@ -72,3 +72,23 @@ prices:                          # separate Google Sheet with 300 days of NSE cl
   top: 1000
 sheet_history:                   # NSE Close/High/Low/Volume written into the main sheet's history columns
   manual_backup_confirmed: '2026-11-25 owner copied NIFTY ML PRO; old sheet 1Dvvp…ljw kept as backup'
+smart_money:                     # smart_money.py: names matched (case-insensitive regex) in NSE shareholding filings, SAST and deals
+  investors:
+    Ashish Kacholia: 'KACHOLIA|BENGAL FINANCE (AND|&) INVESTMENT'
+    Vijay Kedia: 'VIJAY KISHANLAL KEDIA|VIJAY KEDIA|KEDIA SECURITIES|KEDIA CAPITAL'
+    Dolly Khanna: 'DOLLY KHANNA|RAJIV KHANNA'
+    Mukul Agrawal: 'MUKUL MAHAVIR AGRAWAL|MUKUL AGRAWAL|PARAM CAPITAL'
+    Radhakishan Damani: 'RADHAKISHAN (SHIVKISHAN )?DAMANI|GOPIKISHAN (SHIVKISHAN )?DAMANI|DERIVE TRADING|BRIGHT STAR INVESTMENTS'
+    Ramesh Damani: 'RAMESH (SHRICHAND )?DAMANI'
+    Rekha Jhunjhunwala: 'JHUNJHUNWALA|RARE ENTERPRISES'
+    Sunil Singhania: 'ABAKKUS|SUNIL SINGHANIA'
+    Madhusudan Kela: 'MADHUSUDAN (MURLIDHAR )?KELA|MADHURI MADHUSUDAN KELA|SINGULARITY (EQUITY|HOLDINGS|LARGE)'
+    Ashish Dhawan: 'ASHISH (RAMESHCHANDRA )?DHAWAN'
+    Porinju Veliyath: 'PORINJU|EQUITY INTELLIGENCE INDIA'
+    Akash Bhanshali: 'AKASH (PRAKASH )?BHANSHALI'
+    Anil Kumar Goel: 'ANIL KUMAR GOEL'
+    Nemish Shah: 'NEMISH (SHANTILAL |S\.? )?SHAH|ENAM (INVESTMENT|SECURITIES|HOLDINGS)'
+    Mohnish Pabrai: 'PABRAI|DALAL STREET,? LLC'
+    Satpal Khattar: 'SATPAL KHATTAR|KHATTAR HOLDINGS'
+    Vikas Khemani: 'CARNELIAN'
+    Sanjay Dangi: 'SANJAY (KUMAR )?DANGI|AVANTIS'
