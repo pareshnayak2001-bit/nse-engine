@@ -264,6 +264,21 @@ def tint(chg, invert=False):
     if v > -1: return '#ffe3e3'
     return '#ffa8a8'
 
+def gemini_models(key):
+    """Free-tier Flash models this key can use, best first (model names change every few months, so ask the API)."""
+    pref = [os.environ.get('GEMINI_MODEL', '')]
+    try:
+        r = urllib.request.urlopen(urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', headers={'x-goog-api-key': key}), timeout=30)
+        ms = [m['name'].split('/')[-1] for m in json.loads(r.read()).get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
+        fl = [m for m in ms if 'flash' in m and not re.search(r'lite|image|tts|live|audio|thinking|exp|preview|8b', m)]
+        def ver(m):
+            v = re.search(r'(\d+(?:\.\d+)?)', m); return float(v.group(1)) if v else 0
+        pref += sorted(fl, key=lambda m: (-ver(m), m.endswith('latest'))) + ['gemini-flash-latest'] + [m for m in ms if 'flash' in m and 'lite' in m][:1]
+        log('Gemini models available (flash):', ', '.join(fl[:8]))
+    except Exception as e:
+        log('Gemini model list failed:', e); pref += ['gemini-flash-latest', 'gemini-2.5-flash']
+    return [m for m in dict.fromkeys(pref) if m][:3]
+
 # ───────────── optional AI summaries (Google Gemini free tier; secret GEMINI_API_KEY) ─────────────
 def ai_summaries(groups, cue):
     """One Gemini call: a crisp English line per story (also for Hindi headlines) + '5 things to know today'.
@@ -279,14 +294,14 @@ def ai_summaries(groups, cue):
               "Return JSON: {\"brief\": [5 short bullet strings: the 5 most important things to know today, market-relevant first, "
               "each max 22 words, plain English, include numbers when given], \"items\": {\"<id>\": \"one crisp English sentence, max 20 words, "
               "saying what happened and why it matters; no hype, do not invent facts beyond the item\"}, \"titles\": {\"<id>\": \"English translation of the headline, "
-              "ONLY for items whose headline is in Hindi\"}}. Cover every id. Everything must be in English.\n\n"
+              "ONLY for items whose headline is in Hindi\"}}. Cover every id. Everything must be in English. For market moves use the overnight numbers exactly as given; a number from a headline must stay attached to what the headline says (e.g. a monthly fall is not an overnight fall).\n\n"
               f"Overnight numbers: {cues_txt}\n\nItems:\n" + '\n'.join(lines))
     body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
-                       'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}).encode()
-    for model in dict.fromkeys([os.environ.get('GEMINI_MODEL') or 'gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash']):
+                       'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2, 'maxOutputTokens': 8192}}).encode()
+    for model in gemini_models(key):
         try:
             url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
-            r = urllib.request.urlopen(urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=90)
+            r = urllib.request.urlopen(urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=240)
             txt = json.loads(r.read())['candidates'][0]['content']['parts'][0]['text']
             j = json.loads(re.sub(r'^```(json)?|```$', '', txt.strip()))
             got = {int(k): clean(v) for k, v in (j.get('items') or {}).items() if str(k).isdigit()}
@@ -425,6 +440,8 @@ def main():
         if os.path.exists(sent) and open(sent).read().strip() == today and not force: log('morning email already sent today'); return
         user, pw = os.environ.get('GMAIL_USER'), os.environ.get('GMAIL_APP_PASSWORD')
         if not user or not pw: log('GMAIL_USER / GMAIL_APP_PASSWORD not set'); return
+    if not a.preview and not force and (now.hour, now.minute) < (8, 21):
+        log('too early (GitHub ran this schedule on time); a later run sends at 8:45'); return
     body, counts = build(now)
     if len(body.encode()) > MAX_HTML: log('WARNING: email is %.0f KB' % (len(body.encode()) / 1024))
     log('morning email: %.0f KB, %s' % (len(body.encode()) / 1024, counts))
