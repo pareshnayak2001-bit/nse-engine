@@ -20,7 +20,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(HERE, 'state')
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 UA = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'}
-SEND_AT = (8, 45)          # IST: an early run waits until this time
+EDITIONS = {'morning': ((8, 45), '☀️ Morning brief', 18, 14), 'evening': ((18, 45), '🌆 Evening brief', 10, 10)}   # send time, title, market / general news look-back hours
+def edition(now): return 'evening' if now.hour >= 14 else 'morning'
 MAX_HTML = 95_000          # Gmail clips at ~102 KB
 GN = 'https://news.google.com/rss'
 
@@ -143,7 +144,7 @@ GENERIC = {'india', 'indian', 'the', 'new', 'national', 'bharat', 'hindustan', '
            'orient', 'oriental', 'western', 'eastern', 'southern', 'northern', 'continental', 'international', 'universal', 'gujarat', 'punjab',
            'kerala', 'bombay', 'delhi', 'mumbai', 'madras', 'bengal', 'rajasthan', 'maharashtra', 'karnataka', 'andhra', 'apollo', 'indo',
            'jain', 'shah', 'patel', 'gupta', 'agarwal', 'mehta', 'shiva', 'ganesh', 'laxmi', 'lakshmi', 'om', 'jai', 'ram', 'krishna', 'swan',
-           'cosmo', 'fine', 'best', 'top', 'big', 'all', 'one', 'max', 'ace', 'aim', 'key', 'core', 'deep', 'ever', 'pure', 'safe', 'true'}
+           'cosmo', 'fine', 'clean', 'happy', 'bright', 'swift', 'rapid', 'best', 'top', 'big', 'all', 'one', 'max', 'ace', 'aim', 'key', 'core', 'deep', 'ever', 'pure', 'safe', 'true'}
 STOP = {'of', 'and', '&', 'the', 'co', 'co.', '(india)', 'pvt', 'private'}
 
 def my_universe():
@@ -188,7 +189,7 @@ def name_aliases(U):
               if w.lower() not in STOP]
         rx = []
         if len(nm) >= 2: rx.append(re.escape(nm[0]) + r'\W+(?:(?:of|and|&)\W+)?' + re.escape(nm[1]))      # "Navin Fluorine", "Bank of Maharashtra"
-        if nm and nm[0].lower() not in GENERIC and len(nm[0]) >= 5: rx.append(re.escape(nm[0]))          # distinctive single word: "Sansera"
+        if nm and nm[0].lower() not in GENERIC and len(nm[0]) >= 6: rx.append('(?-i:' + re.escape(nm[0][0].upper() + nm[0][1:].lower()) + ')')   # distinctive single word, capitalised: "Sansera"
         rx += [re.escape(p) for p in pats]
         if len(s) >= 4 and s != 'NSE': rx.append(r'(?-i:' + re.escape(s) + r')')   # the NSE symbol, only in capitals ("SANSERA")
         if rx: out[s] = re.compile(r'(?<![A-Za-z])(' + '|'.join(dict.fromkeys(rx)) + r')(?![A-Za-z])', re.I)
@@ -277,7 +278,7 @@ def gemini_models(key):
         log('Gemini models available (flash):', ', '.join(fl[:8]))
     except Exception as e:
         log('Gemini model list failed:', e); pref += ['gemini-flash-latest', 'gemini-2.5-flash']
-    return [m for m in dict.fromkeys(pref) if m][:3]
+    return [m for m in dict.fromkeys(pref) if m][:5]
 
 # ───────────── optional AI summaries (Google Gemini free tier; secret GEMINI_API_KEY) ─────────────
 def ai_summaries(groups, cue):
@@ -336,8 +337,9 @@ def section(title, color, rows_html, note=''):
             f'<table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px">{"".join(rows_html)}</table>')
 
 def build(now, preview=False):
-    since_mkt = now - dt.timedelta(hours=18)    # since ~2:45 PM yesterday
-    since_gen = now - dt.timedelta(hours=14)
+    ed = edition(now); _, TITLE, H_MKT, H_GEN = EDITIONS[ed]
+    since_mkt = now - dt.timedelta(hours=H_MKT)   # morning: since ~2:45 PM yesterday; evening: since ~8:45 AM
+    since_gen = now - dt.timedelta(hours=H_GEN)
     with ThreadPoolExecutor(8) as ex: res = list(ex.map(fetch, FEEDS))
     status = []
     allit = []
@@ -393,14 +395,14 @@ def build(now, preview=False):
 
     day = now.strftime('%a %d %b %Y')
     P = [f'<div style="font-family:Arial,sans-serif;max-width:720px;color:#1c1c1c">',
-         f'<div style="background:#1864ab;color:#fff;padding:10px 12px;border-radius:6px"><b style="font-size:18px">☀️ Morning brief · {day}</b>'
+         f'<div style="background:#1864ab;color:#fff;padding:10px 12px;border-radius:6px"><b style="font-size:18px">{TITLE} · {day}</b>'
          f'<div style="font-size:12px;opacity:.9">Markets for your portfolio first, then India and world. Chips: '
          f'{chip("MID 10", "#b2f2bb")} {chip("Paper", "#d0ebff")} {chip("Watch", "#fff3bf")} {chip("New IPO", "#e5dbff")} {chip("NSE Ltd", "#c5f6fa")}</div></div>']
     if cue:
         cells = ''.join(f'<td bgcolor="{tint(c, lab in BAD_UP)}" align="center" style="padding:4px;font-size:11px;border:1px solid #fff">'
                         f'{esc(lab)}<br><b style="font-size:13px">{v:,.2f}</b><br>{c:+.2f}%</td>' + ('</tr><tr>' if k == 5 else '')
                         for k, (lab, v, c, d) in enumerate(cue))
-        P.append(f'<h3 style="margin:14px 0 4px;font-size:15px">🌏 Overnight cues <span style="font-size:11px;color:#777;font-weight:normal">'
+        P.append(f'<h3 style="margin:14px 0 4px;font-size:15px">🌏 {"Overnight cues" if ed == "morning" else "Market snapshot"} <span style="font-size:11px;color:#777;font-weight:normal">'
                  f'last close vs previous; red = bad for Indian stocks (for crude, rupee, yields, VIX a rise is red)</span></h3>'
                  f'<table width="100%" cellspacing="0" cellpadding="0"><tr>{cells}</tr></table>')
     if brief:
@@ -408,6 +410,10 @@ def build(now, preview=False):
                  '<b style="font-size:15px">🧠 5 things to know today</b><ol style="margin:4px 0 2px 18px;padding:0;font-size:13px">'
                  + ''.join(f'<li style="margin:2px 0">{esc(b)}</li>' for b in brief) + '</ol></div>')
     P.append('<div style="margin-top:14px;font-size:17px;font-weight:bold;border-bottom:3px solid #1864ab">PART 1 · Markets</div>')
+    try:
+        import fii_dii
+        fh, fc = fii_dii.html(esc); P.append(fh); log('FII/DII:', fc)
+    except Exception as e: log('FII/DII section failed:', e)
     P.append(section('⭐ Your stocks & funds in the news', '#d3f9d8', [item_html(i, U, now) for i in mine],
                      '' if mine else ''))
     if filings:
@@ -434,30 +440,31 @@ def build(now, preview=False):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--preview'); ap.add_argument('--force', action='store_true'); a = ap.parse_args()
     now = dt.datetime.now(IST); today = now.strftime('%Y-%m-%d')
-    sent = os.path.join(STATE, 'news_sent.txt')
+    ed = edition(now); SEND_AT, TITLE = EDITIONS[ed][0], EDITIONS[ed][1]
+    sent = os.path.join(STATE, 'news_sent.txt' if ed == 'morning' else 'news_sent_evening.txt')
     force = a.force or os.environ.get('FORCE_NEWS') == 'true'
     if not a.preview:
-        if os.path.exists(sent) and open(sent).read().strip() == today and not force: log('morning email already sent today'); return
+        if os.path.exists(sent) and open(sent).read().strip() == today and not force: log(ed + ' email already sent today'); return
         user, pw = os.environ.get('GMAIL_USER'), os.environ.get('GMAIL_APP_PASSWORD')
         if not user or not pw: log('GMAIL_USER / GMAIL_APP_PASSWORD not set'); return
-    if not a.preview and not force and (now.hour, now.minute) < (8, 21):
-        log('too early (GitHub ran this schedule on time); a later run sends at 8:45'); return
+    if not a.preview and not force and now < now.replace(hour=SEND_AT[0], minute=SEND_AT[1]) - dt.timedelta(minutes=24):
+        log(f'too early (GitHub ran this schedule on time); a later run sends at {SEND_AT[0]}:{SEND_AT[1]:02d}'); return
     body, counts = build(now)
     if len(body.encode()) > MAX_HTML: log('WARNING: email is %.0f KB' % (len(body.encode()) / 1024))
-    log('morning email: %.0f KB, %s' % (len(body.encode()) / 1024, counts))
+    log(ed + ' email: %.0f KB, %s' % (len(body.encode()) / 1024, counts))
     if a.preview:
         open(a.preview, 'w').write('<!doctype html><meta charset="utf-8"><body style="margin:0;padding:12px;background:#fff">' + body + '</body>'); return
     if not force:   # an early (on-time) run waits for 8:45 so the email lands at the same time every day
         t = now.replace(hour=SEND_AT[0], minute=SEND_AT[1], second=0)
         w = (t - dt.datetime.now(IST)).total_seconds()
-        if 0 < w < 20 * 60: log(f'waiting {w / 60:.0f} min until 8:45'); time.sleep(w)
+        if 0 < w < 20 * 60: log(f'waiting {w / 60:.0f} min until {SEND_AT[0]}:{SEND_AT[1]:02d}'); time.sleep(w)
     to = os.environ.get('EMAIL_TO') or user
     msg = EmailMessage(); msg['From'] = user; msg['To'] = to
-    msg['Subject'] = f"☀️ Morning brief {now:%d %b}: {counts['mine']} on your stocks · {counts['macro']} macro · {counts['india'] + counts['world']} India/world"
+    msg['Subject'] = f"{TITLE} {now:%d %b}: {counts['mine']} on your stocks · {counts['macro']} macro · {counts['india'] + counts['world']} India/world"
     msg.set_content('Open this email in HTML view.'); msg.add_alternative(body, subtype='html')
     with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context()) as s:
         s.login(user, pw); s.send_message(msg)
-    os.makedirs(STATE, exist_ok=True); open(sent, 'w').write(today); log('morning email sent to', to)
+    os.makedirs(STATE, exist_ok=True); open(sent, 'w').write(today); log(ed + ' email sent to', to)
 
 if __name__ == '__main__':
     main()
