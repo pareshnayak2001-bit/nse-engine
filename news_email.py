@@ -278,7 +278,7 @@ def gemini_models(key):
         log('Gemini models available (flash):', ', '.join(fl[:8]))
     except Exception as e:
         log('Gemini model list failed:', e); pref += ['gemini-flash-latest', 'gemini-2.5-flash']
-    return [m for m in dict.fromkeys(pref) if m][:3]
+    return [m for m in dict.fromkeys(pref) if m][:5]
 
 # ───────────── optional AI summaries (Google Gemini free tier; secret GEMINI_API_KEY) ─────────────
 def ai_summaries(groups, cue):
