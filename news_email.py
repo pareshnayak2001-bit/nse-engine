@@ -12,7 +12,7 @@ Summaries are extractive (each source's own one-line description, trimmed): no A
   python news_email.py --preview f.html # only write the HTML
 Needs GMAIL_USER / GMAIL_APP_PASSWORD (same secrets as the evening email); optional EMAIL_TO."""
 import os, re, sys, json, html, time, smtplib, ssl, argparse, datetime as dt, email.utils, io
-import urllib.request, xml.etree.ElementTree as ET
+import urllib.request, urllib.error, xml.etree.ElementTree as ET
 from email.message import EmailMessage
 from concurrent.futures import ThreadPoolExecutor
 
@@ -297,12 +297,23 @@ def ai_summaries(groups, cue):
               "saying what happened and why it matters; no hype, do not invent facts beyond the item\"}, \"titles\": {\"<id>\": \"English translation of the headline, "
               "ONLY for items whose headline is in Hindi\"}}. Cover every id. Everything must be in English. For market moves use the overnight numbers exactly as given; a number from a headline must stay attached to what the headline says (e.g. a monthly fall is not an overnight fall).\n\n"
               f"Overnight numbers: {cues_txt}\n\nItems:\n" + '\n'.join(lines))
-    body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
-                       'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2, 'maxOutputTokens': 8192}}).encode()
-    for model in gemini_models(key):
+    def call(model, think):
+        gc = {'responseMimeType': 'application/json', 'temperature': 0.2, 'maxOutputTokens': 8192}
+        if think: gc['thinkingConfig'] = {'thinkingLevel': 'low'}   # plain summaries need little reasoning; much faster
+        body = json.dumps({'contents': [{'parts': [{'text': prompt}]}], 'generationConfig': gc}).encode()
+        url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+        return urllib.request.urlopen(urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=150)
+    t0 = time.time()
+    tries = [(m, True) for m in gemini_models(key)]
+    tries = tries[:2] + [(m, False) for m, _ in tries[:2]] + tries[2:] + [(tries[0][0], True)] if tries else []
+    for n, (model, think) in enumerate(tries):
+        if time.time() - t0 > 9 * 60: log('AI summaries: giving up after 9 min'); break
+        if n and n == len(tries) - 1: time.sleep(45)   # last try: the top model again after a pause (503 = busy)
         try:
-            url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
-            r = urllib.request.urlopen(urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=240)
+            try: r = call(model, think)
+            except urllib.error.HTTPError as e:
+                if e.code != 400 or not think: raise
+                r = call(model, False)      # model without thinking levels
             txt = json.loads(r.read())['candidates'][0]['content']['parts'][0]['text']
             j = json.loads(re.sub(r'^```(json)?|```$', '', txt.strip()))
             got = {int(k): clean(v) for k, v in (j.get('items') or {}).items() if str(k).isdigit()}
@@ -311,7 +322,7 @@ def ai_summaries(groups, cue):
             log(f'AI summaries: {model}, {len(got)}/{len(items)} items')
             return [clean(b) for b in (j.get('brief') or [])][:5], got
         except Exception as e:
-            log(f'AI summaries via {model} failed: {type(e).__name__} {str(e)[:120]}')
+            log(f'AI summaries via {model} (thinking low={think}) failed: {type(e).__name__} {str(e)[:120]}')
     return [], {}
 
 # ───────────── HTML ─────────────
