@@ -65,7 +65,7 @@ portfolios:                      # each runs as its own paper portfolio with its
       net_sold: 1
     regime_daily: true           # re-rank on the day the market rule flips (not only on the 1st)
     ipo_min_days: 126            # 29 Nov 2026 (PARESH pre-approved): new listings can enter after ~6 months of trading (backtest/ipo_bt.py)
-    seed_signal: '2026-11-27'    # paper start: the 27 Nov signal, filled at the 30 Nov close
+    # 30 Nov 2026 (PARESH chose): restarted so the first list uses the IPO + promoter rules; the 1 Dec signal (fresh, no holdings) fills at the 2 Dec close, same as the real-money buys
     sheet_tab: "🚀 MID 10"
 prices:                          # separate Google Sheet with 300 days of NSE closes for the Sheet's Apps Script
   sheet_id: 17anK7IWM34QHgNxDmHqE4Cec6VqxOu2_f5fAG4kggMY
