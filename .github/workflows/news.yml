@@ -1,4 +1,4 @@
-name: Morning news email
+name: News brief email (morning + evening)
 
 on:
   schedule:
@@ -11,6 +11,11 @@ on:
     - cron: '29 3 * * *'     # 08:59 IST: back-up
     - cron: '3 4 * * *'      # 09:33 IST: back-up
     - cron: '47 4 * * *'     # 10:17 IST: last back-up
+    # evening edition, sent at 6:45 PM IST (same logic)
+    - cron: '43 12 * * *'    # 18:13 IST
+    - cron: '1 13 * * *'     # 18:31 IST: on-time run, waits until 6:45 then sends
+    - cron: '29 13 * * *'    # 18:59 IST: back-up
+    - cron: '9 14 * * *'     # 19:39 IST: last back-up (before the 8:40 PM market email)
   workflow_dispatch:
     inputs:
       force:
@@ -43,12 +48,13 @@ jobs:
       - name: Already sent today?
         id: chk
         run: |
-          if [ "$(cat state/news_sent.txt 2>/dev/null)" = "$(date +%Y-%m-%d)" ] && [ "$FORCE_NEWS" != "true" ]; then echo "already sent"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          f=state/news_sent.txt; [ "$(date +%H)" -ge 14 ] && f=state/news_sent_evening.txt
+          if [ "$(cat $f 2>/dev/null)" = "$(date +%Y-%m-%d)" ] && [ "$FORCE_NEWS" != "true" ]; then echo "already sent"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
         if: steps.chk.outputs.skip != '1'
         with: { python-version: '3.12' }
       - if: steps.chk.outputs.skip != '1'
-        run: pip install -q yfinance pandas
+        run: pip install -q yfinance pandas xlrd
       - name: Send
         id: send
         if: steps.chk.outputs.skip != '1'
@@ -56,7 +62,7 @@ jobs:
       - name: Commit sent marker
         run: |
           git config user.name "nse-engine bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/news_sent.txt 2>/dev/null || true
+          git add state/news_sent.txt state/news_sent_evening.txt state/fii_dii_cash.csv 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing new"; else
             git commit -qm "news sent $(date +%Y-%m-%d)" && (git pull --rebase --quiet || true) && git push; fi
       - name: Telegram alert if it failed
