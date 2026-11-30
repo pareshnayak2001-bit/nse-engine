@@ -294,7 +294,7 @@ def ai_summaries(groups, cue):
               "Return JSON: {\"brief\": [5 short bullet strings: the 5 most important things to know today, market-relevant first, "
               "each max 22 words, plain English, include numbers when given], \"items\": {\"<id>\": \"one crisp English sentence, max 20 words, "
               "saying what happened and why it matters; no hype, do not invent facts beyond the item\"}, \"titles\": {\"<id>\": \"English translation of the headline, "
-              "ONLY for items whose headline is in Hindi\"}}. Cover every id. Everything must be in English.\n\n"
+              "ONLY for items whose headline is in Hindi\"}}. Cover every id. Everything must be in English. For market moves use the overnight numbers exactly as given; a number from a headline must stay attached to what the headline says (e.g. a monthly fall is not an overnight fall).\n\n"
               f"Overnight numbers: {cues_txt}\n\nItems:\n" + '\n'.join(lines))
     body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                        'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2, 'maxOutputTokens': 8192}}).encode()
