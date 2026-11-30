@@ -110,6 +110,7 @@ def regime_text(br, P):
 
 def mid10_section(c, P, st, px, day):
     ts = float(P.get('trailing_stop') or 0); out = []
+    stop_lab = 'Exit (weekly SuperTrend)' if P.get('exit') else f'Stop ({int(ts * 100)}% off high)'
     logp = os.path.join(core.HERE, core.paper_file(P, 'paper_log.csv'))
     L = pd.read_csv(logp) if os.path.exists(logp) else pd.DataFrame(columns=['exec_date', 'symbol', 'action', 'exec_price'])
     buys = L[L['action'].astype(str).str.upper() == 'BUY'].groupby('symbol')['exec_price'].last().to_dict() if len(L) else {}
@@ -117,7 +118,7 @@ def mid10_section(c, P, st, px, day):
     rows, val = [], st.get('cash', 0) + gv
     for s, u in st.get('units', {}).items():
         cl = num(px.get(s)) if px is not None else None
-        pk = num(st.get('peak', {}).get(s)); lvl = pk * (1 - ts) if (pk and ts) else None
+        pk = num(st.get('peak', {}).get(s)); lvl = num(st.get('exit_level', {}).get(s)) if P.get('exit') else (pk * (1 - ts) if (pk and ts) else None)
         if cl is None: cl = pk
         val += u * (cl or 0)
         rows.append(dict(s=s, cl=cl, pk=pk, lvl=lvl, dist=(cl / lvl - 1) * 100 if (cl and lvl) else None,
@@ -135,8 +136,9 @@ def mid10_section(c, P, st, px, day):
             d = r['dist']; dc = heat(d, 2, 15) if d is not None else 'transparent'
             tr.append(f'<tr><td class="l">{tv(r["s"])}<br><small>since {esc(r["since"])}</small></td><td>{r["cl"]:,.1f}</td>' if r['cl'] else f'<tr><td class="l">{tv(r["s"])}</td><td>—</td>')
             tr[-1] += (f'<td>{r["lvl"]:,.1f}</td>' if r['lvl'] else '<td>—</td>') + (f'<td style="background:{dc}"><b>{d:.1f}%</b></td>' if d is not None else '<td>—</td>') + pct(r['pl'], 1, -15, 15) + '</tr>'
-        out.append(f'<table><tr><th class="l">Stock</th><th>Close</th><th>Stop ({int(ts * 100)}% off high)</th><th>Above stop</th><th>P/L</th></tr>{"".join(tr)}</table>')
-        out.append('<p class="hint">Closest to the stop first. Red = within 2–5% of the stop; it sells at the close if a day ends at or below the stop.</p>')
+        out.append(f'<table><tr><th class="l">Stock</th><th>Close</th><th>{stop_lab}</th><th>Above exit</th><th>P/L</th></tr>{"".join(tr)}</table>')
+        out.append('<p class="hint">' + ('Closest to the exit first. Exit = weekly SuperTrend line: a stock is sold when a week closes with SuperTrend turned down. Red = within 2–5% of it.'
+                   if P.get('exit') else 'Closest to the stop first. Red = within 2–5% of the stop; it sells at the close if a day ends at or below the stop.') + '</p>')
     pend = st.get('pending')
     if pend:
         sells = sorted(set(st.get('units', {})) - set(pend['target']))
