@@ -130,7 +130,10 @@ def deals(U, today, n=8):
         k = (r['Symbol'], r['Client Name'].strip().title(), r['Buy/Sell'].upper(), r['kind'])
         q, p = _f(r['Quantity Traded']) or 0, _f(r['Trade Price / Wght. Avg. Price']) or 0
         agg[k] = agg.get(k, 0) + q * p / 1e7
-    allr = sorted(((s, c, bs, kind, v) for (s, c, bs, kind), v in agg.items()), key=lambda x: -x[4])
+    allr, seen = [], set()
+    for (s, c, bs, kind), v in sorted(agg.items(), key=lambda x: (x[0][3] != 'block', -x[1])):   # NSE lists some trades as both bulk and block
+        if (s, c, bs, round(v)) not in seen: seen.add((s, c, bs, round(v))); allr.append((s, c, bs, kind, v))
+    allr.sort(key=lambda x: -x[4])
     mine = [x for x in allr if x[0] in U][:4]
     return last, mine + [x for x in allr if x[0] not in U and x[4] >= 50][:n - len(mine)]
 
