@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 30 Nov 2026 21:15 IST from the nse-engine; prices are NSE closing prices of Mon 30 Nov 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 01 Dec 2026 09:39 IST from the nse-engine; prices are NSE closing prices of Mon 30 Nov 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -35,7 +35,7 @@ Breadth trend, last 10 trading days (date, above_20dma_%, above_50dma_%, above_2
   2026-11-26, 61.4, 60.2, 61.8, 34, 10, 20, 4, 25884.5
   2026-11-27, 62.4, 60.8, 61.6, 28, 4, 19, 2, 25607.2
   2026-11-30, 65.6, 63.6, 64.2, 58, 11, 49, 0, 26150.55
-Crash engine (latest): date = 2026-11-30; NIFTY 500 = 24389.80; 200 DMA = 6.90; 500 DMA = 7.37; DMA chg 4d = 2.76; SIGNAL = BUY; VIX = 16.16; VIX change % = -2.40; TREND (dist. days 25d) = 2.00; Dollar/INR = -2.64; Dollar index = 2.09; Bond yield = -1.74; Gold = -9.15; Crude = -6.30; GSR risk = 🔴 EXTREME FEAR
+Crash engine (latest): date = 2026-12-01; NIFTY 500 = 24324.90; 200 DMA = 6.59; 500 DMA = 7.06; DMA chg 4d = 1.24; SIGNAL = -; VIX = 16.02; VIX change % = -0.80; TREND (dist. days 25d) = 1.00; Dollar/INR = -3.19; Dollar index = 2.00; Bond yield = -2.88; Gold = -9.31; Crude = -8.15; GSR risk = 🔴 EXTREME FEAR
 Last crash-engine BUY/SELL signal (500-DMA 4-day change beyond ±1.7): BUY on 2026-11-30
 Sector strength (n stocks, average return % over 1 month = r1, 3 months = r3), strongest first:
   Realty, 17, 21.56, 5.01
@@ -63,43 +63,11 @@ Weekly sector map (latest week; sector, n, r1, r3, r1w, date, rank, rank_week_ag
   Utilities, 4, -4.82, -22.62, -4.22, 2026-11-30, 20, 20.0
 
 === MID10 ===
-MID 10 holdings after the 2026-11-30 close (paper value Rs 997,009, cash Rs 9, stocks share 100%):
-  symbol, bought on, buy price, close, P&L %, highest close since buy, stop level, % above stop, value Rs, today's MID 10 rank
-  ACUTAAS, 2026-11-30, 4085.00, 4085.00, 0.0, 4085.00, -, -, 99700, 10
-  BOSCHLTD, 2026-11-30, 53100.00, 53100.00, 0.0, 53100.00, -, -, 99700, 12
-  GREAVESCOT, 2026-11-30, 334.38, 334.38, 0.0, 334.38, -, -, 99700, 11
-  SAILIFE, 2026-11-30, 1827.60, 1827.60, -0.0, 1827.60, -, -, 99700, 5
-  SANSERA, 2026-11-30, 4871.10, 4871.10, 0.0, 4871.10, -, -, 99700, 3
-  SBC, 2026-11-30, 70.10, 70.10, -0.0, 70.10, -, -, 99700, 1
-  SONACOMS, 2026-11-30, 918.90, 918.90, 0.0, 918.90, -, -, 99700, 8
-  SOUTHBANK, 2026-11-30, 57.97, 57.97, 0.0, 57.97, -, -, 99700, 19
-  SYRMA, 2026-11-30, 1610.90, 1610.90, 0.0, 1610.90, -, -, 99700, 15
-  TFCILTD, 2026-11-30, 174.52, 174.52, 0.0, 174.52, -, -, 99700, 2
+MID 10 has no holdings yet.
 
 Latest MID 10 signal message (as sent on its date; if its stop % or market rule differ from RULES, RULES is current):
-MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — signal 2026-11-27 (trade at the next trading day's close)
-Market filter: 62% of the 500 most-traded stocks above their 200-DMA (under 40% → 50% stocks, under 25% → 0%) → invest 100% in stocks
-Piotroski filter: off; 60 stocks pass the trend rules, 60 after the filter
-Each holding: 10.0% of capital
-Promoter filter (new buys): WELSPUNLIV skipped (promoter holding 66.4% → 63.8% (Sep 2026); promoters net sold 2.59% in 90 days); GLAND skipped (promoter holding 51.8% → 45.8% (Sep 2026); promoters net sold 6.00% in 90 days); AEGISLOG skipped (promoter holding 58.1% → 53.7% (Nov 2026)); URBANCO skipped (promoter holding 19.0% → 17.2% (Nov 2026)); PVRINOX skipped (promoters net sold 1.02% in 90 days)
-
-SELL (0): —
-BUY (10): SBC, TFCILTD, SANSERA, SAILIFE, SONACOMS, ACUTAAS, GREAVESCOT, BOSCHLTD, SYRMA, SOUTHBANK
-HOLD (0): —
-
-Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
-1  SBC  68.1  77.0  166.0  29.0  4  84.0  EPS4:No (2)  PE:85 vs 58 (+45%)
-2  TFCILTD  173.97  140.0  161.0  51.0  6  170.0  EPS4:No (0)  PE:94 vs 18 (+437%) ⚠ stretched
-3  SANSERA  4742.2  65.0  207.0  44.0  6  78.0  EPS4:Yes (6)  PE:70 vs 35 (+99%) ⚠ stretched
-5  SAILIFE  1806.1  58.0  109.0  37.0  8  105.0  EPS4:Yes (5)  PE:101 vs 79 (+28%)
-7  SONACOMS  879.0  45.0  80.0  32.0  5  165.0  EPS4:No (3)  PE:71 vs 72 (-0%)
-9  ACUTAAS  4075.0  34.0  138.0  47.0  6  176.0  EPS4:Yes (10)  PE:72 vs 61 (+19%)
-11  GREAVESCOT  322.69  78.0  53.0  49.0  5  80.0  EPS4:No (0)  PE:83 vs 78 (+7%)
-12  BOSCHLTD  49170.0  37.0  33.0  30.0  6  138.0  EPS4:No (2)  PE:54 vs 42 (+29%)
-13  SYRMA  1502.0  42.0  72.0  46.0  5  177.0  EPS4:Yes (9)  PE:68 vs 71 (-5%)
-14  SOUTHBANK  58.12  43.0  48.0  39.0  6  81.0  EPS4:Yes (7)  PE:10 vs 7 (+47%)
-
-Mechanical output of a backtested rule for paper trading — not investment advice.
+MID 10 - restarted 30 Nov 2026 so the first list uses the IPO + promoter rules.
+The new list comes with the 1 Dec evening run (signal 2026-12-01, buy at the 2 Dec close).
 
 MID 10 stock checks (from NSE filings; promoter_% = latest quarter, *_net_90d_% = % of company bought (+) or sold (-) in 90 days, deals_30d = bulk/block deals):
   symbol, next_results, promoter_%, promoter_prev_%, shp_qtr, promoter_net_90d_%, promoter_filings_90d, holder_net_90d_%, holder_filings_90d, pledge_filings_90d, insider_filings_90d, deals_30d_buy, deals_30d_sell, stop_dist_%
@@ -127,7 +95,7 @@ Paper portfolios (latest row: date, value Rs, return %, NIFTY 500 return % over 
   🚀 MID 20: 2026-11-30, Rs 1023133, 2.31%, NIFTY 500 2.70%, Momentum 30 3.96%, 20 holdings (since 2026-11-25)
   🚀 MID+SMALL 20: 2026-11-30, Rs 1024020, 2.40%, NIFTY 500 2.70%, Momentum 30 3.96%, 20 holdings (since 2026-11-25)
   🚀 QUALITY 10: 2026-11-30, Rs 1012406, 1.24%, NIFTY 500 1.26%, Momentum 30 2.82%, 10 holdings (since 2026-11-26)
-  🚀 MID 10: 2026-11-30, Rs 997009, -0.30%, NIFTY 500 0.00%, Momentum 30 0.00%, 10 holdings (since 2026-11-30)
+  🚀 MID 10: no paper value yet
 
 === STOCKS ===
 All figures after the 2026-11-30 close. Columns: symbol | sector | close Rs | 1-day % | 1-week % | 1-month % | 6-month % | 12-month % | 1-yr volatility % | Rs crore/day (20-day median) | size rank (by liquidity; MID 10 uses 101-250) | % vs 200-DMA | 50-DMA above 200-DMA | % of 52-week high | MID 10 status today (rank among the 59 mid caps that pass every rule, and score; or the rules it fails)
