@@ -12,10 +12,62 @@
   "SBC": 1458.6686499744217,
   "SKYGOLD": 123.25379773874901
  },
- "pending": null,
+ "pending": {
+  "signal_date": "2026-12-01",
+  "target": [
+   "KRISHANA",
+   "ACUTAAS",
+   "ANANDRATHI",
+   "DIACABS",
+   "SGMART",
+   "RUBICON",
+   "CPPLUS",
+   "SAILIFE",
+   "SBC",
+   "SKYGOLD"
+  ],
+  "exposure": 1.0,
+  "ranks": {
+   "KRISHANA": 6,
+   "ACUTAAS": 9,
+   "ANANDRATHI": 1,
+   "DIACABS": 16,
+   "SGMART": 11,
+   "RUBICON": 2,
+   "CPPLUS": 5,
+   "SAILIFE": 4,
+   "SBC": 13,
+   "SKYGOLD": 7
+  },
+  "fscores": {
+   "KRISHANA": 4,
+   "ACUTAAS": 6,
+   "ANANDRATHI": 5,
+   "DIACABS": 7,
+   "SGMART": 7,
+   "RUBICON": 5,
+   "CPPLUS": 5,
+   "SAILIFE": 8,
+   "SBC": 4,
+   "SKYGOLD": 5
+  },
+  "last": {
+   "KRISHANA": 245.9499969482422,
+   "ACUTAAS": 4115.0,
+   "SBC": 71.86000061035156,
+   "SAILIFE": 1851.199951171875,
+   "SKYGOLD": 926.5999755859375,
+   "DIACABS": 345.1000061035156,
+   "ANANDRATHI": 2442.0,
+   "RUBICON": 1948.699951171875,
+   "CPPLUS": 4272.7998046875,
+   "SGMART": 868.25
+  }
+ },
  "start": "2026-11-26",
  "bench0": {
   "NIFTY500": 24086.5,
   "MOM30": 30000.0
- }
+ },
+ "stopped": []
 }

@@ -1,32 +1,33 @@
-Calm Trend Momentum - MID + SMALL caps (size rank 101-500) — signal 2026-11-23 (trade at the next trading day's close)
-Market filter: NIFTY 50 25,350 vs 200-DMA 23,997 → invest 100% in stocks
-Piotroski filter: off; 167 stocks pass the trend rules, 167 after the filter
+Calm Trend Momentum - MID + SMALL caps (size rank 101-500) — signal 2026-12-01 (trade at the next trading day's close)
+Market filter: NIFTY 50 25,893 vs 200-DMA 24,006 → invest 100% in stocks
+Piotroski filter: off; 170 stocks pass the trend rules, 170 after the filter
 Each holding: 5.0% of capital
+Paper since 2026-11-25: +3.7% vs NIFTY 500 +2.1%, Momentum 30 +3.1%
 
-SELL (0): —
-BUY (20): SBC, SHREEJISPG, GCSL, SGMART, TFCILTD, SSWL, SANSERA, RATNAVEER, RAYMOND, RUBICON, CPPLUS, DIACABS, KRISHANA, SHILPAMED, SAILIFE, ANANDRATHI, PVRINOX, THELEELA, SONACOMS, SKYGOLD
-HOLD (0): —
+SELL (2): RATNAVEER, RAYMOND
+BUY (2): FILATEX, WELCORP
+HOLD (18): SBC, SHREEJISPG, TFCILTD, GCSL, SANSERA, RUBICON, ANANDRATHI, SHILPAMED, KRISHANA, SSWL, SAILIFE, THELEELA, SKYGOLD, CPPLUS, SONACOMS, DIACABS, PVRINOX, SGMART
 
 Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
-1  SBC  68.07  80.0  174.0  29.0  4  86.0  EPS4:No (2)  PE:85 vs 58 (+45%)
-2  SHREEJISPG  910.0  108.0  202.0  42.0  4  70.0  EPS4:No (0)  PE:96 vs 51 (+87%) ⚠ stretched
-3  GCSL  849.3  115.0  140.0  40.0  3  20.0  EPS4:No (0)  PE:100 vs 26 (+280%) ⚠ stretched
-4  SGMART  1036.8  68.0  198.0  43.0  7  46.0  EPS4:No (3)  PE:86 vs 55 (+57%) ⚠ stretched
-5  TFCILTD  173.51  134.0  150.0  51.0  6  161.0  EPS4:No (0)  PE:94 vs 18 (+437%) ⚠ stretched
-6  SSWL  490.45  133.0  128.0  50.0  6  50.0  EPS4:No (2)  PE:26 vs 17 (+52%) ⚠ stretched
-7  SANSERA  4619.3  62.0  197.0  44.0  6  85.0  EPS4:Yes (6)  PE:70 vs 35 (+99%) ⚠ stretched
-8  RATNAVEER  403.3  117.0  161.0  53.0  1  78.0  EPS4:No (1)  PE:44 vs 20 (+121%) ⚠ stretched
-9  RAYMOND  1205.2  123.0  127.0  53.0  6  66.0  EPS4:No (0)  PE:151 vs 11 (+1238%) ⚠ stretched
-10  RUBICON  1675.7  73.0  156.0  45.0  5  27.0  EPS4:No (2)  PE:85 vs 77 (+11%)
-11  CPPLUS  4074.1  69.0  148.0  43.0  5  73.0  EPS4:No (2)  PE:81 vs 96 (-16%)
-12  DIACABS  364.05  88.0  142.0  48.0  7  41.0  EPS4:Yes (6)  PE:79 vs 127 (-38%)
-13  KRISHANA  241.26  72.0  133.0  42.0  4  25.0  EPS4:  PE:
-14  SHILPAMED  857.2  81.0  120.0  44.0  6  56.0  EPS4:Yes (14)  PE:52 vs 80 (-35%)
-15  SAILIFE  1809.1  59.0  108.0  37.0  8  105.0  EPS4:Yes (5)  PE:101 vs 79 (+28%)
-16  ANANDRATHI  2355.9  31.0  53.0  19.0  5  47.0  EPS4:No (0)  PE:86 vs 58 (+50%)
-17  PVRINOX  1699.7  72.0  56.0  33.0  8  145.0  EPS4:Yes (8)  PE:35 vs 41 (-14%)
-18  THELEELA  686.35  69.0  58.0  33.0  7  30.0  EPS4:No (3)  PE:49 vs 43 (+13%)
-19  SONACOMS  886.0  52.0  81.0  32.0  5  188.0  EPS4:No (3)  PE:71 vs 72 (-0%)
-20  SKYGOLD  819.45  76.0  138.0  52.0  5  124.0  EPS4:Yes (15)  PE:32 vs 36 (-12%)
+11  SSWL  448.6  122.0  123.0  52.0  6  28.0  EPS4:No (2)  PE:24 vs 17 (+40%)
+3  TFCILTD  174.87  139.0  171.0  51.0  6  162.0  EPS4:No (0)  PE:95 vs 18 (+441%) ⚠ stretched
+13  SAILIFE  1851.2  60.0  112.0  37.0  8  113.0  EPS4:Yes (5)  PE:103 vs 79 (+30%)
+10  KRISHANA  245.95  84.0  133.0  43.0  4  25.0  EPS4:  PE:n/a (loss/no data)
+5  SANSERA  4966.2  74.0  211.0  44.0  6  85.0  EPS4:Yes (6)  PE:76 vs 35 (+114%) ⚠ stretched
+14  THELEELA  712.9  72.0  67.0  33.0  7  30.0  EPS4:No (3)  PE:51 vs 44 (+16%)
+18  SONACOMS  942.5  55.0  86.0  33.0  5  165.0  EPS4:No (3)  PE:76 vs 72 (+6%)
+24  SGMART  868.25  47.0  148.0  48.0  7  57.0  EPS4:No (3)  PE:72 vs 55 (+31%)
+4  GCSL  855.0  110.0  124.0  39.0  3  21.0  EPS4:No (0)  PE:100 vs 26 (+282%) ⚠ stretched
+2  SHREEJISPG  924.45  100.0  207.0  41.0  4  64.0  EPS4:No (0)  PE:98 vs 52 (+90%) ⚠ stretched
+17  CPPLUS  4272.8  47.0  155.0  43.0  5  73.0  EPS4:No (2)  PE:85 vs 95 (-11%)
+9  SHILPAMED  898.0  80.0  152.0  44.0  6  61.0  EPS4:Yes (14)  PE:55 vs 79 (-30%)
+22  PVRINOX  1650.9  72.0  50.0  33.0  8  116.0  EPS4:Yes (8)  PE:34 vs 41 (-17%)
+6  RUBICON  1948.7  94.0  180.0  45.0  5  37.0  EPS4:No (2)  PE:99 vs 78 (+28%)
+1  SBC  71.86  83.0  173.0  29.0  4  90.0  EPS4:No (2)  PE:89 vs 58 (+53%) ⚠ stretched
+15  SKYGOLD  926.6  78.0  164.0  52.0  5  108.0  EPS4:Yes (15)  PE:36 vs 36 (-1%)
+19  DIACABS  345.1  78.0  133.0  48.0  7  63.0  EPS4:Yes (6)  PE:75 vs 127 (-41%)
+8  ANANDRATHI  2442.0  42.0  70.0  19.0  5  46.0  EPS4:No (0)  PE:89 vs 58 (+55%) ⚠ stretched
+7  FILATEX  119.03  160.0  119.0  52.0  7  27.0  EPS4:No (2)  PE:27 vs 18 (+52%) ⚠ stretched
+12  WELCORP  2361.8  72.0  167.0  47.0  4  211.0  EPS4:No (3)  PE:26 vs 18 (+46%)
 
 Mechanical output of a backtested rule for paper trading — not investment advice.

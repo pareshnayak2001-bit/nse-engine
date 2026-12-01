@@ -4,7 +4,8 @@
   "deal|26-NOV-2026|GREAVESCOT|Greaves Limited|QE SECURITIES LLP|BUY|2228252|321.16|-|bulk": "2026-11-29",
   "deal|26-NOV-2026|GREAVESCOT|Greaves Limited|QE SECURITIES LLP|SELL|2252274|320.91|-|bulk": "2026-11-29",
   "deal|26-NOV-2026|GREAVESCOT|Greaves Limited|HRTI PRIVATE LIMITED|SELL|1497474|321.79|-|bulk": "2026-11-29",
-  "shp|SYRMA|Sep 2026": "2026-11-29"
+  "shp|SYRMA|Sep 2026": "2026-11-29",
+  "deal|30-NOV-2026|SHADOWFAX|Shadowfax Technologies L|ISHARES CORE MSCI EMERGING MARKETS ETF|BUY|3959848|311.58|-|bulk": "2026-12-01"
  },
  "stop_zone": {
   "SAILIFE": 0,
@@ -18,5 +19,5 @@
   "SBC": 0,
   "SONACOMS": 0
  },
- "daily_sent": "2026-11-30"
+ "daily_sent": "2026-12-01"
 }

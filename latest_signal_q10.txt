@@ -1,22 +1,23 @@
-Quality 10 - Calm Trend MID + SMALL (size rank 101-500), 60% momentum + 40% quality rank, top 10 — signal 2026-11-25 (trade at the next trading day's close)
-Market filter: NIFTY 50 25,819 vs 200-DMA 24,000 → invest 100% in stocks
-Piotroski filter: off; 171 stocks pass the trend rules, 171 after the filter
+Quality 10 - Calm Trend MID + SMALL (size rank 101-500), 60% momentum + 40% quality rank, top 10 — signal 2026-12-01 (trade at the next trading day's close)
+Market filter: NIFTY 50 25,893 vs 200-DMA 24,006 → invest 100% in stocks
+Piotroski filter: off; 170 stocks pass the trend rules, 170 after the filter
 Each holding: 10.0% of capital
+Paper since 2026-11-26: +2.5% vs NIFTY 500 +0.7%, Momentum 30 +1.9%
 
 SELL (0): —
-BUY (10): RUBICON, CPPLUS, ANANDRATHI, SAILIFE, KRISHANA, ACUTAAS, SKYGOLD, DIACABS, SBC, SGMART
-HOLD (0): —
+BUY (0): —
+HOLD (10): ANANDRATHI, RUBICON, SAILIFE, CPPLUS, KRISHANA, SKYGOLD, ACUTAAS, SGMART, SBC, DIACABS
 
 Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
-1  RUBICON  1711.6  80.0  140.0  44.0  5  27.0  EPS4:No (2)  PE:85 vs 77 (+11%)
-2  CPPLUS  4204.7  74.0  159.0  43.0  5  73.0  EPS4:No (2)  PE:81 vs 96 (-16%)
-3  ANANDRATHI  2380.0  33.0  57.0  19.0  5  47.0  EPS4:No (0)  PE:86 vs 58 (+50%)
-4  SAILIFE  1799.3  62.0  106.0  37.0  8  105.0  EPS4:Yes (5)  PE:101 vs 79 (+28%)
-5  KRISHANA  245.39  84.0  137.0  42.0  4  27.0  EPS4:  PE:n/a (loss/no data)
-6  ACUTAAS  3993.0  35.0  133.0  47.0  6  176.0  EPS4:Yes (10)  PE:72 vs 61 (+19%)
-7  SKYGOLD  802.3  71.0  131.0  52.0  5  120.0  EPS4:Yes (15)  PE:32 vs 36 (-12%)
-8  DIACABS  347.9  80.0  131.0  48.0  7  48.0  EPS4:Yes (6)  PE:79 vs 127 (-38%)
-9  SBC  68.27  77.0  178.0  29.0  4  86.0  EPS4:No (2)  PE:85 vs 58 (+45%)
-10  SGMART  829.45  35.0  130.0  47.0  7  46.0  EPS4:No (3)  PE:86 vs 55 (+57%) ⚠ stretched
+6  KRISHANA  245.95  84.0  133.0  43.0  4  25.0  EPS4:  PE:n/a (loss/no data)
+9  ACUTAAS  4115.0  31.0  138.0  47.0  6  169.0  EPS4:Yes (10)  PE:77 vs 61 (+26%)
+1  ANANDRATHI  2442.0  42.0  70.0  19.0  5  46.0  EPS4:No (0)  PE:89 vs 58 (+55%) ⚠ stretched
+16  DIACABS  345.1  78.0  133.0  48.0  7  63.0  EPS4:Yes (6)  PE:75 vs 127 (-41%)
+11  SGMART  868.25  47.0  148.0  48.0  7  57.0  EPS4:No (3)  PE:72 vs 55 (+31%)
+2  RUBICON  1948.7  94.0  180.0  45.0  5  37.0  EPS4:No (2)  PE:99 vs 78 (+28%)
+5  CPPLUS  4272.8  47.0  155.0  43.0  5  73.0  EPS4:No (2)  PE:85 vs 95 (-11%)
+4  SAILIFE  1851.2  60.0  112.0  37.0  8  113.0  EPS4:Yes (5)  PE:103 vs 79 (+30%)
+13  SBC  71.86  83.0  173.0  29.0  4  90.0  EPS4:No (2)  PE:89 vs 58 (+53%) ⚠ stretched
+7  SKYGOLD  926.6  78.0  164.0  52.0  5  108.0  EPS4:Yes (15)  PE:36 vs 36 (-1%)
 
 Mechanical output of a backtested rule for paper trading — not investment advice.
