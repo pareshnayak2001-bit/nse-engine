@@ -1,0 +1,8 @@
+name: temp probe
+on: { push: { branches: [claude/project-thread-qsjsle], paths: [probe_sent.py, .github/workflows/probe.yml] } }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python probe_sent.py
