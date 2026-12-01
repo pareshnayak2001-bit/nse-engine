@@ -72,7 +72,10 @@ def options(today):
         for _, k, t, oi, _u in near: (ce if t == 'CE' else pe)[k] = (ce if t == 'CE' else pe).get(k, 0) + oi
         ks = sorted(set(ce) | set(pe))
         pain = lambda P: sum(ce.get(k, 0) * max(0, P - k) + pe.get(k, 0) * max(0, k - P) for k in ks)
-        out.update(expiry=dt.date.fromisoformat(exp), max_pain=min(ks, key=pain), call_wall=max(ce, key=ce.get), put_wall=max(pe, key=pe.get),
+        spot = near[0][4] or 0
+        near_k = lambda d: {k: v for k, v in d.items() if abs(k / spot - 1) <= .05} or d if spot else d   # walls within 5% of spot
+        cw, pw = near_k(ce), near_k(pe)
+        out.update(expiry=dt.date.fromisoformat(exp), max_pain=min(ks, key=pain), call_wall=max(cw, key=cw.get), put_wall=max(pw, key=pw.get),
                    spot=near[0][4], pcr_near=(sum(pe.values()) / sum(ce.values())) if sum(ce.values()) else None)
     return out
 
@@ -127,9 +130,9 @@ def deals(U, today, n=8):
         k = (r['Symbol'], r['Client Name'].strip().title(), r['Buy/Sell'].upper(), r['kind'])
         q, p = _f(r['Quantity Traded']) or 0, _f(r['Trade Price / Wght. Avg. Price']) or 0
         agg[k] = agg.get(k, 0) + q * p / 1e7
-    out = [(s, c, bs, kind, v) for (s, c, bs, kind), v in agg.items() if s in U or v >= 50]
-    out.sort(key=lambda x: (x[0] not in U, -x[4]))
-    return last, out[:n]
+    allr = sorted(((s, c, bs, kind, v) for (s, c, bs, kind), v in agg.items()), key=lambda x: -x[4])
+    mine = [x for x in allr if x[0] in U][:4]
+    return last, mine + [x for x in allr if x[0] not in U and x[4] >= 50][:n - len(mine)]
 
 def red_flags(U):
     """NSDL red-flag list (foreign holding near its limit). Only your stocks, and only if the page parses cleanly."""
@@ -206,8 +209,8 @@ def compute(U, now, edition):
     if st and st['days']:
         def says(who, run, s5):
             return f'{who} {"bought" if run > 0 else "sold"} {abs(run)} day{"s" if abs(run) > 1 else ""} in a row'
-        add('FII cash streak', says('FIIs', st['fii_run'], st['fii_5d']), f'last {min(5, st["days"])} days: ₹{st["fii_5d"]:+,.0f} Cr', None, '')
-        add('DII cash streak', says('DIIs', st['dii_run'], st['dii_5d']), f'last {min(5, st["days"])} days: ₹{st["dii_5d"]:+,.0f} Cr', None, '')
+        add('FII cash streak', says('FIIs', st['fii_run'], st['fii_5d']), f'last {min(5, st["days"])} days: {"+" if st["fii_5d"] >= 0 else "−"}₹{abs(st["fii_5d"]):,.0f} Cr', None, '')
+        add('DII cash streak', says('DIIs', st['dii_run'], st['dii_5d']), f'last {min(5, st["days"])} days: {"+" if st["dii_5d"] >= 0 else "−"}₹{abs(st["dii_5d"]):,.0f} Cr', None, '')
     label, col, meaning = next((l, c, m) for lim, l, c, m in reversed(VERDICT) if score >= lim)
     return {'score': score, 'label': label, 'colour': col, 'meaning': meaning, 'reasons': reasons, 'rows': rows,
             'deals': (ddate, dl), 'red': rf, 'notes': list(dict.fromkeys(NOTES))}
