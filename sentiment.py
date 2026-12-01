@@ -66,7 +66,7 @@ def options(today):
         out[sym] = pcr(rows); out[sym + '_prev'] = pcr(days[1][1].get(sym, [])) if len(days) > 1 else None
     rows = days[0][1].get('NIFTY', [])
     if rows:
-        exp = min(r[0] for r in rows if r[0] >= days[0][0].isoformat())
+        exp = min(r[0] for r in rows if r[0] > days[0][0].isoformat())   # next expiry (today's has expired by the close)
         near = [r for r in rows if r[0] == exp]
         ce = {}; pe = {}
         for _, k, t, oi, _u in near: (ce if t == 'CE' else pe)[k] = (ce if t == 'CE' else pe).get(k, 0) + oi
@@ -143,7 +143,7 @@ def red_flags(U):
         el = {r[' ISIN NUMBER'].strip(): r['SYMBOL'] for r in csv.DictReader(io.StringIO(_get('https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv').decode()))}
     except Exception: el = {}
     syms = [el.get(i) for i in isins]
-    return {'count': len(isins), 'mine': sorted({s for s in syms if s and s in U})}
+    return {'count': len(isins), 'mine': sorted({s for s in syms if s and s in U}), 'all': [s for s in syms if s]}
 
 # ───────────── scoring ─────────────
 def band(v, cuts, pts):
@@ -238,8 +238,9 @@ def html(m, esc, U, chip):
                  f'your stocks first, then deals of ₹50 Cr+</span></div><table width="100%" cellspacing="0" cellpadding="0" style="background:#f8f9fa">{r}</table>')
     rf = m['red']
     if rf:
-        mine = ', '.join(rf['mine']) if rf['mine'] else 'none of your stocks'
-        P.append(f'<div style="font-size:12px;margin-top:6px">🚩 <b>FII limit red flags (NSDL):</b> {rf["count"]} companies near their foreign-holding limit; {esc(mine)}.</div>')
+        mine = ('yours: ' + ', '.join(rf['mine'])) if rf['mine'] else 'none of your stocks'
+        P.append(f'<div style="font-size:12px;margin-top:6px">🚩 <b>FII limit red flags (NSDL):</b> {rf["count"]} companies near their foreign-holding limit '
+                 f'(FIIs can barely buy more), {esc(mine)}. <span style="color:#777">{esc(", ".join(rf.get("all", [])[:12]))}{" …" if len(rf.get("all", [])) > 12 else ""}</span></div>')
     if m['notes']:
         P.append(f'<div style="font-size:11px;color:#888;margin-top:4px">Not available today, left out: {esc(", ".join(m["notes"]))}.</div>')
     return ''.join(P)
