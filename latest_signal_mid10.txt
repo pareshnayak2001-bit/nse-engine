@@ -1,2 +1,23 @@
-MID 10 - restarted 30 Nov 2026 so the first list uses the IPO + promoter rules.
-The new list comes with the 1 Dec evening run (signal 2026-12-01, buy at the 2 Dec close).
+MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — signal 2026-12-01 (trade at the next trading day's close)
+Market filter: 64% of the 500 most-traded stocks above their 200-DMA (under 40% → 50% stocks, under 25% → 0%) → invest 100% in stocks
+Piotroski filter: off; 62 stocks pass the trend rules, 62 after the filter
+Each holding: 10.0% of capital
+Promoter filter (new buys): WELCORP skipped (promoter holding 49.7% → 47.5% (Sep 2026)); WELSPUNLIV skipped (promoter holding 66.4% → 63.8% (Sep 2026); promoters net sold 2.59% in 90 days); GLAND skipped (promoter holding 51.8% → 45.8% (Sep 2026); promoters net sold 6.00% in 90 days); AEGISLOG skipped (promoter holding 58.1% → 53.7% (Nov 2026)); URBANCO skipped (promoter holding 19.0% → 17.2% (Nov 2026)); PVRINOX skipped (promoters net sold 1.02% in 90 days)
+
+SELL (0): —
+BUY (10): SBC, TFCILTD, SANSERA, SAILIFE, SONACOMS, CPPLUS, SHADOWFAX, GREAVESCOT, BOSCHLTD, ACUTAAS
+HOLD (0): —
+
+Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
+1  SBC  71.86  83.0  173.0  29.0  4  90.0  EPS4:No (2)  PE:89 vs 58 (+53%) ⚠ stretched
+2  TFCILTD  174.87  139.0  171.0  51.0  6  162.0  EPS4:No (0)  PE:95 vs 18 (+441%) ⚠ stretched
+3  SANSERA  4966.2  74.0  211.0  44.0  6  85.0  EPS4:Yes (6)  PE:76 vs 35 (+114%) ⚠ stretched
+5  SAILIFE  1851.2  60.0  112.0  37.0  8  113.0  EPS4:Yes (5)  PE:103 vs 79 (+30%)
+7  SONACOMS  942.5  55.0  86.0  33.0  5  165.0  EPS4:No (3)  PE:76 vs 72 (+6%)
+8  CPPLUS  4272.8  47.0  155.0  43.0  5  73.0  EPS4:No (2)  PE:85 vs 95 (-11%)
+11  SHADOWFAX  313.15  62.0  nan  48.0    115.0  EPS4:No (3)  PE:82 vs 109 (-25%)
+12  GREAVESCOT  355.7  96.0  71.0  49.0  5  88.0  EPS4:No (0)  PE:83 vs 78 (+7%)
+13  BOSCHLTD  53800.0  47.0  45.0  31.0  6  147.0  EPS4:No (2)  PE:59 vs 42 (+40%)
+14  ACUTAAS  4115.0  31.0  138.0  47.0  6  169.0  EPS4:Yes (10)  PE:77 vs 61 (+26%)
+
+Mechanical output of a backtested rule for paper trading — not investment advice.
