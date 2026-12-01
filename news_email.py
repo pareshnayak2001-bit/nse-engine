@@ -354,6 +354,7 @@ def section(title, color, rows_html, note=''):
     return (f'<h3 style="margin:16px 0 4px;padding:6px 8px;background:{color};border-radius:4px;font-size:15px">{title}</h3>{n}'
             f'<table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px">{"".join(rows_html)}</table>')
 
+FOLLOWUP = False   # True: an 'AI summaries' follow-up of an edition that went out without AI
 def build(now, preview=False):
     ed = edition(now); _, TITLE, H_MKT, H_GEN = EDITIONS[ed]
     since_mkt = now - dt.timedelta(hours=H_MKT)   # morning: since ~2:45 PM yesterday; evening: since ~8:45 AM
@@ -399,7 +400,7 @@ def build(now, preview=False):
     seen_tk = [i['_tk'] for i in india + world]
     other = [o for o in gen('other', 12) if re.search(GEN_GOOD, (o['title'] + ' ' + o['sum']).lower())
              and not any(len(o['_tk'] & k) / max(1, min(len(o['_tk']), len(k))) > .6 for k in seen_tk)][:3]
-    filings = nse_filings(U, now - dt.timedelta(hours=24))
+    filings = [] if FOLLOWUP else nse_filings(U, now - dt.timedelta(hours=24))
     cue = cues()
     global AI_DEADLINE
     send_t = now.replace(hour=EDITIONS[ed][0][0], minute=EDITIONS[ed][0][1], second=0)
@@ -416,10 +417,10 @@ def build(now, preview=False):
 
     day = now.strftime('%a %d %b %Y')
     P = [f'<div style="font-family:Arial,sans-serif;max-width:720px;color:#1c1c1c">',
-         f'<div style="background:#1864ab;color:#fff;padding:10px 12px;border-radius:6px"><b style="font-size:18px">{TITLE} · {day}</b>'
+         f'<div style="background:#1864ab;color:#fff;padding:10px 12px;border-radius:6px"><b style="font-size:18px">{TITLE} · {day}{" · 🧠 AI summaries" if FOLLOWUP else ""}</b>'
          f'<div style="font-size:12px;opacity:.9">Markets for your portfolio first, then India and world. Chips: '
          f'{chip("MID 10", "#b2f2bb")} {chip("Paper", "#d0ebff")} {chip("Watch", "#fff3bf")} {chip("New IPO", "#e5dbff")} {chip("NSE Ltd", "#c5f6fa")}</div></div>']
-    if cue:
+    if cue and not FOLLOWUP:
         cells = ''.join(f'<td bgcolor="{tint(c, lab in BAD_UP)}" align="center" style="padding:4px;font-size:11px;border:1px solid #fff">'
                         f'{esc(lab)}<br><b style="font-size:13px">{v:,.2f}</b><br>{c:+.2f}%</td>' + ('</tr><tr>' if k == 5 else '')
                         for k, (lab, v, c, d) in enumerate(cue))
@@ -431,10 +432,14 @@ def build(now, preview=False):
                  '<b style="font-size:15px">🧠 5 things to know today</b><ol style="margin:4px 0 2px 18px;padding:0;font-size:13px">'
                  + ''.join(f'<li style="margin:2px 0">{esc(b)}</li>' for b in brief) + '</ol></div>')
     P.append('<div style="margin-top:14px;font-size:17px;font-weight:bold;border-bottom:3px solid #1864ab">PART 1 · Markets</div>')
-    try:
+    if FOLLOWUP:
+        P.append('<div style="font-size:12px;color:#555;margin-top:6px">Gemini was busy when this edition went out, so here are the same stories with AI summaries. '
+                 'Numbers, FII/DII and filings are in the earlier email.</div>')
+    else:
+      try:
         import fii_dii
         fh, fc = fii_dii.html(esc); P.append(fh); log('FII/DII:', fc)
-    except Exception as e: log('FII/DII section failed:', e)
+      except Exception as e: log('FII/DII section failed:', e)
     P.append(section('⭐ Your stocks & funds in the news', '#d3f9d8', [item_html(i, U, now) for i in mine],
                      '' if mine else ''))
     if filings:
@@ -464,8 +469,10 @@ def main():
     ed = edition(now); SEND_AT, TITLE = EDITIONS[ed][0], EDITIONS[ed][1]
     sent = os.path.join(STATE, 'news_sent.txt' if ed == 'morning' else 'news_sent_evening.txt')
     force = a.force or os.environ.get('FORCE_NEWS') == 'true'
+    pend = os.path.join(STATE, 'news_ai_pending.txt')
     if not a.preview:
-        if os.path.exists(sent) and open(sent).read().strip() == today and not force: log(ed + ' email already sent today'); return
+        if os.path.exists(sent) and open(sent).read().strip() == today and not force:
+            return ai_followup(pend, now)
         user, pw = os.environ.get('GMAIL_USER'), os.environ.get('GMAIL_APP_PASSWORD')
         if not user or not pw: log('GMAIL_USER / GMAIL_APP_PASSWORD not set'); return
     if not a.preview and not force and now < now.replace(hour=SEND_AT[0], minute=SEND_AT[1]) - dt.timedelta(minutes=24):
@@ -486,6 +493,32 @@ def main():
     with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context()) as s:
         s.login(user, pw); s.send_message(msg)
     os.makedirs(STATE, exist_ok=True); open(sent, 'w').write(today); log(ed + ' email sent to', to)
+    if counts.get('ai', 0) == 0 and os.environ.get('GEMINI_API_KEY', '').strip():
+        open(pend, 'w').write(json.dumps({'edition': ed, 'at': now.isoformat()})); log('AI summaries missing: follow-up runs will retry Gemini')
+    elif os.path.exists(pend): os.remove(pend)
+
+def send(subject, body):
+    user, pw = os.environ['GMAIL_USER'], os.environ['GMAIL_APP_PASSWORD']; to = os.environ.get('EMAIL_TO') or user
+    msg = EmailMessage(); msg['From'] = user; msg['To'] = to; msg['Subject'] = subject
+    msg.set_content('Open this email in HTML view.'); msg.add_alternative(body, subtype='html')
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context()) as s:
+        s.login(user, pw); s.send_message(msg)
+
+def ai_followup(pend, now):
+    """The edition went out without AI (Gemini busy): retry Gemini; when it answers, send the same stories with AI summaries once."""
+    global FOLLOWUP
+    if not os.path.exists(pend): log(edition(now) + ' email already sent today'); return
+    try: P_ = json.loads(open(pend).read()); at = dt.datetime.fromisoformat(P_['at'])
+    except Exception: os.remove(pend); return
+    if P_['edition'] != edition(now) or at.date() != now.date(): log('AI follow-up: pending one is for another edition'); return
+    if now - at > dt.timedelta(hours=3): os.remove(pend); log('AI follow-up: gave up (3 h passed)'); return
+    if not os.environ.get('GMAIL_USER') or not os.environ.get('GMAIL_APP_PASSWORD'): return
+    FOLLOWUP = True
+    body, counts = build(at)
+    if counts.get('ai', 0) == 0: log('AI follow-up: Gemini still busy, next run retries'); return
+    ed = P_['edition']; title = EDITIONS[ed][1]
+    send(f"🧠 {title} {at:%d %b}: AI summaries ({counts['ai']} stories)", body)
+    os.remove(pend); log('AI follow-up sent: %.0f KB, %s' % (len(body.encode()) / 1024, counts))
 
 if __name__ == '__main__':
     main()
