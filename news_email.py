@@ -284,6 +284,8 @@ def gemini_models(key):
 
 # ───────────── optional AI summaries (Google Gemini free tier; secret GEMINI_API_KEY) ─────────────
 AI_DEADLINE = None   # epoch seconds; set by build()
+MOOD_TXT = ''
+
 def ai_summaries(groups, cue):
     """One Gemini call: a crisp English line per story (also for Hindi headlines) + '5 things to know today'.
     Returns (brief list, {id: line}); empty when no key or on any error, and the email falls back to the sources' own first lines."""
@@ -299,6 +301,7 @@ def ai_summaries(groups, cue):
               "each max 22 words, plain English, include numbers when given], \"items\": {\"<id>\": \"one crisp English sentence, max 20 words, "
               "saying what happened and why it matters; no hype, do not invent facts beyond the item\"}, \"titles\": {\"<id>\": \"English translation of the headline, "
               "ONLY for items whose headline is in Hindi\"}}. Cover every id. Everything must be in English. For market moves use the overnight numbers exactly as given; a number from a headline must stay attached to what the headline says (e.g. a monthly fall is not an overnight fall).\n\n"
+              + (f"Market mood (computed by code from NSE data; you may mention it, never change it): {MOOD_TXT}\n" if MOOD_TXT else "") +
               f"Overnight numbers: {cues_txt}\n\nItems:\n" + '\n'.join(lines))
     def call(model, think):
         gc = {'responseMimeType': 'application/json', 'temperature': 0.2, 'maxOutputTokens': 8192}
@@ -405,6 +408,17 @@ def build(now, preview=False):
     global AI_DEADLINE
     send_t = now.replace(hour=EDITIONS[ed][0][0], minute=EDITIONS[ed][0][1], second=0)
     AI_DEADLINE = max(time.time() + 6 * 60, send_t.timestamp() + 3 * 60)
+    fh = mood_html = ''
+    global MOOD_TXT
+    if not FOLLOWUP:
+        try:
+            import fii_dii
+            fh, fc = fii_dii.html(esc); log('FII/DII:', fc)
+        except Exception as e: log('FII/DII section failed:', e)
+        try:
+            import sentiment
+            m = sentiment.compute(U, now, ed); MOOD_TXT = sentiment.text(m); mood_html = sentiment.html(m, esc, U, chip); log('mood:', MOOD_TXT, m['notes'])
+        except Exception as e: log('mood section failed:', e)
     brief, ai = ai_summaries([mine, macro, top, mf_gen, india, world, other], cue)
     for g in (mine, macro, top, mf_gen, india, world, other):
         for it in g:
@@ -427,6 +441,7 @@ def build(now, preview=False):
         P.append(f'<h3 style="margin:14px 0 4px;font-size:15px">🌏 {"Overnight cues" if ed == "morning" else "Market snapshot"} <span style="font-size:11px;color:#777;font-weight:normal">'
                  f'last close vs previous; red = bad for Indian stocks (for crude, rupee, yields, VIX a rise is red)</span></h3>'
                  f'<table width="100%" cellspacing="0" cellpadding="0"><tr>{cells}</tr></table>')
+    if mood_html: P.append(mood_html)
     if brief:
         P.append('<div style="margin-top:12px;background:#fff9db;border-left:5px solid #fab005;padding:6px 10px;border-radius:4px">'
                  '<b style="font-size:15px">🧠 5 things to know today</b><ol style="margin:4px 0 2px 18px;padding:0;font-size:13px">'
@@ -436,10 +451,7 @@ def build(now, preview=False):
         P.append('<div style="font-size:12px;color:#555;margin-top:6px">Gemini was busy when this edition went out, so here are the same stories with AI summaries. '
                  'Numbers, FII/DII and filings are in the earlier email.</div>')
     else:
-      try:
-        import fii_dii
-        fh, fc = fii_dii.html(esc); P.append(fh); log('FII/DII:', fc)
-      except Exception as e: log('FII/DII section failed:', e)
+        P.append(fh)
     P.append(section('⭐ Your stocks & funds in the news', '#d3f9d8', [item_html(i, U, now) for i in mine],
                      '' if mine else ''))
     if filings:

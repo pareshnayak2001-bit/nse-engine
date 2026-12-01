@@ -1,8 +1,16 @@
-name: temp probe
-on: { push: { branches: [claude/project-thread-qsjsle], paths: [probe_sent.py, .github/workflows/probe.yml] } }
+name: temp news preview (branch only)
+on: { push: { branches: [claude/project-thread-qsjsle], paths: [sentiment.py, news_email.py, fii_dii.py, .github/workflows/probe.yml] } }
+permissions: { contents: write }
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python probe_sent.py
+      - run: pip install -q yfinance pandas xlrd
+      - run: python sentiment.py morning
+      - run: python -c "import urllib.request,re;b=urllib.request.urlopen(urllib.request.Request('https://www.fpi.nsdl.co.in/web/Reports/frmRedFlagList.aspx',headers={'User-Agent':'Mozilla/5.0'}),timeout=40).read().decode('utf8','ignore');t=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' | ',b));i=t.find('ISIN');print(len(b),t[max(0,i-300):i+1500])" || true
+      - run: mkdir -p previews && python news_email.py --preview previews/news.html
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+      - run: |
+          git config user.name "nse-engine bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add previews && git commit -qm "news preview" && git push

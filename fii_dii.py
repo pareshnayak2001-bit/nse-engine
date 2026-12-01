@@ -11,6 +11,8 @@ LOG = os.path.join(HERE, 'state', 'fii_dii_cash.csv')
 H = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124 Safari/537.36',
      'Accept': '*/*', 'Referer': 'https://www.nseindia.com/'}
 
+LAST_FNO = None   # last fno() result, reused by sentiment.py
+
 def _get(u, t=25):
     try: return urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=t).read()
     except Exception: return None
@@ -114,8 +116,10 @@ def cr(v): return '' if v is None else f'{v:+,.0f}'
 def html(esc):
     rows = cash_log()
     daily, per, first = cash_tables(rows)
+    global LAST_FNO
     try: F = fno(3)
     except Exception as e: print('fii_dii: F&O failed', e); F = []
+    LAST_FNO = F
     td = 'style="padding:4px 6px;border:1px solid #fff"'
     P = ['<h3 style="margin:16px 0 4px;padding:6px 8px;background:#dbe4ff;border-radius:4px;font-size:15px">🏦 FII / DII activity (₹ Cr)</h3>']
     if daily:
