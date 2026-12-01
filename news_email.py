@@ -274,13 +274,16 @@ def gemini_models(key):
         fl = [m for m in ms if 'flash' in m and not re.search(r'lite|image|tts|live|audio|thinking|exp|preview|8b', m)]
         def ver(m):
             v = re.search(r'(\d+(?:\.\d+)?)', m); return float(v.group(1)) if v else 0
-        pref += sorted(fl, key=lambda m: (-ver(m), m.endswith('latest'))) + ['gemini-flash-latest'] + [m for m in ms if 'flash' in m and 'lite' in m][:1]
+        lite = [m for m in ms if 'flash-lite' in m and not re.search(r'image|tts|live|audio|preview|exp', m)]
+        # newest Flash first, then the lighter Flash-Lite models (less busy when Flash returns 503)
+        pref += sorted(fl, key=lambda m: (-ver(m), m.endswith('latest')))[:4] + sorted(lite, key=lambda m: -ver(m))[:2] + ['gemini-flash-latest']
         log('Gemini models available (flash):', ', '.join(fl[:8]))
     except Exception as e:
         log('Gemini model list failed:', e); pref += ['gemini-flash-latest', 'gemini-2.5-flash']
-    return [m for m in dict.fromkeys(pref) if m][:5]
+    return [m for m in dict.fromkeys(pref) if m and m != 'gemini-2.5-flash'][:7]
 
 # ───────────── optional AI summaries (Google Gemini free tier; secret GEMINI_API_KEY) ─────────────
+AI_DEADLINE = None   # epoch seconds; set by build()
 def ai_summaries(groups, cue):
     """One Gemini call: a crisp English line per story (also for Hindi headlines) + '5 things to know today'.
     Returns (brief list, {id: line}); empty when no key or on any error, and the email falls back to the sources' own first lines."""
@@ -302,13 +305,17 @@ def ai_summaries(groups, cue):
         if think: gc['thinkingConfig'] = {'thinkingLevel': 'low'}   # plain summaries need little reasoning; much faster
         body = json.dumps({'contents': [{'parts': [{'text': prompt}]}], 'generationConfig': gc}).encode()
         url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
-        return urllib.request.urlopen(urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=150)
-    t0 = time.time()
-    tries = [(m, True) for m in gemini_models(key)]
-    tries = tries[:2] + [(m, False) for m, _ in tries[:2]] + tries[2:] + [(tries[0][0], True)] if tries else []
-    for n, (model, think) in enumerate(tries):
-        if time.time() - t0 > 9 * 60: log('AI summaries: giving up after 9 min'); break
-        if n and n == len(tries) - 1: time.sleep(45)   # last try: the top model again after a pause (503 = busy)
+        return urllib.request.urlopen(urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=max(20, min(150, (AI_DEADLINE or time.time() + 150) - time.time())))
+    # Gemini is often busy (503), mostly in the Indian evening; keep cycling through the models until the deadline
+    # (a few minutes after the send time - the email waits for :45 anyway), with a pause between rounds.
+    models = gemini_models(key); deadline = AI_DEADLINE or time.time() + 9 * 60
+    tries = []
+    for rnd in range(8):
+        tries += [(m, rnd % 2 == 0, rnd) for m in models]
+    last_rnd = 0
+    for model, think, rnd in tries:
+        if time.time() > deadline: log('AI summaries: deadline reached, sending without AI'); break
+        if rnd != last_rnd: last_rnd = rnd; time.sleep(min(40, max(0, deadline - time.time())))
         try:
             try: r = call(model, think)
             except urllib.error.HTTPError as e:
@@ -394,6 +401,9 @@ def build(now, preview=False):
              and not any(len(o['_tk'] & k) / max(1, min(len(o['_tk']), len(k))) > .6 for k in seen_tk)][:3]
     filings = nse_filings(U, now - dt.timedelta(hours=24))
     cue = cues()
+    global AI_DEADLINE
+    send_t = now.replace(hour=EDITIONS[ed][0][0], minute=EDITIONS[ed][0][1], second=0)
+    AI_DEADLINE = max(time.time() + 6 * 60, send_t.timestamp() + 3 * 60)
     brief, ai = ai_summaries([mine, macro, top, mf_gen, india, world, other], cue)
     for g in (mine, macro, top, mf_gen, india, world, other):
         for it in g:
