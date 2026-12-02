@@ -1,60 +1,61 @@
 {
- "cash": 1000000.0,
- "units": {},
- "pending": {
-  "signal_date": "2026-12-01",
-  "target": [
-   "SBC",
-   "TFCILTD",
-   "SANSERA",
-   "SAILIFE",
-   "SONACOMS",
-   "CPPLUS",
-   "SHADOWFAX",
-   "GREAVESCOT",
-   "BOSCHLTD",
-   "ACUTAAS"
-  ],
-  "exposure": 1.0,
-  "ranks": {
-   "SBC": 1,
-   "TFCILTD": 2,
-   "SANSERA": 3,
-   "SAILIFE": 5,
-   "SONACOMS": 7,
-   "CPPLUS": 8,
-   "SHADOWFAX": 11,
-   "GREAVESCOT": 12,
-   "BOSCHLTD": 13,
-   "ACUTAAS": 14
-  },
-  "fscores": {
-   "SBC": 4,
-   "TFCILTD": 6,
-   "SANSERA": 6,
-   "SAILIFE": 8,
-   "SONACOMS": 5,
-   "CPPLUS": 5,
-   "SHADOWFAX": null,
-   "GREAVESCOT": 5,
-   "BOSCHLTD": 6,
-   "ACUTAAS": 6
-  },
-  "last": {
-   "SANSERA": 4966.2001953125,
-   "GREAVESCOT": 355.70001220703125,
-   "SHADOWFAX": 313.1499938964844,
-   "SONACOMS": 942.5,
-   "SAILIFE": 1851.199951171875,
-   "BOSCHLTD": 53800.0,
-   "ACUTAAS": 4115.0,
-   "TFCILTD": 174.8699951171875,
-   "CPPLUS": 4272.7998046875,
-   "SBC": 71.86000061035156
-  }
+ "cash": 9.0,
+ "units": {
+  "SONACOMS": 106.15982261428681,
+  "TFCILTD": 572.9226385025307,
+  "GREAVESCOT": 287.900674312482,
+  "SANSERA": 19.927245784290015,
+  "SBC": 1377.2620643820148,
+  "SHADOWFAX": 318.7849720223821,
+  "ACUTAAS": 24.11124546553809,
+  "CPPLUS": 23.325457865791705,
+  "BOSCHLTD": 1.8528154618100725,
+  "SAILIFE": 53.10252996005326
  },
- "start": null,
- "bench0": null,
- "exit_level": {},
- "stopped": []
+ "pending": null,
+ "start": "2026-12-02",
+ "bench0": {
+  "NIFTY500": 24054.3,
+  "MOM30": 30428.55
+ },
+ "exit_level": {
+  "SONACOMS": 757.81,
+  "TFCILTD": 138.97,
+  "GREAVESCOT": 203.12,
+  "SANSERA": 3560.24,
+  "SBC": 56.61,
+  "SHADOWFAX": 230.94,
+  "ACUTAAS": 2970.56,
+  "CPPLUS": 3126.56,
+  "BOSCHLTD": 41514.84,
+  "SAILIFE": 1397.92
+ },
+ "stopped": [],
+ "gold_units": 0.0,
+ "gold_px": 102.22000122070312,
+ "exposure": 1.0,
+ "peak": {
+  "SONACOMS": 939.1500244140625,
+  "TFCILTD": 174.02000427246094,
+  "GREAVESCOT": 346.29998779296875,
+  "SANSERA": 5003.2001953125,
+  "SBC": 72.38999938964844,
+  "SHADOWFAX": 312.75,
+  "ACUTAAS": 4135.0,
+  "CPPLUS": 4274.2998046875,
+  "BOSCHLTD": 53810.0,
+  "SAILIFE": 1877.5
+ },
+ "bought": {
+  "SONACOMS": "2026-12-02",
+  "TFCILTD": "2026-12-02",
+  "GREAVESCOT": "2026-12-02",
+  "SANSERA": "2026-12-02",
+  "SBC": "2026-12-02",
+  "SHADOWFAX": "2026-12-02",
+  "ACUTAAS": "2026-12-02",
+  "CPPLUS": "2026-12-02",
+  "BOSCHLTD": "2026-12-02",
+  "SAILIFE": "2026-12-02"
+ }
 }
