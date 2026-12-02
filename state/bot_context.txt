@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 01 Dec 2026 20:41 IST from the nse-engine; prices are NSE closing prices of Tue 01 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 02 Dec 2026 17:39 IST from the nse-engine; prices are NSE closing prices of Wed 02 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -18,14 +18,13 @@ Fundamentals (EPS trend, PE vs 5-year median, FII/DII, promoter holding, pledges
 Backtest 2015-2026, after tax, with delisted stocks: about 21-23% a year, worst fall about -29% to -32%. Win rate per trade about 46-52% (winners are bigger than losers).
 
 === MARKET ===
-Market signal for 2026-12-01: 🟡 CAUTION
+Market signal for 2026-12-02: 🟡 CAUTION
 Action: Stock system: stay fully invested (the tested rule has not triggered). Watch the warnings.
 Mutual funds: keep all SIPs running.
 Warnings: NIFTY 50-day average below 200-day (death cross)
-Breadth numbers: % of top-500 above 10-DMA = 64.0; % above 20-DMA = 65.6; % above 50-DMA = 65.4; % above 200-DMA = 63.8; stocks up 4%+ today = 33.0; stocks down 4%+ today = 7.0; 5-day up/down ratio = 3.09; 10-day up/down ratio = 1.77; 52-week new highs = 43.0; 52-week new lows = 0.0; NIFTY 50 = 25893.25; NIFTY 50 200-DMA = 24006.44; NIFTY 50 % from its high = -1.65; NIFTY 50-DMA below 200-DMA = True; Hindenburg omen in last 30 days = False; Zweig breadth thrust in last 60 days = False; % of ALL NSE stocks above 200-DMA = 44.65; % of ALL NSE stocks above 50-DMA = 45.32; Market breadth momentum net % = 6.62
-MID 10 market-rule input today (2026-12-01): 63.8% of the 500 most-traded stocks above their 200-day average.
+Breadth numbers: % of top-500 above 10-DMA = 51.4; % above 20-DMA = 55.0; % above 50-DMA = 61.0; % above 200-DMA = 61.4; stocks up 4%+ today = 14.0; stocks down 4%+ today = 7.0; 5-day up/down ratio = 4.28; 10-day up/down ratio = 1.81; 52-week new highs = 29.0; 52-week new lows = 2.0; NIFTY 50 = 25670.0; NIFTY 50 200-DMA = 24006.33; NIFTY 50 % from its high = -2.5; NIFTY 50-DMA below 200-DMA = True; Hindenburg omen in last 30 days = False; Zweig breadth thrust in last 60 days = False; % of ALL NSE stocks above 200-DMA = 43.71; % of ALL NSE stocks above 50-DMA = 42.94; Market breadth momentum net % = 2.17
+MID 10 market-rule input today (2026-12-02): 61.4% of the 500 most-traded stocks above their 200-day average.
 Breadth trend, last 10 trading days (date, above_20dma_%, above_50dma_%, above_200dma_%, up_4%, down_4%, new_highs, new_lows, nifty50):
-  2026-11-17, 73.0, 58.4, 63.4, 22, 15, 29, 4, 25387.4
   2026-11-18, 68.0, 55.2, 60.2, 11, 22, 17, 7, 25227.95
   2026-11-19, 71.6, 61.0, 63.2, 37, 9, 23, 2, 25514.3
   2026-11-20, 70.4, 61.4, 62.4, 12, 23, 22, 3, 25800.6
@@ -35,37 +34,49 @@ Breadth trend, last 10 trading days (date, above_20dma_%, above_50dma_%, above_2
   2026-11-27, 62.4, 60.8, 61.6, 28, 4, 19, 2, 25607.2
   2026-11-30, 65.6, 63.6, 64.2, 58, 11, 49, 0, 26150.55
   2026-12-01, 65.6, 65.4, 63.8, 33, 7, 43, 0, 25893.25
-Crash engine (latest): date = 2026-12-01; NIFTY 500 = 24248.80; 200 DMA = 6.26; 500 DMA = 6.73; DMA chg 4d = 0.91; SIGNAL = SELL; VIX = 15.77; VIX change % = -2.40; TREND (dist. days 25d) = 1.00; Dollar/INR = -2.37; Dollar index = 2.03; Bond yield = -1.46; Gold = -8.72; Crude = -3.73; GSR risk = 🔴 EXTREME FEAR
+  2026-12-02, 55.0, 61.0, 61.4, 14, 7, 29, 2, 25670.0
+Crash engine (latest): date = 2026-12-02; NIFTY 500 = 24054.30; 200 DMA = 5.39; 500 DMA = 5.85; DMA chg 4d = -0.23; SIGNAL = -; VIX = 16.09; VIX change % = 2.10; TREND (dist. days 25d) = 1.00; Dollar/INR = -1.80; Dollar index = 2.18; Bond yield = -0.34; Gold = -8.59; Crude = -4.03; GSR risk = -
 Last crash-engine BUY/SELL signal (500-DMA 4-day change beyond ±1.7): SELL on 2026-12-01
 Sector strength (n stocks, average return % over 1 month = r1, 3 months = r3), strongest first:
-  Realty, 17, 18.16, 4.49
-  Textiles, 12, 17.64, 4.12
-  Automobile and Auto Components, 49, 10.21, -0.49
-  Construction Materials, 12, 9.13, -4.33
-  Healthcare, 67, 8.08, 0.01
-  Fast Moving Consumer Goods, 43, 7.76, -3.75
-  Financial Services, 117, 7.57, -2.37
-  Construction, 23, 6.0, -10.69
-  Consumer Durables, 40, 5.89, -7.73
-  Oil Gas & Consumable Fuels, 19, 4.63, -1.34
-  Consumer Services, 43, 4.63, -6.02
-  Services, 24, 4.62, 0.1
-  Chemicals, 44, 3.46, -11.66
-  Capital Goods, 121, 1.12, -8.77
-  Media Entertainment & Publication, 8, 0.8, 13.46
-  Metals & Mining, 27, 0.7, -15.67
-  Power, 23, 0.69, -7.12
-  Information Technology, 40, 0.3, -2.32
-  Telecommunication, 12, -0.9, -8.7
-  Utilities, 4, -5.61, -22.45
+  Textiles, 12, 20.35, 3.79
+  Realty, 17, 18.77, 4.57
+  Automobile and Auto Components, 49, 10.17, -0.53
+  Construction Materials, 12, 10.15, -6.15
+  Services, 24, 9.33, -0.79
+  Financial Services, 117, 8.75, -4.25
+  Fast Moving Consumer Goods, 43, 8.68, -4.43
+  Chemicals, 44, 8.43, -11.3
+  Healthcare, 67, 7.81, -0.18
+  Consumer Services, 43, 6.2, -6.57
+  Construction, 23, 6.15, -12.21
+  Consumer Durables, 40, 5.67, -8.77
+  Capital Goods, 121, 4.05, -10.16
+  Oil Gas & Consumable Fuels, 19, 3.4, -0.68
+  Media Entertainment & Publication, 8, 1.81, 12.11
+  Metals & Mining, 27, 1.35, -17.03
+  Power, 23, 0.77, -6.94
+  Information Technology, 40, 0.7, -6.81
+  Telecommunication, 12, -0.84, -10.06
+  Utilities, 4, -2.17, -21.97
 Weekly sector map (latest week; sector, n, r1, r3, r1w, date, rank, rank_week_ago):
   Utilities, 4, -6.55, -21.12, -4.95, 2026-11-27, 20, 20.0
   Utilities, 4, -4.82, -22.62, -4.22, 2026-11-30, 20, 20.0
   Utilities, 4, -5.61, -22.45, -2.33, 2026-12-01, 20, 20.0
+  Utilities, 4, -2.17, -21.97, -0.32, 2026-12-02, 20, 20.0
 
 === MID10 ===
-MID 10 has no holdings yet.
-Pending orders from the 2026-12-01 signal (fill at the next trading day's close), stocks share 100%: SBC (rank 1), TFCILTD (rank 2), SANSERA (rank 3), SAILIFE (rank 5), SONACOMS (rank 7), CPPLUS (rank 8), SHADOWFAX (rank 11), GREAVESCOT (rank 12), BOSCHLTD (rank 13), ACUTAAS (rank 14)
+MID 10 holdings after the 2026-12-02 close (paper value Rs 997,009, cash Rs 9, stocks share 100%):
+  symbol, bought on, buy price, close, P&L %, highest close since buy, stop level, % above stop, value Rs, today's MID 10 rank
+  ACUTAAS, 2026-12-02, 4135.00, 4135.00, 0.0, 4135.00, -, -, 99700, 14
+  BOSCHLTD, 2026-12-02, 53810.00, 53810.00, 0.0, 53810.00, -, -, 99700, 16
+  CPPLUS, 2026-12-02, 4274.30, 4274.30, -0.0, 4274.30, -, -, 99700, not ranked today (fails a rule or outside the mid-cap list)
+  GREAVESCOT, 2026-12-02, 346.30, 346.30, -0.0, 346.30, -, -, 99700, 13
+  SAILIFE, 2026-12-02, 1877.50, 1877.50, 0.0, 1877.50, -, -, 99700, 5
+  SANSERA, 2026-12-02, 5003.20, 5003.20, 0.0, 5003.20, -, -, 99700, 3
+  SBC, 2026-12-02, 72.39, 72.39, -0.0, 72.39, -, -, 99700, 1
+  SHADOWFAX, 2026-12-02, 312.75, 312.75, 0.0, 312.75, -, -, 99700, 11
+  SONACOMS, 2026-12-02, 939.15, 939.15, 0.0, 939.15, -, -, 99700, 8
+  TFCILTD, 2026-12-02, 174.02, 174.02, 0.0, 174.02, -, -, 99700, 2
 
 Latest MID 10 signal message (as sent on its date; if its stop % or market rule differ from RULES, RULES is current):
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — signal 2026-12-01 (trade at the next trading day's close)
@@ -94,16 +105,16 @@ Mechanical output of a backtested rule for paper trading — not investment advi
 
 MID 10 stock checks (from NSE filings; promoter_% = latest quarter, *_net_90d_% = % of company bought (+) or sold (-) in 90 days, deals_30d = bulk/block deals):
   symbol, next_results, promoter_%, promoter_prev_%, shp_qtr, promoter_net_90d_%, promoter_filings_90d, holder_net_90d_%, holder_filings_90d, pledge_filings_90d, insider_filings_90d, deals_30d_buy, deals_30d_sell, stop_dist_%
-  SBC, , 50.97, 50.28, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
-  TFCILTD, , 3.85, 3.85, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
-  SANSERA, , 29.04, 29.21, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
-  SAILIFE, , 34.5, 34.53, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
-  SONACOMS, , 27.91, 28.01, Sep 2026, 0.0, 0, -2.01, 1, 0, 0, 0, 0, 
-  CPPLUS, , 71.8, 71.8, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
-  SHADOWFAX, , 16.46, 16.51, Sep 2026, 0.0, 0, -2.56, 1, 0, 0, 1, 0, 
-  GREAVESCOT, , 55.77, 55.77, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 4, 4, 
-  BOSCHLTD, , 70.54, 70.54, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
-  ACUTAAS, , 32.66, 32.66, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
+  ACUTAAS, , 32.66, 32.66, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 39.2
+  BOSCHLTD, , 70.54, 70.54, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 29.6
+  CPPLUS, , 71.8, 71.8, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 36.7
+  GREAVESCOT, , 55.77, 55.77, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 4, 4, 70.5
+  SAILIFE, , 34.5, 34.53, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 34.3
+  SANSERA, , 29.04, 29.21, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 40.5
+  SBC, , 50.97, 50.28, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 27.9
+  SHADOWFAX, , 16.46, 16.51, Sep 2026, 0.0, 0, -2.56, 1, 0, 0, 1, 0, 35.4
+  SONACOMS, , 27.91, 28.01, Sep 2026, 0.0, 0, -2.01, 1, 0, 0, 0, 0, 23.9
+  TFCILTD, , 3.85, 3.85, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 25.2
 
 MID 10 alerts sent in the last 30 days (date, symbol, kind, text):
   2026-11-27, GREAVESCOT, deal, 💰 GREAVESCOT: bulk deal 26 Nov, HRTI PRIVATE LIMITED BUY 1,502,711 sh @ ₹320.83 (₹48.2 Cr)
@@ -115,513 +126,513 @@ MID 10 alerts sent in the last 30 days (date, symbol, kind, text):
 
 === PAPER ===
 Paper portfolios (latest row: date, value Rs, return %, NIFTY 500 return % over the same time, Momentum 30 return %, holdings):
-  🚀 MOMENTUM 20: 2026-12-01, Rs 1039631, 3.96%, NIFTY 500 2.11%, Momentum 30 3.06%, 20 holdings (since 2026-11-25)
-  🚀 MID 20: 2026-12-01, Rs 1022212, 2.22%, NIFTY 500 2.11%, Momentum 30 3.06%, 20 holdings (since 2026-11-25)
-  🚀 MID+SMALL 20: 2026-12-01, Rs 1036594, 3.66%, NIFTY 500 2.11%, Momentum 30 3.06%, 20 holdings (since 2026-11-25)
-  🚀 QUALITY 10: 2026-12-01, Rs 1024955, 2.50%, NIFTY 500 0.67%, Momentum 30 1.94%, 10 holdings (since 2026-11-26)
-  🚀 MID 10: no paper value yet
+  🚀 MOMENTUM 20: 2026-12-02, Rs 1040897, 4.09%, NIFTY 500 1.29%, Momentum 30 2.55%, 20 holdings (since 2026-11-25)
+  🚀 MID 20: 2026-12-02, Rs 1025299, 2.53%, NIFTY 500 1.29%, Momentum 30 2.55%, 20 holdings (since 2026-11-25)
+  🚀 MID+SMALL 20: 2026-12-02, Rs 1037918, 3.79%, NIFTY 500 1.29%, Momentum 30 2.55%, 20 holdings (since 2026-11-25)
+  🚀 QUALITY 10: 2026-12-02, Rs 1025512, 2.55%, NIFTY 500 -0.13%, Momentum 30 1.43%, 10 holdings (since 2026-11-26)
+  🚀 MID 10: 2026-12-02, Rs 997009, -0.30%, NIFTY 500 0.00%, Momentum 30 0.00%, 10 holdings (since 2026-12-02)
 
 === STOCKS ===
-All figures after the 2026-12-01 close. Columns: symbol | sector | close Rs | 1-day % | 1-week % | 1-month % | 6-month % | 12-month % | 1-yr volatility % | Rs crore/day (20-day median) | size rank (by liquidity; MID 10 uses 101-250) | % vs 200-DMA | 50-DMA above 200-DMA | % of 52-week high | MID 10 status today (rank among the 62 mid caps that pass every rule, and score; or the rules it fails)
+All figures after the 2026-12-02 close. Columns: symbol | sector | close Rs | 1-day % | 1-week % | 1-month % | 6-month % | 12-month % | 1-yr volatility % | Rs crore/day (20-day median) | size rank (by liquidity; MID 10 uses 101-250) | % vs 200-DMA | 50-DMA above 200-DMA | % of 52-week high | MID 10 status today (rank among the 62 mid caps that pass every rule, and score; or the rules it fails)
 Volatility cap today for MID 10: 51% (the wildest 10% of mid caps are skipped).
 The 500 most-traded stocks, most traded first (500 lines):
-HDFCBANK | Financial Services | 868.05 | -0.7 | 6.1 | 27.0 | 17 | -14 | 24 | 3410 | 1 | 11.7 | no | 86 | not eligible: not a mid cap (size rank 1; large cap); 50-DMA below 200-DMA
-ICICIBANK | Financial Services | 1646.00 | -2.3 | 3.8 | 18.7 | 31 | 19 | 22 | 2539 | 2 | 19.9 | yes | 98 | not eligible: not a mid cap (size rank 2; large cap)
-RELIANCE | Oil Gas & Consumable Fuels | 1369.10 | -1.0 | 1.3 | 17.3 | 4 | -12 | 24 | 2416 | 3 | 3.6 | no | 86 | not eligible: not a mid cap (size rank 3; large cap); 50-DMA below 200-DMA
-SBIN | Financial Services | 1135.70 | -2.5 | 0.3 | 16.9 | 18 | 16 | 25 | 1744 | 4 | 8.8 | no | 92 | not eligible: not a mid cap (size rank 4; large cap); 50-DMA below 200-DMA
-BHARTIARTL | Telecommunication | 2097.40 | -2.3 | -1.5 | 6.4 | 15 | -3 | 22 | 1476 | 5 | 10.4 | yes | 97 | not eligible: not a mid cap (size rank 5; large cap)
-BSE | Financial Services | 4080.00 | 0.7 | 8.6 | 16.5 | -2 | 41 | 37 | 1422 | 6 | 17.4 | yes | 93 | not eligible: not a mid cap (size rank 6; large cap)
-INFY | Information Technology | 1176.70 | -0.7 | 6.6 | 2.6 | 1 | -23 | 32 | 1171 | 7 | 0.9 | no | 70 | not eligible: not a mid cap (size rank 7; large cap); 50-DMA below 200-DMA; more than 25% below its 52-week high
-BAJFINANCE | Financial Services | 1086.00 | -1.0 | -0.9 | 15.7 | 20 | 6 | 32 | 990 | 8 | 10.1 | yes | 94 | not eligible: not a mid cap (size rank 8; large cap)
-KOTAKBANK | Financial Services | 519.70 | 1.6 | 3.4 | 13.2 | 35 | 24 | 23 | 970 | 9 | 27.4 | yes | 100 | not eligible: not a mid cap (size rank 9; large cap)
-AXISBANK | Financial Services | 1410.40 | 1.4 | 1.6 | 15.1 | 10 | 10 | 26 | 961 | 10 | 9.6 | no | 98 | not eligible: not a mid cap (size rank 10; large cap); 50-DMA below 200-DMA
-MCX | Financial Services | 3990.00 | -2.7 | 11.4 | 23.5 | 35 | 102 | 40 | 935 | 11 | 34.4 | yes | 97 | not eligible: not a mid cap (size rank 11; large cap)
-M&M | Automobile and Auto Components | 3422.00 | -2.2 | -1.9 | 18.4 | 12 | -8 | 29 | 919 | 12 | 7.6 | no | 90 | not eligible: not a mid cap (size rank 12; large cap); 50-DMA below 200-DMA
-KALYANKJIL | Consumer Durables | 703.95 | 6.6 | 7.8 | 36.7 | 98 | 40 | 51 | 867 | 13 | 44.5 | yes | 99 | not eligible: not a mid cap (size rank 13; large cap)
-HINDALCO | Metals & Mining | 910.30 | -1.8 | 1.1 | 2.7 | -19 | 14 | 29 | 850 | 14 | -7.0 | no | 79 | not eligible: not a mid cap (size rank 14; large cap); below its 200-DMA; 50-DMA below 200-DMA
-LT | Construction | 4132.40 | -1.6 | 0.8 | 7.7 | 1 | 2 | 26 | 829 | 15 | 4.5 | no | 94 | not eligible: not a mid cap (size rank 15; large cap); 50-DMA below 200-DMA
-DIVISLAB | Healthcare | 12134.00 | -0.2 | 8.3 | 25.6 | 82 | 88 | 27 | 820 | 16 | 55.5 | yes | 100 | not eligible: not a mid cap (size rank 16; large cap)
-MARUTI | Automobile and Auto Components | 13600.00 | -2.0 | -2.9 | 19.0 | 4 | -14 | 26 | 809 | 17 | 2.8 | no | 79 | not eligible: not a mid cap (size rank 17; large cap); 50-DMA below 200-DMA
-TCS | Information Technology | 2625.10 | 1.0 | 6.7 | 5.9 | 16 | -17 | 31 | 789 | 18 | 11.1 | no | 79 | not eligible: not a mid cap (size rank 18; large cap); 50-DMA below 200-DMA
-ETERNAL | Consumer Services | 373.60 | -2.1 | 3.2 | 10.6 | 49 | 22 | 34 | 787 | 19 | 29.3 | yes | 98 | not eligible: not a mid cap (size rank 19; large cap)
-GROWW | Financial Services | 225.68 | 0.6 | 4.3 | 18.1 | 22 | 44 | 42 | 768 | 20 | 17.5 | yes | 99 | not eligible: not a mid cap (size rank 20; large cap)
-LAURUSLABS | Healthcare | 2519.30 | -2.1 | 6.3 | 12.3 | 85 | 155 | 32 | 720 | 21 | 58.8 | yes | 98 | not eligible: not a mid cap (size rank 21; large cap)
-SHRIRAMFIN | Financial Services | 920.60 | -2.0 | -7.6 | 9.5 | -3 | 11 | 38 | 647 | 22 | -7.8 | no | 81 | not eligible: not a mid cap (size rank 22; large cap); below its 200-DMA; 50-DMA below 200-DMA
-ITC | Fast Moving Consumer Goods | 308.25 | -0.7 | 2.4 | 16.3 | 7 | -24 | 24 | 589 | 23 | 6.9 | no | 76 | not eligible: not a mid cap (size rank 23; large cap); 50-DMA below 200-DMA
-TATASTEEL | Metals & Mining | 163.02 | -1.6 | 0.0 | -3.8 | -22 | -5 | 28 | 561 | 24 | -15.3 | no | 74 | not eligible: not a mid cap (size rank 24; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-PNB | Financial Services | 150.14 | 0.4 | 0.3 | 21.2 | 42 | 21 | 29 | 537 | 25 | 29.7 | yes | 97 | not eligible: not a mid cap (size rank 25; large cap)
-COFORGE | Information Technology | 2082.00 | -0.9 | -2.8 | 6.1 | 46 | 13 | 39 | 517 | 26 | 31.9 | yes | 97 | not eligible: not a mid cap (size rank 26; large cap)
-POWERINDIA | Capital Goods | 33150.00 | 3.5 | 9.6 | 17.9 | -14 | 48 | 45 | 517 | 27 | 8.3 | no | 86 | not eligible: not a mid cap (size rank 27; large cap); 50-DMA below 200-DMA
-PAYTM | Financial Services | 1816.00 | -1.2 | 4.9 | 7.7 | 62 | 41 | 42 | 514 | 28 | 33.0 | yes | 94 | not eligible: not a mid cap (size rank 28; large cap)
-TITAN | Consumer Durables | 4710.00 | -0.1 | 0.6 | 6.2 | 16 | 21 | 25 | 500 | 29 | 4.4 | yes | 91 | not eligible: not a mid cap (size rank 29; large cap)
-EICHERMOT | Automobile and Auto Components | 8070.00 | 0.0 | -1.3 | 11.5 | 12 | 13 | 28 | 475 | 30 | 8.3 | no | 97 | not eligible: not a mid cap (size rank 30; large cap); 50-DMA below 200-DMA
-ADANIPORTS | Services | 1867.60 | 0.7 | -2.7 | -0.2 | 3 | 25 | 30 | 458 | 31 | 9.8 | yes | 96 | not eligible: not a mid cap (size rank 31; large cap)
-POLICYBZR | Financial Services | 1190.00 | 3.5 | 9.3 | 16.9 | -30 | -35 | 53 | 452 | 32 | -20.2 | no | 61 | not eligible: not a mid cap (size rank 32; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SUNPHARMA | Healthcare | 1913.40 | -2.9 | 2.9 | 8.7 | 6 | 8 | 20 | 439 | 33 | 4.6 | no | 96 | not eligible: not a mid cap (size rank 33; large cap); 50-DMA below 200-DMA
-MEESHO | Consumer Services | 263.60 | 0.7 | 4.1 | 17.3 | 44 | - | 54 | 438 | - | 37.1 | yes | 100 | not eligible: under 1 year of history
-LICI | Financial Services | 411.00 | 0.2 | 0.9 | 3.8 | -0 | -10 | 27 | 437 | 34 | 0.5 | no | 91 | not eligible: not a mid cap (size rank 34; large cap); 50-DMA below 200-DMA
-HCLTECH | Information Technology | 1433.60 | -0.1 | 5.1 | 2.1 | 21 | -13 | 31 | 432 | 35 | 10.5 | yes | 83 | not eligible: not a mid cap (size rank 35; large cap)
-APOLLOHOSP | Healthcare | 9110.00 | 0.2 | -1.6 | 11.1 | 11 | 23 | 22 | 430 | 36 | 10.2 | yes | 98 | not eligible: not a mid cap (size rank 36; large cap)
-HAL | Capital Goods | 5410.00 | 2.6 | 13.2 | 11.1 | 26 | 15 | 29 | 416 | 37 | 20.1 | yes | 100 | not eligible: not a mid cap (size rank 37; large cap)
-APOLLO | Capital Goods | 437.50 | -0.6 | 2.9 | 3.8 | 7 | 54 | 58 | 410 | 38 | 24.1 | yes | 92 | not eligible: not a mid cap (size rank 38; large cap)
-BAJAJ-AUTO | Automobile and Auto Components | 10234.00 | -3.0 | -3.8 | -1.4 | -2 | 14 | 25 | 409 | 39 | -1.7 | yes | 83 | not eligible: not a mid cap (size rank 39; large cap); below its 200-DMA
-INDHOTEL | Consumer Services | 918.00 | 2.7 | 1.3 | 13.3 | 40 | 25 | 26 | 404 | 40 | 28.9 | yes | 100 | not eligible: not a mid cap (size rank 40; large cap)
-ATHERENERG | Automobile and Auto Components | 1955.00 | -2.4 | -1.2 | 17.6 | 103 | 180 | 48 | 400 | 41 | 62.0 | yes | 98 | not eligible: not a mid cap (size rank 41; large cap)
-DIXON | Consumer Durables | 13300.00 | 1.9 | -0.7 | 15.8 | 15 | -13 | 41 | 400 | 42 | 8.5 | yes | 89 | not eligible: not a mid cap (size rank 42; large cap)
-INDIGO | Services | 5644.00 | -0.0 | 2.2 | 20.7 | 28 | -2 | 35 | 399 | 43 | 16.0 | yes | 95 | not eligible: not a mid cap (size rank 43; large cap)
-BEL | Capital Goods | 419.55 | 2.2 | 6.0 | 13.4 | 2 | -1 | 25 | 396 | 44 | 1.6 | no | 90 | not eligible: not a mid cap (size rank 44; large cap); 50-DMA below 200-DMA
-V2RETAIL | Consumer Services | 145.78 | 0.5 | -3.8 | -5.8 | -37 | -39 | 52 | 393 | 45 | -28.3 | no | 57 | not eligible: not a mid cap (size rank 45; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-TECHM | Information Technology | 924.45 | -2.7 | 4.0 | 4.5 | 25 | 27 | 30 | 375 | 46 | 20.2 | yes | 97 | not eligible: not a mid cap (size rank 46; large cap)
-ASHOKLEY | Capital Goods | 148.10 | -2.7 | -6.7 | 2.1 | -5 | 1 | 39 | 373 | 47 | -10.7 | no | 70 | not eligible: not a mid cap (size rank 47; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-BHEL | Capital Goods | 446.35 | 2.7 | 7.4 | 11.0 | 7 | 56 | 38 | 370 | 48 | 18.9 | yes | 96 | not eligible: not a mid cap (size rank 48; large cap)
-NETWEB | Information Technology | 4206.50 | -0.5 | 4.9 | -4.1 | -10 | 22 | 50 | 361 | 49 | -0.6 | yes | 75 | not eligible: not a mid cap (size rank 49; large cap); below its 200-DMA
-ADANIENT | Metals & Mining | 2618.00 | -0.8 | -2.2 | 0.4 | -11 | 7 | 37 | 358 | 50 | -1.7 | yes | 82 | not eligible: not a mid cap (size rank 50; large cap); below its 200-DMA
-HEROMOTOCO | Automobile and Auto Components | 5450.00 | -4.9 | -1.5 | 6.8 | 11 | -9 | 28 | 358 | 51 | 3.6 | yes | 86 | not eligible: not a mid cap (size rank 51; large cap)
-BANKBARODA | Financial Services | 277.50 | -1.9 | 0.7 | 15.0 | 3 | -4 | 29 | 336 | 52 | 6.1 | no | 86 | not eligible: not a mid cap (size rank 52; large cap); 50-DMA below 200-DMA
-TDPOWERSYS | Capital Goods | 677.30 | 3.9 | 11.9 | -5.9 | 3 | 79 | 57 | 334 | 53 | 12.0 | yes | 82 | not eligible: not a mid cap (size rank 53; large cap)
-COALINDIA | Oil Gas & Consumable Fuels | 393.80 | 0.7 | 3.1 | 0.2 | -14 | 4 | 24 | 334 | 54 | -8.4 | no | 82 | not eligible: not a mid cap (size rank 54; large cap); below its 200-DMA; 50-DMA below 200-DMA
-POLYCAB | Capital Goods | 7579.00 | -0.2 | 2.0 | -2.1 | -20 | -1 | 32 | 333 | 55 | -10.6 | no | 75 | not eligible: not a mid cap (size rank 55; large cap); below its 200-DMA; 50-DMA below 200-DMA
-CANBK | Financial Services | 131.99 | -1.5 | -1.3 | 10.2 | 1 | -11 | 30 | 329 | 56 | 0.6 | no | 83 | not eligible: not a mid cap (size rank 56; large cap); 50-DMA below 200-DMA
-HINDUNILVR | Fast Moving Consumer Goods | 2176.00 | 1.4 | 7.8 | 17.1 | 1 | -10 | 24 | 329 | 57 | 3.2 | no | 88 | not eligible: not a mid cap (size rank 57; large cap); 50-DMA below 200-DMA
-MUTHOOTFIN | Financial Services | 2515.00 | -0.8 | -1.1 | 0.7 | -25 | -32 | 38 | 326 | 58 | -18.3 | no | 61 | not eligible: not a mid cap (size rank 58; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-ADANIGREEN | Power | 1215.00 | -4.7 | -12.7 | -7.0 | -18 | 15 | 43 | 321 | 59 | -4.3 | yes | 76 | not eligible: not a mid cap (size rank 59; large cap); below its 200-DMA
-MAXHEALTH | Healthcare | 1034.80 | -2.4 | -5.0 | 21.6 | 7 | -11 | 27 | 320 | 60 | 2.1 | no | 88 | not eligible: not a mid cap (size rank 60; large cap); 50-DMA below 200-DMA
-ADANIPOWER | Power | 200.55 | -0.3 | -3.5 | 4.9 | -18 | 32 | 35 | 317 | 61 | 1.3 | yes | 81 | not eligible: not a mid cap (size rank 61; large cap)
-TMCV | Capital Goods | 429.30 | 0.1 | -5.4 | 7.2 | 13 | 33 | 38 | 312 | 62 | -0.0 | no | 85 | not eligible: not a mid cap (size rank 62; large cap); below its 200-DMA; 50-DMA below 200-DMA
-CUMMINSIND | Capital Goods | 4284.00 | 0.0 | 5.7 | -5.1 | -27 | -2 | 33 | 312 | 63 | -14.9 | no | 71 | not eligible: not a mid cap (size rank 63; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-TVSMOTOR | Automobile and Auto Components | 4371.00 | -5.3 | -3.5 | 2.1 | 30 | 25 | 29 | 309 | 64 | 12.9 | yes | 95 | not eligible: not a mid cap (size rank 64; large cap)
-CUPID | Fast Moving Consumer Goods | 431.55 | 2.8 | 19.2 | 34.8 | 234 | 555 | 58 | 309 | 65 | 109.9 | yes | 100 | not eligible: not a mid cap (size rank 65; large cap)
-ULTRACEMCO | Construction Materials | 12606.00 | -1.6 | -0.3 | 12.8 | 10 | 7 | 25 | 305 | 66 | 8.5 | no | 97 | not eligible: not a mid cap (size rank 66; large cap); 50-DMA below 200-DMA
-ANGELONE | Financial Services | 385.05 | -0.1 | 14.3 | 31.1 | 14 | 37 | 42 | 304 | 67 | 28.3 | yes | 100 | not eligible: not a mid cap (size rank 67; large cap)
-ONGC | Oil Gas & Consumable Fuels | 223.18 | -0.1 | 0.1 | -1.2 | -16 | -10 | 25 | 296 | 68 | -11.8 | no | 74 | not eligible: not a mid cap (size rank 68; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-NTPC | Power | 327.35 | -2.4 | 3.8 | 5.4 | -15 | 0 | 20 | 292 | 69 | -7.3 | no | 80 | not eligible: not a mid cap (size rank 69; large cap); below its 200-DMA; 50-DMA below 200-DMA
-LENSKART | Consumer Services | 728.50 | -0.8 | 2.0 | 6.9 | 39 | 75 | 34 | 292 | 70 | 26.1 | yes | 98 | not eligible: not a mid cap (size rank 70; large cap)
-SWIGGY | Consumer Services | 192.37 | 7.7 | 8.7 | 3.8 | -25 | -51 | 43 | 290 | 71 | -26.3 | no | 46 | not eligible: not a mid cap (size rank 71; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-MOTHERSON | Automobile and Auto Components | 166.22 | -3.9 | 0.3 | 3.9 | 14 | 48 | 37 | 287 | 72 | 15.0 | yes | 96 | not eligible: not a mid cap (size rank 72; large cap)
-POWERGRID | Power | 271.55 | -2.9 | 2.5 | 4.4 | -7 | -2 | 22 | 286 | 73 | -4.0 | no | 85 | not eligible: not a mid cap (size rank 73; large cap); below its 200-DMA; 50-DMA below 200-DMA
-GVT&D | Capital Goods | 4455.00 | 0.5 | 6.2 | 8.9 | -13 | 45 | 46 | 282 | 74 | 4.1 | no | 81 | not eligible: not a mid cap (size rank 74; large cap); 50-DMA below 200-DMA
-PERSISTENT | Information Technology | 6290.00 | -2.4 | 0.1 | 7.0 | 21 | -1 | 35 | 276 | 75 | 18.5 | yes | 96 | not eligible: not a mid cap (size rank 75; large cap)
-UNIONBANK | Financial Services | 215.85 | 0.9 | 3.7 | 15.7 | 29 | 41 | 34 | 271 | 76 | 20.5 | yes | 99 | not eligible: not a mid cap (size rank 76; large cap)
-CDSL | Financial Services | 1462.60 | -1.0 | 4.8 | 14.1 | 18 | -11 | 32 | 270 | 77 | 11.9 | yes | 90 | not eligible: not a mid cap (size rank 77; large cap)
-JSWSTEEL | Metals & Mining | 1333.40 | 0.1 | 1.6 | 6.2 | 4 | 14 | 26 | 269 | 78 | 5.9 | yes | 98 | not eligible: not a mid cap (size rank 78; large cap)
-TMPV | Automobile and Auto Components | 269.85 | 3.5 | 4.2 | 1.4 | -31 | -25 | 33 | 267 | 79 | -18.0 | no | 67 | not eligible: not a mid cap (size rank 79; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-CHOLAFIN | Financial Services | 1801.80 | -0.1 | -1.6 | 12.3 | 17 | 6 | 35 | 267 | 80 | 7.2 | yes | 93 | not eligible: not a mid cap (size rank 80; large cap)
-VEDL | Metals & Mining | 243.52 | 0.1 | 3.4 | 3.8 | -31 | -52 | 75 | 263 | 81 | -37.9 | no | 31 | not eligible: not a mid cap (size rank 81; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-CGPOWER | Capital Goods | 817.80 | 0.3 | 3.4 | -1.4 | -11 | 13 | 37 | 262 | 82 | -1.8 | yes | 84 | not eligible: not a mid cap (size rank 82; large cap); below its 200-DMA
-JIOFIN | Financial Services | 223.36 | -0.5 | 1.7 | 7.9 | -7 | -28 | 29 | 260 | 83 | -5.8 | no | 73 | not eligible: not a mid cap (size rank 83; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-IIFL | Financial Services | 570.60 | -1.3 | -7.2 | 1.5 | 22 | 5 | 43 | 257 | 84 | 5.2 | yes | 82 | not eligible: not a mid cap (size rank 84; large cap)
-TRENT | Consumer Services | 3325.00 | 0.5 | 3.6 | 16.2 | 18 | 14 | 35 | 250 | 85 | 17.0 | yes | 99 | not eligible: not a mid cap (size rank 85; large cap)
-DLF | Realty | 804.95 | -0.6 | 1.4 | 15.9 | 36 | 9 | 31 | 249 | 86 | 26.1 | yes | 99 | not eligible: not a mid cap (size rank 86; large cap)
-TATAPOWER | Power | 330.10 | 2.2 | 0.6 | -4.2 | -22 | -15 | 23 | 245 | 87 | -13.3 | no | 71 | not eligible: not a mid cap (size rank 87; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-INDUSINDBK | Financial Services | 961.05 | 1.2 | -0.2 | 10.7 | 5 | 16 | 31 | 242 | 88 | 4.0 | no | 90 | not eligible: not a mid cap (size rank 88; large cap); 50-DMA below 200-DMA
-NATIONALUM | Metals & Mining | 306.85 | -2.0 | 2.7 | -5.1 | -28 | 19 | 42 | 239 | 89 | -16.4 | no | 70 | not eligible: not a mid cap (size rank 89; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-ADANIENSOL | Power | 1340.50 | 0.9 | -8.8 | -1.8 | -11 | 35 | 41 | 235 | 90 | -1.6 | yes | 77 | not eligible: not a mid cap (size rank 90; large cap); below its 200-DMA
-GRASIM | Construction Materials | 3153.60 | -2.6 | 2.5 | 7.5 | 1 | 15 | 24 | 233 | 91 | 4.6 | yes | 93 | not eligible: not a mid cap (size rank 91; large cap)
-PFC | Financial Services | 330.50 | -2.6 | 1.9 | 3.1 | -23 | -11 | 30 | 232 | 92 | -15.8 | no | 69 | not eligible: not a mid cap (size rank 92; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-HINDZINC | Metals & Mining | 544.10 | 0.4 | 2.9 | 5.3 | -14 | 15 | 39 | 231 | 93 | -4.5 | no | 75 | not eligible: not a mid cap (size rank 93; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-ASIANPAINT | Consumer Durables | 2586.40 | 1.6 | 0.2 | 12.4 | -3 | -10 | 24 | 231 | 94 | 3.0 | no | 87 | not eligible: not a mid cap (size rank 94; large cap); 50-DMA below 200-DMA
-AUROPHARMA | Healthcare | 1852.10 | -0.3 | 3.1 | 11.6 | 30 | 53 | 27 | 230 | 95 | 21.9 | yes | 100 | not eligible: not a mid cap (size rank 95; large cap)
-HDFCAMC | Financial Services | 2641.00 | 1.9 | -1.5 | 14.0 | -1 | -2 | 33 | 229 | 96 | 2.8 | no | 92 | not eligible: not a mid cap (size rank 96; large cap); 50-DMA below 200-DMA
-SAIL | Metals & Mining | 160.55 | -1.1 | -0.9 | -0.3 | -21 | 16 | 37 | 228 | 97 | -7.1 | no | 78 | not eligible: not a mid cap (size rank 97; large cap); below its 200-DMA; 50-DMA below 200-DMA
-FEDERALBNK | Financial Services | 363.00 | -3.9 | 0.9 | 4.4 | 26 | 48 | 27 | 227 | 98 | 13.8 | yes | 96 | not eligible: not a mid cap (size rank 98; large cap)
-NAVINFLUOR | Chemicals | 10609.00 | 2.1 | 4.5 | 28.4 | 49 | 77 | 36 | 221 | 99 | 39.6 | yes | 100 | not eligible: not a mid cap (size rank 99; large cap)
-GAIL | Oil Gas & Consumable Fuels | 190.92 | 0.2 | 2.9 | 15.6 | 16 | 4 | 26 | 220 | 100 | 13.5 | yes | 99 | not eligible: not a mid cap (size rank 100; large cap)
-GLENMARK | Healthcare | 2915.00 | 4.9 | 9.7 | 24.6 | 28 | 55 | 29 | 216 | 101 | 27.4 | yes | 100 | MID 10 rank 18 (score 0.96)
-WIPRO | Information Technology | 195.68 | 1.1 | 4.5 | 2.9 | -4 | -21 | 27 | 215 | 102 | 4.0 | no | 72 | not eligible: 50-DMA below 200-DMA; more than 25% below its 52-week high
-CIPLA | Healthcare | 1455.60 | 0.0 | 4.0 | 7.2 | 4 | -5 | 20 | 215 | 103 | 6.3 | yes | 95 | MID 10 rank 62 (score -0.34)
-NESTLEIND | Fast Moving Consumer Goods | 1302.60 | -1.6 | -0.3 | 9.6 | -8 | 2 | 24 | 214 | 104 | -4.2 | no | 85 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-AUBANK | Financial Services | 981.50 | -4.0 | -0.2 | 11.4 | -0 | 7 | 31 | 214 | 105 | -1.8 | no | 87 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-WELCORP | Capital Goods | 2361.80 | 1.8 | 9.7 | -5.5 | 72 | 167 | 47 | 211 | 106 | 40.9 | yes | 83 | MID 10 rank 4 (score 1.97) — in the MID 10 top 10
-LODHA | Realty | 1270.90 | -1.6 | 4.3 | 21.5 | 35 | 6 | 40 | 209 | 107 | 22.4 | yes | 97 | MID 10 rank 42 (score 0.26)
-BHARATFORG | Automobile and Auto Components | 1819.80 | -0.7 | 5.7 | 3.0 | -7 | 27 | 30 | 207 | 108 | -4.9 | no | 80 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-MANAPPURAM | Financial Services | 265.10 | 0.0 | -2.2 | -12.2 | -19 | -6 | 36 | 204 | 109 | -14.6 | no | 71 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-MAHABANK | Financial Services | 99.72 | 0.8 | 2.2 | 23.1 | 26 | 67 | 36 | 203 | 110 | 25.3 | yes | 100 | MID 10 rank 20 (score 0.77)
-ABB | Capital Goods | 7340.00 | 0.4 | 6.9 | 12.4 | 1 | 43 | 33 | 202 | 111 | 6.8 | no | 95 | not eligible: 50-DMA below 200-DMA
-SOLARINDS | Chemicals | 20265.00 | 0.8 | 11.5 | 4.3 | 11 | 45 | 38 | 201 | 112 | 15.8 | yes | 90 | MID 10 rank 41 (score 0.26)
-VBL | Fast Moving Consumer Goods | 432.10 | -1.8 | 1.2 | 4.2 | -18 | -4 | 30 | 199 | 113 | -4.9 | no | 79 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-MARICO | Fast Moving Consumer Goods | 942.70 | 2.9 | 2.5 | 17.4 | 15 | 28 | 22 | 197 | 114 | 15.3 | yes | 100 | MID 10 rank 26 (score 0.55)
-IDFCFIRSTB | Financial Services | 87.91 | -1.2 | 2.9 | 19.8 | 23 | 11 | 32 | 197 | 115 | 14.5 | yes | 99 | MID 10 rank 45 (score 0.23)
-LICHSGFIN | Financial Services | 610.65 | 3.0 | 0.8 | 18.8 | 15 | 10 | 29 | 195 | 116 | 13.6 | yes | 98 | MID 10 rank 51 (score 0.08)
-APARINDS | Capital Goods | 14570.00 | 4.1 | 2.7 | -8.1 | 11 | 58 | 48 | 195 | 117 | 4.2 | yes | 77 | MID 10 rank 46 (score 0.22)
-APLAPOLLO | Capital Goods | 1587.40 | -1.0 | -4.9 | -27.7 | -13 | -8 | 39 | 194 | 118 | -21.1 | yes | 70 | not eligible: below its 200-DMA; more than 25% below its 52-week high
-DATAPATTNS | Capital Goods | 4420.00 | 2.9 | 4.6 | 9.9 | 9 | 42 | 51 | 193 | 119 | 9.8 | yes | 90 | MID 10 rank 52 (score 0.05)
-DRREDDY | Healthcare | 1378.30 | 0.8 | -0.1 | 2.5 | 6 | 10 | 24 | 193 | 120 | 9.1 | yes | 98 | MID 10 rank 57 (score -0.07)
-IOC | Oil Gas & Consumable Fuels | 143.59 | 0.5 | -1.0 | 10.1 | 2 | -15 | 27 | 191 | 121 | -0.1 | no | 77 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-KEI | Capital Goods | 3755.60 | -0.4 | -1.2 | -2.0 | -29 | -10 | 38 | 191 | 122 | -21.6 | no | 64 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-BANKINDIA | Financial Services | 165.20 | 0.9 | 3.9 | 21.7 | 18 | 12 | 34 | 189 | 123 | 13.5 | no | 93 | not eligible: 50-DMA below 200-DMA
-ZYDUSLIFE | Healthcare | 1195.40 | 1.5 | -0.3 | 0.9 | 11 | 29 | 25 | 188 | 124 | 12.4 | yes | 96 | MID 10 rank 36 (score 0.34)
-KAYNES | Capital Goods | 2721.00 | -0.6 | -3.1 | -14.6 | -13 | -54 | 56 | 188 | 125 | -22.9 | no | 46 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high; too volatile (top 10% of mid caps)
-MOTILALOFS | Financial Services | 1224.90 | 0.5 | -0.8 | 24.2 | 39 | 29 | 41 | 181 | 126 | 34.5 | yes | 99 | MID 10 rank 27 (score 0.52)
-HINDCOPPER | Metals & Mining | 415.20 | -0.7 | 1.0 | 0.7 | -23 | 27 | 53 | 181 | 127 | -18.3 | no | 55 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high; too volatile (top 10% of mid caps)
-SUZLON | Capital Goods | 36.58 | -0.2 | 2.0 | -0.6 | -36 | -35 | 35 | 179 | - | -21.7 | no | 62 | not eligible: price under Rs 50; below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-CGCL | Financial Services | 224.53 | 0.3 | -3.5 | -3.1 | 13 | 16 | 35 | 178 | 128 | 4.0 | yes | 80 | MID 10 rank 54 (score 0.04)
-SYRMA | Capital Goods | 1616.00 | 0.3 | 8.4 | -3.2 | 48 | 85 | 46 | 177 | 129 | 28.1 | yes | 91 | MID 10 rank 16 (score 1.00)
-RADICO | Fast Moving Consumer Goods | 4598.00 | -4.4 | -0.8 | 8.6 | 31 | 37 | 34 | 177 | 130 | 20.8 | yes | 96 | MID 10 rank 24 (score 0.61)
-HFCL | Telecommunication | 178.11 | -1.5 | -0.3 | -26.8 | -1 | 143 | 55 | 177 | 131 | 3.6 | yes | 66 | not eligible: more than 25% below its 52-week high; too volatile (top 10% of mid caps)
-INDIANB | Financial Services | 927.25 | -3.5 | -0.6 | 7.3 | 11 | 5 | 33 | 177 | 132 | 6.5 | no | 94 | not eligible: 50-DMA below 200-DMA
-STLTECH | Telecommunication | 642.75 | -0.0 | 8.8 | -25.9 | 20 | 473 | 65 | 176 | 133 | 20.4 | yes | 63 | not eligible: more than 25% below its 52-week high; too volatile (top 10% of mid caps)
-AMBER | Consumer Durables | 6806.50 | -0.1 | -0.6 | 9.2 | -11 | -6 | 43 | 175 | 134 | -6.3 | no | 77 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-BAJAJFINSV | Financial Services | 1839.10 | -2.4 | -2.2 | 10.3 | 3 | -12 | 25 | 174 | 135 | -0.2 | no | 87 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-HINDPETRO | Oil Gas & Consumable Fuels | 383.90 | -0.5 | -0.3 | 12.2 | -3 | -20 | 36 | 172 | 136 | 1.2 | no | 77 | not eligible: 50-DMA below 200-DMA
-ACUTAAS | Healthcare | 4115.00 | 0.7 | 6.2 | 3.5 | 31 | 138 | 47 | 169 | 137 | 35.6 | yes | 100 | MID 10 rank 14 (score 1.15)
-TORNTPHARM | Healthcare | 5070.00 | -2.1 | 6.4 | 10.7 | 15 | 36 | 22 | 168 | 138 | 10.5 | yes | 98 | MID 10 rank 22 (score 0.68)
-SBILIFE | Financial Services | 1885.00 | -0.1 | 4.4 | 14.1 | 3 | -7 | 22 | 168 | 139 | 3.3 | no | 89 | not eligible: 50-DMA below 200-DMA
-MPHASIS | Information Technology | 2468.00 | 1.0 | -0.0 | -3.6 | 9 | -10 | 31 | 166 | 140 | 5.6 | yes | 84 | MID 10 rank 60 (score -0.31)
-NYKAA | Consumer Services | 359.00 | -0.8 | 0.6 | 1.7 | 37 | 34 | 27 | 165 | 141 | 18.5 | yes | 98 | MID 10 rank 17 (score 0.97)
-WELSPUNLIV | Textiles | 283.00 | -1.3 | 4.5 | 33.4 | 105 | 102 | 49 | 165 | 142 | 65.2 | yes | 99 | MID 10 rank 6 (score 1.82) — in the MID 10 top 10
-SONACOMS | Automobile and Auto Components | 942.50 | 2.6 | 6.4 | 7.9 | 55 | 86 | 33 | 165 | 143 | 37.4 | yes | 100 | MID 10 rank 7 (score 1.72) — in the MID 10 top 10
-PINELABS | Financial Services | 171.39 | 2.3 | 6.8 | 4.4 | 19 | -28 | 50 | 164 | 144 | 2.1 | yes | 68 | not eligible: more than 25% below its 52-week high
-WOCKPHARMA | Healthcare | 2445.20 | 6.1 | 13.6 | 27.2 | 20 | 85 | 50 | 164 | 145 | 37.9 | yes | 100 | MID 10 rank 29 (score 0.51)
-HDFCLIFE | Financial Services | 592.25 | -1.2 | 3.0 | 14.6 | -0 | -22 | 26 | 164 | 146 | 1.1 | no | 75 | not eligible: 50-DMA below 200-DMA
-TFCILTD | - | 174.87 | 0.2 | 0.8 | 9.5 | 139 | 171 | 51 | 162 | 147 | 68.4 | yes | 100 | MID 10 rank 2 (score 2.69) — in the MID 10 top 10
-OFSS | Information Technology | 9700.00 | 0.7 | 0.3 | -2.4 | -3 | 16 | 34 | 162 | 148 | 0.4 | yes | 77 | MID 10 rank 58 (score -0.26)
-LUPIN | Healthcare | 2152.30 | 2.0 | 8.9 | 8.2 | -5 | 6 | 20 | 160 | 149 | -3.4 | no | 86 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-FORCEMOT | Automobile and Auto Components | 21600.00 | 2.2 | 7.5 | 28.1 | 11 | 23 | 45 | 159 | 150 | 11.6 | no | 84 | not eligible: 50-DMA below 200-DMA
-BRITANNIA | Fast Moving Consumer Goods | 5007.60 | 0.3 | 3.7 | 7.6 | -4 | -14 | 22 | 156 | 151 | -6.1 | no | 81 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-ENRIN | Capital Goods | 3291.90 | -1.2 | 10.6 | 17.1 | -15 | -2 | 42 | 155 | 152 | 3.9 | no | 85 | not eligible: 50-DMA below 200-DMA
-HYUNDAI | Automobile and Auto Components | 1980.00 | -0.3 | -8.1 | 3.0 | 3 | -15 | 29 | 154 | 153 | -1.6 | yes | 83 | not eligible: below its 200-DMA
-UNOMINDA | Automobile and Auto Components | 1374.60 | -1.3 | 1.3 | 26.4 | 25 | 6 | 35 | 150 | 154 | 18.1 | yes | 99 | MID 10 rank 49 (score 0.15)
-NAUKRI | Consumer Services | 1220.00 | 0.7 | 2.7 | 4.0 | 23 | -11 | 32 | 149 | 155 | 8.4 | yes | 87 | MID 10 rank 55 (score -0.03)
-COCHINSHIP | Capital Goods | 1147.00 | 0.6 | 5.2 | -0.8 | -22 | -33 | 39 | 148 | 156 | -18.9 | no | 63 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-GODREJPROP | Realty | 1930.10 | 0.0 | 0.4 | 20.6 | 9 | -9 | 37 | 148 | 157 | 6.9 | no | 89 | not eligible: 50-DMA below 200-DMA
-UPL | Chemicals | 567.15 | -0.3 | 1.7 | 4.6 | -12 | -25 | 34 | 147 | 158 | -5.5 | no | 70 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-TATACONSUM | Fast Moving Consumer Goods | 1133.40 | 1.9 | 0.0 | 11.0 | -4 | -3 | 25 | 147 | 159 | 4.1 | no | 89 | not eligible: 50-DMA below 200-DMA
-BOSCHLTD | Automobile and Auto Components | 53800.00 | 1.3 | 10.2 | 13.1 | 47 | 45 | 31 | 147 | 160 | 30.7 | yes | 100 | MID 10 rank 13 (score 1.16)
-OLAELEC | Automobile and Auto Components | 30.48 | -4.2 | -4.9 | -13.3 | -27 | -27 | 61 | 143 | - | -14.4 | no | 64 | not eligible: price under Rs 50; below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-BANDHANBNK | Financial Services | 165.67 | -2.2 | -3.9 | 2.4 | -20 | 10 | 43 | 141 | 161 | -7.5 | no | 76 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-PATANJALI | Fast Moving Consumer Goods | 399.90 | 1.6 | -1.7 | 5.6 | -12 | -32 | 31 | 140 | 162 | -4.3 | no | 69 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-GMRAIRPORT | Services | 100.02 | -2.8 | -2.2 | 14.6 | -0 | -3 | 33 | 139 | 163 | 1.1 | no | 87 | not eligible: 50-DMA below 200-DMA
-BDL | Capital Goods | 1136.00 | 1.5 | 11.4 | 12.4 | -6 | -27 | 39 | 137 | 164 | -8.5 | no | 72 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-CHENNPETRO | Oil Gas & Consumable Fuels | 1288.40 | -2.1 | -10.8 | -14.8 | 22 | 20 | 52 | 136 | 165 | 6.6 | yes | 79 | not eligible: too volatile (top 10% of mid caps)
-PIIND | Chemicals | 1670.00 | 2.5 | 6.3 | -20.9 | -40 | -51 | 35 | 136 | 166 | -36.1 | no | 48 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-PHOENIXLTD | Realty | 2247.30 | -3.6 | -1.3 | 14.1 | 27 | 31 | 28 | 136 | 167 | 20.3 | yes | 96 | MID 10 rank 23 (score 0.66)
-RVNL | Construction | 192.91 | 1.3 | 4.2 | 3.7 | -21 | -40 | 36 | 134 | 168 | -20.1 | no | 50 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-WAAREEENER | Capital Goods | 2390.00 | -1.7 | 0.0 | 3.1 | -24 | -26 | 36 | 132 | 169 | -14.8 | no | 68 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-MFSL | Financial Services | 1411.40 | -1.2 | -1.4 | 16.5 | -16 | -17 | 30 | 132 | 170 | -9.1 | no | 75 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-AZAD | Capital Goods | 2562.20 | 5.0 | 11.9 | 1.1 | 27 | 47 | 45 | 132 | 171 | 14.3 | yes | 84 | MID 10 rank 31 (score 0.41)
-VOLTAS | Consumer Durables | 1184.10 | 1.7 | -2.8 | 13.7 | -5 | -16 | 34 | 130 | 172 | -7.0 | no | 76 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-NAM-INDIA | Financial Services | 984.70 | -0.6 | -4.9 | 6.6 | -10 | 11 | 40 | 129 | 173 | -7.1 | no | 79 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-PIDILITIND | Chemicals | 1600.10 | 1.7 | 0.4 | 12.5 | 8 | 7 | 24 | 129 | 174 | 5.9 | yes | 94 | MID 10 rank 56 (score -0.05)
-URBANCO | Consumer Services | 182.58 | -2.8 | 8.2 | 24.9 | 52 | 27 | 46 | 126 | 175 | 30.5 | yes | 97 | MID 10 rank 25 (score 0.58)
-DELHIVERY | Services | 460.60 | -0.9 | 0.8 | 15.9 | 2 | 8 | 30 | 126 | 176 | 3.1 | no | 89 | not eligible: 50-DMA below 200-DMA
-CAMS | Financial Services | 733.50 | -0.3 | 1.6 | 5.2 | -7 | -9 | 31 | 125 | 177 | -0.1 | no | 88 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-BPCL | Oil Gas & Consumable Fuels | 302.60 | -2.9 | -0.9 | 4.6 | 2 | -17 | 30 | 125 | 178 | -2.9 | no | 78 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-INDUSTOWER | Telecommunication | 386.45 | 1.9 | 1.6 | 0.6 | -13 | -4 | 26 | 123 | 179 | -4.7 | no | 81 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-ZEEL | Media Entertainment & Publication | 67.75 | 0.8 | -5.4 | -3.9 | -27 | -31 | 51 | 123 | 180 | -22.9 | no | 59 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-GRANULES | Healthcare | 823.95 | 1.4 | -1.6 | -1.6 | 6 | 50 | 30 | 122 | 181 | 8.1 | yes | 91 | MID 10 rank 34 (score 0.37)
-LGEINDIA | Consumer Durables | 1765.40 | 0.3 | -0.7 | 5.0 | 16 | 5 | 29 | 122 | 182 | 10.4 | yes | 97 | MID 10 rank 53 (score 0.04)
-KARURVYSYA | Financial Services | 353.80 | 0.7 | -7.9 | -0.2 | 23 | 43 | 37 | 121 | 183 | 11.0 | yes | 90 | MID 10 rank 30 (score 0.44)
-SAGILITY | Information Technology | 44.88 | -1.9 | -2.6 | 0.5 | 9 | -10 | 34 | 121 | - | 4.9 | yes | 83 | not eligible: price under Rs 50
-LTM | Information Technology | 4365.00 | -0.3 | 3.6 | 6.6 | 7 | -28 | 34 | 121 | 184 | 1.6 | no | 68 | not eligible: 50-DMA below 200-DMA; more than 25% below its 52-week high
-JINDALSTEL | Metals & Mining | 1143.80 | -0.1 | 1.1 | 7.9 | -5 | 7 | 29 | 120 | 185 | 0.1 | no | 89 | not eligible: 50-DMA below 200-DMA
-PAGEIND | Textiles | 31970.00 | 4.0 | 6.2 | -6.4 | -16 | -17 | 28 | 119 | 186 | -11.8 | no | 73 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-MTARTECH | Capital Goods | 7047.50 | 20.0 | 24.5 | -1.6 | -11 | 161 | 64 | 116 | 187 | 15.4 | yes | 84 | not eligible: too volatile (top 10% of mid caps)
-PVRINOX | Media Entertainment & Publication | 1650.90 | 0.4 | -2.9 | 10.8 | 72 | 50 | 33 | 116 | 188 | 43.7 | yes | 96 | MID 10 rank 10 (score 1.61) — in the MID 10 top 10
-STYLEBAAZA | - | 534.35 | 2.4 | 6.2 | 46.3 | 58 | 83 | 59 | 115 | 189 | 51.6 | yes | 99 | not eligible: too volatile (top 10% of mid caps)
-SHADOWFAX | Services | 313.15 | 0.8 | 2.0 | 6.4 | 62 | - | 48 | 115 | - | 47.9 | yes | 100 | MID 10 rank 11 (score 1.45)
-AMBUJACEM | Construction Materials | 386.60 | -1.6 | -1.4 | 9.0 | -14 | -30 | 29 | 114 | 190 | -8.7 | no | 68 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SAILIFE | Healthcare | 1851.20 | 1.3 | 2.3 | 23.8 | 60 | 112 | 37 | 113 | 191 | 43.8 | yes | 96 | MID 10 rank 5 (score 1.84) — in the MID 10 top 10
-AEGISLOG | Oil Gas & Consumable Fuels | 1280.60 | -0.5 | 10.5 | 8.6 | 71 | 65 | 51 | 113 | 192 | 24.1 | yes | 86 | MID 10 rank 15 (score 1.03)
-RRKABEL | Capital Goods | 1755.40 | -2.2 | -3.7 | -17.3 | -15 | 28 | 42 | 112 | 193 | -15.5 | yes | 60 | not eligible: below its 200-DMA; more than 25% below its 52-week high
-HAVELLS | Consumer Durables | 1118.70 | 0.8 | -5.5 | 9.7 | -5 | -23 | 27 | 111 | 194 | -7.5 | no | 74 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-MAZDOCK | Capital Goods | 1939.70 | 0.5 | 7.7 | 10.0 | -21 | -31 | 35 | 111 | 195 | -16.6 | no | 70 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-RBLBANK | Financial Services | 394.00 | -0.0 | 0.1 | 9.2 | 14 | 26 | 32 | 111 | 196 | 10.1 | yes | 92 | MID 10 rank 47 (score 0.22)
-PFOCUS | Media Entertainment & Publication | 239.47 | 5.8 | 1.2 | -18.2 | 3 | 42 | 56 | 110 | 197 | -14.5 | yes | 67 | not eligible: below its 200-DMA; more than 25% below its 52-week high; too volatile (top 10% of mid caps)
-OIL | Oil Gas & Consumable Fuels | 441.60 | -1.7 | 4.5 | -2.8 | -7 | 1 | 32 | 110 | 198 | -4.4 | no | 85 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-MANKIND | Healthcare | 2748.90 | 0.7 | 5.1 | 11.3 | 16 | 23 | 29 | 109 | 199 | 16.4 | yes | 100 | MID 10 rank 40 (score 0.27)
-PPLPHARMA | Healthcare | 249.42 | 4.0 | 5.3 | 8.1 | 44 | 32 | 38 | 109 | 200 | 34.9 | yes | 100 | MID 10 rank 21 (score 0.69)
-SKYGOLD | Consumer Durables | 926.60 | 6.2 | 13.1 | 5.7 | 78 | 164 | 52 | 108 | 201 | 48.8 | yes | 87 | not eligible: too volatile (top 10% of mid caps)
-GODREJCP | Fast Moving Consumer Goods | 934.40 | 2.0 | 2.4 | 11.6 | -9 | -17 | 27 | 107 | 202 | -6.7 | no | 75 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-NEULANDLAB | Healthcare | 21270.00 | -0.2 | 3.5 | 10.3 | 24 | 27 | 37 | 106 | 203 | 17.5 | yes | 89 | MID 10 rank 37 (score 0.33)
-DMART | Consumer Services | 3583.00 | -0.9 | 5.2 | 12.9 | -12 | -12 | 26 | 106 | 204 | -8.7 | no | 77 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-NMDC | Metals & Mining | 68.35 | -1.8 | 1.4 | 1.2 | -22 | -8 | 29 | 106 | 205 | -16.3 | no | 71 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-FORTIS | Healthcare | 825.20 | -1.6 | 2.0 | 9.3 | -11 | -12 | 28 | 105 | 206 | -7.2 | no | 83 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-UJJIVANSFB | Financial Services | 56.30 | 0.0 | -6.9 | 0.3 | 4 | 4 | 41 | 103 | 207 | -7.4 | yes | 78 | not eligible: below its 200-DMA
-ABCAPITAL | Financial Services | 421.00 | -1.4 | 1.3 | 17.5 | 16 | 28 | 33 | 103 | 208 | 13.2 | yes | 99 | MID 10 rank 43 (score 0.26)
-RECLTD | Financial Services | 300.10 | -1.6 | 2.4 | 1.3 | -11 | -17 | 29 | 103 | 209 | -10.3 | no | 78 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-PETRONET | Oil Gas & Consumable Fuels | 332.40 | -0.8 | 1.9 | 15.0 | 23 | 21 | 30 | 102 | 210 | 16.1 | yes | 99 | MID 10 rank 33 (score 0.38)
-RATNAVEER | - | 444.75 | 14.6 | 10.3 | 26.0 | 171 | 188 | 55 | 102 | 211 | 96.4 | yes | 100 | not eligible: too volatile (top 10% of mid caps)
-ICICIAMC | Financial Services | 2959.50 | 1.2 | 0.9 | 7.9 | -16 | - | 32 | 102 | - | -4.7 | no | 84 | not eligible: under 1 year of history; below its 200-DMA; 50-DMA below 200-DMA
-PRESTIGE | Realty | 1813.70 | -4.1 | 7.5 | 26.0 | 32 | 6 | 36 | 102 | 212 | 21.8 | yes | 96 | MID 10 rank 39 (score 0.27)
-IREDA | Financial Services | 126.61 | -1.2 | -4.2 | 25.1 | -5 | -14 | 34 | 99 | 213 | 5.4 | no | 86 | not eligible: 50-DMA below 200-DMA
-BIOCON | Healthcare | 372.20 | 1.9 | 4.3 | 5.8 | -13 | -6 | 26 | 99 | 214 | -4.5 | no | 84 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-ICICIGI | Financial Services | 1730.40 | -0.7 | -0.7 | 10.0 | -3 | -15 | 25 | 99 | 215 | 0.6 | no | 86 | not eligible: 50-DMA below 200-DMA
-360ONE | Financial Services | 1223.00 | -2.2 | 1.8 | 19.6 | 11 | 7 | 30 | 98 | 216 | 11.4 | no | 98 | not eligible: 50-DMA below 200-DMA
-M&MFIN | Financial Services | 289.90 | 0.6 | 1.1 | 9.5 | -5 | -16 | 41 | 96 | 217 | -11.8 | no | 70 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-LTF | Financial Services | 275.40 | -0.7 | 0.5 | 9.7 | -4 | -6 | 36 | 96 | 218 | -3.9 | no | 82 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-REDINGTON | Services | 319.10 | -2.3 | -3.7 | -10.7 | 42 | 8 | 46 | 95 | 219 | 8.8 | yes | 77 | MID 10 rank 38 (score 0.30)
-GLAND | Healthcare | 3506.80 | 1.1 | 6.4 | 14.1 | 56 | 93 | 35 | 94 | 220 | 44.5 | yes | 100 | MID 10 rank 9 (score 1.69) — in the MID 10 top 10
-GESHIP | Services | 1627.30 | 4.3 | 5.8 | 0.5 | 15 | 48 | 36 | 94 | 221 | 12.9 | yes | 95 | MID 10 rank 32 (score 0.39)
-PWL | Consumer Services | 138.64 | 0.5 | -0.8 | 4.6 | 30 | -2 | 52 | 93 | 222 | 18.4 | yes | 92 | not eligible: too volatile (top 10% of mid caps)
-E2E | Information Technology | 516.60 | -1.3 | 14.2 | -5.7 | 32 | 100 | 60 | 93 | 223 | 17.6 | yes | 69 | not eligible: more than 25% below its 52-week high; too volatile (top 10% of mid caps)
-IRFC | Financial Services | 82.20 | -0.8 | 1.7 | 8.6 | -16 | -32 | 31 | 92 | 224 | -10.1 | no | 62 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-ENGINERSIN | Construction | 308.50 | 2.8 | 3.4 | 18.1 | 33 | 56 | 48 | 92 | 225 | 25.4 | yes | 98 | MID 10 rank 28 (score 0.51)
-GRSE | Capital Goods | 2229.20 | 1.7 | 10.7 | 15.9 | -16 | -24 | 44 | 91 | 226 | -9.8 | no | 72 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SBC | - | 71.86 | 2.5 | 5.6 | 8.0 | 83 | 173 | 29 | 90 | 227 | 64.7 | yes | 100 | MID 10 rank 1 (score 3.67) — in the MID 10 top 10
-GREAVESCOT | Capital Goods | 355.70 | 6.4 | 32.2 | 90.4 | 96 | 71 | 49 | 88 | 228 | 83.7 | yes | 100 | MID 10 rank 12 (score 1.44)
-SIEMENS | Capital Goods | 3708.60 | -0.6 | 3.6 | 10.2 | -4 | 15 | 32 | 86 | 229 | 3.0 | yes | 90 | MID 10 rank 59 (score -0.28)
-CUB | Financial Services | 230.00 | 0.0 | -6.3 | 1.4 | -10 | -13 | 45 | 86 | 230 | -3.2 | no | 76 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-SANSERA | Automobile and Auto Components | 4966.20 | 2.0 | 7.5 | 16.3 | 74 | 211 | 44 | 85 | 231 | 52.2 | yes | 100 | MID 10 rank 3 (score 2.49) — in the MID 10 top 10
-OBEROIRLTY | Realty | 1957.00 | -1.5 | 5.2 | 19.3 | 15 | 15 | 29 | 85 | 232 | 14.5 | yes | 99 | MID 10 rank 50 (score 0.15)
-INOXWIND | Capital Goods | 53.98 | 0.4 | 0.5 | -8.8 | -42 | -61 | 43 | 84 | 233 | -33.4 | no | 39 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-JSWENERGY | Power | 505.25 | 5.7 | 0.5 | -0.9 | -15 | 0 | 32 | 82 | 234 | -3.9 | no | 84 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-ICICILIFE | Financial Services | 492.20 | -0.0 | 5.8 | 19.5 | -2 | -20 | 28 | 81 | 235 | -4.0 | no | 71 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-PREMIERENE | Capital Goods | 831.00 | -0.6 | 2.6 | -3.9 | -22 | -17 | 34 | 81 | 236 | -12.1 | no | 74 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-POONAWALLA | Financial Services | 520.80 | 3.4 | 0.7 | 18.0 | 36 | 11 | 38 | 81 | 237 | 17.0 | yes | 100 | MID 10 rank 35 (score 0.36)
-MRPL | Oil Gas & Consumable Fuels | 164.22 | -0.4 | -6.4 | -5.2 | 13 | -6 | 52 | 80 | 238 | -4.4 | yes | 79 | not eligible: below its 200-DMA; too volatile (top 10% of mid caps)
-ASTERDM | Healthcare | 738.60 | -3.4 | -6.5 | 8.7 | 1 | 11 | 30 | 80 | 239 | 1.2 | no | 85 | not eligible: 50-DMA below 200-DMA
-SOUTHBANK | Financial Services | 57.86 | -0.2 | -1.7 | 2.3 | 40 | 53 | 38 | 79 | 240 | 27.6 | yes | 94 | MID 10 rank 19 (score 0.85)
-KFINTECH | Financial Services | 973.60 | -0.7 | 4.7 | 13.2 | 14 | -10 | 35 | 79 | 241 | 7.1 | no | 88 | not eligible: 50-DMA below 200-DMA
-PNBHOUSING | Financial Services | 1179.60 | 1.4 | -0.1 | 6.3 | 14 | 30 | 33 | 77 | 242 | 14.3 | yes | 96 | MID 10 rank 44 (score 0.25)
-ITCHOTELS | Consumer Services | 201.03 | 2.4 | 9.2 | 18.7 | 30 | -4 | 32 | 76 | 243 | 22.0 | yes | 95 | MID 10 rank 48 (score 0.19)
-NHPC | Power | 80.05 | 0.7 | 6.2 | 3.7 | 1 | -0 | 25 | 76 | 244 | 4.0 | no | 94 | not eligible: 50-DMA below 200-DMA
-TIINDIA | Automobile and Auto Components | 2295.00 | -2.3 | 3.8 | 5.4 | -27 | -24 | 36 | 75 | 245 | -14.6 | no | 69 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-EXIDEIND | Automobile and Auto Components | 389.50 | -1.0 | -3.1 | 13.0 | 1 | 2 | 33 | 75 | 246 | 2.2 | yes | 79 | MID 10 rank 61 (score -0.34)
-DABUR | Fast Moving Consumer Goods | 417.50 | 2.9 | 4.6 | 12.8 | -6 | -20 | 25 | 74 | 247 | -1.9 | no | 79 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
-AEROFLEX | Capital Goods | 490.85 | 0.2 | 5.8 | -8.8 | 22 | 168 | 65 | 73 | 248 | 20.4 | yes | 86 | not eligible: too volatile (top 10% of mid caps)
-IFCI | Financial Services | 57.19 | -1.2 | -2.7 | -1.8 | -17 | 7 | 57 | 73 | 249 | -15.9 | no | 56 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high; too volatile (top 10% of mid caps)
-CPPLUS | Capital Goods | 4272.80 | -0.9 | 4.9 | 8.1 | 47 | 155 | 43 | 73 | 250 | 38.8 | yes | 96 | MID 10 rank 8 (score 1.70) — in the MID 10 top 10
-WABAG | Utilities | 1817.30 | 1.3 | -1.3 | -2.4 | 19 | 29 | 44 | 73 | 251 | 5.6 | yes | 80 | not eligible: not a mid cap (size rank 251; small cap)
-FINCABLES | Capital Goods | 1216.40 | 0.8 | 3.6 | 4.4 | 7 | 58 | 49 | 72 | 252 | 11.1 | yes | 82 | not eligible: not a mid cap (size rank 252; small cap)
-RKFORGE | Automobile and Auto Components | 809.30 | 3.4 | 8.0 | 20.4 | 43 | 50 | 40 | 72 | 253 | 29.3 | yes | 100 | not eligible: not a mid cap (size rank 253; small cap)
-UNITDSPR | Fast Moving Consumer Goods | 1465.00 | -0.7 | -0.9 | 13.6 | 15 | 3 | 26 | 71 | 254 | 6.5 | yes | 94 | not eligible: not a mid cap (size rank 254; small cap)
-TATACHEM | Chemicals | 696.85 | 3.9 | 6.9 | 15.5 | -8 | -15 | 40 | 69 | 255 | 2.4 | no | 85 | not eligible: not a mid cap (size rank 255; small cap); 50-DMA below 200-DMA
-BELRISE | Automobile and Auto Components | 245.15 | -0.4 | 3.0 | 16.5 | 13 | 49 | 38 | 69 | 256 | 11.4 | yes | 94 | not eligible: not a mid cap (size rank 256; small cap)
-TATAELXSI | Information Technology | 3870.00 | -0.9 | 1.2 | 1.7 | -10 | -28 | 34 | 69 | 257 | -2.1 | no | 66 | not eligible: not a mid cap (size rank 257; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-AVALON | Capital Goods | 1958.50 | -1.2 | 17.0 | -5.1 | 29 | 94 | 59 | 68 | 258 | 19.3 | yes | 77 | not eligible: not a mid cap (size rank 258; small cap)
-HBLENGINE | Capital Goods | 752.80 | 2.0 | -2.2 | -7.7 | -8 | -19 | 44 | 68 | 259 | 0.5 | yes | 78 | not eligible: not a mid cap (size rank 259; small cap)
-IIFLCAPS | Financial Services | 346.80 | -0.8 | 9.0 | -0.3 | 2 | 10 | 36 | 68 | 260 | 5.3 | yes | 88 | not eligible: not a mid cap (size rank 260; small cap)
-ALKEM | Healthcare | 5180.00 | -2.4 | 2.2 | 2.0 | -6 | -9 | 23 | 68 | 261 | -3.9 | no | 88 | not eligible: not a mid cap (size rank 261; small cap); below its 200-DMA; 50-DMA below 200-DMA
-HONASA | Fast Moving Consumer Goods | 524.05 | -1.5 | -2.9 | 17.1 | 29 | 81 | 34 | 67 | 262 | 27.6 | yes | 97 | not eligible: not a mid cap (size rank 262; small cap)
-TIMETECHNO | Capital Goods | 211.16 | 1.1 | 10.3 | 29.8 | 21 | 2 | 37 | 67 | 263 | 15.1 | no | 98 | not eligible: not a mid cap (size rank 263; small cap); 50-DMA below 200-DMA
-KIRLOSENG | Capital Goods | 1705.90 | -1.1 | -0.8 | -9.8 | -12 | 44 | 49 | 66 | 264 | -8.5 | yes | 67 | not eligible: not a mid cap (size rank 264; small cap); below its 200-DMA; more than 25% below its 52-week high
-RAYMOND | - | 1324.00 | 3.5 | 9.9 | 20.2 | 145 | 160 | 53 | 65 | 265 | 93.2 | yes | 100 | not eligible: not a mid cap (size rank 265; small cap)
-BLUESTARCO | Consumer Durables | 1751.00 | -0.3 | -1.9 | 4.7 | 10 | -2 | 34 | 65 | 266 | 5.1 | no | 87 | not eligible: not a mid cap (size rank 266; small cap); 50-DMA below 200-DMA
-CARTRADE | Consumer Services | 2503.70 | -1.3 | -4.2 | 7.7 | 44 | -19 | 55 | 64 | 267 | 4.4 | yes | 78 | not eligible: not a mid cap (size rank 267; small cap)
-SHREEJISPG | Services | 924.45 | 0.2 | 1.6 | 11.0 | 100 | 207 | 41 | 64 | 268 | 61.1 | yes | 100 | not eligible: not a mid cap (size rank 268; small cap)
-CROMPTON | Consumer Durables | 214.21 | 2.5 | -2.2 | 7.1 | -24 | -21 | 33 | 63 | 269 | -13.1 | no | 71 | not eligible: not a mid cap (size rank 269; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-DIACABS | Capital Goods | 345.10 | -3.0 | -5.2 | 1.0 | 78 | 133 | 48 | 63 | 270 | 37.0 | yes | 87 | not eligible: not a mid cap (size rank 270; small cap)
-THERMAX | Capital Goods | 2715.90 | -0.9 | 0.4 | -14.9 | -45 | -9 | 40 | 62 | 271 | -28.3 | no | 53 | not eligible: not a mid cap (size rank 271; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-PGEL | Consumer Durables | 575.50 | 1.1 | -1.9 | 6.9 | 19 | -3 | 44 | 62 | 272 | 5.3 | no | 91 | not eligible: not a mid cap (size rank 272; small cap); 50-DMA below 200-DMA
-JSWINFRA | Services | 353.10 | -1.0 | -0.1 | 9.0 | 28 | 28 | 34 | 61 | 273 | 15.5 | yes | 96 | not eligible: not a mid cap (size rank 273; small cap)
-COLPAL | Fast Moving Consumer Goods | 1802.00 | -1.0 | 2.6 | 10.6 | -13 | -17 | 28 | 61 | 274 | -8.2 | no | 79 | not eligible: not a mid cap (size rank 274; small cap); below its 200-DMA; 50-DMA below 200-DMA
-AGIIL | - | 324.30 | 3.7 | 3.6 | 35.1 | -10 | 15 | 51 | 61 | 275 | 3.8 | no | 77 | not eligible: not a mid cap (size rank 275; small cap); 50-DMA below 200-DMA
-SHILPAMED | Healthcare | 898.00 | 0.8 | 4.8 | -4.0 | 80 | 152 | 44 | 61 | 276 | 39.1 | yes | 84 | not eligible: not a mid cap (size rank 276; small cap)
-HSCL | Chemicals | 545.60 | 0.2 | -1.3 | 1.7 | -10 | 22 | 40 | 60 | 277 | -9.5 | no | 68 | not eligible: not a mid cap (size rank 277; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-KTKBANK | Financial Services | 327.80 | 1.4 | -3.9 | 7.2 | 22 | 87 | 38 | 60 | 278 | 17.1 | yes | 89 | not eligible: not a mid cap (size rank 278; small cap)
-PIRAMALFIN | Financial Services | 1877.20 | -1.0 | -4.7 | 0.7 | -3 | 12 | 34 | 60 | 279 | -5.4 | yes | 81 | not eligible: not a mid cap (size rank 279; small cap); below its 200-DMA
-KPITTECH | Information Technology | 528.95 | -0.2 | 0.7 | -2.7 | -31 | -56 | 40 | 60 | 280 | -18.2 | no | 42 | not eligible: not a mid cap (size rank 280; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-HEGAM | Capital Goods | 331.80 | 19.6 | 28.3 | 36.3 | -41 | -35 | 82 | 60 | 281 | -32.7 | no | 45 | not eligible: not a mid cap (size rank 281; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-ANURAS | Chemicals | 1353.10 | -0.1 | 3.0 | 14.5 | 5 | 15 | 27 | 59 | 282 | 7.6 | no | 98 | not eligible: not a mid cap (size rank 282; small cap); 50-DMA below 200-DMA
-SAMMAANCAP | Financial Services | 119.97 | -0.0 | -4.6 | -1.0 | -32 | -24 | 36 | 59 | 283 | -19.6 | no | 65 | not eligible: not a mid cap (size rank 283; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-APTUS | Financial Services | 182.89 | -0.7 | -4.4 | -8.7 | -30 | -35 | 36 | 59 | 284 | -24.8 | no | 60 | not eligible: not a mid cap (size rank 284; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-JUBLFOOD | Consumer Services | 428.55 | 0.1 | 1.8 | 1.7 | 0 | -28 | 34 | 59 | 285 | -6.4 | no | 70 | not eligible: not a mid cap (size rank 285; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-VMM | Consumer Services | 97.15 | -2.8 | 2.8 | 12.2 | -20 | -28 | 33 | 58 | 286 | -11.6 | no | 70 | not eligible: not a mid cap (size rank 286; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SGMART | Metals & Mining | 868.25 | -1.6 | -16.3 | 0.4 | 47 | 148 | 48 | 57 | 287 | 32.4 | yes | 79 | not eligible: not a mid cap (size rank 287; small cap)
-ALIVUS | - | 1426.60 | -0.6 | 1.2 | 2.1 | 35 | 57 | 29 | 57 | 288 | 21.1 | yes | 94 | not eligible: not a mid cap (size rank 288; small cap)
-PARAS | Capital Goods | 1430.50 | 2.2 | 13.7 | 7.6 | 75 | 92 | 53 | 56 | 289 | 33.6 | yes | 94 | not eligible: not a mid cap (size rank 289; small cap)
-AEQUS | Capital Goods | 225.02 | 0.4 | 0.3 | 3.2 | 17 | - | 56 | 56 | - | 9.0 | yes | 78 | not eligible: under 1 year of history
-NBCC | Construction | 76.27 | -0.3 | -1.8 | 6.0 | -24 | -34 | 36 | 56 | 290 | -15.0 | no | 62 | not eligible: not a mid cap (size rank 290; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-ANANTRAJ | Realty | 456.90 | 2.2 | 3.4 | -1.5 | -11 | -26 | 45 | 55 | 291 | -14.6 | no | 72 | not eligible: not a mid cap (size rank 291; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-FCL | - | 47.46 | -0.9 | 11.3 | -7.3 | 19 | 89 | 61 | 55 | - | 22.7 | yes | 78 | not eligible: price under Rs 50
-LLOYDSME | Metals & Mining | 1505.80 | -1.7 | -11.4 | -17.6 | -16 | 19 | 37 | 54 | 292 | -10.6 | yes | 72 | not eligible: not a mid cap (size rank 292; small cap); below its 200-DMA; more than 25% below its 52-week high
-GRAPHITE | Capital Goods | 813.65 | 0.7 | 3.0 | 8.9 | 12 | 45 | 43 | 54 | 293 | 15.0 | yes | 96 | not eligible: not a mid cap (size rank 293; small cap)
-SCI | Services | 254.87 | 2.3 | -0.3 | 0.4 | -13 | 2 | 45 | 53 | 294 | -8.7 | no | 74 | not eligible: not a mid cap (size rank 294; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-JYOTICNC | Capital Goods | 1132.70 | 3.7 | 8.6 | 18.4 | 90 | 14 | 47 | 53 | 295 | 33.3 | yes | 100 | not eligible: not a mid cap (size rank 295; small cap)
-BEML | Capital Goods | 2388.40 | 0.7 | 18.9 | 20.9 | 39 | 21 | 43 | 53 | 296 | 30.1 | yes | 100 | not eligible: not a mid cap (size rank 296; small cap)
-LEMONTREE | Consumer Services | 127.87 | 1.9 | 0.2 | 14.8 | 12 | -16 | 31 | 52 | 297 | 13.1 | yes | 78 | not eligible: not a mid cap (size rank 297; small cap)
-BBOX | Information Technology | 935.25 | 6.4 | 9.5 | 13.9 | -10 | 75 | 48 | 51 | 298 | 22.4 | yes | 87 | not eligible: not a mid cap (size rank 298; small cap)
-RAIN | Chemicals | 163.41 | -1.5 | 1.9 | -20.8 | -13 | 44 | 58 | 51 | 299 | -8.1 | yes | 67 | not eligible: not a mid cap (size rank 299; small cap); below its 200-DMA; more than 25% below its 52-week high
-LLOYDSENGG | Capital Goods | 81.92 | 1.9 | -2.6 | -5.4 | 11 | 45 | 53 | 51 | 300 | 10.1 | yes | 80 | not eligible: not a mid cap (size rank 300; small cap)
-EQUITASBNK | Financial Services | 52.17 | -0.2 | -9.7 | -8.7 | -26 | -19 | 37 | 51 | 301 | -23.4 | no | 63 | not eligible: not a mid cap (size rank 301; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-ASTRAL | Capital Goods | 1257.70 | -1.6 | 2.7 | -7.9 | -20 | -14 | 32 | 51 | 302 | -15.2 | no | 72 | not eligible: not a mid cap (size rank 302; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SRF | Chemicals | 2588.30 | -1.3 | 2.9 | 9.7 | -5 | -9 | 30 | 51 | 303 | -0.3 | no | 83 | not eligible: not a mid cap (size rank 303; small cap); below its 200-DMA; 50-DMA below 200-DMA
-QPOWER | Capital Goods | 1626.80 | 2.9 | 10.8 | 13.7 | 53 | 104 | 56 | 51 | 304 | 34.1 | yes | 99 | not eligible: not a mid cap (size rank 304; small cap)
-EMMVEE | Capital Goods | 273.45 | 0.4 | 4.9 | 12.2 | -16 | 18 | 51 | 50 | 305 | -3.3 | no | 75 | not eligible: not a mid cap (size rank 305; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-IEX | Financial Services | 110.68 | 1.2 | 1.4 | 5.1 | -14 | -23 | 33 | 50 | 306 | -8.0 | no | 72 | not eligible: not a mid cap (size rank 306; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-ZENTEC | Capital Goods | 1909.30 | 6.0 | 12.7 | 17.7 | 15 | 32 | 38 | 50 | 307 | 16.0 | yes | 96 | not eligible: not a mid cap (size rank 307; small cap)
-EMCURE | Healthcare | 2352.30 | 1.3 | 1.8 | 26.1 | 39 | 73 | 33 | 49 | 308 | 30.8 | yes | 100 | not eligible: not a mid cap (size rank 308; small cap)
-TANLA | Information Technology | 657.80 | 6.7 | -3.3 | 6.4 | 25 | 10 | 48 | 49 | 309 | 23.8 | yes | 90 | not eligible: not a mid cap (size rank 309; small cap)
-GODFRYPHLP | Fast Moving Consumer Goods | 1873.00 | -3.0 | 7.2 | 7.4 | -18 | -36 | 48 | 49 | 310 | -9.5 | no | 64 | not eligible: not a mid cap (size rank 310; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SHYAMMETL | Capital Goods | 1390.20 | 5.4 | 8.9 | 21.8 | 43 | 66 | 29 | 49 | 311 | 39.8 | yes | 100 | not eligible: not a mid cap (size rank 311; small cap)
-ABDL | Fast Moving Consumer Goods | 872.20 | 0.9 | 8.6 | 22.8 | 56 | 33 | 40 | 49 | 312 | 44.6 | yes | 100 | not eligible: not a mid cap (size rank 312; small cap)
-KEC | Construction | 294.05 | -0.5 | -0.4 | -14.5 | -41 | -58 | 38 | 49 | 313 | -37.8 | no | 39 | not eligible: not a mid cap (size rank 313; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-TITAGARH | Capital Goods | 759.50 | 1.3 | 5.8 | 14.2 | -8 | -12 | 38 | 49 | 314 | -2.6 | no | 81 | not eligible: not a mid cap (size rank 314; small cap); below its 200-DMA; 50-DMA below 200-DMA
-AARTIPHARM | Healthcare | 1038.50 | 1.2 | 1.7 | 11.9 | 64 | 46 | 47 | 49 | 315 | 35.0 | yes | 100 | not eligible: not a mid cap (size rank 315; small cap)
-EDELWEISS | Financial Services | 122.02 | 0.9 | -4.8 | -3.8 | 8 | 7 | 40 | 48 | 316 | 0.9 | yes | 85 | not eligible: not a mid cap (size rank 316; small cap)
-LALPATHLAB | Healthcare | 1999.20 | -0.3 | -2.0 | 4.6 | 24 | 28 | 29 | 48 | 317 | 17.9 | yes | 98 | not eligible: not a mid cap (size rank 317; small cap)
-NUVAMA | Financial Services | 1841.00 | 1.5 | 4.7 | 3.2 | 18 | 25 | 38 | 48 | 318 | 15.1 | yes | 93 | not eligible: not a mid cap (size rank 318; small cap)
-LTTS | Information Technology | 4403.50 | -0.3 | 4.3 | 5.3 | 28 | 2 | 38 | 48 | 319 | 24.9 | yes | 94 | not eligible: not a mid cap (size rank 319; small cap)
-FLUOROCHEM | Chemicals | 4789.50 | -2.7 | -2.2 | 11.9 | 32 | 37 | 32 | 48 | 320 | 19.1 | yes | 96 | not eligible: not a mid cap (size rank 320; small cap)
-IPCALAB | Healthcare | 1734.10 | -1.3 | -4.5 | -10.0 | 14 | 21 | 27 | 47 | 321 | 1.1 | yes | 86 | not eligible: not a mid cap (size rank 321; small cap)
-NATCOPHARM | Healthcare | 806.15 | 0.1 | -0.0 | 2.4 | -21 | -7 | 35 | 47 | 322 | -12.9 | no | 67 | not eligible: not a mid cap (size rank 322; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SBICARD | Financial Services | 574.25 | 0.3 | -0.2 | 6.3 | -8 | -34 | 29 | 47 | 323 | -10.0 | no | 64 | not eligible: not a mid cap (size rank 323; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-TATACAP | Financial Services | 341.90 | 0.9 | -0.3 | 4.8 | 12 | 7 | 29 | 47 | 324 | 1.2 | no | 89 | not eligible: not a mid cap (size rank 324; small cap); 50-DMA below 200-DMA
-ANANDRATHI | Financial Services | 2442.00 | 0.1 | 3.7 | 7.6 | 42 | 70 | 19 | 46 | 325 | 25.2 | yes | 100 | not eligible: not a mid cap (size rank 325; small cap)
-BALUFORGE | Capital Goods | 525.85 | -1.2 | 5.0 | 16.1 | 10 | -18 | 53 | 46 | 326 | 8.3 | yes | 80 | not eligible: not a mid cap (size rank 326; small cap)
-HUDCO | Financial Services | 156.30 | 0.5 | -1.2 | 5.9 | -23 | -34 | 33 | 46 | 327 | -16.3 | no | 65 | not eligible: not a mid cap (size rank 327; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-PARAGMILK | - | 339.35 | 6.1 | -1.2 | 38.5 | 53 | -2 | 51 | 45 | 328 | 41.9 | yes | 99 | not eligible: not a mid cap (size rank 328; small cap)
-IGIL | Services | 470.95 | 0.0 | 9.2 | 15.8 | 27 | 41 | 38 | 45 | 329 | 34.3 | yes | 100 | not eligible: not a mid cap (size rank 329; small cap)
-MRF | Automobile and Auto Components | 132945.00 | 0.0 | 2.6 | 12.6 | 8 | -13 | 23 | 45 | 330 | 1.8 | no | 86 | not eligible: not a mid cap (size rank 330; small cap); 50-DMA below 200-DMA
-J&KBANK | Financial Services | 153.19 | -1.7 | 4.4 | 25.3 | 9 | 43 | 46 | 45 | 331 | 9.3 | no | 80 | not eligible: not a mid cap (size rank 331; small cap); 50-DMA below 200-DMA
-SUPREMEIND | Capital Goods | 3299.70 | -1.5 | 4.6 | 2.8 | -7 | -8 | 29 | 44 | 332 | -7.0 | no | 81 | not eligible: not a mid cap (size rank 332; small cap); below its 200-DMA; 50-DMA below 200-DMA
-KPRMILL | Textiles | 1208.60 | -0.5 | 0.1 | 11.6 | 25 | 10 | 42 | 44 | 333 | 16.7 | yes | 99 | not eligible: not a mid cap (size rank 333; small cap)
-TATACOMM | Telecommunication | 1719.50 | -1.7 | -0.2 | 0.6 | -12 | -10 | 32 | 44 | 334 | 0.8 | yes | 83 | not eligible: not a mid cap (size rank 334; small cap)
-COROMANDEL | Chemicals | 1956.80 | -1.7 | -0.8 | 13.8 | 12 | -14 | 32 | 43 | 335 | -0.8 | no | 81 | not eligible: not a mid cap (size rank 335; small cap); below its 200-DMA; 50-DMA below 200-DMA
-CASTROLIND | Oil Gas & Consumable Fuels | 191.56 | 1.5 | 0.6 | 2.1 | 5 | 0 | 15 | 43 | 336 | 2.4 | yes | 95 | not eligible: not a mid cap (size rank 336; small cap)
-ASTRAMICRO | Capital Goods | 1762.00 | 1.1 | 8.5 | 11.6 | 26 | 77 | 41 | 43 | 337 | 23.5 | yes | 95 | not eligible: not a mid cap (size rank 337; small cap)
-CONCOR | Services | 426.00 | 0.6 | -0.3 | 1.2 | -8 | -17 | 28 | 43 | 338 | -10.8 | no | 80 | not eligible: not a mid cap (size rank 338; small cap); below its 200-DMA; 50-DMA below 200-DMA
-SAREGAMA | Media Entertainment & Publication | 609.05 | 0.8 | -7.4 | 13.6 | 44 | 57 | 45 | 43 | 339 | 33.9 | yes | 90 | not eligible: not a mid cap (size rank 339; small cap)
-TENNIND | Automobile and Auto Components | 454.55 | -1.2 | 3.2 | 6.2 | -23 | -5 | 37 | 42 | 340 | -15.8 | no | 70 | not eligible: not a mid cap (size rank 340; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-BSOFT | Information Technology | 301.05 | 1.5 | -1.2 | -12.1 | -6 | -23 | 41 | 42 | 341 | -7.6 | no | 65 | not eligible: not a mid cap (size rank 341; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-GOKEX | Textiles | 782.20 | -1.5 | 1.5 | 21.1 | 13 | -18 | 55 | 42 | 342 | 7.5 | no | 83 | not eligible: not a mid cap (size rank 342; small cap); 50-DMA below 200-DMA
-PTCIL | Capital Goods | 26200.00 | 3.1 | 7.3 | 6.1 | 62 | 53 | 38 | 41 | 343 | 34.4 | yes | 100 | not eligible: not a mid cap (size rank 343; small cap)
-CRAFTSMAN | Automobile and Auto Components | 12210.00 | 0.5 | 4.8 | 12.7 | 35 | 80 | 37 | 41 | 344 | 30.5 | yes | 100 | not eligible: not a mid cap (size rank 344; small cap)
-AJANTPHARM | Healthcare | 3339.50 | -1.3 | 0.9 | -3.5 | 14 | 33 | 26 | 41 | 345 | 3.6 | yes | 90 | not eligible: not a mid cap (size rank 345; small cap)
-IRCTC | Consumer Services | 457.55 | -0.1 | 2.3 | 3.0 | -10 | -35 | 23 | 40 | 346 | -10.2 | no | 65 | not eligible: not a mid cap (size rank 346; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-ANTHEM | Healthcare | 1037.10 | 1.6 | 8.3 | 24.9 | 36 | 60 | 29 | 40 | 347 | 29.7 | yes | 100 | not eligible: not a mid cap (size rank 347; small cap)
-ONESOURCE | Healthcare | 1554.70 | 1.8 | -2.9 | -0.9 | -15 | -7 | 45 | 40 | 348 | -0.7 | no | 83 | not eligible: not a mid cap (size rank 348; small cap); below its 200-DMA; 50-DMA below 200-DMA
-SHREECEM | Construction Materials | 25460.00 | -2.8 | 1.2 | 10.1 | 1 | -4 | 24 | 40 | 349 | 3.3 | no | 91 | not eligible: not a mid cap (size rank 349; small cap); 50-DMA below 200-DMA
-SUNTV | Media Entertainment & Publication | 651.05 | 1.3 | -4.1 | 5.0 | 30 | 21 | 39 | 39 | 350 | 17.4 | yes | 93 | not eligible: not a mid cap (size rank 350; small cap)
-HAPPYFORGE | Capital Goods | 1940.00 | 3.4 | 9.7 | 7.8 | 40 | 86 | 39 | 39 | 351 | 19.0 | yes | 80 | not eligible: not a mid cap (size rank 351; small cap)
-GRWRHITECH | Capital Goods | 7577.50 | 0.3 | -4.0 | 8.0 | 24 | 82 | 52 | 39 | 352 | 26.7 | yes | 95 | not eligible: not a mid cap (size rank 352; small cap)
-CEMPRO | Construction | 1317.10 | -0.3 | -8.5 | 2.3 | 23 | 63 | 53 | 39 | 353 | 23.7 | yes | 80 | not eligible: not a mid cap (size rank 353; small cap)
-AETHER | Chemicals | 1832.90 | 2.5 | 14.8 | 15.9 | 67 | 105 | 43 | 38 | 354 | 34.5 | yes | 100 | not eligible: not a mid cap (size rank 354; small cap)
-BALRAMCHIN | Fast Moving Consumer Goods | 691.65 | 3.4 | 11.7 | 8.9 | 34 | 51 | 43 | 38 | 355 | 18.9 | yes | 90 | not eligible: not a mid cap (size rank 355; small cap)
-NLCINDIA | Power | 234.14 | -0.0 | 3.1 | -1.5 | -33 | -6 | 39 | 38 | 356 | -16.6 | no | 63 | not eligible: not a mid cap (size rank 356; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-PRIVISCL | Chemicals | 3682.40 | -0.5 | 1.8 | 11.7 | 13 | 15 | 32 | 38 | 357 | 10.7 | yes | 98 | not eligible: not a mid cap (size rank 357; small cap)
-EBGNG | Information Technology | 519.10 | -2.3 | 7.0 | -24.8 | 18 | 55 | 59 | 38 | 358 | 0.2 | yes | 71 | not eligible: not a mid cap (size rank 358; small cap); more than 25% below its 52-week high
-INTELLECT | Information Technology | 568.70 | 0.5 | -1.7 | -5.7 | -21 | -48 | 40 | 38 | 359 | -16.3 | no | 51 | not eligible: not a mid cap (size rank 359; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-CYIENT | Information Technology | 1239.70 | 2.6 | 6.8 | 8.3 | 36 | 8 | 36 | 37 | 360 | 28.4 | yes | 100 | not eligible: not a mid cap (size rank 360; small cap)
-RUBICON | Healthcare | 1948.70 | 4.4 | 16.3 | 25.0 | 94 | 180 | 45 | 37 | 361 | 49.1 | yes | 100 | not eligible: not a mid cap (size rank 361; small cap)
-VIYASH | Healthcare | 227.22 | -0.8 | -3.3 | 1.2 | -13 | -5 | 43 | 37 | 362 | -4.0 | no | 77 | not eligible: not a mid cap (size rank 362; small cap); below its 200-DMA; 50-DMA below 200-DMA
-ZENSARTECH | Information Technology | 541.40 | 3.5 | 2.2 | 0.8 | 10 | -25 | 40 | 37 | 363 | 6.4 | no | 72 | not eligible: not a mid cap (size rank 363; small cap); 50-DMA below 200-DMA; more than 25% below its 52-week high
-CREDITACC | Financial Services | 986.90 | 0.5 | 0.3 | -5.0 | -24 | -26 | 40 | 37 | 364 | -24.7 | no | 61 | not eligible: not a mid cap (size rank 364; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-KPIGREEN | Power | 312.55 | 2.2 | -1.0 | 7.7 | -26 | -33 | 49 | 37 | 365 | -15.6 | no | 62 | not eligible: not a mid cap (size rank 365; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-MARINE | - | 423.80 | 1.3 | 4.1 | 0.7 | 58 | 72 | 55 | 37 | 366 | 42.1 | yes | 89 | not eligible: not a mid cap (size rank 366; small cap)
-SGFIN | - | 630.65 | 0.9 | -19.9 | -14.2 | 11 | 57 | 51 | 36 | 367 | 7.3 | yes | 76 | not eligible: not a mid cap (size rank 367; small cap)
-KAJARIACER | Consumer Durables | 1224.30 | 0.5 | 1.9 | 11.1 | 14 | 13 | 29 | 36 | 368 | 8.0 | yes | 97 | not eligible: not a mid cap (size rank 368; small cap)
-BAJAJHLDNG | Financial Services | 12649.00 | 0.7 | 9.6 | 24.5 | 22 | 8 | 28 | 36 | 369 | 18.2 | yes | 100 | not eligible: not a mid cap (size rank 369; small cap)
-OLECTRA | Automobile and Auto Components | 986.30 | 0.2 | -1.0 | 1.0 | -16 | -29 | 45 | 35 | 370 | -16.7 | no | 64 | not eligible: not a mid cap (size rank 370; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-TATATECH | Information Technology | 710.60 | 0.4 | 0.4 | 7.8 | 1 | 5 | 35 | 35 | 371 | 3.9 | yes | 81 | not eligible: not a mid cap (size rank 371; small cap)
-CHOICEIN | Financial Services | 772.90 | 0.0 | 3.3 | 6.0 | 15 | -3 | 32 | 35 | 372 | 5.7 | yes | 91 | not eligible: not a mid cap (size rank 372; small cap)
-ICIL | Textiles | 665.25 | 3.7 | 12.1 | 48.1 | 113 | 106 | 61 | 34 | 373 | 76.5 | yes | 100 | not eligible: not a mid cap (size rank 373; small cap)
-TARIL | Capital Goods | 299.70 | 0.3 | 3.5 | -5.1 | -7 | -4 | 56 | 34 | 374 | -1.5 | no | 83 | not eligible: not a mid cap (size rank 374; small cap); below its 200-DMA; 50-DMA below 200-DMA
-INDGN | Healthcare | 668.80 | 0.1 | 2.6 | 12.7 | 28 | 30 | 29 | 34 | 375 | 24.4 | yes | 100 | not eligible: not a mid cap (size rank 375; small cap)
-APLLTD | - | 1024.90 | 1.1 | 0.8 | 28.9 | 39 | 14 | 31 | 34 | 376 | 28.3 | yes | 97 | not eligible: not a mid cap (size rank 376; small cap)
-NEOGEN | Chemicals | 2855.40 | -2.7 | 2.4 | 26.3 | 54 | 125 | 52 | 34 | 377 | 45.6 | yes | 97 | not eligible: not a mid cap (size rank 377; small cap)
-NAZARA | Media Entertainment & Publication | 386.65 | -0.9 | -5.7 | -4.6 | 39 | 47 | 39 | 33 | 378 | 21.3 | yes | 90 | not eligible: not a mid cap (size rank 378; small cap)
-PRICOLLTD | Automobile and Auto Components | 611.85 | -1.3 | -1.7 | -4.8 | 9 | -6 | 42 | 33 | 379 | -4.1 | yes | 76 | not eligible: not a mid cap (size rank 379; small cap); below its 200-DMA
-SENCO | Consumer Durables | 302.05 | 1.7 | -3.4 | -0.4 | -13 | -6 | 45 | 33 | 380 | -10.0 | no | 72 | not eligible: not a mid cap (size rank 380; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-AIAENG | Capital Goods | 3249.80 | -2.7 | -4.1 | -10.7 | -28 | -15 | 31 | 33 | 381 | -19.6 | no | 64 | not eligible: not a mid cap (size rank 381; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-TEJASNET | Telecommunication | 450.35 | 12.4 | 12.5 | 8.0 | -13 | -12 | 60 | 33 | 382 | -5.6 | no | 71 | not eligible: not a mid cap (size rank 382; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-JSLL | Consumer Services | 333.40 | 0.3 | 3.5 | -4.1 | -46 | -53 | 58 | 33 | 383 | -39.5 | no | 43 | not eligible: not a mid cap (size rank 383; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SIGNATURE | Realty | 861.35 | 0.6 | 0.2 | 20.2 | 1 | -23 | 37 | 32 | 384 | 6.3 | no | 75 | not eligible: not a mid cap (size rank 384; small cap); 50-DMA below 200-DMA
-PGIL | Textiles | 1522.20 | -0.2 | 2.9 | 27.8 | 84 | 74 | 46 | 32 | 385 | 50.9 | yes | 100 | not eligible: not a mid cap (size rank 385; small cap)
-TEGA | Capital Goods | 1618.20 | 1.4 | 5.1 | -8.3 | -8 | -16 | 40 | 32 | 386 | -5.6 | yes | 76 | not eligible: not a mid cap (size rank 386; small cap); below its 200-DMA
-NH | Healthcare | 1983.40 | -0.7 | 0.5 | 15.7 | 5 | -2 | 28 | 32 | 387 | 7.4 | no | 95 | not eligible: not a mid cap (size rank 387; small cap); 50-DMA below 200-DMA
-IBULLSLTD | - | 28.01 | -0.4 | -3.4 | -11.5 | 33 | 33 | 62 | 32 | - | 21.1 | yes | 74 | not eligible: price under Rs 50; more than 25% below its 52-week high
-MARKSANS | Healthcare | 277.80 | 1.6 | 0.0 | -11.9 | 13 | 44 | 44 | 32 | 388 | 10.0 | yes | 80 | not eligible: not a mid cap (size rank 388; small cap)
-KMEW | Services | 711.15 | 0.8 | 0.2 | 15.1 | 85 | 147 | 59 | 32 | 389 | 48.6 | yes | 96 | not eligible: not a mid cap (size rank 389; small cap)
-GABRIEL | Automobile and Auto Components | 1499.00 | -1.3 | -0.6 | 3.7 | 36 | 42 | 50 | 32 | 390 | 23.2 | yes | 91 | not eligible: not a mid cap (size rank 390; small cap)
-APOLLOTYRE | Automobile and Auto Components | 428.25 | 0.7 | 1.8 | 10.8 | 9 | -18 | 28 | 32 | 391 | 1.3 | no | 80 | not eligible: not a mid cap (size rank 391; small cap); 50-DMA below 200-DMA
-VIKRAMSOLR | Capital Goods | 139.14 | -0.8 | 4.7 | 8.7 | -30 | -54 | 46 | 32 | 392 | -23.0 | no | 48 | not eligible: not a mid cap (size rank 392; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-DEEPAKFERT | Chemicals | 1519.30 | 2.2 | 7.3 | 28.5 | 8 | 5 | 45 | 32 | 393 | 15.6 | no | 91 | not eligible: not a mid cap (size rank 393; small cap); 50-DMA below 200-DMA
-ROLEXRINGS | - | 192.25 | -2.1 | -0.7 | 13.7 | 37 | 85 | 49 | 32 | 394 | 24.1 | yes | 88 | not eligible: not a mid cap (size rank 394; small cap)
-THANGAMAYL | Consumer Durables | 3846.40 | 1.6 | 2.0 | -16.9 | -9 | 22 | 55 | 32 | 395 | -18.0 | no | 53 | not eligible: not a mid cap (size rank 395; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-MEDANTA | Healthcare | 1441.50 | 0.3 | -3.9 | 10.9 | 21 | 19 | 31 | 31 | 396 | 12.9 | yes | 94 | not eligible: not a mid cap (size rank 396; small cap)
-KRN | Capital Goods | 960.90 | -1.0 | 1.2 | -20.4 | -13 | 15 | 53 | 31 | 397 | -17.9 | yes | 58 | not eligible: not a mid cap (size rank 397; small cap); below its 200-DMA; more than 25% below its 52-week high
-FIRSTCRY | Consumer Services | 167.78 | -0.5 | -0.6 | 1.2 | -26 | -48 | 44 | 31 | 398 | -19.1 | no | 53 | not eligible: not a mid cap (size rank 398; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-INOXINDIA | Capital Goods | 2288.40 | 3.2 | 9.6 | 20.5 | 53 | 98 | 44 | 31 | 399 | 32.6 | yes | 100 | not eligible: not a mid cap (size rank 399; small cap)
-MSUMI | Automobile and Auto Components | 41.22 | -2.4 | -1.0 | 15.3 | 6 | -16 | 32 | 31 | - | 5.8 | no | 79 | not eligible: price under Rs 50; 50-DMA below 200-DMA
-GMDCLTD | Metals & Mining | 458.70 | -0.9 | -1.7 | 4.5 | -32 | -10 | 47 | 30 | 400 | -19.7 | no | 61 | not eligible: not a mid cap (size rank 400; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-MANINDS | - | 716.25 | 1.3 | 0.4 | -10.7 | 43 | 54 | 61 | 30 | 401 | 17.8 | yes | 70 | not eligible: not a mid cap (size rank 401; small cap); more than 25% below its 52-week high
-IOLCP | - | 174.47 | 1.2 | -2.5 | -5.7 | 35 | 90 | 54 | 30 | 402 | 24.4 | yes | 79 | not eligible: not a mid cap (size rank 402; small cap)
-AWL | Fast Moving Consumer Goods | 168.82 | -1.0 | 0.6 | 3.0 | -12 | -39 | 29 | 30 | 403 | -9.6 | no | 61 | not eligible: not a mid cap (size rank 403; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-STLNETWORK | - | 42.54 | 3.0 | 9.2 | 18.6 | 40 | 77 | 58 | 30 | - | 44.3 | yes | 78 | not eligible: price under Rs 50
-BLUESTONE | Consumer Durables | 670.65 | -3.6 | 0.8 | -2.9 | 40 | 18 | 51 | 30 | 404 | 6.4 | yes | 72 | not eligible: not a mid cap (size rank 404; small cap); more than 25% below its 52-week high
-BALKRISIND | Automobile and Auto Components | 2414.50 | -0.4 | 3.0 | 15.0 | 9 | 5 | 35 | 30 | 405 | 7.7 | no | 89 | not eligible: not a mid cap (size rank 405; small cap); 50-DMA below 200-DMA
-THELEELA | Consumer Services | 712.90 | 0.4 | 3.9 | 11.4 | 72 | 67 | 33 | 30 | 406 | 42.5 | yes | 100 | not eligible: not a mid cap (size rank 406; small cap)
-MOREPENLAB | - | 85.54 | 5.0 | -3.0 | -28.3 | 98 | 91 | 62 | 30 | 407 | 21.4 | yes | 58 | not eligible: not a mid cap (size rank 407; small cap); more than 25% below its 52-week high
-ARIS | - | 200.51 | 5.9 | 20.2 | 40.1 | 67 | 32 | 55 | 30 | 408 | 58.1 | yes | 100 | not eligible: not a mid cap (size rank 408; small cap)
-CENTUM | Capital Goods | 4160.00 | 3.5 | 0.3 | 3.9 | 19 | 65 | 51 | 30 | 409 | 19.3 | yes | 85 | not eligible: not a mid cap (size rank 409; small cap)
-BHARTIHEXA | Telecommunication | 1547.30 | -0.4 | -3.2 | -6.6 | 3 | -16 | 29 | 30 | 410 | -0.8 | yes | 84 | not eligible: not a mid cap (size rank 410; small cap); below its 200-DMA
-ACMESOLAR | Power | 433.40 | -0.1 | 5.3 | 4.2 | 40 | 77 | 39 | 30 | 411 | 25.7 | yes | 94 | not eligible: not a mid cap (size rank 411; small cap)
-SYNGENE | Healthcare | 455.20 | 0.9 | 2.6 | 14.2 | 3 | -28 | 36 | 29 | 412 | 8.8 | no | 69 | not eligible: not a mid cap (size rank 412; small cap); 50-DMA below 200-DMA; more than 25% below its 52-week high
-ACE | Capital Goods | 1356.80 | 1.0 | 14.3 | 32.1 | 53 | 40 | 36 | 29 | 413 | 34.1 | yes | 100 | not eligible: not a mid cap (size rank 413; small cap)
-TIPSMUSIC | Media Entertainment & Publication | 777.80 | 1.5 | -3.4 | -1.7 | 17 | 55 | 40 | 29 | 414 | 20.0 | yes | 93 | not eligible: not a mid cap (size rank 414; small cap)
-JSL | Metals & Mining | 734.20 | -0.2 | 1.3 | 7.6 | 7 | -4 | 31 | 29 | 415 | 0.5 | no | 85 | not eligible: not a mid cap (size rank 415; small cap); 50-DMA below 200-DMA
-TI | Fast Moving Consumer Goods | 545.95 | -1.7 | -0.9 | 9.8 | 20 | 8 | 34 | 29 | 416 | 13.5 | yes | 91 | not eligible: not a mid cap (size rank 416; small cap)
-TTML | Telecommunication | 32.90 | 2.1 | -5.2 | -8.5 | -23 | -36 | 50 | 29 | - | -16.8 | no | 61 | not eligible: price under Rs 50; below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-CAPLIPOINT | Healthcare | 2068.90 | 0.9 | 1.8 | -12.9 | 2 | 8 | 36 | 28 | 417 | -6.2 | yes | 72 | not eligible: not a mid cap (size rank 417; small cap); below its 200-DMA; more than 25% below its 52-week high
-CESC | Power | 127.37 | 0.6 | 1.1 | -0.6 | -30 | -25 | 28 | 28 | 418 | -18.4 | no | 64 | not eligible: not a mid cap (size rank 418; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SYNCOMF | - | 27.63 | 13.7 | 20.7 | 35.4 | 84 | 73 | 52 | 28 | - | 71.2 | yes | 100 | not eligible: price under Rs 50
-SSWL | - | 448.60 | -11.3 | -8.5 | -14.7 | 122 | 123 | 52 | 28 | 419 | 50.5 | yes | 78 | not eligible: not a mid cap (size rank 419; small cap)
-VRLLOG | - | 334.10 | 6.2 | -0.7 | 23.6 | 43 | 22 | 35 | 28 | 420 | 23.5 | yes | 98 | not eligible: not a mid cap (size rank 420; small cap)
-SCHAEFFLER | Automobile and Auto Components | 3887.10 | 6.2 | 7.7 | 9.9 | -6 | -4 | 29 | 27 | 421 | -2.2 | no | 89 | not eligible: not a mid cap (size rank 421; small cap); below its 200-DMA; 50-DMA below 200-DMA
-LUMAXTECH | Automobile and Auto Components | 2429.20 | -2.8 | 4.4 | 18.0 | 41 | 74 | 51 | 27 | 422 | 36.3 | yes | 97 | not eligible: not a mid cap (size rank 422; small cap)
-JWL | Capital Goods | 213.74 | 0.3 | 15.3 | 10.7 | -26 | -29 | 52 | 27 | 423 | -15.6 | no | 61 | not eligible: not a mid cap (size rank 423; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-FILATEX | - | 119.03 | 5.6 | 10.2 | 27.0 | 160 | 119 | 52 | 27 | 424 | 75.5 | yes | 100 | not eligible: not a mid cap (size rank 424; small cap)
-TORNTPOWER | Power | 1181.70 | 0.8 | -1.4 | 0.4 | -17 | -10 | 31 | 27 | 425 | -14.5 | no | 67 | not eligible: not a mid cap (size rank 425; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-UNIMECH | Capital Goods | 1854.20 | -0.5 | 5.9 | 11.8 | 97 | 90 | 52 | 27 | 426 | 46.8 | yes | 94 | not eligible: not a mid cap (size rank 426; small cap)
-MIDHANI | Capital Goods | 383.60 | 0.4 | 0.8 | 1.3 | -9 | 9 | 46 | 27 | 427 | -2.6 | yes | 80 | not eligible: not a mid cap (size rank 427; small cap); below its 200-DMA
-SJS | Automobile and Auto Components | 2101.50 | -3.1 | -2.6 | 2.5 | -0 | 19 | 39 | 27 | 428 | 2.4 | yes | 82 | not eligible: not a mid cap (size rank 428; small cap)
-IRCON | Construction | 110.40 | 1.3 | 2.4 | 9.4 | -19 | -33 | 41 | 26 | 429 | -13.7 | no | 62 | not eligible: not a mid cap (size rank 429; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-RPTECH | - | 681.20 | 4.9 | 5.3 | -18.8 | 25 | 105 | 50 | 26 | 430 | 5.4 | yes | 71 | not eligible: not a mid cap (size rank 430; small cap); more than 25% below its 52-week high
-ESCORTS | Capital Goods | 2771.70 | 6.5 | 13.1 | 5.8 | -3 | -22 | 32 | 26 | 431 | -6.5 | no | 70 | not eligible: not a mid cap (size rank 431; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-FIVESTAR | Financial Services | 386.00 | -2.1 | -10.1 | -7.8 | -13 | -35 | 41 | 26 | 432 | -18.4 | no | 62 | not eligible: not a mid cap (size rank 432; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SHAILY | Consumer Durables | 3437.60 | 0.3 | 13.3 | 12.5 | 15 | 33 | 51 | 26 | 433 | 24.0 | yes | 99 | not eligible: not a mid cap (size rank 433; small cap)
-GPIL | Capital Goods | 208.48 | 0.0 | -4.3 | 7.1 | -28 | -17 | 35 | 26 | 434 | -17.4 | no | 68 | not eligible: not a mid cap (size rank 434; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-ECLERX | Services | 1542.20 | 2.6 | 2.0 | -7.1 | 2 | -33 | 47 | 26 | 435 | -7.6 | yes | 62 | not eligible: not a mid cap (size rank 435; small cap); below its 200-DMA; more than 25% below its 52-week high
-ABBOTINDIA | Healthcare | 27815.00 | 0.3 | 6.5 | 6.4 | 4 | -6 | 22 | 26 | 436 | 4.8 | no | 92 | not eligible: not a mid cap (size rank 436; small cap); 50-DMA below 200-DMA
-KROSS | - | 278.65 | -0.2 | 0.6 | -7.4 | 46 | 67 | 54 | 26 | 437 | 29.6 | yes | 91 | not eligible: not a mid cap (size rank 437; small cap)
-SHANTIGOLD | - | 218.84 | 2.3 | 2.9 | -34.1 | -1 | -2 | 56 | 25 | 438 | -8.0 | yes | 52 | not eligible: not a mid cap (size rank 438; small cap); below its 200-DMA; more than 25% below its 52-week high
-TEXRAIL | Capital Goods | 126.22 | 3.6 | 12.5 | 21.2 | 21 | -4 | 49 | 25 | 439 | 16.4 | yes | 90 | not eligible: not a mid cap (size rank 439; small cap)
-MOBIKWIK | - | 212.89 | 1.2 | 0.3 | -2.7 | 9 | -17 | 52 | 25 | 440 | 4.4 | yes | 83 | not eligible: not a mid cap (size rank 440; small cap)
-DCBBANK | Financial Services | 223.73 | 1.2 | -6.0 | 12.0 | 28 | 24 | 38 | 25 | 441 | 15.5 | yes | 93 | not eligible: not a mid cap (size rank 441; small cap)
-AXISCADES | Capital Goods | 1891.40 | -1.6 | 1.4 | -5.4 | 1 | 25 | 51 | 25 | 442 | 8.2 | yes | 82 | not eligible: not a mid cap (size rank 442; small cap)
-GLAXO | Healthcare | 2866.50 | 1.2 | 6.1 | 14.0 | 30 | 14 | 27 | 25 | 443 | 12.7 | yes | 92 | not eligible: not a mid cap (size rank 443; small cap)
-PAISALO | Financial Services | 72.96 | -0.6 | -0.4 | -8.1 | 41 | 110 | 42 | 25 | 444 | 20.4 | yes | 78 | not eligible: not a mid cap (size rank 444; small cap)
-STAR | Healthcare | 963.50 | -1.7 | 1.0 | -12.2 | -13 | 4 | 36 | 25 | 445 | -6.6 | yes | 78 | not eligible: not a mid cap (size rank 445; small cap); below its 200-DMA
-KRISHANA | - | 245.95 | 2.3 | 1.9 | 10.5 | 84 | 133 | 43 | 25 | 446 | 56.2 | yes | 98 | not eligible: not a mid cap (size rank 446; small cap)
-CENTRALBK | Financial Services | 33.89 | 0.6 | 1.5 | 16.0 | 10 | -12 | 28 | 25 | - | 3.0 | no | 84 | not eligible: price under Rs 50; 50-DMA below 200-DMA
-PROTEAN | - | 704.25 | 0.9 | 1.8 | 11.4 | 14 | -16 | 51 | 24 | 447 | 19.8 | yes | 85 | not eligible: not a mid cap (size rank 447; small cap)
-IDBI | Financial Services | 76.41 | -1.0 | -2.6 | -4.5 | 3 | -26 | 48 | 24 | 448 | -8.4 | no | 66 | not eligible: not a mid cap (size rank 448; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-NCC | Construction | 129.80 | 1.1 | 0.4 | 9.9 | -15 | -27 | 32 | 24 | 449 | -9.5 | no | 74 | not eligible: not a mid cap (size rank 449; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SMLMAH | Capital Goods | 4533.40 | -3.5 | -6.3 | -6.5 | 21 | 58 | 63 | 24 | 450 | -3.4 | yes | 66 | not eligible: not a mid cap (size rank 450; small cap); below its 200-DMA; more than 25% below its 52-week high
-SAMBHV | - | 176.16 | -0.5 | -0.4 | 10.6 | 69 | 62 | 48 | 24 | 451 | 41.4 | yes | 99 | not eligible: not a mid cap (size rank 451; small cap)
-JAMNAAUTO | Automobile and Auto Components | 126.86 | -0.9 | -5.9 | 0.4 | -1 | 15 | 46 | 24 | 452 | -2.0 | yes | 84 | not eligible: not a mid cap (size rank 452; small cap); below its 200-DMA
-63MOONS | - | 865.40 | 1.3 | -5.2 | -7.6 | 42 | 14 | 55 | 24 | 453 | 17.6 | yes | 90 | not eligible: not a mid cap (size rank 453; small cap)
-AAVAS | Financial Services | 1103.10 | 0.2 | 1.1 | -0.8 | -18 | -33 | 30 | 24 | 454 | -14.9 | no | 66 | not eligible: not a mid cap (size rank 454; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-GICRE | Financial Services | 343.80 | -0.2 | 3.1 | 6.7 | -10 | -11 | 24 | 24 | 455 | -5.0 | no | 84 | not eligible: not a mid cap (size rank 455; small cap); below its 200-DMA; 50-DMA below 200-DMA
-GUJENERGY | - | 254.10 | 3.3 | 10.5 | 20.5 | -37 | -37 | 35 | 24 | 456 | -18.2 | no | 58 | not eligible: not a mid cap (size rank 456; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-DALBHARAT | Construction Materials | 1476.30 | -1.4 | -5.6 | 4.9 | -16 | -27 | 31 | 24 | 457 | -17.0 | no | 66 | not eligible: not a mid cap (size rank 457; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SENORES | Healthcare | 1173.20 | 5.5 | 9.8 | -3.8 | 5 | 42 | 43 | 24 | 458 | 2.3 | yes | 76 | not eligible: not a mid cap (size rank 458; small cap)
-AFFLE | Information Technology | 1632.00 | -0.9 | 1.0 | 18.1 | 12 | -5 | 36 | 24 | 459 | 8.5 | yes | 90 | not eligible: not a mid cap (size rank 459; small cap)
-SUNDARMFIN | Financial Services | 4261.00 | -1.0 | -0.8 | 7.9 | 2 | -9 | 29 | 24 | 460 | -7.3 | no | 76 | not eligible: not a mid cap (size rank 460; small cap); below its 200-DMA; 50-DMA below 200-DMA
-ITI | Telecommunication | 263.30 | 3.2 | -4.7 | 18.8 | -12 | -14 | 43 | 24 | 461 | -3.9 | no | 81 | not eligible: not a mid cap (size rank 461; small cap); below its 200-DMA; 50-DMA below 200-DMA
-JKCEMENT | Construction Materials | 5491.00 | -0.3 | 1.0 | 12.2 | 6 | -3 | 33 | 23 | 462 | 3.6 | no | 92 | not eligible: not a mid cap (size rank 462; small cap); 50-DMA below 200-DMA
-ABREL | Realty | 1291.90 | -0.2 | 2.8 | 23.9 | 4 | -27 | 40 | 23 | 463 | 0.5 | no | 73 | not eligible: not a mid cap (size rank 463; small cap); 50-DMA below 200-DMA; more than 25% below its 52-week high
-DEEPAKNTR | Chemicals | 1534.60 | 0.0 | 0.9 | 3.9 | -9 | -10 | 31 | 23 | 464 | -5.1 | no | 82 | not eligible: not a mid cap (size rank 464; small cap); below its 200-DMA; 50-DMA below 200-DMA
-BALAMINES | Chemicals | 1891.00 | -1.1 | 5.9 | 2.3 | 6 | 58 | 60 | 23 | 465 | 6.1 | yes | 74 | not eligible: not a mid cap (size rank 465; small cap); more than 25% below its 52-week high
-COHANCE | Healthcare | 498.00 | 1.1 | 4.9 | 3.5 | 15 | -14 | 50 | 23 | 466 | 19.8 | yes | 85 | not eligible: not a mid cap (size rank 466; small cap)
-KIMS | Healthcare | 783.65 | 0.5 | -1.3 | 11.6 | 3 | 16 | 32 | 23 | 467 | 5.9 | no | 92 | not eligible: not a mid cap (size rank 467; small cap); 50-DMA below 200-DMA
-ENDURANCE | Automobile and Auto Components | 2608.20 | -0.4 | 2.0 | 12.8 | -4 | -5 | 30 | 23 | 468 | 1.0 | no | 86 | not eligible: not a mid cap (size rank 468; small cap); 50-DMA below 200-DMA
-FSL | Services | 277.95 | 0.3 | -2.0 | -9.3 | 6 | -22 | 50 | 23 | 469 | 8.1 | yes | 77 | not eligible: not a mid cap (size rank 469; small cap)
-PRAJIND | Capital Goods | 247.08 | 0.5 | 6.6 | -2.8 | -30 | -28 | 45 | 23 | 470 | -23.9 | no | 59 | not eligible: not a mid cap (size rank 470; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-ASAHIINDIA | Automobile and Auto Components | 1193.00 | 1.0 | 1.2 | 30.9 | 32 | 20 | 34 | 22 | 471 | 30.1 | yes | 100 | not eligible: not a mid cap (size rank 471; small cap)
-RAYMONDREL | - | 649.95 | -1.0 | 6.2 | 19.9 | 16 | 26 | 61 | 22 | 472 | 15.8 | yes | 90 | not eligible: not a mid cap (size rank 472; small cap)
-NEWGEN | Information Technology | 417.30 | 0.7 | 1.5 | -8.4 | -6 | -55 | 53 | 22 | 473 | -13.9 | no | 46 | not eligible: not a mid cap (size rank 473; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-HDBFS | Financial Services | 538.50 | -0.6 | -5.1 | 7.8 | -19 | -28 | 29 | 22 | 474 | -17.6 | no | 70 | not eligible: not a mid cap (size rank 474; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-RATEGAIN | Information Technology | 654.65 | -1.1 | -3.3 | -19.3 | -12 | -8 | 44 | 22 | 475 | -12.0 | yes | 66 | not eligible: not a mid cap (size rank 475; small cap); below its 200-DMA; more than 25% below its 52-week high
-ATGL | Oil Gas & Consumable Fuels | 549.65 | -0.9 | -0.1 | 0.6 | -29 | -10 | 44 | 22 | 476 | -10.5 | no | 68 | not eligible: not a mid cap (size rank 476; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-SHAKTIPUMP | Capital Goods | 362.60 | 4.8 | 1.1 | -1.6 | -31 | -48 | 48 | 22 | 477 | -27.2 | no | 46 | not eligible: not a mid cap (size rank 477; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
-ARE&M | Automobile and Auto Components | 738.05 | 1.7 | 1.1 | 4.8 | -17 | -24 | 33 | 22 | 478 | -10.2 | no | 76 | not eligible: not a mid cap (size rank 478; small cap); below its 200-DMA; 50-DMA below 200-DMA
-SKIPPER | Capital Goods | 503.80 | 0.9 | 4.4 | -1.2 | -8 | 3 | 43 | 22 | 479 | 3.3 | yes | 83 | not eligible: not a mid cap (size rank 479; small cap)
-MGL | Oil Gas & Consumable Fuels | 1085.20 | 0.8 | -0.3 | 3.1 | -1 | -12 | 30 | 22 | 480 | -0.7 | no | 87 | not eligible: not a mid cap (size rank 480; small cap); below its 200-DMA; 50-DMA below 200-DMA
-LOTUSDEV | Realty | 229.94 | 4.9 | 0.1 | -5.2 | 67 | 35 | 46 | 22 | 481 | 34.8 | yes | 93 | not eligible: not a mid cap (size rank 481; small cap)
-PARADEEP | Chemicals | 138.15 | -0.6 | -2.1 | -1.2 | 10 | -13 | 40 | 21 | 482 | 2.2 | yes | 83 | not eligible: not a mid cap (size rank 482; small cap)
-STARHEALTH | Financial Services | 572.70 | -0.3 | 1.5 | 7.6 | 8 | 13 | 24 | 21 | 483 | 7.3 | yes | 94 | not eligible: not a mid cap (size rank 483; small cap)
-YATHARTH | Healthcare | 1110.00 | 0.2 | 2.3 | 20.2 | 39 | 44 | 38 | 21 | 484 | 29.0 | yes | 96 | not eligible: not a mid cap (size rank 484; small cap)
-HOMEFIRST | Financial Services | 975.10 | -0.5 | -4.8 | -8.3 | -8 | -18 | 36 | 21 | 485 | -13.0 | no | 76 | not eligible: not a mid cap (size rank 485; small cap); below its 200-DMA; 50-DMA below 200-DMA
-JKTYRE | Automobile and Auto Components | 373.90 | 0.9 | 1.6 | 20.3 | -8 | -17 | 38 | 21 | 486 | -5.6 | no | 62 | not eligible: not a mid cap (size rank 486; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+HDFCBANK | Financial Services | 858.15 | -1.1 | 1.4 | 23.9 | 16 | -14 | 24 | 3410 | 1 | 10.5 | no | 85 | not eligible: not a mid cap (size rank 1; large cap); 50-DMA below 200-DMA
+ICICIBANK | Financial Services | 1650.00 | 0.2 | 0.6 | 18.0 | 33 | 20 | 22 | 2539 | 2 | 20.0 | yes | 98 | not eligible: not a mid cap (size rank 2; large cap)
+RELIANCE | Oil Gas & Consumable Fuels | 1349.10 | -1.5 | -1.8 | 15.8 | 2 | -13 | 24 | 2261 | 3 | 2.1 | no | 85 | not eligible: not a mid cap (size rank 3; large cap); 50-DMA below 200-DMA
+SBIN | Financial Services | 1133.50 | -0.2 | -0.4 | 17.8 | 19 | 17 | 25 | 1744 | 4 | 8.6 | no | 92 | not eligible: not a mid cap (size rank 4; large cap); 50-DMA below 200-DMA
+BHARTIARTL | Telecommunication | 2050.00 | -2.3 | -3.2 | 3.9 | 13 | -5 | 22 | 1494 | 5 | 7.9 | yes | 95 | not eligible: not a mid cap (size rank 5; large cap)
+BSE | Financial Services | 3970.00 | -2.7 | 5.2 | 13.1 | -2 | 39 | 37 | 1422 | 6 | 14.1 | yes | 90 | not eligible: not a mid cap (size rank 6; large cap)
+INFY | Information Technology | 1156.00 | -1.8 | 2.3 | -2.4 | -4 | -25 | 32 | 1160 | 7 | -0.7 | no | 68 | not eligible: not a mid cap (size rank 7; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+KALYANKJIL | Consumer Durables | 710.95 | 1.0 | 11.7 | 42.8 | 107 | 43 | 51 | 995 | 8 | 45.4 | yes | 100 | not eligible: not a mid cap (size rank 8; large cap)
+BAJFINANCE | Financial Services | 1084.80 | -0.1 | -4.1 | 15.5 | 22 | 8 | 32 | 990 | 9 | 10.0 | yes | 94 | not eligible: not a mid cap (size rank 9; large cap)
+AXISBANK | Financial Services | 1408.80 | -0.1 | -0.7 | 15.8 | 10 | 10 | 26 | 961 | 10 | 9.4 | no | 97 | not eligible: not a mid cap (size rank 10; large cap); 50-DMA below 200-DMA
+KOTAKBANK | Financial Services | 519.35 | -0.1 | 2.0 | 12.5 | 38 | 24 | 23 | 951 | 11 | 27.2 | yes | 100 | not eligible: not a mid cap (size rank 11; large cap)
+MCX | Financial Services | 3930.00 | -1.5 | 10.2 | 23.2 | 36 | 103 | 40 | 935 | 12 | 32.0 | yes | 96 | not eligible: not a mid cap (size rank 12; large cap)
+M&M | Automobile and Auto Components | 3428.20 | 0.2 | -2.3 | 20.7 | 15 | -9 | 29 | 919 | 13 | 7.8 | no | 90 | not eligible: not a mid cap (size rank 13; large cap); 50-DMA below 200-DMA
+HINDALCO | Metals & Mining | 921.40 | 1.2 | 3.5 | 4.1 | -19 | 18 | 29 | 850 | 14 | -5.8 | no | 80 | not eligible: not a mid cap (size rank 14; large cap); below its 200-DMA; 50-DMA below 200-DMA
+LT | Construction | 4110.00 | -0.5 | -1.1 | 6.2 | 2 | 2 | 26 | 847 | 15 | 4.0 | no | 93 | not eligible: not a mid cap (size rank 15; large cap); 50-DMA below 200-DMA
+TCS | Information Technology | 2522.30 | -3.9 | 0.2 | 0.8 | 10 | -20 | 31 | 827 | 16 | 6.8 | no | 76 | not eligible: not a mid cap (size rank 16; large cap); 50-DMA below 200-DMA
+DIVISLAB | Healthcare | 12450.00 | 2.6 | 6.3 | 27.3 | 90 | 95 | 28 | 820 | 17 | 58.9 | yes | 100 | not eligible: not a mid cap (size rank 17; large cap)
+MARUTI | Automobile and Auto Components | 13640.00 | 0.3 | -3.9 | 19.7 | 5 | -15 | 26 | 809 | 18 | 3.2 | no | 79 | not eligible: not a mid cap (size rank 18; large cap); 50-DMA below 200-DMA
+ETERNAL | Consumer Services | 373.60 | 0.0 | 0.5 | 8.7 | 51 | 24 | 34 | 787 | 19 | 29.1 | yes | 98 | not eligible: not a mid cap (size rank 19; large cap)
+GROWW | Financial Services | 226.12 | 0.2 | 4.0 | 18.1 | 22 | 43 | 42 | 768 | 20 | 17.5 | yes | 99 | not eligible: not a mid cap (size rank 20; large cap)
+LAURUSLABS | Healthcare | 2571.40 | 2.1 | 4.5 | 6.9 | 85 | 163 | 33 | 635 | 21 | 61.3 | yes | 100 | not eligible: not a mid cap (size rank 21; large cap)
+TATASTEEL | Metals & Mining | 161.40 | -1.0 | 1.3 | -3.7 | -23 | -4 | 28 | 609 | 22 | -16.1 | no | 73 | not eligible: not a mid cap (size rank 22; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+SHRIRAMFIN | Financial Services | 920.90 | 0.0 | -7.0 | 11.9 | 0 | 12 | 38 | 608 | 23 | -7.8 | no | 81 | not eligible: not a mid cap (size rank 23; large cap); below its 200-DMA; 50-DMA below 200-DMA
+ITC | Fast Moving Consumer Goods | 303.50 | -1.5 | -1.9 | 14.3 | 9 | -26 | 24 | 589 | 24 | 5.2 | no | 75 | not eligible: not a mid cap (size rank 24; large cap); 50-DMA below 200-DMA; more than 25% below its 52-week high
+TITAN | Consumer Durables | 4600.70 | -2.3 | -1.8 | 3.7 | 14 | 18 | 25 | 541 | 25 | 1.9 | yes | 89 | not eligible: not a mid cap (size rank 25; large cap)
+EICHERMOT | Automobile and Auto Components | 8100.00 | 0.4 | -2.8 | 12.2 | 14 | 14 | 28 | 541 | 26 | 8.7 | no | 97 | not eligible: not a mid cap (size rank 26; large cap); 50-DMA below 200-DMA
+PNB | Financial Services | 149.83 | -0.2 | 0.8 | 22.0 | 44 | 22 | 29 | 537 | 27 | 29.3 | yes | 96 | not eligible: not a mid cap (size rank 27; large cap)
+PAYTM | Financial Services | 1747.00 | -3.8 | 1.6 | 6.9 | 60 | 38 | 42 | 531 | 28 | 27.7 | yes | 90 | not eligible: not a mid cap (size rank 28; large cap)
+POWERINDIA | Capital Goods | 32270.00 | -2.7 | 8.4 | 18.5 | -11 | 50 | 45 | 517 | 29 | 5.3 | no | 84 | not eligible: not a mid cap (size rank 29; large cap); 50-DMA below 200-DMA
+ADANIPORTS | Services | 1904.00 | 1.9 | -1.2 | 2.9 | 7 | 29 | 31 | 507 | 30 | 11.8 | yes | 98 | not eligible: not a mid cap (size rank 30; large cap)
+COFORGE | Information Technology | 2063.00 | -0.9 | 0.1 | 0.9 | 41 | 15 | 39 | 477 | 31 | 30.5 | yes | 96 | not eligible: not a mid cap (size rank 31; large cap)
+MEESHO | Consumer Services | 258.70 | -1.9 | 2.5 | 16.0 | 44 | - | 54 | 438 | - | 34.2 | yes | 98 | not eligible: under 1 year of history
+LICI | Financial Services | 406.75 | -1.0 | -0.4 | 6.1 | 0 | -10 | 27 | 437 | 32 | -0.5 | no | 90 | not eligible: not a mid cap (size rank 32; large cap); below its 200-DMA; 50-DMA below 200-DMA
+SUNPHARMA | Healthcare | 1895.50 | -0.9 | -0.3 | 6.6 | 6 | 7 | 20 | 433 | 33 | 3.6 | no | 95 | not eligible: not a mid cap (size rank 33; large cap); 50-DMA below 200-DMA
+HCLTECH | Information Technology | 1395.00 | -2.7 | 1.1 | -2.3 | 17 | -13 | 31 | 432 | 34 | 7.6 | yes | 81 | not eligible: not a mid cap (size rank 34; large cap)
+HAL | Capital Goods | 5460.00 | 0.9 | 10.6 | 12.5 | 28 | 19 | 29 | 428 | 35 | 21.1 | yes | 100 | not eligible: not a mid cap (size rank 35; large cap)
+APOLLOHOSP | Healthcare | 9108.00 | -0.0 | -2.1 | 7.8 | 12 | 23 | 22 | 427 | 36 | 10.0 | yes | 98 | not eligible: not a mid cap (size rank 36; large cap)
+INDIGO | Services | 5470.00 | -3.1 | -4.4 | 12.1 | 23 | -6 | 35 | 424 | 37 | 12.3 | yes | 92 | not eligible: not a mid cap (size rank 37; large cap)
+ASHOKLEY | Capital Goods | 151.78 | 2.5 | -3.9 | 4.8 | 1 | 5 | 39 | 423 | 38 | -8.4 | no | 72 | not eligible: not a mid cap (size rank 38; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+POLICYBZR | Financial Services | 1200.70 | 0.9 | 6.8 | 20.1 | -28 | -34 | 53 | 414 | 39 | -19.4 | no | 61 | not eligible: not a mid cap (size rank 39; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+APOLLO | Capital Goods | 439.45 | 0.4 | 4.7 | 10.2 | 9 | 62 | 58 | 410 | 40 | 24.3 | yes | 92 | not eligible: not a mid cap (size rank 40; large cap)
+BAJAJ-AUTO | Automobile and Auto Components | 10293.00 | 0.6 | -5.3 | -0.6 | -1 | 16 | 25 | 409 | 41 | -1.2 | yes | 83 | not eligible: not a mid cap (size rank 41; large cap); below its 200-DMA
+BHEL | Capital Goods | 446.50 | 0.0 | 8.0 | 15.2 | 10 | 58 | 38 | 402 | 42 | 18.6 | yes | 96 | not eligible: not a mid cap (size rank 42; large cap)
+INDHOTEL | Consumer Services | 921.00 | 0.3 | 1.9 | 13.5 | 42 | 26 | 26 | 400 | 43 | 29.1 | yes | 100 | not eligible: not a mid cap (size rank 43; large cap)
+V2RETAIL | Consumer Services | 149.02 | 2.2 | -0.7 | 1.1 | -39 | -36 | 52 | 393 | 44 | -26.6 | no | 58 | not eligible: not a mid cap (size rank 44; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+BEL | Capital Goods | 417.50 | -0.5 | 3.3 | 12.9 | 3 | 0 | 25 | 383 | 45 | 1.1 | no | 89 | not eligible: not a mid cap (size rank 45; large cap); 50-DMA below 200-DMA
+ATHERENERG | Automobile and Auto Components | 1950.00 | -0.3 | 4.2 | 11.0 | 108 | 180 | 48 | 380 | 46 | 60.8 | yes | 97 | not eligible: not a mid cap (size rank 46; large cap)
+DIXON | Consumer Durables | 13187.00 | -0.8 | 1.6 | 19.9 | 15 | -12 | 41 | 376 | 47 | 7.5 | yes | 88 | not eligible: not a mid cap (size rank 47; large cap)
+HEROMOTOCO | Automobile and Auto Components | 5352.00 | -1.8 | -6.9 | 3.6 | 11 | -11 | 28 | 372 | 48 | 1.8 | yes | 84 | not eligible: not a mid cap (size rank 48; large cap)
+TECHM | Information Technology | 906.50 | -1.9 | 0.7 | 1.2 | 17 | 24 | 30 | 366 | 49 | 17.8 | yes | 95 | not eligible: not a mid cap (size rank 49; large cap)
+ADANIENT | Metals & Mining | 2610.00 | -0.3 | -2.2 | 1.2 | -10 | 8 | 37 | 358 | 50 | -2.1 | yes | 81 | not eligible: not a mid cap (size rank 50; large cap); below its 200-DMA
+NETWEB | Information Technology | 4198.50 | -0.2 | 4.7 | 0.6 | -9 | 27 | 50 | 345 | 51 | -0.9 | yes | 75 | not eligible: not a mid cap (size rank 51; large cap); below its 200-DMA; more than 25% below its 52-week high
+TDPOWERSYS | Capital Goods | 653.05 | -3.6 | 11.2 | -8.5 | 6 | 80 | 57 | 334 | 52 | 7.7 | yes | 79 | not eligible: not a mid cap (size rank 52; large cap)
+POLYCAB | Capital Goods | 7545.00 | -0.4 | 2.2 | -3.1 | -20 | 0 | 32 | 333 | 53 | -11.0 | no | 75 | not eligible: not a mid cap (size rank 53; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+HINDUNILVR | Fast Moving Consumer Goods | 2150.30 | -1.2 | 0.4 | 15.3 | 3 | -12 | 24 | 330 | 54 | 2.1 | no | 87 | not eligible: not a mid cap (size rank 54; large cap); 50-DMA below 200-DMA
+CANBK | Financial Services | 130.85 | -0.9 | -2.0 | 11.3 | 2 | -10 | 30 | 329 | 55 | -0.2 | no | 82 | not eligible: not a mid cap (size rank 55; large cap); below its 200-DMA; 50-DMA below 200-DMA
+ADANIGREEN | Power | 1220.00 | 0.4 | -10.6 | -6.1 | -16 | 18 | 43 | 327 | 56 | -4.0 | yes | 76 | not eligible: not a mid cap (size rank 56; large cap); below its 200-DMA
+ULTRACEMCO | Construction Materials | 12400.00 | -1.6 | -3.1 | 12.3 | 10 | 6 | 25 | 323 | 57 | 6.7 | no | 95 | not eligible: not a mid cap (size rank 57; large cap); 50-DMA below 200-DMA
+TVSMOTOR | Automobile and Auto Components | 4430.80 | 1.4 | -3.9 | 5.6 | 32 | 29 | 29 | 321 | 58 | 14.3 | yes | 96 | not eligible: not a mid cap (size rank 58; large cap)
+BANKBARODA | Financial Services | 277.95 | 0.2 | 0.5 | 16.5 | 5 | -2 | 29 | 317 | 59 | 6.3 | no | 86 | not eligible: not a mid cap (size rank 59; large cap); 50-DMA below 200-DMA
+ADANIPOWER | Power | 198.47 | -1.0 | -3.7 | 5.0 | -15 | 33 | 35 | 317 | 60 | 0.1 | yes | 80 | not eligible: not a mid cap (size rank 60; large cap)
+CUMMINSIND | Capital Goods | 4282.00 | -0.0 | 5.3 | -3.8 | -25 | -1 | 33 | 314 | 61 | -15.0 | no | 71 | not eligible: not a mid cap (size rank 61; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+TMCV | Capital Goods | 420.25 | -2.1 | -4.9 | 6.0 | 12 | 30 | 38 | 312 | 62 | -2.1 | no | 83 | not eligible: not a mid cap (size rank 62; large cap); below its 200-DMA; 50-DMA below 200-DMA
+MUTHOOTFIN | Financial Services | 2486.10 | -1.1 | -2.5 | 3.2 | -23 | -32 | 38 | 312 | 63 | -19.0 | no | 61 | not eligible: not a mid cap (size rank 63; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+CUPID | Fast Moving Consumer Goods | 431.15 | -0.1 | 17.7 | 32.8 | 234 | 540 | 58 | 309 | 64 | 108.0 | yes | 100 | not eligible: not a mid cap (size rank 64; large cap)
+COALINDIA | Oil Gas & Consumable Fuels | 392.10 | -0.4 | 1.8 | 0.8 | -17 | 4 | 24 | 306 | 65 | -8.8 | no | 81 | not eligible: not a mid cap (size rank 65; large cap); below its 200-DMA; 50-DMA below 200-DMA
+ANGELONE | Financial Services | 381.60 | -0.9 | 9.3 | 35.2 | 14 | 39 | 42 | 304 | 66 | 26.9 | yes | 99 | not eligible: not a mid cap (size rank 66; large cap)
+SWIGGY | Consumer Services | 193.02 | 0.3 | 9.0 | 9.3 | -23 | -50 | 43 | 297 | 67 | -25.9 | no | 46 | not eligible: not a mid cap (size rank 67; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+ONGC | Oil Gas & Consumable Fuels | 221.00 | -1.0 | -0.5 | -1.9 | -16 | -11 | 25 | 296 | 68 | -12.6 | no | 73 | not eligible: not a mid cap (size rank 68; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+NTPC | Power | 325.00 | -0.7 | 2.2 | 2.8 | -14 | -1 | 21 | 292 | 69 | -7.9 | no | 79 | not eligible: not a mid cap (size rank 69; large cap); below its 200-DMA; 50-DMA below 200-DMA
+LENSKART | Consumer Services | 720.25 | -1.1 | -0.0 | 6.2 | 39 | 73 | 34 | 292 | 70 | 24.4 | yes | 97 | not eligible: not a mid cap (size rank 70; large cap)
+POWERGRID | Power | 266.00 | -2.0 | -0.3 | 0.4 | -7 | -4 | 22 | 289 | 71 | -5.9 | no | 83 | not eligible: not a mid cap (size rank 71; large cap); below its 200-DMA; 50-DMA below 200-DMA
+MOTHERSON | Automobile and Auto Components | 167.50 | 0.8 | 0.7 | 7.0 | 18 | 53 | 37 | 287 | 72 | 15.7 | yes | 97 | not eligible: not a mid cap (size rank 72; large cap)
+CHOLAFIN | Financial Services | 1778.00 | -1.3 | -4.8 | 12.1 | 19 | 7 | 34 | 281 | 73 | 5.8 | yes | 92 | not eligible: not a mid cap (size rank 73; large cap)
+MAXHEALTH | Healthcare | 1048.00 | 1.3 | -2.6 | 21.9 | 12 | -11 | 27 | 277 | 74 | 3.4 | no | 90 | not eligible: not a mid cap (size rank 74; large cap); 50-DMA below 200-DMA
+GVT&D | Capital Goods | 4340.00 | -2.6 | 6.6 | 8.0 | -9 | 50 | 45 | 275 | 75 | 1.3 | no | 78 | not eligible: not a mid cap (size rank 75; large cap); 50-DMA below 200-DMA
+UNIONBANK | Financial Services | 212.15 | -1.7 | -0.6 | 14.1 | 31 | 41 | 34 | 271 | 76 | 18.3 | yes | 97 | not eligible: not a mid cap (size rank 76; large cap)
+TMPV | Automobile and Auto Components | 262.85 | -2.6 | 0.3 | -1.0 | -32 | -27 | 33 | 267 | 77 | -20.0 | no | 66 | not eligible: not a mid cap (size rank 77; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+VEDL | Metals & Mining | 238.90 | -1.9 | 2.6 | 0.4 | -29 | -52 | 75 | 263 | 78 | -38.8 | no | 30 | not eligible: not a mid cap (size rank 78; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+CGPOWER | Capital Goods | 818.00 | 0.0 | 5.0 | 1.7 | -9 | 15 | 37 | 262 | 79 | -1.8 | yes | 84 | not eligible: not a mid cap (size rank 79; large cap); below its 200-DMA
+PERSISTENT | Information Technology | 6183.00 | -1.7 | 1.0 | 2.2 | 14 | -2 | 35 | 261 | 80 | 16.4 | yes | 94 | not eligible: not a mid cap (size rank 80; large cap)
+JIOFIN | Financial Services | 219.30 | -1.8 | -1.6 | 7.2 | -7 | -28 | 29 | 259 | 81 | -7.4 | no | 71 | not eligible: not a mid cap (size rank 81; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+JSWSTEEL | Metals & Mining | 1322.50 | -0.8 | 1.5 | 6.1 | 2 | 16 | 26 | 258 | 82 | 5.0 | yes | 97 | not eligible: not a mid cap (size rank 82; large cap)
+IIFL | Financial Services | 553.40 | -3.0 | -9.4 | 4.9 | 18 | 2 | 43 | 257 | 83 | 1.9 | yes | 79 | not eligible: not a mid cap (size rank 83; large cap)
+TRENT | Consumer Services | 3450.00 | 3.8 | 3.9 | 14.3 | 24 | 19 | 35 | 250 | 84 | 21.2 | yes | 100 | not eligible: not a mid cap (size rank 84; large cap)
+DLF | Realty | 794.90 | -1.2 | -0.0 | 14.9 | 37 | 10 | 31 | 249 | 85 | 24.4 | yes | 98 | not eligible: not a mid cap (size rank 85; large cap)
+TATAPOWER | Power | 326.60 | -1.1 | 1.1 | -5.3 | -22 | -16 | 23 | 245 | 86 | -14.2 | no | 71 | not eligible: not a mid cap (size rank 86; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+ASIANPAINT | Consumer Durables | 2573.80 | -0.5 | -1.8 | 10.9 | -2 | -11 | 24 | 242 | 87 | 2.5 | no | 87 | not eligible: not a mid cap (size rank 87; large cap); 50-DMA below 200-DMA
+INDUSINDBK | Financial Services | 935.00 | -2.7 | -4.0 | 11.6 | 4 | 10 | 31 | 242 | 88 | 1.1 | no | 87 | not eligible: not a mid cap (size rank 88; large cap); 50-DMA below 200-DMA
+ADANIENSOL | Power | 1359.30 | 1.4 | -3.5 | 0.7 | -9 | 39 | 41 | 240 | 89 | -0.3 | yes | 78 | not eligible: not a mid cap (size rank 89; large cap); below its 200-DMA
+PFC | Financial Services | 322.00 | -2.6 | -3.5 | 2.7 | -24 | -13 | 30 | 240 | 90 | -17.9 | no | 67 | not eligible: not a mid cap (size rank 90; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+NATIONALUM | Metals & Mining | 304.55 | -0.7 | 5.8 | -3.2 | -30 | 21 | 42 | 239 | 91 | -17.0 | no | 69 | not eligible: not a mid cap (size rank 91; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+APLAPOLLO | Capital Goods | 1620.00 | 2.1 | 9.8 | -25.2 | -9 | -6 | 39 | 235 | 92 | -19.3 | yes | 71 | not eligible: not a mid cap (size rank 92; large cap); below its 200-DMA; more than 25% below its 52-week high
+GRASIM | Construction Materials | 3112.00 | -1.3 | -1.6 | 4.4 | 0 | 14 | 24 | 233 | 93 | 3.1 | yes | 92 | not eligible: not a mid cap (size rank 93; large cap)
+CDSL | Financial Services | 1425.00 | -2.6 | 0.8 | 12.8 | 17 | -12 | 32 | 232 | 94 | 9.0 | yes | 88 | not eligible: not a mid cap (size rank 94; large cap)
+HINDZINC | Metals & Mining | 544.60 | 0.1 | 4.8 | 7.7 | -13 | 19 | 39 | 231 | 95 | -4.3 | no | 75 | not eligible: not a mid cap (size rank 95; large cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+AUROPHARMA | Healthcare | 1830.00 | -1.2 | -0.7 | 8.8 | 28 | 52 | 27 | 230 | 96 | 20.1 | yes | 98 | not eligible: not a mid cap (size rank 96; large cap)
+HDFCAMC | Financial Services | 2606.00 | -1.3 | -2.4 | 12.8 | 0 | -3 | 33 | 229 | 97 | 1.5 | no | 91 | not eligible: not a mid cap (size rank 97; large cap); 50-DMA below 200-DMA
+CIPLA | Healthcare | 1433.20 | -1.5 | 0.0 | 3.9 | 3 | -5 | 20 | 228 | 98 | 4.7 | yes | 94 | not eligible: not a mid cap (size rank 98; large cap)
+FEDERALBNK | Financial Services | 357.00 | -1.7 | 0.2 | 5.1 | 24 | 46 | 27 | 227 | 99 | 11.8 | yes | 95 | not eligible: not a mid cap (size rank 99; large cap)
+SAIL | Metals & Mining | 161.65 | 0.7 | 0.3 | 0.4 | -21 | 21 | 37 | 220 | 100 | -6.5 | no | 78 | not eligible: not a mid cap (size rank 100; large cap); below its 200-DMA; 50-DMA below 200-DMA
+GAIL | Oil Gas & Consumable Fuels | 189.44 | -0.8 | 1.0 | 12.8 | 16 | 4 | 26 | 220 | 101 | 12.5 | yes | 99 | MID 10 rank 52 (score 0.02)
+ABB | Capital Goods | 7450.00 | 1.5 | 6.0 | 16.2 | 6 | 46 | 33 | 220 | 102 | 8.2 | no | 96 | not eligible: 50-DMA below 200-DMA
+GLENMARK | Healthcare | 2912.40 | -0.1 | 7.1 | 26.7 | 32 | 58 | 29 | 216 | 103 | 27.0 | yes | 100 | MID 10 rank 18 (score 1.02)
+NESTLEIND | Fast Moving Consumer Goods | 1286.60 | -1.2 | -5.3 | 10.2 | -8 | 0 | 24 | 214 | 104 | -5.3 | no | 84 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+WELCORP | Capital Goods | 2364.20 | 0.1 | 11.7 | 1.0 | 72 | 172 | 47 | 213 | 105 | 40.4 | yes | 83 | MID 10 rank 4 (score 1.90) — in the MID 10 top 10
+LODHA | Realty | 1248.40 | -1.8 | 3.9 | 20.4 | 40 | 6 | 40 | 209 | 106 | 20.1 | yes | 95 | MID 10 rank 39 (score 0.29)
+NAVINFLUOR | Chemicals | 10910.00 | 2.8 | 9.6 | 25.7 | 56 | 83 | 36 | 209 | 107 | 43.1 | yes | 100 | MID 10 rank 12 (score 1.39)
+BHARATFORG | Automobile and Auto Components | 1792.50 | -1.5 | 3.3 | 4.2 | -7 | 27 | 30 | 207 | 108 | -6.4 | no | 79 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+MANAPPURAM | Financial Services | 260.25 | -1.8 | -2.7 | -9.9 | -18 | -6 | 36 | 204 | 109 | -16.1 | no | 70 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+MAHABANK | Financial Services | 99.60 | -0.1 | 0.9 | 22.4 | 28 | 70 | 36 | 203 | 110 | 24.9 | yes | 100 | MID 10 rank 22 (score 0.78)
+APARINDS | Capital Goods | 15010.00 | 3.0 | 5.3 | -4.3 | 17 | 64 | 48 | 201 | 111 | 7.2 | yes | 79 | MID 10 rank 38 (score 0.30)
+SOLARINDS | Chemicals | 20300.00 | 0.2 | 12.2 | 8.0 | 12 | 48 | 37 | 201 | 112 | 15.8 | yes | 90 | MID 10 rank 42 (score 0.24)
+VBL | Fast Moving Consumer Goods | 425.55 | -1.5 | -2.6 | 8.6 | -19 | -5 | 30 | 199 | 113 | -6.3 | no | 78 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+DATAPATTNS | Capital Goods | 4370.00 | -1.1 | 5.7 | 15.0 | 14 | 44 | 51 | 199 | 114 | 8.3 | yes | 89 | not eligible: too volatile (top 10% of mid caps)
+BAJAJFINSV | Financial Services | 1813.00 | -1.4 | -5.8 | 8.7 | 3 | -12 | 25 | 197 | 115 | -1.5 | no | 86 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+MARICO | Fast Moving Consumer Goods | 925.00 | -1.9 | -1.1 | 15.6 | 15 | 25 | 22 | 197 | 116 | 13.1 | yes | 98 | MID 10 rank 30 (score 0.44)
+IDFCFIRSTB | Financial Services | 87.59 | -0.4 | 0.1 | 21.7 | 23 | 12 | 32 | 197 | 117 | 14.0 | yes | 98 | MID 10 rank 48 (score 0.18)
+KAYNES | Capital Goods | 2706.00 | -0.6 | 0.3 | -13.6 | -13 | -54 | 56 | 195 | 118 | -23.2 | no | 46 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high; too volatile (top 10% of mid caps)
+DRREDDY | Healthcare | 1365.80 | -0.9 | -2.3 | 1.0 | 6 | 10 | 24 | 193 | 119 | 8.1 | yes | 97 | MID 10 rank 57 (score -0.11)
+AUBANK | Financial Services | 972.90 | -0.9 | -3.3 | 12.6 | 0 | 6 | 31 | 192 | 120 | -2.6 | no | 86 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+WIPRO | Information Technology | 193.02 | -1.4 | 2.1 | -2.7 | -6 | -21 | 27 | 191 | 121 | 2.7 | no | 71 | not eligible: 50-DMA below 200-DMA; more than 25% below its 52-week high
+IOC | Oil Gas & Consumable Fuels | 141.14 | -1.7 | -4.5 | 8.4 | 2 | -16 | 27 | 191 | 122 | -1.7 | no | 75 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+BANKINDIA | Financial Services | 164.86 | -0.2 | 3.1 | 24.1 | 21 | 13 | 34 | 189 | 123 | 13.2 | no | 93 | not eligible: 50-DMA below 200-DMA
+ZYDUSLIFE | Healthcare | 1199.00 | 0.3 | -3.0 | -3.7 | 10 | 30 | 25 | 188 | 124 | 12.5 | yes | 96 | MID 10 rank 40 (score 0.27)
+MOTILALOFS | Financial Services | 1218.80 | -0.5 | -0.9 | 29.4 | 43 | 29 | 41 | 181 | 125 | 33.6 | yes | 98 | MID 10 rank 28 (score 0.52)
+HINDCOPPER | Metals & Mining | 405.40 | -2.4 | 1.6 | 1.1 | -25 | 29 | 53 | 181 | 126 | -20.1 | no | 53 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high; too volatile (top 10% of mid caps)
+FORCEMOT | Automobile and Auto Components | 22725.00 | 5.2 | 11.4 | 30.9 | 20 | 34 | 45 | 179 | 127 | 17.3 | no | 88 | not eligible: 50-DMA below 200-DMA
+KEI | Capital Goods | 3763.20 | 0.2 | 3.0 | -0.2 | -27 | -8 | 38 | 178 | 128 | -21.4 | no | 64 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+LICHSGFIN | Financial Services | 601.90 | -1.4 | 0.7 | 21.9 | 12 | 10 | 29 | 178 | 129 | 11.9 | yes | 97 | MID 10 rank 53 (score -0.01)
+HFCL | Telecommunication | 178.67 | 0.3 | 5.1 | -22.8 | -2 | 149 | 55 | 177 | 130 | 3.6 | yes | 66 | not eligible: more than 25% below its 52-week high; too volatile (top 10% of mid caps)
+INDIANB | Financial Services | 921.00 | -0.7 | -1.0 | 6.4 | 14 | 8 | 33 | 177 | 131 | 5.7 | no | 93 | not eligible: 50-DMA below 200-DMA
+STLTECH | Telecommunication | 674.65 | 5.0 | 16.3 | -18.2 | 20 | 536 | 64 | 176 | 132 | 25.7 | yes | 66 | not eligible: more than 25% below its 52-week high; too volatile (top 10% of mid caps)
+WOCKPHARMA | Healthcare | 2385.00 | -2.5 | 14.8 | 25.5 | 11 | 82 | 50 | 176 | 133 | 34.1 | yes | 98 | MID 10 rank 37 (score 0.31)
+CGCL | Financial Services | 215.68 | -3.9 | -9.1 | -6.3 | 9 | 13 | 35 | 176 | 134 | -0.2 | yes | 77 | not eligible: below its 200-DMA
+AMBER | Consumer Durables | 6730.00 | -1.1 | -3.0 | 14.7 | -12 | -6 | 43 | 174 | 135 | -7.4 | no | 76 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+SUZLON | Capital Goods | 35.63 | -2.6 | -1.4 | 5.1 | -34 | -35 | 35 | 174 | - | -23.6 | no | 60 | not eligible: price under Rs 50; below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+SBILIFE | Financial Services | 1842.40 | -2.3 | 1.0 | 11.1 | 2 | -9 | 22 | 172 | 136 | 1.0 | no | 87 | not eligible: 50-DMA below 200-DMA
+HINDPETRO | Oil Gas & Consumable Fuels | 371.50 | -3.2 | -5.0 | 9.1 | -4 | -21 | 36 | 172 | 137 | -1.9 | no | 74 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+RADICO | Fast Moving Consumer Goods | 4590.00 | -0.2 | -2.3 | 12.3 | 31 | 40 | 34 | 169 | 138 | 20.3 | yes | 95 | MID 10 rank 26 (score 0.60)
+TORNTPHARM | Healthcare | 5075.00 | 0.1 | 3.7 | 10.0 | 17 | 38 | 22 | 168 | 139 | 10.4 | yes | 98 | MID 10 rank 23 (score 0.69)
+MPHASIS | Information Technology | 2424.50 | -1.8 | -4.3 | -4.0 | 5 | -12 | 31 | 166 | 140 | 3.7 | yes | 82 | MID 10 rank 61 (score -0.44)
+ACUTAAS | Healthcare | 4135.00 | 0.5 | 3.6 | 3.3 | 37 | 143 | 47 | 166 | 141 | 35.7 | yes | 100 | MID 10 rank 14 (score 1.19)
+SONACOMS | Automobile and Auto Components | 939.15 | -0.4 | 6.3 | 5.5 | 56 | 87 | 32 | 165 | 142 | 36.5 | yes | 100 | MID 10 rank 8 (score 1.66) — in the MID 10 top 10
+OFSS | Information Technology | 9761.00 | 0.6 | 5.2 | -2.3 | -4 | 19 | 34 | 165 | 143 | 0.9 | yes | 78 | MID 10 rank 60 (score -0.28)
+BRITANNIA | Fast Moving Consumer Goods | 4870.00 | -2.7 | -4.1 | 5.0 | -6 | -16 | 22 | 165 | 144 | -8.6 | no | 79 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+HDFCLIFE | Financial Services | 585.45 | -1.1 | -2.6 | 11.5 | -0 | -23 | 26 | 164 | 145 | 0.1 | no | 74 | not eligible: 50-DMA below 200-DMA; more than 25% below its 52-week high
+SYRMA | Capital Goods | 1594.00 | -1.4 | 11.2 | -1.9 | 44 | 91 | 46 | 164 | 146 | 26.0 | yes | 89 | MID 10 rank 19 (score 0.91)
+HYUNDAI | Automobile and Auto Components | 1958.00 | -1.1 | -7.3 | 2.5 | 4 | -16 | 29 | 162 | 147 | -2.7 | yes | 82 | not eligible: below its 200-DMA
+URBANCO | Consumer Services | 185.06 | 1.4 | 12.3 | 21.1 | 54 | 29 | 46 | 161 | 148 | 32.0 | yes | 99 | MID 10 rank 27 (score 0.58)
+ENRIN | Capital Goods | 3320.00 | 0.9 | 11.8 | 18.4 | -11 | -0 | 42 | 161 | 149 | 4.7 | no | 86 | not eligible: 50-DMA below 200-DMA
+LUPIN | Healthcare | 2136.60 | -0.7 | 6.6 | 6.2 | -6 | 5 | 20 | 160 | 150 | -4.1 | no | 85 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+BOSCHLTD | Automobile and Auto Components | 53810.00 | 0.0 | 9.5 | 14.0 | 47 | 47 | 31 | 156 | 151 | 30.5 | yes | 100 | MID 10 rank 16 (score 1.10)
+PINELABS | Financial Services | 171.47 | 0.0 | 6.3 | 11.9 | 19 | -27 | 50 | 156 | 152 | 2.3 | yes | 69 | not eligible: more than 25% below its 52-week high
+NYKAA | Consumer Services | 360.40 | 0.4 | 0.7 | 3.2 | 35 | 34 | 27 | 155 | 153 | 18.8 | yes | 99 | MID 10 rank 20 (score 0.86)
+TFCILTD | - | 174.02 | -0.5 | 0.2 | 10.2 | 137 | 171 | 51 | 153 | 154 | 66.8 | yes | 99 | MID 10 rank 2 (score 2.52) — in the MID 10 top 10
+UNOMINDA | Automobile and Auto Components | 1380.00 | 0.4 | 0.4 | 27.5 | 28 | 8 | 35 | 150 | 155 | 18.4 | yes | 99 | MID 10 rank 47 (score 0.19)
+NAUKRI | Consumer Services | 1189.50 | -2.5 | -2.5 | -0.0 | 18 | -11 | 32 | 149 | 156 | 5.6 | yes | 85 | MID 10 rank 58 (score -0.16)
+COCHINSHIP | Capital Goods | 1133.00 | -1.2 | 4.7 | 1.7 | -21 | -33 | 39 | 148 | 157 | -19.8 | no | 62 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+GODREJPROP | Realty | 1878.70 | -2.7 | -2.2 | 19.8 | 10 | -10 | 37 | 148 | 158 | 4.0 | no | 87 | not eligible: 50-DMA below 200-DMA
+WELSPUNLIV | Textiles | 288.75 | 2.0 | 4.4 | 31.8 | 99 | 112 | 49 | 148 | 159 | 67.8 | yes | 100 | MID 10 rank 7 (score 1.71) — in the MID 10 top 10
+TATACONSUM | Fast Moving Consumer Goods | 1112.00 | -1.9 | -6.2 | 8.4 | -3 | -6 | 25 | 147 | 160 | 2.1 | no | 87 | not eligible: 50-DMA below 200-DMA
+OLAELEC | Automobile and Auto Components | 29.48 | -3.3 | -7.1 | -11.2 | -25 | -30 | 62 | 143 | - | -17.2 | no | 62 | not eligible: price under Rs 50; below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+BANDHANBNK | Financial Services | 165.45 | -0.1 | -3.6 | 7.2 | -20 | 11 | 43 | 141 | 161 | -7.7 | no | 76 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+PHOENIXLTD | Realty | 2255.00 | 0.3 | -1.3 | 15.2 | 29 | 33 | 28 | 140 | 162 | 20.5 | yes | 97 | MID 10 rank 24 (score 0.67)
+GMRAIRPORT | Services | 98.89 | -1.1 | -3.7 | 13.8 | 2 | -5 | 33 | 139 | 163 | -0.1 | no | 86 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+UPL | Chemicals | 559.10 | -1.4 | 0.8 | 8.9 | -13 | -26 | 34 | 139 | 164 | -6.7 | no | 69 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+BDL | Capital Goods | 1127.00 | -0.8 | 9.7 | 15.7 | -6 | -25 | 39 | 137 | 165 | -9.2 | no | 72 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+PIIND | Chemicals | 1620.50 | -3.0 | 2.8 | -22.8 | -40 | -53 | 35 | 136 | 166 | -37.8 | no | 47 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+PATANJALI | Fast Moving Consumer Goods | 398.00 | -0.5 | -2.2 | 9.1 | -11 | -31 | 31 | 136 | 167 | -4.6 | no | 69 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+CHENNPETRO | Oil Gas & Consumable Fuels | 1270.90 | -1.4 | -7.0 | -15.9 | 16 | 24 | 52 | 133 | 168 | 5.0 | yes | 78 | not eligible: too volatile (top 10% of mid caps)
+RVNL | Construction | 187.41 | -2.9 | 1.3 | 4.3 | -22 | -40 | 36 | 133 | 169 | -22.1 | no | 48 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+LTM | Information Technology | 4234.00 | -3.0 | -0.8 | 0.0 | 1 | -29 | 34 | 133 | 170 | -1.3 | no | 66 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+WAAREEENER | Capital Goods | 2350.00 | -1.7 | -1.3 | 2.0 | -24 | -26 | 36 | 132 | 171 | -16.1 | no | 67 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+PVRINOX | Media Entertainment & Publication | 1669.90 | 1.2 | -2.3 | 11.7 | 70 | 52 | 33 | 132 | 172 | 44.9 | yes | 97 | MID 10 rank 9 (score 1.51) — in the MID 10 top 10
+VOLTAS | Consumer Durables | 1187.40 | 0.3 | -3.7 | 15.5 | -3 | -15 | 34 | 130 | 173 | -6.6 | no | 76 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+BPCL | Oil Gas & Consumable Fuels | 290.95 | -3.8 | -6.1 | 2.1 | -2 | -20 | 30 | 130 | 174 | -6.5 | no | 75 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+MFSL | Financial Services | 1387.00 | -1.7 | -3.9 | 15.6 | -15 | -17 | 30 | 130 | 175 | -10.6 | no | 74 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+PIDILITIND | Chemicals | 1591.50 | -0.5 | -1.6 | 8.9 | 9 | 8 | 24 | 129 | 176 | 5.3 | yes | 94 | MID 10 rank 54 (score -0.04)
+CAMS | Financial Services | 721.80 | -1.6 | 0.6 | 10.4 | -6 | -9 | 31 | 125 | 177 | -1.7 | no | 86 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+INDUSTOWER | Telecommunication | 378.00 | -2.2 | -1.0 | -0.1 | -12 | -5 | 26 | 125 | 178 | -6.7 | no | 79 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+GREAVESCOT | Capital Goods | 346.30 | -2.6 | 11.9 | 73.7 | 92 | 69 | 49 | 125 | 179 | 78.0 | yes | 97 | MID 10 rank 13 (score 1.29)
+KARURVYSYA | Financial Services | 352.70 | -0.3 | -6.9 | -1.0 | 23 | 43 | 37 | 124 | 180 | 10.6 | yes | 90 | MID 10 rank 32 (score 0.40)
+AZAD | Capital Goods | 2560.90 | -0.1 | 8.7 | 4.7 | 29 | 51 | 45 | 124 | 181 | 13.9 | yes | 84 | MID 10 rank 31 (score 0.42)
+GRANULES | Healthcare | 834.90 | 1.3 | -0.7 | -0.6 | 7 | 53 | 30 | 122 | 182 | 9.3 | yes | 92 | MID 10 rank 33 (score 0.38)
+LGEINDIA | Consumer Durables | 1733.20 | -1.8 | -4.7 | 4.3 | 13 | 6 | 29 | 122 | 183 | 8.3 | yes | 95 | MID 10 rank 56 (score -0.06)
+NAM-INDIA | Financial Services | 952.00 | -3.3 | -7.6 | 5.2 | -13 | 8 | 41 | 122 | 184 | -10.2 | no | 76 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+PAGEIND | Textiles | 31775.00 | -0.6 | 3.1 | -7.9 | -15 | -18 | 28 | 119 | 185 | -12.3 | no | 73 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+STYLEBAAZA | - | 552.55 | 3.4 | 7.2 | 56.6 | 70 | 89 | 59 | 117 | 186 | 56.3 | yes | 100 | not eligible: too volatile (top 10% of mid caps)
+MTARTECH | Capital Goods | 7037.50 | -0.1 | 24.6 | 2.9 | -0 | 170 | 64 | 116 | 187 | 14.9 | yes | 84 | not eligible: too volatile (top 10% of mid caps)
+SAGILITY | Information Technology | 43.53 | -3.0 | -5.1 | 3.4 | 8 | -10 | 34 | 115 | - | 1.8 | yes | 81 | not eligible: price under Rs 50
+SAILIFE | Healthcare | 1877.50 | 1.4 | 4.3 | 20.5 | 64 | 118 | 37 | 113 | 188 | 45.2 | yes | 97 | MID 10 rank 5 (score 1.87) — in the MID 10 top 10
+AEGISLOG | Oil Gas & Consumable Fuels | 1344.80 | 5.0 | 13.2 | 22.6 | 74 | 76 | 51 | 113 | 189 | 29.9 | yes | 90 | MID 10 rank 17 (score 1.06)
+AMBUJACEM | Construction Materials | 378.90 | -2.0 | -3.3 | 8.9 | -13 | -31 | 29 | 112 | 190 | -10.3 | no | 66 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+RRKABEL | Capital Goods | 1706.60 | -2.8 | -5.2 | -17.0 | -16 | 26 | 42 | 112 | 191 | -17.9 | yes | 58 | not eligible: below its 200-DMA; more than 25% below its 52-week high
+GODREJCP | Fast Moving Consumer Goods | 934.00 | -0.0 | -3.0 | 14.2 | -7 | -17 | 27 | 112 | 192 | -6.6 | no | 74 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+HAVELLS | Consumer Durables | 1117.00 | -0.2 | -6.6 | 10.2 | -2 | -22 | 27 | 111 | 193 | -7.6 | no | 74 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+MAZDOCK | Capital Goods | 1907.00 | -1.7 | 6.0 | 11.8 | -21 | -31 | 35 | 111 | 194 | -17.9 | no | 69 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+RBLBANK | Financial Services | 395.10 | 0.3 | 1.2 | 12.6 | 17 | 26 | 32 | 111 | 195 | 10.3 | yes | 92 | MID 10 rank 44 (score 0.23)
+SKYGOLD | Consumer Durables | 950.40 | 2.6 | 18.5 | 7.6 | 82 | 170 | 52 | 111 | 196 | 51.9 | yes | 90 | not eligible: too volatile (top 10% of mid caps)
+ZEEL | Media Entertainment & Publication | 66.93 | -1.2 | -0.4 | 0.8 | -30 | -32 | 51 | 110 | 197 | -23.7 | no | 58 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+JINDALSTEL | Metals & Mining | 1134.30 | -0.8 | 2.7 | 6.9 | -6 | 9 | 28 | 110 | 198 | -0.8 | no | 88 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+NMDC | Metals & Mining | 68.25 | -0.1 | 2.3 | 1.4 | -26 | -7 | 29 | 110 | 199 | -16.4 | no | 71 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+PPLPHARMA | Healthcare | 247.45 | -0.8 | 6.4 | 3.6 | 45 | 31 | 38 | 109 | 200 | 33.5 | yes | 99 | MID 10 rank 25 (score 0.63)
+PFOCUS | Media Entertainment & Publication | 231.37 | -3.4 | -3.3 | -19.7 | 1 | 38 | 56 | 107 | 201 | -17.4 | yes | 65 | not eligible: below its 200-DMA; more than 25% below its 52-week high; too volatile (top 10% of mid caps)
+BIOCON | Healthcare | 365.25 | -1.9 | -0.0 | 3.8 | -14 | -8 | 26 | 107 | 202 | -6.3 | no | 83 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+RECLTD | Financial Services | 295.00 | -1.7 | -1.3 | 3.3 | -11 | -18 | 29 | 107 | 203 | -11.8 | no | 77 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+DELHIVERY | Services | 458.80 | -0.4 | -0.7 | 18.9 | 5 | 10 | 30 | 107 | 204 | 2.7 | no | 88 | not eligible: 50-DMA below 200-DMA
+DMART | Consumer Services | 3555.00 | -0.8 | -1.0 | 11.1 | -13 | -12 | 26 | 106 | 205 | -9.4 | no | 77 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+FORTIS | Healthcare | 806.00 | -2.3 | -2.4 | 4.9 | -13 | -12 | 28 | 105 | 206 | -9.3 | no | 81 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+OIL | Oil Gas & Consumable Fuels | 436.90 | -1.1 | 2.8 | -3.8 | -9 | 3 | 31 | 104 | 207 | -5.4 | no | 84 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+MANKIND | Healthcare | 2723.10 | -0.9 | 1.4 | 9.2 | 17 | 21 | 29 | 104 | 208 | 15.2 | yes | 99 | MID 10 rank 43 (score 0.24)
+ABCAPITAL | Financial Services | 412.70 | -2.0 | -2.2 | 11.7 | 18 | 27 | 33 | 103 | 209 | 10.9 | yes | 97 | MID 10 rank 45 (score 0.22)
+RATNAVEER | - | 452.25 | 1.7 | 11.8 | 25.5 | 171 | 200 | 55 | 102 | 210 | 98.4 | yes | 100 | not eligible: too volatile (top 10% of mid caps)
+ICICIAMC | Financial Services | 2923.80 | -1.2 | -1.5 | 8.0 | -12 | - | 32 | 102 | - | -5.9 | no | 83 | not eligible: under 1 year of history; below its 200-DMA; 50-DMA below 200-DMA
+NEULANDLAB | Healthcare | 21520.00 | 1.2 | 2.6 | 9.2 | 25 | 30 | 37 | 102 | 211 | 18.6 | yes | 90 | MID 10 rank 35 (score 0.32)
+PRESTIGE | Realty | 1790.00 | -1.3 | 6.2 | 23.2 | 32 | 6 | 36 | 102 | 212 | 20.2 | yes | 95 | MID 10 rank 46 (score 0.22)
+SHADOWFAX | Services | 312.75 | -0.1 | 1.0 | 15.0 | 64 | - | 48 | 101 | - | 47.0 | yes | 100 | MID 10 rank 11 (score 1.45)
+IREDA | Financial Services | 123.34 | -2.6 | -1.1 | 24.0 | -2 | -15 | 34 | 99 | 213 | 2.7 | no | 84 | not eligible: 50-DMA below 200-DMA
+LTF | Financial Services | 272.50 | -1.1 | -4.0 | 11.5 | 0 | -6 | 36 | 99 | 214 | -4.9 | no | 81 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+360ONE | Financial Services | 1214.00 | -0.7 | 4.2 | 23.2 | 13 | 7 | 30 | 98 | 215 | 10.5 | yes | 97 | MID 10 rank 55 (score -0.06)
+GESHIP | Services | 1662.20 | 2.1 | 7.4 | 4.3 | 13 | 52 | 36 | 98 | 216 | 15.2 | yes | 97 | MID 10 rank 34 (score 0.35)
+M&MFIN | Financial Services | 283.30 | -2.3 | -3.1 | 8.3 | -4 | -17 | 41 | 96 | 217 | -13.7 | no | 69 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+UJJIVANSFB | Financial Services | 57.19 | 1.6 | -5.9 | 7.7 | 6 | 6 | 41 | 95 | 218 | -5.9 | yes | 79 | not eligible: below its 200-DMA
+GLAND | Healthcare | 3443.10 | -1.8 | 2.8 | 11.2 | 50 | 90 | 35 | 94 | 219 | 41.4 | yes | 98 | MID 10 rank 10 (score 1.46) — in the MID 10 top 10
+PWL | Consumer Services | 136.51 | -1.5 | 0.6 | 5.8 | 35 | 2 | 51 | 93 | 220 | 16.5 | yes | 90 | not eligible: too volatile (top 10% of mid caps)
+E2E | Information Technology | 520.75 | 0.8 | 14.9 | 0.1 | 26 | 110 | 60 | 93 | 221 | 18.2 | yes | 70 | not eligible: more than 25% below its 52-week high; too volatile (top 10% of mid caps)
+IRFC | Financial Services | 80.24 | -2.4 | -1.0 | 9.4 | -17 | -33 | 31 | 92 | 222 | -12.1 | no | 60 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+ENGINERSIN | Construction | 306.25 | -0.7 | 6.2 | 21.6 | 36 | 56 | 48 | 92 | 223 | 24.1 | yes | 97 | MID 10 rank 29 (score 0.50)
+REDINGTON | Services | 314.40 | -1.5 | -3.2 | -3.8 | 35 | 10 | 46 | 91 | 224 | 7.1 | yes | 76 | MID 10 rank 49 (score 0.17)
+SIEMENS | Capital Goods | 3749.50 | 1.1 | 4.7 | 13.5 | 1 | 18 | 32 | 89 | 225 | 4.0 | yes | 91 | MID 10 rank 59 (score -0.19)
+SANSERA | Automobile and Auto Components | 5003.20 | 0.7 | 6.3 | 21.7 | 78 | 211 | 44 | 88 | 226 | 52.6 | yes | 100 | MID 10 rank 3 (score 2.42) — in the MID 10 top 10
+PETRONET | Oil Gas & Consumable Fuels | 331.40 | -0.3 | 1.3 | 14.5 | 23 | 20 | 30 | 88 | 227 | 15.7 | yes | 99 | MID 10 rank 36 (score 0.32)
+ASTERDM | Healthcare | 740.45 | 0.3 | -4.4 | 8.7 | 3 | 14 | 30 | 87 | 228 | 1.3 | no | 85 | not eligible: 50-DMA below 200-DMA
+OBEROIRLTY | Realty | 1955.50 | -0.1 | 4.7 | 18.8 | 19 | 18 | 28 | 87 | 229 | 14.3 | yes | 98 | MID 10 rank 41 (score 0.24)
+SBC | - | 72.39 | 0.7 | 6.0 | 9.4 | 96 | 175 | 29 | 86 | 230 | 65.1 | yes | 100 | MID 10 rank 1 (score 3.83) — in the MID 10 top 10
+CUB | Financial Services | 236.70 | 2.9 | -4.2 | 10.5 | -7 | -10 | 45 | 86 | 231 | -0.3 | no | 78 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+ICICIGI | Financial Services | 1689.60 | -2.4 | -2.7 | 6.9 | -3 | -16 | 25 | 85 | 232 | -1.7 | no | 84 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+GRSE | Capital Goods | 2178.50 | -2.3 | 6.3 | 12.1 | -16 | -23 | 44 | 84 | 233 | -11.8 | no | 70 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+SOUTHBANK | Financial Services | 58.27 | 0.7 | -0.9 | 5.0 | 42 | 53 | 38 | 81 | 234 | 28.2 | yes | 94 | MID 10 rank 21 (score 0.81)
+ICICILIFE | Financial Services | 488.90 | -0.7 | 3.1 | 19.2 | 0 | -20 | 28 | 81 | 235 | -4.5 | no | 71 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+PREMIERENE | Capital Goods | 821.00 | -1.2 | 0.7 | -6.3 | -22 | -17 | 34 | 81 | 236 | -13.2 | no | 73 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+POONAWALLA | Financial Services | 503.90 | -3.2 | -1.9 | 9.1 | 28 | 7 | 38 | 79 | 237 | 13.1 | yes | 97 | MID 10 rank 50 (score 0.15)
+ITCHOTELS | Consumer Services | 197.08 | -2.0 | 5.7 | 17.9 | 28 | -6 | 32 | 79 | 238 | 19.5 | yes | 93 | MID 10 rank 51 (score 0.11)
+KFINTECH | Financial Services | 956.00 | -1.8 | 2.4 | 12.4 | 13 | -10 | 35 | 79 | 239 | 5.1 | no | 87 | not eligible: 50-DMA below 200-DMA
+INOXWIND | Capital Goods | 53.30 | -1.3 | 1.8 | -3.4 | -36 | -61 | 43 | 78 | 240 | -34.0 | no | 39 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+HEGAM | Capital Goods | 376.90 | 13.6 | 45.7 | 58.6 | -33 | -25 | 84 | 77 | 241 | -23.4 | no | 51 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high; too volatile (top 10% of mid caps)
+JSWENERGY | Power | 497.50 | -1.5 | 2.4 | -0.6 | -15 | 3 | 32 | 77 | 242 | -5.4 | no | 83 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+NHPC | Power | 78.15 | -2.4 | 3.3 | 0.5 | 1 | -1 | 25 | 76 | 243 | 1.5 | no | 92 | not eligible: 50-DMA below 200-DMA
+DABUR | Fast Moving Consumer Goods | 411.00 | -1.6 | -4.4 | 12.4 | -3 | -20 | 25 | 75 | 244 | -3.3 | no | 78 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+EXIDEIND | Automobile and Auto Components | 381.75 | -2.0 | -3.6 | 13.8 | -3 | 2 | 33 | 75 | 245 | 0.1 | yes | 78 | MID 10 rank 62 (score -0.44)
+TATACHEM | Chemicals | 674.80 | -3.2 | 1.8 | 13.3 | -8 | -17 | 40 | 74 | 246 | -0.8 | no | 83 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
+HONASA | Fast Moving Consumer Goods | 538.90 | 2.8 | 0.5 | 21.9 | 34 | 88 | 34 | 74 | 247 | 30.8 | yes | 100 | MID 10 rank 15 (score 1.17)
+DIACABS | Capital Goods | 346.70 | 0.5 | -0.3 | 0.7 | 89 | 139 | 48 | 73 | 248 | 37.0 | yes | 88 | MID 10 rank 6 (score 1.81) — in the MID 10 top 10
+TIMETECHNO | Capital Goods | 214.26 | 1.5 | 9.3 | 34.9 | 25 | 9 | 37 | 73 | 249 | 16.7 | no | 99 | not eligible: 50-DMA below 200-DMA
+MRPL | Oil Gas & Consumable Fuels | 163.56 | -0.4 | -0.7 | -5.5 | 11 | -4 | 52 | 73 | 250 | -4.7 | yes | 79 | not eligible: below its 200-DMA; too volatile (top 10% of mid caps)
+WABAG | Utilities | 1789.20 | -1.5 | -1.8 | -1.3 | 15 | 28 | 44 | 73 | 251 | 3.8 | yes | 79 | not eligible: not a mid cap (size rank 251; small cap)
+FINCABLES | Capital Goods | 1222.00 | 0.5 | 5.6 | 7.2 | 23 | 61 | 49 | 72 | 252 | 11.4 | yes | 82 | not eligible: not a mid cap (size rank 252; small cap)
+PNBHOUSING | Financial Services | 1160.00 | -1.7 | -2.0 | 9.4 | 16 | 31 | 33 | 71 | 253 | 12.2 | yes | 95 | not eligible: not a mid cap (size rank 253; small cap)
+AEROFLEX | Capital Goods | 497.85 | 1.4 | 6.2 | -7.2 | 28 | 178 | 65 | 70 | 254 | 21.6 | yes | 87 | not eligible: not a mid cap (size rank 254; small cap)
+CPPLUS | Capital Goods | 4274.30 | 0.0 | 1.7 | 12.1 | 37 | 156 | 43 | 70 | 255 | 38.2 | yes | 96 | not eligible: not a mid cap (size rank 255; small cap)
+TIINDIA | Automobile and Auto Components | 2262.70 | -1.4 | 2.0 | 6.7 | -26 | -22 | 36 | 70 | 256 | -15.8 | no | 68 | not eligible: not a mid cap (size rank 256; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+BELRISE | Automobile and Auto Components | 242.66 | -1.0 | 0.4 | 17.5 | 13 | 50 | 38 | 69 | 257 | 10.1 | yes | 93 | not eligible: not a mid cap (size rank 257; small cap)
+TATAELXSI | Information Technology | 3835.00 | -0.9 | 0.4 | 1.2 | -11 | -28 | 34 | 69 | 258 | -2.8 | no | 66 | not eligible: not a mid cap (size rank 258; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+AVALON | Capital Goods | 1950.60 | -0.4 | 15.5 | -4.9 | 34 | 99 | 59 | 68 | 259 | 18.5 | yes | 77 | not eligible: not a mid cap (size rank 259; small cap)
+IIFLCAPS | Financial Services | 346.75 | -0.0 | 3.7 | -0.3 | 2 | 15 | 36 | 68 | 260 | 5.2 | yes | 88 | not eligible: not a mid cap (size rank 260; small cap)
+ALKEM | Healthcare | 5131.50 | -0.9 | -0.1 | 0.4 | -3 | -10 | 23 | 68 | 261 | -4.8 | no | 87 | not eligible: not a mid cap (size rank 261; small cap); below its 200-DMA; 50-DMA below 200-DMA
+UNITDSPR | Fast Moving Consumer Goods | 1449.50 | -1.1 | -4.3 | 8.7 | 16 | 2 | 26 | 67 | 262 | 5.3 | yes | 93 | not eligible: not a mid cap (size rank 262; small cap)
+HBLENGINE | Capital Goods | 737.30 | -2.1 | -2.6 | -7.8 | -8 | -18 | 43 | 67 | 263 | -1.5 | yes | 76 | not eligible: not a mid cap (size rank 263; small cap); below its 200-DMA
+KIRLOSENG | Capital Goods | 1784.20 | 4.6 | 4.3 | -0.7 | -7 | 53 | 50 | 66 | 264 | -4.5 | yes | 70 | not eligible: not a mid cap (size rank 264; small cap); below its 200-DMA; more than 25% below its 52-week high
+IFCI | Financial Services | 55.57 | -2.8 | -3.6 | 1.6 | -17 | 6 | 57 | 66 | 265 | -18.3 | no | 54 | not eligible: not a mid cap (size rank 265; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+RAYMOND | - | 1326.80 | 0.2 | 11.5 | 20.6 | 150 | 168 | 53 | 65 | 266 | 92.3 | yes | 100 | not eligible: not a mid cap (size rank 266; small cap)
+CARTRADE | Consumer Services | 2505.60 | 0.1 | -0.3 | 14.4 | 41 | -17 | 55 | 64 | 267 | 4.4 | yes | 79 | not eligible: not a mid cap (size rank 267; small cap)
+JSWINFRA | Services | 345.40 | -2.2 | -3.4 | 9.3 | 26 | 28 | 34 | 64 | 268 | 12.9 | yes | 94 | not eligible: not a mid cap (size rank 268; small cap)
+SHREEJISPG | Services | 929.70 | 0.6 | 2.4 | 10.2 | 99 | 214 | 41 | 64 | 269 | 61.3 | yes | 100 | not eligible: not a mid cap (size rank 269; small cap)
+SHILPAMED | Healthcare | 902.20 | 0.5 | 5.8 | -5.6 | 81 | 157 | 44 | 64 | 270 | 39.2 | yes | 84 | not eligible: not a mid cap (size rank 270; small cap)
+CROMPTON | Consumer Durables | 211.80 | -1.1 | -3.5 | 10.6 | -23 | -21 | 33 | 63 | 271 | -14.0 | no | 70 | not eligible: not a mid cap (size rank 271; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+RKFORGE | Automobile and Auto Components | 803.60 | -0.7 | 7.8 | 24.2 | 40 | 50 | 40 | 63 | 272 | 28.2 | yes | 99 | not eligible: not a mid cap (size rank 272; small cap)
+THERMAX | Capital Goods | 2681.20 | -1.3 | 0.7 | -13.8 | -46 | -7 | 40 | 62 | 273 | -29.2 | no | 52 | not eligible: not a mid cap (size rank 273; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+BLUESTARCO | Consumer Durables | 1737.00 | -0.8 | -4.6 | 6.7 | 12 | -2 | 34 | 62 | 274 | 4.3 | no | 86 | not eligible: not a mid cap (size rank 274; small cap); 50-DMA below 200-DMA
+PGEL | Consumer Durables | 574.20 | -0.2 | -1.7 | 8.3 | 22 | -3 | 44 | 62 | 275 | 5.0 | no | 91 | not eligible: not a mid cap (size rank 275; small cap); 50-DMA below 200-DMA
+SAMMAANCAP | Financial Services | 116.85 | -2.6 | -5.5 | 0.1 | -34 | -26 | 36 | 61 | 276 | -21.6 | no | 63 | not eligible: not a mid cap (size rank 276; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+HSCL | Chemicals | 542.15 | -0.6 | -0.2 | 6.5 | -10 | 23 | 40 | 60 | 277 | -10.1 | no | 68 | not eligible: not a mid cap (size rank 277; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+KTKBANK | Financial Services | 327.50 | -0.1 | -3.6 | 9.8 | 23 | 74 | 37 | 60 | 278 | 16.7 | yes | 89 | not eligible: not a mid cap (size rank 278; small cap)
+PIRAMALFIN | Financial Services | 1847.80 | -1.6 | -6.8 | 1.7 | -4 | 9 | 34 | 60 | 279 | -6.9 | yes | 80 | not eligible: not a mid cap (size rank 279; small cap); below its 200-DMA
+KPITTECH | Information Technology | 515.50 | -2.5 | -0.1 | -2.8 | -34 | -56 | 40 | 60 | 280 | -20.0 | no | 41 | not eligible: not a mid cap (size rank 280; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+SGMART | Metals & Mining | 812.50 | -6.4 | -2.0 | -5.1 | 42 | 133 | 48 | 60 | 281 | 23.5 | yes | 74 | not eligible: not a mid cap (size rank 281; small cap); more than 25% below its 52-week high
+ANURAS | Chemicals | 1362.70 | 0.7 | 3.5 | 19.2 | 3 | 9 | 27 | 59 | 282 | 8.4 | no | 99 | not eligible: not a mid cap (size rank 282; small cap); 50-DMA below 200-DMA
+APTUS | Financial Services | 181.52 | -0.7 | -3.5 | -5.1 | -30 | -34 | 36 | 59 | 283 | -25.2 | no | 59 | not eligible: not a mid cap (size rank 283; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+JUBLFOOD | Consumer Services | 420.00 | -2.0 | -2.3 | -0.5 | -1 | -29 | 34 | 59 | 284 | -8.2 | no | 69 | not eligible: not a mid cap (size rank 284; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+JYOTICNC | Capital Goods | 1126.20 | -0.6 | 10.5 | 24.4 | 92 | 14 | 47 | 59 | 285 | 32.3 | yes | 99 | not eligible: not a mid cap (size rank 285; small cap)
+LLOYDSME | Metals & Mining | 1520.00 | 0.9 | -5.4 | -16.7 | -16 | 24 | 37 | 59 | 286 | -9.8 | yes | 72 | not eligible: not a mid cap (size rank 286; small cap); below its 200-DMA; more than 25% below its 52-week high
+VMM | Consumer Services | 93.00 | -4.3 | -1.9 | 10.2 | -22 | -29 | 33 | 58 | 287 | -15.2 | no | 67 | not eligible: not a mid cap (size rank 287; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+BBOX | Information Technology | 920.15 | -1.6 | 7.3 | 15.5 | -12 | 79 | 47 | 57 | 288 | 20.1 | yes | 85 | not eligible: not a mid cap (size rank 288; small cap)
+GRAPHITE | Capital Goods | 820.00 | 0.8 | 3.2 | 13.0 | 14 | 48 | 43 | 57 | 289 | 15.8 | yes | 96 | not eligible: not a mid cap (size rank 289; small cap)
+PARAS | Capital Goods | 1426.70 | -0.3 | 14.9 | 14.2 | 75 | 98 | 52 | 56 | 290 | 32.7 | yes | 93 | not eligible: not a mid cap (size rank 290; small cap)
+AEQUS | Capital Goods | 236.66 | 5.2 | 9.4 | 11.1 | 28 | - | 56 | 56 | - | 14.4 | yes | 82 | not eligible: under 1 year of history
+NBCC | Construction | 74.70 | -2.1 | -1.6 | 7.2 | -28 | -34 | 36 | 55 | 291 | -16.6 | no | 61 | not eligible: not a mid cap (size rank 291; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+FCL | - | 46.77 | -1.5 | 12.6 | -3.3 | 14 | 90 | 61 | 55 | - | 20.5 | yes | 77 | not eligible: price under Rs 50
+EMCURE | Healthcare | 2227.40 | -5.3 | -3.7 | 19.0 | 31 | 64 | 33 | 55 | 292 | 23.6 | yes | 94 | not eligible: not a mid cap (size rank 292; small cap)
+GODFRYPHLP | Fast Moving Consumer Goods | 1785.00 | -4.7 | 1.3 | 5.6 | -21 | -38 | 48 | 54 | 293 | -13.7 | no | 61 | not eligible: not a mid cap (size rank 293; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+COLPAL | Fast Moving Consumer Goods | 1760.00 | -2.3 | -3.6 | 10.2 | -12 | -19 | 28 | 54 | 294 | -10.2 | no | 77 | not eligible: not a mid cap (size rank 294; small cap); below its 200-DMA; 50-DMA below 200-DMA
+SRF | Chemicals | 2612.00 | 0.9 | 3.8 | 11.8 | -3 | -8 | 30 | 53 | 295 | 0.7 | no | 84 | not eligible: not a mid cap (size rank 295; small cap); 50-DMA below 200-DMA
+BEML | Capital Goods | 2380.90 | -0.3 | 16.6 | 19.7 | 38 | 25 | 43 | 53 | 296 | 29.4 | yes | 100 | not eligible: not a mid cap (size rank 296; small cap)
+SCI | Services | 248.88 | -2.4 | -1.9 | 1.8 | -13 | 3 | 45 | 53 | 297 | -10.9 | no | 72 | not eligible: not a mid cap (size rank 297; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+LEMONTREE | Consumer Services | 126.62 | -1.0 | 1.5 | 15.9 | 13 | -18 | 31 | 52 | 298 | 12.0 | yes | 77 | not eligible: not a mid cap (size rank 298; small cap)
+ALIVUS | - | 1404.40 | -1.6 | -2.2 | -0.8 | 34 | 55 | 29 | 52 | 299 | 19.0 | yes | 92 | not eligible: not a mid cap (size rank 299; small cap)
+AGIIL | - | 319.30 | -1.5 | 4.0 | 33.1 | -9 | 14 | 51 | 52 | 300 | 2.1 | no | 76 | not eligible: not a mid cap (size rank 300; small cap); 50-DMA below 200-DMA
+SBICARD | Financial Services | 578.25 | 0.7 | -1.8 | 10.1 | -6 | -34 | 29 | 52 | 301 | -9.3 | no | 64 | not eligible: not a mid cap (size rank 301; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+ANANTRAJ | Realty | 451.30 | -1.2 | 1.6 | 0.9 | -16 | -26 | 45 | 51 | 302 | -15.6 | no | 71 | not eligible: not a mid cap (size rank 302; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+EQUITASBNK | Financial Services | 51.11 | -2.0 | -10.2 | -4.6 | -26 | -20 | 37 | 51 | 303 | -24.9 | no | 62 | not eligible: not a mid cap (size rank 303; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+ASTRAL | Capital Goods | 1255.10 | -0.2 | 0.7 | -6.5 | -18 | -14 | 32 | 51 | 304 | -15.3 | no | 72 | not eligible: not a mid cap (size rank 304; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+LALPATHLAB | Healthcare | 1990.80 | -0.4 | -1.8 | 4.4 | 26 | 27 | 29 | 51 | 305 | 17.2 | yes | 98 | not eligible: not a mid cap (size rank 305; small cap)
+AARTIPHARM | Healthcare | 1039.00 | 0.0 | 1.3 | 19.1 | 62 | 50 | 47 | 51 | 306 | 34.9 | yes | 100 | not eligible: not a mid cap (size rank 306; small cap)
+ABDL | Fast Moving Consumer Goods | 881.40 | 1.1 | 9.2 | 26.2 | 60 | 35 | 40 | 51 | 307 | 45.6 | yes | 100 | not eligible: not a mid cap (size rank 307; small cap)
+EMMVEE | Capital Goods | 265.80 | -2.8 | 0.8 | 16.1 | -13 | 14 | 51 | 50 | 308 | -6.1 | no | 73 | not eligible: not a mid cap (size rank 308; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+QPOWER | Capital Goods | 1642.70 | 1.0 | 11.5 | 17.7 | 57 | 110 | 56 | 50 | 309 | 34.9 | yes | 100 | not eligible: not a mid cap (size rank 309; small cap)
+ZENTEC | Capital Goods | 1935.30 | 1.4 | 12.8 | 21.8 | 20 | 37 | 38 | 50 | 310 | 17.4 | yes | 97 | not eligible: not a mid cap (size rank 310; small cap)
+RAIN | Chemicals | 158.18 | -3.2 | -1.6 | -18.5 | -17 | 41 | 58 | 49 | 311 | -11.1 | yes | 65 | not eligible: not a mid cap (size rank 311; small cap); below its 200-DMA; more than 25% below its 52-week high
+NATCOPHARM | Healthcare | 804.75 | -0.2 | 0.5 | 2.9 | -14 | -7 | 35 | 49 | 312 | -13.0 | no | 67 | not eligible: not a mid cap (size rank 312; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+SGFIN | - | 630.90 | 0.0 | 0.1 | -8.4 | 13 | 61 | 51 | 49 | 313 | 7.1 | yes | 76 | not eligible: not a mid cap (size rank 313; small cap)
+TITAGARH | Capital Goods | 759.10 | -0.1 | 1.9 | 16.0 | -5 | -11 | 37 | 49 | 314 | -2.6 | no | 81 | not eligible: not a mid cap (size rank 314; small cap); below its 200-DMA; 50-DMA below 200-DMA
+IEX | Financial Services | 110.05 | -0.6 | -0.9 | 9.1 | -12 | -22 | 33 | 49 | 315 | -8.5 | no | 71 | not eligible: not a mid cap (size rank 315; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+TANLA | Information Technology | 662.40 | 0.7 | 2.0 | 5.6 | 28 | 15 | 48 | 48 | 316 | 24.5 | yes | 90 | not eligible: not a mid cap (size rank 316; small cap)
+IPCALAB | Healthcare | 1820.10 | 5.0 | -0.6 | -5.6 | 22 | 26 | 27 | 48 | 317 | 6.0 | yes | 91 | not eligible: not a mid cap (size rank 317; small cap)
+NUVAMA | Financial Services | 1853.50 | 0.7 | 3.2 | 6.8 | 19 | 28 | 38 | 48 | 318 | 15.7 | yes | 94 | not eligible: not a mid cap (size rank 318; small cap)
+LLOYDSENGG | Capital Goods | 81.24 | -0.8 | -0.9 | -2.3 | 14 | 48 | 53 | 48 | 319 | 9.0 | yes | 79 | not eligible: not a mid cap (size rank 319; small cap)
+FLUOROCHEM | Chemicals | 4872.20 | 1.7 | 3.0 | 14.7 | 35 | 40 | 32 | 48 | 320 | 20.9 | yes | 98 | not eligible: not a mid cap (size rank 320; small cap)
+EDELWEISS | Financial Services | 119.49 | -2.1 | -3.3 | -1.4 | 8 | 7 | 40 | 48 | 321 | -1.3 | yes | 84 | not eligible: not a mid cap (size rank 321; small cap); below its 200-DMA
+J&KBANK | Financial Services | 148.51 | -3.1 | -4.4 | 26.7 | 5 | 41 | 46 | 47 | 322 | 5.8 | no | 77 | not eligible: not a mid cap (size rank 322; small cap); 50-DMA below 200-DMA
+PTCIL | Capital Goods | 26465.00 | 1.0 | 8.6 | 10.5 | 43 | 54 | 38 | 47 | 323 | 35.4 | yes | 100 | not eligible: not a mid cap (size rank 323; small cap)
+HUDCO | Financial Services | 151.20 | -3.3 | -2.7 | 5.7 | -25 | -34 | 33 | 47 | 324 | -19.0 | no | 63 | not eligible: not a mid cap (size rank 324; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+PARAGMILK | - | 334.10 | -1.5 | -1.3 | 43.3 | 49 | -1 | 51 | 47 | 325 | 39.4 | yes | 97 | not eligible: not a mid cap (size rank 325; small cap)
+TATACAP | Financial Services | 341.00 | -0.3 | -3.0 | 6.6 | 13 | 8 | 29 | 47 | 326 | 0.9 | no | 89 | not eligible: not a mid cap (size rank 326; small cap); 50-DMA below 200-DMA
+KEC | Construction | 291.25 | -1.0 | -2.2 | -11.6 | -42 | -58 | 38 | 46 | 327 | -38.2 | no | 39 | not eligible: not a mid cap (size rank 327; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+ANANDRATHI | Financial Services | 2420.00 | -0.9 | 1.7 | 7.5 | 38 | 69 | 19 | 46 | 328 | 23.8 | yes | 99 | not eligible: not a mid cap (size rank 328; small cap)
+IGIL | Services | 493.75 | 4.8 | 14.2 | 24.1 | 36 | 51 | 38 | 46 | 329 | 40.5 | yes | 100 | not eligible: not a mid cap (size rank 329; small cap)
+LTTS | Information Technology | 4359.40 | -1.0 | 4.3 | 1.9 | 29 | 2 | 38 | 46 | 330 | 23.5 | yes | 93 | not eligible: not a mid cap (size rank 330; small cap)
+MRF | Automobile and Auto Components | 130700.00 | -1.7 | 1.5 | 11.9 | 5 | -14 | 23 | 45 | 331 | 0.2 | no | 84 | not eligible: not a mid cap (size rank 331; small cap); 50-DMA below 200-DMA
+BALUFORGE | Capital Goods | 525.80 | -0.0 | 3.9 | 18.8 | 16 | -16 | 53 | 45 | 332 | 8.2 | yes | 80 | not eligible: not a mid cap (size rank 332; small cap)
+TENNIND | Automobile and Auto Components | 443.20 | -2.5 | -0.6 | 2.7 | -20 | -7 | 38 | 45 | 333 | -17.8 | no | 68 | not eligible: not a mid cap (size rank 333; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+SUPREMEIND | Capital Goods | 3244.00 | -1.7 | 2.1 | 3.0 | -8 | -7 | 29 | 44 | 334 | -8.5 | no | 80 | not eligible: not a mid cap (size rank 334; small cap); below its 200-DMA; 50-DMA below 200-DMA
+SHYAMMETL | Capital Goods | 1360.40 | -2.1 | 5.3 | 17.0 | 42 | 65 | 30 | 44 | 335 | 36.4 | yes | 98 | not eligible: not a mid cap (size rank 335; small cap)
+KPRMILL | Textiles | 1196.30 | -1.0 | 2.0 | 7.3 | 21 | 10 | 42 | 44 | 336 | 15.4 | yes | 98 | not eligible: not a mid cap (size rank 336; small cap)
+ASTRAMICRO | Capital Goods | 1716.80 | -2.6 | 7.3 | 13.3 | 30 | 76 | 41 | 43 | 337 | 20.0 | yes | 92 | not eligible: not a mid cap (size rank 337; small cap)
+CRAFTSMAN | Automobile and Auto Components | 12063.00 | -1.2 | 2.5 | 17.4 | 38 | 79 | 37 | 43 | 338 | 28.6 | yes | 99 | not eligible: not a mid cap (size rank 338; small cap)
+IRCTC | Consumer Services | 447.50 | -2.2 | 1.3 | 2.6 | -13 | -35 | 23 | 43 | 339 | -12.0 | no | 63 | not eligible: not a mid cap (size rank 339; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+SAREGAMA | Media Entertainment & Publication | 604.00 | -0.8 | -2.7 | 10.1 | 31 | 61 | 45 | 43 | 340 | 32.4 | yes | 89 | not eligible: not a mid cap (size rank 340; small cap)
+CASTROLIND | Oil Gas & Consumable Fuels | 189.21 | -1.2 | -0.6 | 0.6 | 3 | 0 | 15 | 42 | 341 | 1.2 | yes | 94 | not eligible: not a mid cap (size rank 341; small cap)
+ICIL | Textiles | 665.75 | 0.1 | 14.6 | 50.6 | 99 | 111 | 61 | 41 | 342 | 75.7 | yes | 100 | not eligible: not a mid cap (size rank 342; small cap)
+TATACOMM | Telecommunication | 1721.50 | 0.1 | 0.5 | 2.8 | -11 | -10 | 32 | 41 | 343 | 0.9 | yes | 83 | not eligible: not a mid cap (size rank 343; small cap)
+CONCOR | Services | 414.00 | -2.8 | -2.8 | 0.0 | -11 | -19 | 28 | 41 | 344 | -13.2 | no | 77 | not eligible: not a mid cap (size rank 344; small cap); below its 200-DMA; 50-DMA below 200-DMA
+MARINE | - | 452.60 | 6.8 | 13.0 | 13.2 | 80 | 88 | 56 | 41 | 345 | 51.1 | yes | 95 | not eligible: not a mid cap (size rank 345; small cap)
+ANTHEM | Healthcare | 1015.30 | -2.1 | 4.9 | 22.5 | 35 | 60 | 29 | 41 | 346 | 26.7 | yes | 98 | not eligible: not a mid cap (size rank 346; small cap)
+CREDITACC | Financial Services | 972.35 | -1.5 | -4.7 | -5.0 | -26 | -28 | 40 | 40 | 347 | -25.7 | no | 60 | not eligible: not a mid cap (size rank 347; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+COROMANDEL | Chemicals | 1936.00 | -1.1 | -0.2 | 14.2 | 8 | -14 | 32 | 40 | 348 | -1.8 | no | 80 | not eligible: not a mid cap (size rank 348; small cap); below its 200-DMA; 50-DMA below 200-DMA
+BSOFT | Information Technology | 296.30 | -1.6 | -1.0 | -8.3 | -10 | -22 | 41 | 40 | 349 | -8.9 | no | 64 | not eligible: not a mid cap (size rank 349; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+SHREECEM | Construction Materials | 25040.00 | -1.6 | -0.8 | 8.9 | -0 | -5 | 24 | 40 | 350 | 1.7 | no | 90 | not eligible: not a mid cap (size rank 350; small cap); 50-DMA below 200-DMA
+VIYASH | Healthcare | 229.50 | 1.0 | 0.3 | 5.1 | -8 | -4 | 43 | 40 | 351 | -3.1 | no | 78 | not eligible: not a mid cap (size rank 351; small cap); below its 200-DMA; 50-DMA below 200-DMA
+ONESOURCE | Healthcare | 1495.10 | -3.8 | -6.7 | -4.3 | -19 | -8 | 45 | 39 | 352 | -4.6 | no | 80 | not eligible: not a mid cap (size rank 352; small cap); below its 200-DMA; 50-DMA below 200-DMA
+HAPPYFORGE | Capital Goods | 1894.90 | -2.3 | 6.4 | 8.4 | 33 | 86 | 39 | 39 | 353 | 15.9 | yes | 78 | not eligible: not a mid cap (size rank 353; small cap)
+GRWRHITECH | Capital Goods | 7623.00 | 0.6 | -0.1 | 9.3 | 31 | 88 | 52 | 39 | 354 | 27.1 | yes | 96 | not eligible: not a mid cap (size rank 354; small cap)
+CEMPRO | Construction | 1324.30 | 0.5 | -6.4 | 4.7 | 23 | 70 | 53 | 39 | 355 | 23.9 | yes | 81 | not eligible: not a mid cap (size rank 355; small cap)
+AETHER | Chemicals | 1917.60 | 4.6 | 14.4 | 18.6 | 72 | 109 | 43 | 38 | 356 | 40.3 | yes | 100 | not eligible: not a mid cap (size rank 356; small cap)
+AJANTPHARM | Healthcare | 3329.60 | -0.3 | -1.3 | -5.1 | 14 | 34 | 26 | 38 | 357 | 3.2 | yes | 90 | not eligible: not a mid cap (size rank 357; small cap)
+GOKEX | Textiles | 781.10 | -0.1 | 1.7 | 24.1 | 12 | -17 | 55 | 38 | 358 | 7.3 | no | 84 | not eligible: not a mid cap (size rank 358; small cap); 50-DMA below 200-DMA
+CYIENT | Information Technology | 1225.80 | -1.1 | 6.5 | 8.0 | 35 | 9 | 36 | 37 | 359 | 26.9 | yes | 99 | not eligible: not a mid cap (size rank 359; small cap)
+INTELLECT | Information Technology | 559.45 | -1.6 | -7.0 | 10.9 | -23 | -49 | 40 | 37 | 360 | -17.5 | no | 50 | not eligible: not a mid cap (size rank 360; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+BAJAJHLDNG | Financial Services | 12304.00 | -2.7 | 7.7 | 20.4 | 20 | 6 | 28 | 37 | 361 | 14.9 | yes | 97 | not eligible: not a mid cap (size rank 361; small cap)
+KPIGREEN | Power | 312.35 | -0.1 | 1.3 | 12.6 | -25 | -30 | 49 | 37 | 362 | -15.6 | no | 62 | not eligible: not a mid cap (size rank 362; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+PRIVISCL | Chemicals | 3709.30 | 0.7 | 1.6 | 15.3 | 12 | 18 | 32 | 37 | 363 | 11.4 | yes | 99 | not eligible: not a mid cap (size rank 363; small cap)
+DEEPAKFERT | Chemicals | 1525.00 | 0.4 | 9.8 | 38.6 | 8 | 8 | 45 | 37 | 364 | 15.8 | no | 92 | not eligible: not a mid cap (size rank 364; small cap); 50-DMA below 200-DMA
+APLLTD | - | 1050.20 | 2.5 | 1.9 | 31.6 | 46 | 17 | 31 | 37 | 365 | 31.3 | yes | 99 | not eligible: not a mid cap (size rank 365; small cap)
+NLCINDIA | Power | 230.74 | -1.5 | 2.1 | 1.2 | -31 | -6 | 39 | 36 | 366 | -17.8 | no | 62 | not eligible: not a mid cap (size rank 366; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+KAJARIACER | Consumer Durables | 1237.70 | 1.1 | 2.6 | 11.6 | 12 | 15 | 29 | 36 | 367 | 9.0 | yes | 98 | not eligible: not a mid cap (size rank 367; small cap)
+EBGNG | Information Technology | 519.05 | -0.0 | 5.7 | -21.3 | 21 | 60 | 59 | 36 | 368 | 0.0 | yes | 71 | not eligible: not a mid cap (size rank 368; small cap); more than 25% below its 52-week high
+TATATECH | Information Technology | 698.00 | -1.8 | 0.8 | 7.9 | -2 | 4 | 35 | 35 | 369 | 2.0 | yes | 79 | not eligible: not a mid cap (size rank 369; small cap)
+CHOICEIN | Financial Services | 766.40 | -0.8 | 2.4 | 6.2 | 15 | -2 | 32 | 35 | 370 | 4.8 | yes | 90 | not eligible: not a mid cap (size rank 370; small cap)
+OLECTRA | Automobile and Auto Components | 989.70 | 0.3 | 1.3 | 4.1 | -20 | -25 | 44 | 34 | 371 | -16.4 | no | 64 | not eligible: not a mid cap (size rank 371; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+SIGNATURE | Realty | 867.30 | 0.7 | 2.4 | 23.5 | 6 | -22 | 37 | 34 | 372 | 7.0 | no | 76 | not eligible: not a mid cap (size rank 372; small cap); 50-DMA below 200-DMA
+INDGN | Healthcare | 671.55 | 0.4 | 2.8 | 14.4 | 32 | 32 | 29 | 34 | 373 | 24.7 | yes | 100 | not eligible: not a mid cap (size rank 373; small cap)
+BLUESTONE | Consumer Durables | 650.65 | -3.0 | 1.3 | -3.5 | 31 | 14 | 51 | 34 | 374 | 3.1 | yes | 70 | not eligible: not a mid cap (size rank 374; small cap); more than 25% below its 52-week high
+PGIL | Textiles | 1533.80 | 0.8 | 6.3 | 28.6 | 88 | 76 | 46 | 34 | 375 | 51.6 | yes | 100 | not eligible: not a mid cap (size rank 375; small cap)
+KRN | Capital Goods | 1008.90 | 5.0 | 1.7 | -12.1 | -4 | 21 | 53 | 34 | 376 | -13.9 | no | 61 | not eligible: not a mid cap (size rank 376; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+TARIL | Capital Goods | 299.95 | 0.1 | 4.2 | 0.6 | -4 | -2 | 56 | 34 | 377 | -1.5 | no | 84 | not eligible: not a mid cap (size rank 377; small cap); below its 200-DMA; 50-DMA below 200-DMA
+NAZARA | Media Entertainment & Publication | 388.10 | 0.4 | 2.8 | -2.7 | 42 | 50 | 39 | 33 | 378 | 21.5 | yes | 90 | not eligible: not a mid cap (size rank 378; small cap)
+ROLEXRINGS | - | 186.94 | -2.8 | -2.6 | 15.0 | 36 | 82 | 49 | 33 | 379 | 20.5 | yes | 86 | not eligible: not a mid cap (size rank 379; small cap)
+PRICOLLTD | Automobile and Auto Components | 603.25 | -1.4 | -2.1 | -6.3 | 7 | -6 | 42 | 33 | 380 | -5.5 | yes | 75 | not eligible: not a mid cap (size rank 380; small cap); below its 200-DMA; more than 25% below its 52-week high
+ARIS | - | 205.60 | 2.5 | 8.0 | 47.7 | 80 | 36 | 55 | 33 | 381 | 61.3 | yes | 100 | not eligible: not a mid cap (size rank 381; small cap)
+RUBICON | Healthcare | 1971.90 | 1.2 | 15.2 | 22.4 | 68 | 191 | 44 | 33 | 382 | 50.2 | yes | 100 | not eligible: not a mid cap (size rank 382; small cap)
+SENCO | Consumer Durables | 298.20 | -1.3 | -5.0 | 1.8 | -12 | -7 | 45 | 33 | 383 | -11.1 | no | 71 | not eligible: not a mid cap (size rank 383; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+AIAENG | Capital Goods | 3299.40 | 1.5 | -2.6 | -8.2 | -27 | -11 | 31 | 33 | 384 | -18.3 | no | 65 | not eligible: not a mid cap (size rank 384; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+ZENSARTECH | Information Technology | 532.30 | -1.7 | -0.1 | -0.6 | 7 | -25 | 40 | 33 | 385 | 4.7 | no | 71 | not eligible: not a mid cap (size rank 385; small cap); 50-DMA below 200-DMA; more than 25% below its 52-week high
+TEJASNET | Telecommunication | 439.75 | -2.4 | 9.0 | 9.1 | -16 | -13 | 60 | 33 | 386 | -7.9 | no | 70 | not eligible: not a mid cap (size rank 386; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+JSLL | Consumer Services | 337.80 | 1.3 | 11.4 | 1.0 | -31 | -51 | 58 | 33 | 387 | -38.5 | no | 44 | not eligible: not a mid cap (size rank 387; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+GABRIEL | Automobile and Auto Components | 1450.90 | -3.2 | -3.4 | 1.8 | 34 | 42 | 50 | 33 | 388 | 19.0 | yes | 88 | not eligible: not a mid cap (size rank 388; small cap)
+ACE | Capital Goods | 1335.00 | -1.6 | 12.2 | 34.2 | 53 | 39 | 36 | 32 | 389 | 31.7 | yes | 98 | not eligible: not a mid cap (size rank 389; small cap)
+MARKSANS | Healthcare | 278.70 | 0.3 | -0.4 | -9.0 | 17 | 45 | 44 | 32 | 390 | 10.1 | yes | 80 | not eligible: not a mid cap (size rank 390; small cap)
+KMEW | Services | 727.35 | 2.3 | 6.4 | 17.5 | 110 | 165 | 58 | 32 | 391 | 51.4 | yes | 99 | not eligible: not a mid cap (size rank 391; small cap)
+TEGA | Capital Goods | 1621.30 | 0.2 | 5.7 | -3.7 | -10 | -15 | 40 | 32 | 392 | -5.4 | yes | 76 | not eligible: not a mid cap (size rank 392; small cap); below its 200-DMA
+APOLLOTYRE | Automobile and Auto Components | 412.85 | -3.6 | -5.6 | 8.8 | 7 | -19 | 28 | 32 | 393 | -2.3 | no | 77 | not eligible: not a mid cap (size rank 393; small cap); below its 200-DMA; 50-DMA below 200-DMA
+VIKRAMSOLR | Capital Goods | 137.27 | -1.3 | -1.4 | 9.6 | -30 | -52 | 46 | 32 | 394 | -23.9 | no | 50 | not eligible: not a mid cap (size rank 394; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+IBULLSLTD | - | 27.99 | -0.1 | -2.8 | -7.2 | 27 | 33 | 62 | 32 | - | 20.6 | yes | 74 | not eligible: price under Rs 50; more than 25% below its 52-week high
+THANGAMAYL | Consumer Durables | 3764.70 | -2.1 | -2.0 | -15.5 | -12 | 24 | 55 | 32 | 395 | -19.7 | no | 52 | not eligible: not a mid cap (size rank 395; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+MEDANTA | Healthcare | 1445.50 | 0.3 | -5.4 | 13.8 | 24 | 18 | 31 | 31 | 396 | 13.1 | yes | 95 | not eligible: not a mid cap (size rank 396; small cap)
+FIRSTCRY | Consumer Services | 165.28 | -1.5 | 0.1 | 4.8 | -26 | -48 | 44 | 31 | 397 | -20.1 | no | 52 | not eligible: not a mid cap (size rank 397; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+VRLLOG | - | 337.05 | 0.9 | 2.8 | 29.7 | 42 | 25 | 35 | 31 | 398 | 24.4 | yes | 99 | not eligible: not a mid cap (size rank 398; small cap)
+INOXINDIA | Capital Goods | 2224.50 | -2.8 | 4.1 | 19.6 | 54 | 93 | 45 | 31 | 399 | 28.4 | yes | 97 | not eligible: not a mid cap (size rank 399; small cap)
+SCHAEFFLER | Automobile and Auto Components | 3780.90 | -2.7 | 5.0 | 5.8 | -7 | -5 | 29 | 31 | 400 | -4.8 | no | 87 | not eligible: not a mid cap (size rank 400; small cap); below its 200-DMA; 50-DMA below 200-DMA
+ACMESOLAR | Power | 412.50 | -4.8 | -1.0 | 1.9 | 34 | 73 | 40 | 31 | 401 | 19.3 | yes | 90 | not eligible: not a mid cap (size rank 401; small cap)
+SYNCOMF | - | 28.58 | 3.4 | 21.2 | 48.5 | 94 | 80 | 52 | 31 | - | 76.2 | yes | 100 | not eligible: price under Rs 50
+BALRAMCHIN | Fast Moving Consumer Goods | 677.30 | -2.1 | 10.7 | 14.9 | 27 | 51 | 43 | 30 | 402 | 16.2 | yes | 88 | not eligible: not a mid cap (size rank 402; small cap)
+GMDCLTD | Metals & Mining | 459.20 | 0.1 | 0.9 | 11.6 | -31 | -6 | 47 | 30 | 403 | -19.5 | no | 61 | not eligible: not a mid cap (size rank 403; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+MANINDS | - | 738.25 | 3.1 | 4.9 | 1.7 | 52 | 64 | 61 | 30 | 404 | 21.0 | yes | 72 | not eligible: not a mid cap (size rank 404; small cap); more than 25% below its 52-week high
+IOLCP | - | 174.67 | 0.1 | -1.4 | -1.7 | 39 | 93 | 54 | 30 | 405 | 24.1 | yes | 79 | not eligible: not a mid cap (size rank 405; small cap)
+SUNTV | Media Entertainment & Publication | 655.00 | 0.6 | 6.3 | 7.8 | 27 | 22 | 39 | 30 | 406 | 18.0 | yes | 94 | not eligible: not a mid cap (size rank 406; small cap)
+AWL | Fast Moving Consumer Goods | 165.71 | -1.8 | -0.1 | 0.9 | -13 | -40 | 29 | 30 | 407 | -11.2 | no | 60 | not eligible: not a mid cap (size rank 407; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+BALKRISIND | Automobile and Auto Components | 2327.80 | -3.6 | -1.2 | 12.3 | 7 | 0 | 36 | 30 | 408 | 3.9 | no | 86 | not eligible: not a mid cap (size rank 408; small cap); 50-DMA below 200-DMA
+THELEELA | Consumer Services | 717.45 | 0.6 | 5.4 | 13.1 | 75 | 72 | 33 | 30 | 409 | 43.0 | yes | 100 | not eligible: not a mid cap (size rank 409; small cap)
+MOREPENLAB | - | 89.81 | 5.0 | -2.0 | -20.8 | 93 | 104 | 62 | 30 | 410 | 27.0 | yes | 61 | not eligible: not a mid cap (size rank 410; small cap); more than 25% below its 52-week high
+BHARTIHEXA | Telecommunication | 1518.80 | -1.8 | -3.8 | -7.2 | 0 | -14 | 29 | 30 | 411 | -2.6 | yes | 82 | not eligible: not a mid cap (size rank 411; small cap); below its 200-DMA
+UNIMECH | Capital Goods | 1914.20 | 3.2 | 11.1 | 21.2 | 102 | 95 | 52 | 29 | 412 | 51.0 | yes | 97 | not eligible: not a mid cap (size rank 412; small cap)
+TIPSMUSIC | Media Entertainment & Publication | 781.70 | 0.5 | 2.2 | -0.0 | 19 | 55 | 40 | 29 | 413 | 20.4 | yes | 94 | not eligible: not a mid cap (size rank 413; small cap)
+MSUMI | Automobile and Auto Components | 40.69 | -1.3 | -3.4 | 15.8 | 8 | -16 | 32 | 29 | - | 4.5 | no | 78 | not eligible: price under Rs 50; 50-DMA below 200-DMA
+SYNGENE | Healthcare | 447.55 | -1.7 | -0.9 | 11.1 | -0 | -29 | 36 | 29 | 414 | 7.0 | no | 68 | not eligible: not a mid cap (size rank 414; small cap); 50-DMA below 200-DMA; more than 25% below its 52-week high
+GUJENERGY | - | 242.56 | -4.5 | 3.1 | 16.6 | -39 | -39 | 36 | 29 | 415 | -21.6 | no | 55 | not eligible: not a mid cap (size rank 415; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+NEOGEN | Chemicals | 2993.20 | 4.8 | 9.6 | 37.8 | 65 | 141 | 52 | 29 | 416 | 52.0 | yes | 100 | not eligible: not a mid cap (size rank 416; small cap)
+CENTUM | Capital Goods | 4192.80 | 0.8 | 8.1 | 5.0 | 19 | 69 | 51 | 28 | 417 | 19.9 | yes | 85 | not eligible: not a mid cap (size rank 417; small cap)
+CAPLIPOINT | Healthcare | 2033.80 | -1.7 | 0.4 | -12.5 | 2 | 6 | 36 | 28 | 418 | -7.9 | yes | 71 | not eligible: not a mid cap (size rank 418; small cap); below its 200-DMA; more than 25% below its 52-week high
+CESC | Power | 125.59 | -1.4 | -0.2 | 0.8 | -30 | -27 | 28 | 28 | 419 | -19.5 | no | 63 | not eligible: not a mid cap (size rank 419; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+TTML | Telecommunication | 32.11 | -2.4 | -4.2 | -6.4 | -24 | -37 | 50 | 28 | - | -18.6 | no | 60 | not eligible: price under Rs 50; below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+FILATEX | - | 117.16 | -1.6 | 4.7 | 31.3 | 160 | 117 | 52 | 28 | 420 | 71.9 | yes | 98 | not eligible: not a mid cap (size rank 420; small cap)
+ENDURANCE | Automobile and Auto Components | 2576.30 | -1.2 | -2.5 | 13.3 | -6 | -5 | 30 | 28 | 421 | -0.2 | no | 85 | not eligible: not a mid cap (size rank 421; small cap); below its 200-DMA; 50-DMA below 200-DMA
+JSL | Metals & Mining | 713.95 | -2.8 | 0.7 | 5.9 | 3 | -5 | 31 | 28 | 422 | -2.2 | no | 82 | not eligible: not a mid cap (size rank 422; small cap); below its 200-DMA; 50-DMA below 200-DMA
+STLNETWORK | - | 42.43 | -0.3 | 7.2 | 14.0 | 44 | 79 | 58 | 28 | - | 43.4 | yes | 78 | not eligible: price under Rs 50
+NH | Healthcare | 1981.60 | -0.1 | -1.1 | 15.2 | 4 | -3 | 28 | 28 | 423 | 7.2 | no | 95 | not eligible: not a mid cap (size rank 423; small cap); 50-DMA below 200-DMA
+SSWL | - | 442.40 | -1.4 | -10.5 | -10.4 | 125 | 123 | 52 | 27 | 424 | 47.8 | yes | 77 | not eligible: not a mid cap (size rank 424; small cap)
+SJS | Automobile and Auto Components | 2082.10 | -0.9 | -0.8 | 0.3 | 4 | 23 | 39 | 27 | 425 | 1.4 | yes | 81 | not eligible: not a mid cap (size rank 425; small cap)
+JWL | Capital Goods | 205.96 | -3.6 | -7.4 | 13.3 | -25 | -31 | 53 | 27 | 426 | -18.5 | no | 59 | not eligible: not a mid cap (size rank 426; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+MIDHANI | Capital Goods | 384.20 | 0.2 | 3.3 | 6.5 | -6 | 11 | 46 | 27 | 427 | -2.4 | yes | 81 | not eligible: not a mid cap (size rank 427; small cap); below its 200-DMA
+RPTECH | - | 683.80 | 0.4 | 7.0 | -13.0 | 23 | 108 | 50 | 26 | 428 | 5.6 | yes | 71 | not eligible: not a mid cap (size rank 428; small cap); more than 25% below its 52-week high
+TI | Fast Moving Consumer Goods | 542.10 | -0.7 | -2.9 | 12.7 | 25 | 12 | 34 | 26 | 429 | 12.6 | yes | 90 | not eligible: not a mid cap (size rank 429; small cap)
+ESCORTS | Capital Goods | 2699.50 | -2.6 | 10.8 | 4.8 | -2 | -25 | 32 | 26 | 430 | -8.8 | no | 68 | not eligible: not a mid cap (size rank 430; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+FIVESTAR | Financial Services | 376.20 | -2.5 | -11.4 | -5.2 | -16 | -39 | 40 | 26 | 431 | -20.4 | no | 61 | not eligible: not a mid cap (size rank 431; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+SHAILY | Consumer Durables | 3355.00 | -2.4 | 15.5 | 5.8 | 7 | 35 | 51 | 26 | 432 | 20.7 | yes | 97 | not eligible: not a mid cap (size rank 432; small cap)
+LUMAXTECH | Automobile and Auto Components | 2408.50 | -0.9 | 0.9 | 19.1 | 37 | 81 | 51 | 26 | 433 | 34.8 | yes | 96 | not eligible: not a mid cap (size rank 433; small cap)
+TORNTPOWER | Power | 1181.20 | -0.0 | 1.6 | 0.7 | -16 | -9 | 31 | 26 | 434 | -14.5 | no | 67 | not eligible: not a mid cap (size rank 434; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+ABBOTINDIA | Healthcare | 27360.00 | -1.6 | 2.2 | 6.7 | 2 | -7 | 22 | 26 | 435 | 3.1 | no | 91 | not eligible: not a mid cap (size rank 435; small cap); 50-DMA below 200-DMA
+PAISALO | Financial Services | 73.17 | 0.3 | -2.3 | -6.9 | 38 | 111 | 42 | 26 | 436 | 20.3 | yes | 78 | not eligible: not a mid cap (size rank 436; small cap)
+JAMNAAUTO | Automobile and Auto Components | 123.64 | -2.5 | -9.1 | 2.3 | -2 | 17 | 46 | 26 | 437 | -4.5 | yes | 81 | not eligible: not a mid cap (size rank 437; small cap); below its 200-DMA
+GPIL | Capital Goods | 206.40 | -1.0 | -2.4 | 7.0 | -27 | -15 | 35 | 25 | 438 | -18.1 | no | 67 | not eligible: not a mid cap (size rank 438; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+TEXRAIL | Capital Goods | 123.13 | -2.4 | 9.4 | 25.3 | 19 | -5 | 49 | 25 | 439 | 13.5 | yes | 88 | not eligible: not a mid cap (size rank 439; small cap)
+MOBIKWIK | - | 215.25 | 1.1 | 2.8 | 0.5 | 11 | -13 | 51 | 25 | 440 | 5.6 | yes | 84 | not eligible: not a mid cap (size rank 440; small cap)
+COHANCE | Healthcare | 486.15 | -2.4 | -0.7 | 9.4 | 13 | -18 | 50 | 25 | 441 | 16.7 | yes | 85 | not eligible: not a mid cap (size rank 441; small cap)
+DCBBANK | Financial Services | 224.34 | 0.3 | -7.2 | 16.5 | 28 | 21 | 38 | 25 | 442 | 15.7 | yes | 93 | not eligible: not a mid cap (size rank 442; small cap)
+ECLERX | Services | 1533.90 | -0.5 | 4.6 | -1.5 | 4 | -31 | 47 | 25 | 443 | -7.9 | yes | 62 | not eligible: not a mid cap (size rank 443; small cap); below its 200-DMA; more than 25% below its 52-week high
+AXISCADES | Capital Goods | 1893.70 | 0.1 | 3.3 | 0.9 | 7 | 29 | 51 | 25 | 444 | 8.1 | yes | 82 | not eligible: not a mid cap (size rank 444; small cap)
+GLAXO | Healthcare | 2884.30 | 0.6 | 6.3 | 15.6 | 31 | 15 | 27 | 25 | 445 | 13.3 | yes | 93 | not eligible: not a mid cap (size rank 445; small cap)
+JKCEMENT | Construction Materials | 5449.00 | -0.8 | -2.0 | 13.9 | 5 | -3 | 33 | 25 | 446 | 2.8 | no | 91 | not eligible: not a mid cap (size rank 446; small cap); 50-DMA below 200-DMA
+CENTRALBK | Financial Services | 33.54 | -1.0 | 0.7 | 16.7 | 11 | -12 | 28 | 25 | - | 2.0 | no | 83 | not eligible: price under Rs 50; 50-DMA below 200-DMA
+PROTEAN | - | 693.05 | -1.6 | 1.7 | 9.9 | 15 | -16 | 51 | 24 | 447 | 17.8 | yes | 84 | not eligible: not a mid cap (size rank 447; small cap)
+KROSS | - | 269.50 | -3.3 | 0.5 | -3.9 | 43 | 64 | 54 | 24 | 448 | 25.1 | yes | 88 | not eligible: not a mid cap (size rank 448; small cap)
+IDBI | Financial Services | 75.87 | -0.7 | -2.8 | -5.5 | 5 | -24 | 48 | 24 | 449 | -8.9 | no | 65 | not eligible: not a mid cap (size rank 449; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+AAVAS | Financial Services | 1087.60 | -1.4 | 0.6 | 2.3 | -18 | -33 | 30 | 24 | 450 | -16.0 | no | 65 | not eligible: not a mid cap (size rank 450; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+GICRE | Financial Services | 338.30 | -1.6 | 0.3 | 8.8 | -10 | -11 | 24 | 24 | 451 | -6.5 | no | 83 | not eligible: not a mid cap (size rank 451; small cap); below its 200-DMA; 50-DMA below 200-DMA
+DALBHARAT | Construction Materials | 1477.50 | 0.1 | -6.9 | 11.4 | -15 | -26 | 31 | 24 | 452 | -16.8 | no | 66 | not eligible: not a mid cap (size rank 452; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+SHANTIGOLD | - | 213.11 | -2.6 | 2.4 | -27.8 | -7 | -3 | 56 | 24 | 453 | -10.4 | yes | 50 | not eligible: not a mid cap (size rank 453; small cap); below its 200-DMA; more than 25% below its 52-week high
+IRCON | Construction | 107.46 | -2.7 | 0.1 | 11.2 | -20 | -34 | 41 | 24 | 454 | -15.8 | no | 60 | not eligible: not a mid cap (size rank 454; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+SKIPPER | Capital Goods | 512.45 | 1.7 | 4.6 | 4.1 | -6 | 6 | 43 | 24 | 455 | 4.9 | yes | 85 | not eligible: not a mid cap (size rank 455; small cap)
+SENORES | Healthcare | 1197.60 | 2.1 | 12.3 | 5.6 | 12 | 46 | 43 | 24 | 456 | 4.2 | yes | 77 | not eligible: not a mid cap (size rank 456; small cap)
+SUNDARMFIN | Financial Services | 4169.70 | -2.1 | -3.4 | 5.8 | -1 | -11 | 29 | 24 | 457 | -9.2 | no | 75 | not eligible: not a mid cap (size rank 457; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+STAR | Healthcare | 971.90 | 0.9 | 0.3 | -9.1 | -11 | 9 | 36 | 24 | 458 | -5.8 | yes | 79 | not eligible: not a mid cap (size rank 458; small cap); below its 200-DMA
+SMLMAH | Capital Goods | 4395.40 | -3.0 | -5.4 | -7.0 | 20 | 59 | 63 | 23 | 459 | -6.4 | yes | 64 | not eligible: not a mid cap (size rank 459; small cap); below its 200-DMA; more than 25% below its 52-week high
+KRISHANA | - | 247.23 | 0.5 | 0.7 | 8.2 | 82 | 141 | 43 | 23 | 460 | 56.2 | yes | 99 | not eligible: not a mid cap (size rank 460; small cap)
+ABREL | Realty | 1307.20 | 1.2 | 1.9 | 30.2 | 5 | -25 | 40 | 23 | 461 | 1.7 | no | 74 | not eligible: not a mid cap (size rank 461; small cap); 50-DMA below 200-DMA; more than 25% below its 52-week high
+BALAMINES | Chemicals | 1925.60 | 1.8 | 11.1 | 9.0 | 10 | 63 | 60 | 23 | 462 | 7.8 | yes | 75 | not eligible: not a mid cap (size rank 462; small cap)
+NCC | Construction | 126.77 | -2.3 | -1.9 | 10.7 | -15 | -28 | 32 | 23 | 463 | -11.5 | no | 72 | not eligible: not a mid cap (size rank 463; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+63MOONS | - | 885.05 | 2.3 | 1.3 | -6.7 | 44 | 20 | 55 | 23 | 464 | 20.0 | yes | 92 | not eligible: not a mid cap (size rank 464; small cap)
+SAMBHV | - | 174.20 | -1.1 | 1.5 | 14.4 | 70 | 64 | 48 | 23 | 465 | 39.4 | yes | 98 | not eligible: not a mid cap (size rank 465; small cap)
+RAYMONDREL | - | 653.40 | 0.5 | 7.7 | 28.2 | 17 | 28 | 61 | 23 | 466 | 16.2 | yes | 90 | not eligible: not a mid cap (size rank 466; small cap)
+PRAJIND | Capital Goods | 254.88 | 3.2 | 12.1 | 5.5 | -25 | -24 | 45 | 23 | 467 | -21.5 | no | 61 | not eligible: not a mid cap (size rank 467; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+AFFLE | Information Technology | 1627.90 | -0.3 | -0.5 | 21.3 | 13 | -5 | 36 | 23 | 468 | 8.3 | yes | 89 | not eligible: not a mid cap (size rank 468; small cap)
+ASAHIINDIA | Automobile and Auto Components | 1180.90 | -1.0 | -1.2 | 30.5 | 31 | 20 | 34 | 22 | 469 | 28.6 | yes | 99 | not eligible: not a mid cap (size rank 469; small cap)
+GMMPFAUDLR | - | 1513.20 | 6.3 | 26.4 | 24.5 | 93 | 27 | 42 | 22 | 470 | 50.3 | yes | 100 | not eligible: not a mid cap (size rank 470; small cap)
+KIMS | Healthcare | 774.15 | -1.2 | -1.9 | 10.3 | 3 | 16 | 32 | 22 | 471 | 4.5 | no | 91 | not eligible: not a mid cap (size rank 471; small cap); 50-DMA below 200-DMA
+HMAAGRO | - | 41.82 | 2.0 | -3.5 | 68.2 | 81 | 32 | 52 | 22 | - | 71.7 | yes | 91 | not eligible: price under Rs 50
+HDBFS | Financial Services | 521.75 | -3.1 | -6.5 | 4.7 | -21 | -29 | 29 | 22 | 472 | -20.0 | no | 68 | not eligible: not a mid cap (size rank 472; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+RATEGAIN | Information Technology | 641.80 | -2.0 | -5.7 | -19.7 | -17 | -6 | 44 | 22 | 473 | -13.7 | yes | 65 | not eligible: not a mid cap (size rank 473; small cap); below its 200-DMA; more than 25% below its 52-week high
+SHAKTIPUMP | Capital Goods | 352.00 | -2.9 | 0.2 | -0.5 | -31 | -49 | 48 | 22 | 474 | -29.1 | no | 45 | not eligible: not a mid cap (size rank 474; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+FSL | Services | 272.40 | -2.0 | -5.7 | -7.0 | 2 | -24 | 50 | 22 | 475 | 6.0 | yes | 76 | not eligible: not a mid cap (size rank 475; small cap)
+IDEAFORGE | - | 835.30 | -0.4 | 18.4 | 32.9 | 4 | 74 | 59 | 22 | 476 | 19.9 | yes | 87 | not eligible: not a mid cap (size rank 476; small cap)
+THOMASCOOK | Consumer Services | 132.39 | 1.1 | -11.5 | 54.8 | 41 | -17 | 51 | 22 | 477 | 28.4 | yes | 86 | not eligible: not a mid cap (size rank 477; small cap)
+IKS | Information Technology | 1628.90 | 1.7 | -1.0 | -4.4 | -1 | 4 | 35 | 22 | 478 | -1.8 | yes | 84 | not eligible: not a mid cap (size rank 478; small cap); below its 200-DMA
+DELTACORP | - | 75.88 | -5.3 | 5.6 | 2.3 | 15 | 10 | 61 | 21 | 479 | 13.9 | yes | 89 | not eligible: not a mid cap (size rank 479; small cap)
+YATHARTH | Healthcare | 1093.30 | -1.5 | 1.2 | 18.0 | 38 | 44 | 38 | 21 | 480 | 26.7 | yes | 94 | not eligible: not a mid cap (size rank 480; small cap)
+HOMEFIRST | Financial Services | 960.00 | -1.5 | -5.7 | -10.4 | -11 | -18 | 36 | 21 | 481 | -14.3 | no | 75 | not eligible: not a mid cap (size rank 481; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+DEEPAKNTR | Chemicals | 1562.20 | 1.8 | 4.5 | 2.8 | -6 | -8 | 31 | 21 | 482 | -3.4 | no | 83 | not eligible: not a mid cap (size rank 482; small cap); below its 200-DMA; 50-DMA below 200-DMA
+NEWGEN | Information Technology | 412.70 | -1.1 | -0.2 | -6.7 | -7 | -54 | 53 | 21 | 483 | -14.7 | no | 46 | not eligible: not a mid cap (size rank 483; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+ATGL | Oil Gas & Consumable Fuels | 546.20 | -0.6 | -0.1 | 2.2 | -26 | -10 | 44 | 21 | 484 | -11.1 | no | 68 | not eligible: not a mid cap (size rank 484; small cap); below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+RELIGARE | Financial Services | 222.67 | -1.0 | -2.5 | 4.9 | -5 | -12 | 38 | 21 | 485 | -4.9 | no | 80 | not eligible: not a mid cap (size rank 485; small cap); below its 200-DMA; 50-DMA below 200-DMA
