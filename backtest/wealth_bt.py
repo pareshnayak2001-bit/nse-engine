@@ -12,7 +12,7 @@ import os, sys, json, math, time, re, itertools, urllib.request
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(HERE, 'results'); DATA = os.path.join(HERE, '..', 'bt_data')
-os.makedirs(RES, exist_ok=True)
+os.makedirs(RES, exist_ok=True); os.makedirs(DATA, exist_ok=True)
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'}
 def log(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
 def get(url, tries=4):
@@ -29,11 +29,14 @@ FUNDS = {  # key: list of (must-match regexes); first scheme that matches all, D
     'small':    [r'Nippon', r'Small Cap'],
     'hdfc_flexi': [r'HDFC', r'Flexi ?Cap'],
     'ppfas':    [r'Parag Parikh', r'Flexi ?Cap'],
-    'debt':     [r'HDFC', r'Short Term Debt|Short Duration'],
+    'debt':     [r'HDFC|ICICI|Aditya Birla|Kotak', r'Short Term|Short Duration|Corporate Bond'],
+    'goldfund': [r'SBI|Nippon|HDFC', r'Gold'],
     'liquid':   [r'HDFC', r'Liquid Fund'],
     'arb':      [r'Kotak', r'Arbitrage'],
 }
 BAD = r'IDCW|Dividend|Bonus|Regular|ETF|Fund of Fund|FOF|Index Fund.*Next|Next 50|Equal|Momentum|Quality|Value|Alpha|Low Vol|Discovery|Opportunities Fund - .*Retail|Hybrid|Savings|Overnight|Ultra|Money|Credit|Debt Fund.*Interval|Large ?&|Large and|Mid ?& ?Small|Midcap 150|Smallcap 250|Infra|Insurance'
+
+BADK = {'debt': r'IDCW|Dividend|Bonus|Regular|Interval|Fixed Term|FMP|Series|Plan [A-Z]\b|Retail', 'goldfund': r'IDCW|Dividend|Regular|Silver|ETF$|Multi|Index'}
 
 def mf_nav(code):
     j = json.loads(get(f'https://api.mfapi.in/mf/{code}'))
@@ -47,8 +50,9 @@ def fetch():
     cols = {}; names = {}
     for k, pats in FUNDS.items():
         cands = [x for x in L if 'direct' in x['schemeName'].lower() and 'growth' in x['schemeName'].lower()
-                 and all(re.search(q, x['schemeName'], re.I) for q in pats) and not re.search(BAD, x['schemeName'], re.I)]
+                 and all(re.search(q, x['schemeName'], re.I) for q in pats) and not re.search(BADK.get(k, BAD), x['schemeName'], re.I)]
         best = None
+        log(k, [x['schemeName'] for x in cands[:12]])
         for x in cands[:12]:
             try: n, s = mf_nav(x['schemeCode'])
             except Exception as e: log('nav fail', x, e); continue
@@ -81,10 +85,11 @@ def build():
     A['SMALL'] = X['small']
     A['FLEXI'] = (X['hdfc_flexi'] / X['hdfc_flexi'].dropna().iloc[0] + X['ppfas'] / X['ppfas'].dropna().iloc[0]) / 2
     A['US'] = X['spy'] * fx * drag(0.005)
-    g = X['goldbees']; gr = g.dropna().pct_change().abs().max()
+    g = X['goldfund'] if 'goldfund' in X and X['goldfund'].dropna().index[0] < pd.Timestamp('2014-01-01') else X['goldbees']; gr = g.dropna().pct_change().abs().max()
     log('goldbees max daily move', gr)
     if g.dropna().index[0] > pd.Timestamp('2014-01-01') or gr > .15: g = X['gold_usd'] * fx * drag(0.006); log('gold from GC=F x USDINR')
     A['GOLD'] = g
+    if 'gold' in m10 and m10['gold'].notna().sum() > 2000: A['GOLD'] = m10['gold'].reindex(A.index).ffill(); log('gold = GOLDBEES adjusted (engine cache)')
     A['SILVER'] = X['silver_usd'] * fx * drag(0.005)
     A['DEBT'] = X['debt']; A['LIQ'] = X['liquid']; A['ARB'] = X['arb']
     A['MID10'] = m10['mid10'].reindex(A.index).ffill()
