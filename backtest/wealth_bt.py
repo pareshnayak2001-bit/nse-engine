@@ -72,8 +72,19 @@ def fetch():
     json.dump(names, open(os.path.join(RES, 'wealth_sources.json'), 'w'), indent=1)
     return X
 
+def clean(s, thr):
+    """mfapi NAVs have a few bad prints: a one-day move beyond thr is treated as a data error (return set to 0)."""
+    s = s.dropna(); r = s.pct_change().fillna(0.0); bad = r.abs() > thr
+    if bad.any(): log('cleaned', s.name, int(bad.sum()), 'bad prints')
+    r[bad] = 0.0
+    return (1 + r).cumprod() * s.iloc[0]
+
 def build():
-    X = fetch().ffill()
+    X = fetch()
+    for k, thr in [('liquid', .01), ('debt', .02), ('arb', .02), ('nifty50', .15), ('hdfc_mid', .15), ('inv_mid', .15), ('small', .15),
+                   ('hdfc_flexi', .15), ('ppfas', .15), ('goldfund', .12)]:
+        if k in X: X[k] = clean(X[k].rename(k), thr).reindex(X.index)
+    X = X.ffill()
     m10 = pd.read_csv(os.path.join(RES, 'mid10_nav_0_10.csv'), index_col=0, parse_dates=True)
     br = m10['br200']
     fx = X['usdinr']
@@ -93,6 +104,7 @@ def build():
     A['SILVER'] = X['silver_usd'] * fx * drag(0.005)
     A['DEBT'] = X['debt']; A['LIQ'] = X['liquid']; A['ARB'] = X['arb']
     A['MID10'] = m10['mid10'].reindex(A.index).ffill()
+    A['MID10H'] = A['MID10'] * drag(0.08).reindex(A.index)  # stress case: live MID 10 earns 8 pts/yr less than its backtest
     A = A.ffill()
     me = A.resample('ME').last()
     me = me[me.index >= '2013-12-31']
@@ -101,7 +113,7 @@ def build():
 
 # ---------------------------------------------------------------- tax-aware monthly portfolio
 CLASS = {'N50': 'eq', 'MID': 'eq', 'SMALL': 'eq', 'FLEXI': 'eq', 'ARB': 'eq', 'US': 'us', 'GOLD': 'gold', 'SILVER': 'gold',
-         'DEBT': 'debt', 'LIQ': 'debt', 'MID10': 'none'}
+         'DEBT': 'debt', 'LIQ': 'debt', 'MID10': 'none', 'MID10H': 'none'}
 COSTS = {'eq': .001, 'us': .002, 'gold': .0025, 'debt': .0005, 'none': .0}
 def tax_rate(cls, months, gain):
     if cls == 'none': return 0.0
@@ -279,6 +291,11 @@ def main():
     S['O 40% MID 10 / 35% funds / 10% US / 15% gold'] = (lambda t: {'MID10': .4, 'FLEXI': .15, 'MID': .12, 'SMALL': .08, 'US': .10, 'GOLD': .15}, 'april', .05)
     S['P 40/35/10/15 + silver 5% (from gold)'] = (lambda t: {'MID10': .4, 'FLEXI': .15, 'MID': .12, 'SMALL': .08, 'US': .10, 'GOLD': .10, 'SILVER': .05}, 'april', .05)
 
+    S['Q 40% MID 10 / 30% funds / 10% US / 15% gold / 5% debt'] = (lambda t: {'MID10': .4, 'FLEXI': .12, 'MID': .12, 'SMALL': .06, 'US': .10, 'GOLD': .15, 'DEBT': .05}, 'april', .05)
+    for nm in list(S):
+        if nm.startswith(('D ', 'E Fund plan + gold, with 30', 'O ', 'Q ', 'N ')):
+            f, fr, bd = S[nm]
+            S['STRESS (MID 10 -8 pts/yr) ' + nm] = (lambda t, f=f: {('MID10H' if k == 'MID10' else k): x for k, x in f(t).items()}, fr, bd)
     rows = []; navs = {}
     windows = [('full', '2015-01-31', None), ('2015-20', '2015-01-31', '2020-12-31'), ('2021-now', '2020-12-31', None)]
     for name, (f, fr, band) in S.items():
