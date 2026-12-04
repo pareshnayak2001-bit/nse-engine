@@ -102,7 +102,10 @@ VAR = {  # name: (simulate kwargs, refill, tranches)
     'Refill after a SuperTrend exit (next-ranked stock)': ({}, True, False),
     'Two half-portfolios: rebalance day 1 + day 11': ({}, False, True),
     'Live rule, cost 0.5% per side (slippage check)': ({'cost': 0.005}, False, False),
+    'Two half-portfolios + re-weight only >25% drift': ({'band': 0.25}, False, True),
+    'Two half-portfolios + re-weight >25%, cost 0.5% per side': ({'band': 0.25, 'cost': 0.005}, False, True),
 }
+if os.environ.get('ONLY'): VAR = {k: v for i, (k, v) in enumerate(VAR.items()) if str(i) in os.environ['ONLY'].split(',')}
 rows = []; yearly = {}
 for name, (kw, refill, tr2) in VAR.items():
     sim = make(**kw)
@@ -121,8 +124,8 @@ for name, (kw, refill, tr2) in VAR.items():
             if a_ == 0: yearly[name] = y
     sb.log(name, f'{time.time()-t0:.0f}s')
 
-R = pd.DataFrame(rows); R.to_csv(os.path.join(sb.RES, 'improve_runs.csv'), index=False)
-pd.DataFrame(yearly).to_csv(os.path.join(sb.RES, 'improve_yearly.csv'))
+R = pd.DataFrame(rows); R.to_csv(os.path.join(sb.RES, 'improve_runs' + os.environ.get('TAG', '') + '.csv'), index=False)
+pd.DataFrame(yearly).to_csv(os.path.join(sb.RES, 'improve_yearly' + os.environ.get('TAG', '') + '.csv'))
 S = R.groupby('v', sort=False).agg(cagr=('cagr', 'mean'), cmin=('cagr', 'min'), dd=('maxdd', 'mean'), ddw=('maxdd', 'min'), wy=('worst_year', 'mean'),
         sh=('sharpe', 'mean'), a=('cagr_2015_20', 'mean'), b=('cagr_2021_now', 'mean'), win=('win', 'mean'), trades=('trades', 'mean'),
         exits=('exits', 'mean'), tax=('tax', 'mean')).reset_index()
@@ -133,4 +136,4 @@ L = [f'# MID 10 improvement test ({sb.TRADE_FROM.date()} to {dates[-1].date()}; 
      '| Variant | %/yr | worst start | 2015-20 | 2021-now | worst fall avg / worst | worst year | Sharpe | win rate | trades | SuperTrend exits | tax paid Rs (on 10 L) |',
      '|---|---|---|---|---|---|---|---|---|---|---|---|']
 L += [f"| {r.v} | {p(r.cagr)} | {p(r.cmin)} | {p(r.a)} | {p(r.b)} | {p(r.dd)} / {p(r.ddw)} | {p(r.wy)} | {r.sh:.2f} | {p(r.win)} | {r.trades:.0f} | {r.exits:.0f} | {r.tax:,.0f} |" for r in S.itertuples()]
-open(os.path.join(sb.RES, 'improve_summary.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+open(os.path.join(sb.RES, 'improve_summary' + os.environ.get('TAG', '') + '.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))

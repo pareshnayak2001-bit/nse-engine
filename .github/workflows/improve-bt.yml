@@ -22,6 +22,8 @@ jobs:
       TZ: Asia/Kolkata
       FETCH_MINUTES: '210'
       SCREENER_GAP: '3'
+      ONLY: '0,3,7,8,9,10'
+      TAG: '_combo'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,7 +50,7 @@ jobs:
         run: python backtest/improve_bt.py
       - name: Job summary
         if: always()
-        run: if ls backtest/results/improve_summary.md; then cat backtest/results/improve_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+        run: if ls backtest/results/improve_summary_combo.md; then cat backtest/results/improve_summary_combo.md >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Commit results to this branch
         if: always()
         run: |
