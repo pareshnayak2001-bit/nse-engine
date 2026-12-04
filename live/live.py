@@ -276,9 +276,19 @@ def on_close(ws, code, reason): FEED['connected'] = False; log.info('websocket c
 
 WS = {'app': None}
 
+CAF = {'p': None}
+def keep_awake():
+    """On a Mac, stop it from idle-sleeping until 15:40 on market days (macOS 'caffeinate'; a closed lid on battery still sleeps)."""
+    if sys.platform != 'darwin' or (CAF['p'] and CAF['p'].poll() is None): return
+    t = now(); secs = int((dt.datetime.combine(t.date(), CLOSE, IST) - t).total_seconds())
+    if secs > 60:
+        try: CAF['p'] = subprocess.Popen(['caffeinate', '-i', '-s', '-t', str(secs)]); log.info('Mac kept awake for %d min', secs // 60)
+        except Exception as e: log.warning('caffeinate failed: %s', e)
+
 def feed_loop():
     backoff = 5
     while True:
+        if market_window(): keep_awake()
         if not market_window():
             if WS['app']: WS['app'].close(); WS['app'] = None
             FEED.update(connected=False, down_since=None); time.sleep(20); continue

@@ -127,3 +127,22 @@ Full app install needs the https link from Fly.io. On a plain http link (Google 
 
 Live breadth uses each evening's averages (state/live_ref.csv, written by run_monthly.py) plus the live price.
 Upstox limits used: 1 websocket connection (2 allowed), about 550 instruments (LTPC limit 2,000 when mixing modes).
+
+---
+
+## No-server app (phone + laptop talk to Upstox directly) — PARESH's choice, 4 Dec 2026
+
+`live/app/` is a self-contained app: it streams live prices from Upstox itself and reads the MID 10 levels from
+`state/live_app.json` (written by the evening run) through GitHub. No server, no cost. Your tokens are typed into
+the app's ⚙︎ settings and stay only on that device (each device keeps its own copy).
+
+1. Open the app link (GitHub Pages) on each device.
+2. Tap ⚙︎, paste the Upstox Analytics Token and the read-only GitHub token, tap **Save and start**.
+   On iPhone do this inside the installed app (it keeps its own storage, separate from Safari).
+3. Install it: iPhone Safari → Share → Add to Home Screen; Android Chrome → ⋮ → Install app;
+   Mac Chrome → ⋮ → Cast, save and share → Install page as app (or Safari → File → Add to Dock).
+
+Notes: alerts show inside the app (and as notifications where allowed) only while it is open; the evening run's
+Telegram alerts continue as before. Upstox allows 2 live connections per account, so phone + laptop together is fine.
+Stock names open TradingView charts; with the TradingView desktop app installed, turn on its setting to open
+tradingview.com links in the app.
