@@ -31,6 +31,8 @@ def main():
         pd.DataFrame({'date': str(t.date()), 'rank': range(1, len(top) + 1), 'symbol': top.index, 'score': top.round(3).values}).to_csv(core.paper_path('candidates.csv'), index=False)
     except Exception as e:
         core.log.warning('candidates not saved: %s', e)
+    try: write_live_ref(F, t)
+    except Exception as e: core.log.warning('live_ref.csv not saved: %s', e)
     try: outputs.price_history(c, A, TV)
     except Exception as e: core.log.error('price-history sheet failed: %s', e)
     for P in c.get('portfolios') or [{'id': 'main', 'name': 'NSE Calm Trend Momentum', 'sheet_tab': c['outputs'].get('sheet_tab')}]:
@@ -40,6 +42,23 @@ def main():
     tabs += [P['sheet_tab'] + ' STOPS' for P in (c.get('portfolios') or []) if P.get('sheet_tab') and (P.get('trailing_stop') or P.get('exit'))]
     try: outputs.mirror_tabs(c, tabs)
     except Exception as e: core.log.error('mirror to extra sheets failed: %s', e)
+
+def write_live_ref(F, t):
+    """state/live_ref.csv for the live price server (live/live.py, Dec 2026): for the 500 most-traded stocks (same set as the
+    breadth rule) plus today's candidates, the sums of the last 199 / 49 / 19 closes, so the server can tell live whether a stock
+    is above its 200 / 50 / 20-day average (today's live price counted in). Info only; the rules still run here each evening."""
+    C = F['C']; top = (F['adv'].loc[t].where((F['n'].loc[t] >= 200) & (C.loc[t] >= 20)).rank(ascending=False) <= 500)
+    syms = set(top[top].index)
+    try: syms |= set(pd.read_csv(core.paper_path('candidates.csv'))['symbol'])
+    except Exception: pass
+    syms = sorted(s for s in syms if s in C.columns and pd.notna(C.loc[t, s]))
+    W = C[syms].iloc[-199:]
+    out = pd.DataFrame({'symbol': syms, 'close': C.loc[t, syms].round(2).values,
+                        's199': W.sum(min_count=180).round(2).values, 's49': W.iloc[-49:].sum(min_count=45).round(2).values,
+                        's19': W.iloc[-19:].sum(min_count=17).round(2).values, 'hi20': W.iloc[-20:].max().round(2).values,
+                        'top500': [int(bool(top.get(s, False))) for s in syms]})
+    out.insert(0, 'date', str(t.date())); out.to_csv(core.paper_path('live_ref.csv'), index=False)
+    core.log.info('live_ref.csv: %d stocks (%d in the breadth set)', len(out), int(out['top500'].sum()))
 
 def run_portfolio(c, a, F, I, t, P):
     cost = c['portfolio']['cost_per_side']; px = F['C'].loc[t]; st = load_state(c, P)
