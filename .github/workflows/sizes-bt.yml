@@ -1,4 +1,4 @@
-name: Backtest - portfolio size MID vs MID+SMALL, 10 vs 20 (research only)
+name: Backtest - portfolio size MID vs MID+SMALL, 5 to 30 stocks (research only)
 
 # Research run on the claude/project-thread-qupnoi branch only. Does not touch the live engine, paper portfolios or sheets.
 on:

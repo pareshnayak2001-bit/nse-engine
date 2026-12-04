@@ -85,7 +85,7 @@ def make(keep=20, band=0.02, wfn=w_equal, cost=0.003):
 Cx = A.to_numpy(); Ox = O.to_numpy(); Hx = H.to_numpy(); Lx = Lo.to_numpy()
 sb.TRADE_FROM = pd.Timestamp('2015-01-01')
 rows = []; yearly = {}
-for u, n in [('MID', 10), ('MID', 20), ('MID+SMALL', 10), ('MID+SMALL', 20)]:
+for u, n in [(u_, n_) for u_ in UNIS for n_ in (5, 8, 10, 12, 15, 20, 30)]:
     name = f'{u} {n}'; sim = make(keep=2 * n, band=0.25, wfn=lambda t_, d_: {})   # empty -> equal 1/N of the sim's own N
     out = {k: sim(dates, Cx, Ox, Hx, Lx, None, RKU[u], e, SIG[k], n, ('trail', .20), False, True, cash_rate=0.06) for k in sb.OFFSETS}
     for a_, b_ in [(0, 10), (5, 15)]:
