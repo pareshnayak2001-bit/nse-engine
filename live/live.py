@@ -14,12 +14,13 @@ Info only: it never trades and never changes the MID 10 rules. The evening GitHu
 
 Inputs, all from this repo (the server runs `git pull` each morning): state/holdings_mid10.json, state/candidates.csv,
 state/live_ref.csv (written by run_monthly.py each evening).
-Secrets come only from the environment (/etc/nse-live.env on the server): UPSTOX_TOKEN, TELEGRAM_BOT_TOKEN,
-TELEGRAM_CHAT_ID, PAGE_KEY. Optional: PORT (default 8080), GIT_PULL (1 = pull the repo each morning).
+Secrets come only from the environment (/etc/nse-live.env on a server, or `fly secrets` on Fly.io): UPSTOX_TOKEN,
+TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, PAGE_KEY. Optional: PORT (default 8080), GIT_PULL (1 = pull the repo each morning),
+GH_TOKEN (read-only GitHub token: fetch the state files through the API instead of git, for Fly.io), PUBLIC_URL.
 
 Only extra package: websocket-client. The Upstox feed is protobuf; the few fields used are decoded by hand below, so
 no protobuf package or generated code is needed. Uses about 40-60 MB of memory."""
-import os, sys, json, gzip, csv, io, time, struct, uuid, hmac, threading, logging, subprocess, datetime as dt
+import os, sys, re, json, gzip, csv, io, time, struct, uuid, hmac, threading, logging, subprocess, datetime as dt
 import urllib.request, urllib.parse, urllib.error
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
@@ -36,6 +37,8 @@ TG_TOKEN, TG_CHAT = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip(), os.environ
 PAGE_KEY = os.environ.get('PAGE_KEY', '').strip()
 PORT = int(os.environ.get('PORT', '8080'))
 GIT_PULL = os.environ.get('GIT_PULL', '1') == '1'
+GH_TOKEN = os.environ.get('GH_TOKEN', '').strip()
+GH_REPO = os.environ.get('GH_REPO', 'pareshnayak2001-bit/nse-engine')
 
 # Alert thresholds (same 12% one-day fall as intraday.py / alerts.py; the rest are info alerts)
 CRASH_1D = 0.12          # a MID 10 stock down >= 12% on the day
@@ -137,7 +140,21 @@ def telegram(text):
         log.warning('telegram failed: %s', e); return False
 
 # ───────────────────────── reference data (repo files + Upstox instrument list) ─────────────────────────
+STATE_FILES = ('holdings_mid10.json', 'candidates.csv', 'live_ref.csv')
 def git_pull():
+    """Get the latest state files: with GH_TOKEN (a read-only GitHub token, used on Fly.io) through the GitHub API,
+    otherwise `git pull` of this clone (Google Cloud / Mac)."""
+    if GH_TOKEN:
+        os.makedirs(STATE, exist_ok=True)
+        for f in STATE_FILES:
+            try:
+                req = urllib.request.Request(f'https://api.github.com/repos/{GH_REPO}/contents/state/{f}',
+                                             headers={'Authorization': f'Bearer {GH_TOKEN}', 'Accept': 'application/vnd.github.raw+json',
+                                                      'User-Agent': 'nse-live'})
+                body = urllib.request.urlopen(req, timeout=60).read()
+                open(os.path.join(STATE, f), 'wb').write(body)
+            except Exception as e: log.warning('GitHub fetch %s failed: %s', f, e)
+        log.info('state files fetched from GitHub'); return
     if not GIT_PULL: return
     try:
         r = subprocess.run(['git', '-C', REPO, 'pull', '--ff-only', '-q'], capture_output=True, text=True, timeout=120)
@@ -153,23 +170,19 @@ def load_instruments():
     eq, idx = {}, {}
     def get(url):
         return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=120).read()
-    try:      # NSE-only list (JSON): fields segment, instrument_key, trading_symbol, instrument_type, name
-        for r in json.loads(gzip.decompress(get('https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz'))):
-            seg, key = r.get('segment'), r.get('instrument_key')
+    # NSE-only list (JSON, ~2 MB zipped, ~89k rows incl. bonds/F&O). Read object by object with a regex instead of
+    # json.loads on the whole file, so memory stays low (fits a 256 MB server).
+    try:
+        txt = gzip.decompress(get('https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz')).decode('utf-8', 'replace')
+        for mt in re.finditer(r'\{[^{}]*"segment"\s*:\s*"NSE_(?:EQ|INDEX)"[^{}]*\}', txt):
+            r = json.loads(mt.group(0)); seg, key = r.get('segment'), r.get('instrument_key', '')
             if seg == 'NSE_EQ' and r.get('instrument_type') in ('EQ', 'BE', 'BZ', 'SM', 'ST'):
                 eq.setdefault(r.get('trading_symbol'), key)
             elif seg == 'NSE_INDEX':
                 for nm in (r.get('trading_symbol'), r.get('name'), key.split('|', 1)[-1]): idx[norm(nm)] = key
+        del txt
     except Exception as e:
-        log.warning('NSE.json.gz failed (%s); trying complete.csv.gz', e)
-        rd = csv.DictReader(io.TextIOWrapper(gzip.GzipFile(fileobj=io.BytesIO(get(
-            'https://assets.upstox.com/market-quote/instruments/exchange/complete.csv.gz'))), encoding='utf-8'))
-        for r in rd:
-            ex, key = r.get('exchange'), r.get('instrument_key', '')
-            if ex == 'NSE_EQ' and r.get('instrument_type') == 'EQUITY' or (ex == 'NSE_EQ' and r.get('instrument_type') == 'EQ'):
-                eq.setdefault(r.get('tradingsymbol'), key)
-            elif ex == 'NSE_INDEX':
-                for nm in (r.get('tradingsymbol'), r.get('name'), key.split('|', 1)[-1]): idx[norm(nm)] = key
+        log.warning('Upstox instrument list failed: %s', e)
     if eq: json.dump({'date': today, 'eq': eq, 'idx': idx}, open(cache, 'w'))
     elif os.path.exists(cache):
         j = json.load(open(cache)); eq, idx = j['eq'], j['idx']; log.warning('using an older instrument list')
@@ -453,10 +466,11 @@ def main():
     if not PAGE_KEY: log.error('PAGE_KEY is not set: the web page stays locked')
     git_pull(); REF.load()
     for fn in (feed_loop, alert_loop, refresh_loop): threading.Thread(target=fn, daemon=True).start()
-    ip = public_ip(); port = '' if PORT == 80 else f':{PORT}'
+    base = os.environ.get('PUBLIC_URL') or (f"https://{os.environ['FLY_APP_NAME']}.fly.dev" if os.environ.get('FLY_APP_NAME') else None)
+    if not base: ip = public_ip(); base = f"http://{ip}" + ('' if PORT == 80 else f':{PORT}')
     if '--quiet' not in sys.argv:
         telegram(f"✅ Live market server started ({len(REF.units)} MID 10 stocks, {len(REF.ltpc_keys) + len(REF.full_keys)} live prices "
-                 f"from 9:00 to 15:40 IST on weekdays).\nYour private page: http://{ip}{port}/?k={PAGE_KEY}\n"
+                 f"from 9:00 to 15:40 IST on weekdays).\nYour private page: {base}/?k={PAGE_KEY}\n"
                  "Open it once on your Mac and phone and bookmark it. Don't share this link.")
     log.info('web page on port %d', PORT)
     ThreadingHTTPServer(('0.0.0.0', PORT), H).serve_forever()
