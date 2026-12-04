@@ -97,6 +97,22 @@ Page: http://localhost:8080/?k=YOUR_PAGE_KEY (Mac only).
 
 ---
 
+## Put it on your phone and Mac as an app (free)
+
+The page installs as an app with its own icon, full screen, no browser bars. No App Store, no fee.
+Open your private link (from the Telegram "started" message) first, then:
+
+- **iPhone**: open the link in **Safari** → Share button (square with arrow) → **Add to Home Screen** → Add.
+- **Android**: open the link in **Chrome** → ⋮ menu → **Install app** (or **Add to Home screen**) → Install.
+- **Mac**: in **Safari**: File menu → **Add to Dock**. In **Chrome**: ⋮ menu → Cast, save and share → **Install page as app**.
+  It then opens from the Dock or Launchpad like any app.
+
+The app opens straight to your live page (the link's secret is kept inside the app). Alerts still come by Telegram.
+If you change PAGE_KEY later, delete the app and add it again from the new link.
+Full app install needs the https link from Fly.io. On a plain http link (Google Cloud option) it still works as a home-screen shortcut.
+
+---
+
 ## Alerts it sends (each once a day)
 
 | Alert | When |

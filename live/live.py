@@ -428,6 +428,7 @@ def refresh_loop():
 
 # ───────────────────────── web page ─────────────────────────
 PAGE = os.path.join(HERE, 'page.html')
+ICONS = {'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'}
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def _authed(self, q):
@@ -445,11 +446,24 @@ class H(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
     def do_GET(self):
         u = urllib.parse.urlparse(self.path); q = urllib.parse.parse_qs(u.query); ok, k = self._authed(q)
+        # app files hold no data and must load without the key (installing as an app on iPhone / Android / Mac)
+        if u.path == '/sw.js':
+            return self._send(200, open(os.path.join(HERE, 'sw.js'), 'rb').read(), 'application/javascript')
+        if u.path.startswith('/icons/') and os.path.basename(u.path) in ICONS:
+            return self._send(200, open(os.path.join(HERE, 'icons', os.path.basename(u.path)), 'rb').read(), 'image/png',
+                              [('Cache-Control', 'max-age=604800')])
         if not ok: return self._send(404, b'not found', 'text/plain')
+        if u.path == '/manifest.webmanifest':   # start_url carries the key: an installed iPhone app keeps no Safari cookies
+            m = {'name': 'Live market', 'short_name': 'Live market', 'start_url': f'/?k={k}', 'scope': '/', 'display': 'standalone',
+                 'background_color': '#0f1216', 'theme_color': '#0f1216',
+                 'icons': [{'src': '/icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+                           {'src': '/icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
+                           {'src': '/icons/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}
+            return self._send(200, json.dumps(m).encode(), 'application/manifest+json')
         if u.path == '/api':
             return self._send(200, json.dumps(snapshot()).encode(), 'application/json')
         if u.path in ('/', '/index.html'):
-            return self._send(200, open(PAGE, 'rb').read(), 'text/html; charset=utf-8',
+            return self._send(200, open(PAGE, 'rb').read().replace(b'__K__', urllib.parse.quote(k).encode()), 'text/html; charset=utf-8',
                               [('Set-Cookie', f'k={k}; Max-Age=31536000; Path=/; HttpOnly; SameSite=Strict')])
         return self._send(404, b'not found', 'text/plain')
 
