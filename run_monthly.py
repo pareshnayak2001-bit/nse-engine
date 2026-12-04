@@ -31,15 +31,67 @@ def main():
         pd.DataFrame({'date': str(t.date()), 'rank': range(1, len(top) + 1), 'symbol': top.index, 'score': top.round(3).values}).to_csv(core.paper_path('candidates.csv'), index=False)
     except Exception as e:
         core.log.warning('candidates not saved: %s', e)
+    try: write_live_ref(F, t)
+    except Exception as e: core.log.warning('live_ref.csv not saved: %s', e)
     try: outputs.price_history(c, A, TV)
     except Exception as e: core.log.error('price-history sheet failed: %s', e)
     for P in c.get('portfolios') or [{'id': 'main', 'name': 'NSE Calm Trend Momentum', 'sheet_tab': c['outputs'].get('sheet_tab')}]:
         try: run_portfolio(c, a, F, I, t, P)
         except Exception as e: core.log.exception('portfolio %s failed: %s', P.get('id'), e)
+    try: write_live_app()
+    except Exception as e: core.log.warning('live_app.json not saved: %s', e)
     tabs = [P.get('sheet_tab') for P in (c.get('portfolios') or []) if P.get('sheet_tab')]
     tabs += [P['sheet_tab'] + ' STOPS' for P in (c.get('portfolios') or []) if P.get('sheet_tab') and (P.get('trailing_stop') or P.get('exit'))]
     try: outputs.mirror_tabs(c, tabs)
     except Exception as e: core.log.error('mirror to extra sheets failed: %s', e)
+
+def write_live_ref(F, t):
+    """state/live_ref.csv for the live price server (live/live.py, Dec 2026): for the 500 most-traded stocks (same set as the
+    breadth rule) plus today's candidates, the sums of the last 199 / 49 / 19 closes, so the server can tell live whether a stock
+    is above its 200 / 50 / 20-day average (today's live price counted in). Info only; the rules still run here each evening."""
+    C = F['C']; top = (F['adv'].loc[t].where((F['n'].loc[t] >= 200) & (C.loc[t] >= 20)).rank(ascending=False) <= 500)
+    syms = set(top[top].index)
+    try: syms |= set(pd.read_csv(core.paper_path('candidates.csv'))['symbol'])
+    except Exception: pass
+    syms = sorted(s for s in syms if s in C.columns and pd.notna(C.loc[t, s]))
+    W = C[syms].iloc[-199:]
+    out = pd.DataFrame({'symbol': syms, 'close': C.loc[t, syms].round(2).values,
+                        's199': W.sum(min_count=180).round(2).values, 's49': W.iloc[-49:].sum(min_count=45).round(2).values,
+                        's19': W.iloc[-19:].sum(min_count=17).round(2).values, 'hi20': W.iloc[-20:].max().round(2).values,
+                        'top500': [int(bool(top.get(s, False))) for s in syms]})
+    out.insert(0, 'date', str(t.date())); out.to_csv(core.paper_path('live_ref.csv'), index=False)
+    core.log.info('live_ref.csv: %d stocks (%d in the breadth set)', len(out), int(out['top500'].sum()))
+
+APP_INDICES = [('NIFTY 50', 'NSE_INDEX|Nifty 50'), ('BANK NIFTY', 'NSE_INDEX|Nifty Bank'), ('NIFTY 500', 'NSE_INDEX|Nifty 500'),
+               ('MIDCAP 150', 'NSE_INDEX|NIFTY MIDCAP 150'), ('SMALLCAP 250', 'NSE_INDEX|NIFTY SMLCAP 250'), ('INDIA VIX', 'NSE_INDEX|India VIX')]
+
+def write_live_app():
+    """state/live_app.json for the serverless live app (live/app/index.html, Dec 2026): MID 10 holdings with their exit
+    levels, today's candidates, the breadth reference sums (live_ref.csv) and each stock's Upstox instrument key, so the
+    phone / Mac app needs just this one file plus the Upstox feed. Info only."""
+    import gzip, re
+    raw = core.http_get('https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz', timeout=120)
+    txt = gzip.decompress(raw).decode('utf-8', 'replace'); keys = {}
+    for m in re.finditer(r'\{[^{}]*"segment"\s*:\s*"NSE_EQ"[^{}]*\}', txt):
+        r = json.loads(m.group(0))
+        if r.get('instrument_type') in ('EQ', 'BE', 'BZ', 'SM', 'ST'): keys.setdefault(r.get('trading_symbol'), r.get('instrument_key'))
+    st = json.load(open(core.paper_path('holdings_mid10.json')))
+    ref = pd.read_csv(core.paper_path('live_ref.csv'))
+    cands = list(pd.read_csv(core.paper_path('candidates.csv'))['symbol'])[:20]
+    num = lambda x: None if pd.isna(x) else float(x)
+    out = {'date': str(ref['date'].iloc[0]) if len(ref) else '', 'made': pd.Timestamp.now(tz='Asia/Kolkata').strftime('%Y-%m-%d %H:%M'),
+           'indices': [{'name': n, 'key': k} for n, k in APP_INDICES],
+           'gold': {'sym': 'GOLDBEES', 'key': keys.get('GOLDBEES'), 'units': float(st.get('gold_units') or 0)},
+           'mid10': {'cash': float(st.get('cash') or 0), 'exposure': float(st.get('exposure') or 1),
+                     'rows': [{'sym': s, 'key': keys.get(s), 'units': float(u), 'exit': num((st.get('exit_level') or {}).get(s))}
+                              for s, u in sorted((st.get('units') or {}).items())]},
+           'cands': [{'sym': s, 'key': keys.get(s)} for s in cands],
+           # breadth: [symbol, key, last close, sum of last 199 / 49 / 19 closes, 20-day high, in the 500-stock set]
+           'ref': [[r.symbol, keys.get(r.symbol), num(r.close), num(r.s199), num(r.s49), num(r.s19), num(r.hi20), int(r.top500)]
+                   for r in ref.itertuples() if keys.get(r.symbol)]}
+    json.dump(out, open(core.paper_path('live_app.json'), 'w'), separators=(',', ':'))
+    miss = [r['sym'] for r in out['mid10']['rows'] + out['cands'] if not r['key']]
+    core.log.info('live_app.json: %d stocks with Upstox keys%s', len(out['ref']), f"; no key for {', '.join(miss)}" if miss else '')
 
 def run_portfolio(c, a, F, I, t, P):
     cost = c['portfolio']['cost_per_side']; px = F['C'].loc[t]; st = load_state(c, P)
