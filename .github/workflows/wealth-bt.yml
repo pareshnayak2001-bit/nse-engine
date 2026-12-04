@@ -30,20 +30,7 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -r requirements.txt
-      - name: Restore NSE history cache
-        uses: actions/cache/restore@v4
-        with:
-          path: bt_data
-          key: bt-data-v1-${{ github.run_id }}-w
-          restore-keys: bt-data-v1-
-      - name: Download NSE bhavcopies since 2013 (skips cached days)
-        run: python backtest/fetch_history.py
-      - name: MID 10 live rule daily NAV (two halves + 25% band)
-        run: python backtest/improve_bt.py
-        env:
-          ONLY: '9'
-          TAG: '_wealth'
-          SAVE_NAV: '1'
+      # MID 10 daily NAV (improve_bt.py ONLY=9 SAVE_NAV=1) is already committed in backtest/results/mid10_nav_*.csv
       - name: Whole-wealth allocation test
         run: python backtest/wealth_bt.py
       - name: Job summary
