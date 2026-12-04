@@ -38,7 +38,7 @@ def main():
     for P in c.get('portfolios') or [{'id': 'main', 'name': 'NSE Calm Trend Momentum', 'sheet_tab': c['outputs'].get('sheet_tab')}]:
         try: run_portfolio(c, a, F, I, t, P)
         except Exception as e: core.log.exception('portfolio %s failed: %s', P.get('id'), e)
-    try: write_live_app()
+    try: write_live_app(c)
     except Exception as e: core.log.warning('live_app.json not saved: %s', e)
     tabs = [P.get('sheet_tab') for P in (c.get('portfolios') or []) if P.get('sheet_tab')]
     tabs += [P['sheet_tab'] + ' STOPS' for P in (c.get('portfolios') or []) if P.get('sheet_tab') and (P.get('trailing_stop') or P.get('exit'))]
@@ -53,6 +53,9 @@ def write_live_ref(F, t):
     syms = set(top[top].index)
     try: syms |= set(pd.read_csv(core.paper_path('candidates.csv'))['symbol'])
     except Exception: pass
+    for f in ('holdings.json', 'holdings_mid10.json'):          # paper holdings shown in the app
+        try: syms |= set(json.load(open(core.paper_path(f))).get('units', {}))
+        except Exception: pass
     syms = sorted(s for s in syms if s in C.columns and pd.notna(C.loc[t, s]))
     W = C[syms].iloc[-199:]
     out = pd.DataFrame({'symbol': syms, 'close': C.loc[t, syms].round(2).values,
@@ -65,32 +68,77 @@ def write_live_ref(F, t):
 APP_INDICES = [('NIFTY 50', 'NSE_INDEX|Nifty 50'), ('BANK NIFTY', 'NSE_INDEX|Nifty Bank'), ('NIFTY 500', 'NSE_INDEX|Nifty 500'),
                ('MIDCAP 150', 'NSE_INDEX|NIFTY MIDCAP 150'), ('SMALLCAP 250', 'NSE_INDEX|NIFTY SMLCAP 250'), ('INDIA VIX', 'NSE_INDEX|India VIX')]
 
-def write_live_app():
-    """state/live_app.json for the serverless live app (live/app/index.html, Dec 2026): MID 10 holdings with their exit
-    levels, today's candidates, the breadth reference sums (live_ref.csv) and each stock's Upstox instrument key, so the
-    phone / Mac app needs just this one file plus the Upstox feed. Info only."""
+def _entries(logp):
+    """Entry date + price of each stock now held, from a paper_log csv (the BUY that opened the current holding)."""
+    out = {}
+    if not os.path.exists(logp): return out
+    for r in pd.read_csv(logp).itertuples():
+        act = str(r.action).upper()
+        if act.startswith('BUY') and r.symbol not in out: out[r.symbol] = (str(r.exec_date), float(r.exec_price))
+        elif 'SELL' in act: out.pop(r.symbol, None)
+    return out
+
+def write_live_app(c=None):
+    """state/live_app.json for the serverless live app (live/app/index.html, Dec 2026): the paper portfolios (MID 10 and
+    MOMENTUM 20) with each stock's units, entry price/date and exit level, their NAV history, today's candidates, the
+    breadth reference sums (live_ref.csv), last evening's market mood / FII-DII / sectors, and each stock's Upstox
+    instrument key, so the phone / Mac app needs just this one file plus the Upstox feed. Info only."""
     import gzip, re
+    c = c or core.cfg()
     raw = core.http_get('https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz', timeout=120)
     txt = gzip.decompress(raw).decode('utf-8', 'replace'); keys = {}
     for m in re.finditer(r'\{[^{}]*"segment"\s*:\s*"NSE_EQ"[^{}]*\}', txt):
         r = json.loads(m.group(0))
         if r.get('instrument_type') in ('EQ', 'BE', 'BZ', 'SM', 'ST'): keys.setdefault(r.get('trading_symbol'), r.get('instrument_key'))
-    st = json.load(open(core.paper_path('holdings_mid10.json')))
     ref = pd.read_csv(core.paper_path('live_ref.csv'))
     cands = list(pd.read_csv(core.paper_path('candidates.csv'))['symbol'])[:20]
-    num = lambda x: None if pd.isna(x) else float(x)
+    num = lambda x: None if x is None or pd.isna(x) else float(x)
+    cap = float(c['portfolio']['capital']); cfgP = {P['id']: P for P in c.get('portfolios', [])}
+    def port(pid, title, rule):
+        P = cfgP.get(pid, {'id': pid}); st = json.load(open(core.paper_path(core.paper_file(P, 'holdings.json'))))
+        ent = _entries(os.path.join(core.HERE, core.paper_file(P, 'paper_log.csv')))
+        navp = os.path.join(core.HERE, core.paper_file(P, 'paper_nav.csv'))
+        nav = pd.read_csv(navp).tail(120) if os.path.exists(navp) else pd.DataFrame()
+        rows = []
+        for s, u in sorted((st.get('units') or {}).items()):
+            d, px = ent.get(s, ((st.get('bought') or {}).get(s) or '', None))
+            rows.append({'sym': s, 'key': keys.get(s), 'units': float(u), 'entry': px, 'since': d,
+                         'exit': num((st.get('exit_level') or {}).get(s)), 'peak': num((st.get('peak') or {}).get(s))})
+        return {'id': pid, 'title': title, 'rule': rule, 'capital': cap, 'cash': float(st.get('cash') or 0),
+                'start': st.get('start'), 'bench0': st.get('bench0') or {}, 'exposure': float(st.get('exposure') or 1),
+                'gold_units': float(st.get('gold_units') or 0), 'pending': bool(st.get('pending')), 'rows': rows,
+                'nav': nav[['date', 'paper_value_rs', 'paper_return_%', 'nifty500_return_%']].astype({'date': str}).values.tolist() if len(nav) else []}
+    ports = [port('mid10', 'MID 10', 'Mid caps, top 10 · exit: weekly SuperTrend at Friday close · breadth rule with gold'),
+             port('main', 'MOMENTUM 20', 'All stocks ≥ ₹10 Cr/day, top 20 · monthly rebalance · half when NIFTY < 200-DMA')]
+    gk = keys.get('GOLDBEES')
+    mood = {}
+    try:
+        m = json.load(open(core.paper_path('market_signal.json'))); n = m.get('numbers', {})
+        mood = {'date': m.get('date'), 'signal': m.get('signal'), 'action': m.get('action'), 'mf': m.get('mf'), 'warnings': m.get('warnings', []),
+                'n': {k: n.get(k) for k in ('above_200dma_%', 'above_50dma_%', 'above_20dma_%', 'new_highs', 'new_lows', 'ratio_5d', 'ratio_10d',
+                                             'nifty50', 'nifty_200dma', 'nifty_from_high_%')}}
+    except Exception: pass
+    fii = []
+    try: fii = pd.read_csv(core.paper_path('fii_dii_cash.csv')).tail(10)[['date', 'fii_net', 'dii_net']].values.tolist()
+    except Exception: pass
+    sectors = []
+    try: sectors = pd.read_csv(core.paper_path('sector_strength.csv')).values.tolist()
+    except Exception: pass
     out = {'date': str(ref['date'].iloc[0]) if len(ref) else '', 'made': pd.Timestamp.now(tz='Asia/Kolkata').strftime('%Y-%m-%d %H:%M'),
            'indices': [{'name': n, 'key': k} for n, k in APP_INDICES],
-           'gold': {'sym': 'GOLDBEES', 'key': keys.get('GOLDBEES'), 'units': float(st.get('gold_units') or 0)},
-           'mid10': {'cash': float(st.get('cash') or 0), 'exposure': float(st.get('exposure') or 1),
-                     'rows': [{'sym': s, 'key': keys.get(s), 'units': float(u), 'exit': num((st.get('exit_level') or {}).get(s))}
-                              for s, u in sorted((st.get('units') or {}).items())]},
+           'gold': {'sym': 'GOLDBEES', 'key': gk, 'units': ports[0]['gold_units']},
+           'mid10': {'cash': ports[0]['cash'], 'exposure': ports[0]['exposure'], 'rows': ports[0]['rows']},   # older app versions
+           'ports': ports, 'mood': mood, 'fii': fii, 'sectors': sectors,
            'cands': [{'sym': s, 'key': keys.get(s)} for s in cands],
            # breadth: [symbol, key, last close, sum of last 199 / 49 / 19 closes, 20-day high, in the 500-stock set]
            'ref': [[r.symbol, keys.get(r.symbol), num(r.close), num(r.s199), num(r.s49), num(r.s19), num(r.hi20), int(r.top500)]
                    for r in ref.itertuples() if keys.get(r.symbol)]}
-    json.dump(out, open(core.paper_path('live_app.json'), 'w'), separators=(',', ':'))
-    miss = [r['sym'] for r in out['mid10']['rows'] + out['cands'] if not r['key']]
+    have = {r[0] for r in out['ref']}
+    for P in ports:      # holdings outside the 500-stock list still need a key and a last close
+        for r in P['rows']:
+            if r['key'] and r['sym'] not in have: out['ref'].append([r['sym'], r['key'], None, None, None, None, None, 0]); have.add(r['sym'])
+    json.dump(out, open(core.paper_path('live_app.json'), 'w'), separators=(',', ':'), default=str)
+    miss = [r['sym'] for P in ports for r in P['rows'] if not r['key']] + [r['sym'] for r in out['cands'] if not r['key']]
     core.log.info('live_app.json: %d stocks with Upstox keys%s', len(out['ref']), f"; no key for {', '.join(miss)}" if miss else '')
 
 def run_portfolio(c, a, F, I, t, P):

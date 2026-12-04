@@ -15,98 +15,149 @@
 <meta name="theme-color" content="#0f1216">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.upstox.com wss://*.upstox.com https://api.github.com; manifest-src 'self'">
 <style>
-  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --mute:#6b7280; --line:#e5e7eb; --up:#0f8a4b; --dn:#c62828; --warn:#b26a00; --chip:#eef2f7; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0f1216; --card:#171b21; --ink:#e7eaee; --mute:#9aa3ad; --line:#262c35; --up:#3fbf7f; --dn:#ff6b6b; --warn:#f0a83a; --chip:#20262e; } }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  header { position:sticky; top:0; padding-top:max(10px, env(safe-area-inset-top)); background:var(--bg); padding:10px 14px; border-bottom:1px solid var(--line); display:flex; gap:10px; align-items:center; z-index:2; }
-  header h1 { font-size:17px; margin:0; flex:1; }
-  .dot { width:10px; height:10px; border-radius:50%; background:var(--mute); display:inline-block; }
-  .dot.on { background:var(--up); box-shadow:0 0 0 3px color-mix(in srgb, var(--up) 25%, transparent); }
+  :root { --bg:#f5f6f8; --card:#fff; --ink:#14181d; --mute:#68717d; --line:#e4e7eb; --up:#0b8a4a; --dn:#d12c2c; --warn:#c27400; --chip:#f0f2f5; --acc:#2563eb; --tab:#ffffffee; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0c0f13; --card:#151a20; --ink:#e8ebef; --mute:#8d97a3; --line:#242b34; --up:#34c27a; --dn:#ff6464; --warn:#f2a33a; --chip:#1d232b; --acc:#5b8cff; --tab:#151a20ee; } }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14.5px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 16px 8px; padding-top:max(10px, env(safe-area-inset-top)); display:flex; gap:10px; align-items:center; border-bottom:1px solid var(--line); }
+  header h1 { font-size:17px; margin:0; letter-spacing:-.01em; }
+  .grow { flex:1; }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--mute); display:inline-block; }
+  .dot.on { background:var(--up); box-shadow:0 0 0 4px color-mix(in srgb, var(--up) 22%, transparent); animation:pulse 2s infinite; }
   .dot.off { background:var(--dn); }
-  .meta { color:var(--mute); font-size:12px; text-align:right; }
-  main { padding:12px; max-width:980px; margin:0 auto; }
-  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:12px; }
-  h2 { font-size:14px; margin:0 0 10px; color:var(--mute); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
-  .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:8px; }
-  .tile { background:var(--chip); border-radius:10px; padding:8px 10px; }
-  .tile .k { font-size:12px; color:var(--mute); }
-  .tile .v { font-size:18px; font-weight:650; font-variant-numeric:tabular-nums; }
-  .tile .c { font-size:13px; font-variant-numeric:tabular-nums; }
-  .up { color:var(--up); } .dn { color:var(--dn); } .warn { color:var(--warn); }
+  @keyframes pulse { 50% { box-shadow:0 0 0 7px color-mix(in srgb, var(--up) 0%, transparent); } }
+  .meta { color:var(--mute); font-size:12px; text-align:right; line-height:1.3; }
+  .iconbtn { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:9px; width:34px; height:34px; font-size:16px; cursor:pointer; }
+  nav.tabs { display:flex; gap:4px; padding:8px 16px 0; max-width:1100px; margin:0 auto; overflow-x:auto; scrollbar-width:none; }
+  nav.tabs button { flex:none; border:0; background:none; color:var(--mute); font:600 14px/1 inherit; padding:10px 12px; border-radius:9px; cursor:pointer; }
+  nav.tabs button.on { background:var(--card); color:var(--ink); box-shadow:0 1px 2px #0000000f, 0 0 0 1px var(--line); }
+  nav.tabs .badge { display:inline-block; min-width:17px; padding:1px 5px; margin-left:4px; border-radius:9px; background:var(--dn); color:#fff; font-size:11px; }
+  @media (max-width: 700px) {
+    nav.tabs { position:fixed; bottom:0; left:0; right:0; z-index:6; margin:0; padding:6px 6px max(6px, env(safe-area-inset-bottom)); background:var(--tab); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--line); justify-content:space-around; }
+    nav.tabs button { padding:8px 6px; font-size:12px; }
+    main { padding-bottom:84px !important; }
+  }
+  main { padding:12px 16px; max-width:1100px; margin:0 auto; }
+  .view { display:none; } .view.on { display:block; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; }
+  h2 { font-size:12px; margin:0 0 10px; color:var(--mute); font-weight:650; text-transform:uppercase; letter-spacing:.06em; display:flex; align-items:center; gap:8px; }
+  h2 .r { margin-left:auto; text-transform:none; letter-spacing:0; font-weight:500; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px; }
+  .tile { background:var(--chip); border-radius:11px; padding:9px 11px; }
+  .tile .k { font-size:11.5px; color:var(--mute); }
+  .tile .v { font-size:19px; font-weight:680; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .tile .c { font-size:12.5px; font-variant-numeric:tabular-nums; color:var(--mute); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; }
+  .kpi .k { font-size:12px; color:var(--mute); } .kpi .v { font-size:24px; font-weight:720; font-variant-numeric:tabular-nums; letter-spacing:-.02em; } .kpi .c { font-size:13px; font-variant-numeric:tabular-nums; }
+  .up { color:var(--up); } .dn { color:var(--dn); } .warn { color:var(--warn); } .mute { color:var(--mute); }
   table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
-  th, td { padding:7px 6px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+  th, td { padding:9px 7px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; vertical-align:middle; }
   th:first-child, td:first-child { text-align:left; }
-  th { font-size:12px; color:var(--mute); font-weight:600; }
-  tr.alarm td { background:color-mix(in srgb, var(--dn) 12%, transparent); }
-  tr.near td { background:color-mix(in srgb, var(--warn) 12%, transparent); }
-  a { color:inherit; text-decoration:none; border-bottom:1px dotted var(--mute); }
-  .hint { color:var(--mute); font-size:12px; margin:8px 0 0; }
-  .big { font-size:30px; font-weight:700; }
-  .bar { height:8px; background:var(--chip); border-radius:4px; overflow:hidden; margin-top:6px; position:relative; }
-  .bar i { display:block; height:100%; }
-  .bar b { position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--ink); opacity:.5; }
-  .err { color:var(--dn); font-size:13px; margin-top:6px; }
+  th { font-size:11.5px; color:var(--mute); font-weight:600; cursor:pointer; user-select:none; position:sticky; top:0; background:var(--card); }
+  th.s::after { content:' ↓'; } th.s.asc::after { content:' ↑'; }
+  td small { display:block; color:var(--mute); font-size:11.5px; }
+  tr:last-child td { border-bottom:0; }
   .wrap { overflow-x:auto; }
-  button, .btn { font:inherit; border:1px solid var(--line); background:var(--chip); color:var(--ink); border-radius:8px; padding:6px 10px; cursor:pointer; }
-  input { font:inherit; width:100%; padding:9px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); margin:4px 0 12px; }
-  label { font-size:13px; color:var(--mute); }
-  #alerts:empty { display:none; }
-  .al { border-left:4px solid var(--warn); padding:6px 10px; margin:6px 0; background:var(--chip); border-radius:6px; font-size:14px; }
-  .al small { color:var(--mute); }
-  .hidden { display:none; }
-  @media (max-width: 560px) { .hide-s { display:none; } th, td { padding:7px 3px; } table { font-size:14px; } main { padding:8px; } section { padding:10px; } }
+  a.sym { color:inherit; text-decoration:none; font-weight:650; }
+  a.sym:hover { color:var(--acc); }
+  .pill { display:inline-block; padding:3px 8px; border-radius:999px; font-size:11.5px; font-weight:700; letter-spacing:.02em; }
+  .p-hold { background:color-mix(in srgb, var(--up) 16%, transparent); color:var(--up); }
+  .p-watch { background:color-mix(in srgb, var(--warn) 18%, transparent); color:var(--warn); }
+  .p-sell { background:var(--dn); color:#fff; }
+  .p-below { background:color-mix(in srgb, var(--dn) 16%, transparent); color:var(--dn); }
+  .p-buy { background:color-mix(in srgb, var(--acc) 16%, transparent); color:var(--acc); }
+  .hint { color:var(--mute); font-size:12px; margin:10px 0 0; }
+  .big { font-size:32px; font-weight:750; letter-spacing:-.02em; }
+  .bar { height:8px; background:var(--chip); border-radius:4px; overflow:hidden; margin-top:6px; position:relative; }
+  .bar i { display:block; height:100%; } .bar b { position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--ink); opacity:.45; }
+  .err { color:var(--dn); font-size:12px; }
+  .banner { border-radius:12px; padding:12px 14px; margin-bottom:12px; border:1px solid var(--line); background:var(--card); }
+  .banner b { font-size:15px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width: 800px) { .two { grid-template-columns:1fr; } }
+  .seg { display:inline-flex; background:var(--chip); border-radius:9px; padding:2px; }
+  .seg button { border:0; background:none; color:var(--mute); padding:5px 9px; border-radius:7px; font:600 12px inherit; cursor:pointer; } .seg button.on { background:var(--card); color:var(--ink); }
+  button.btn { font:inherit; border:1px solid var(--line); background:var(--chip); color:var(--ink); border-radius:9px; padding:8px 12px; cursor:pointer; }
+  button.btn.pri { background:var(--acc); color:#fff; border-color:var(--acc); }
+  input { font:inherit; width:100%; padding:10px; border-radius:9px; border:1px solid var(--line); background:var(--bg); color:var(--ink); margin:4px 0 12px; }
+  label { font-size:12.5px; color:var(--mute); }
+  .al { border-left:4px solid var(--warn); padding:8px 11px; margin:7px 0; background:var(--chip); border-radius:8px; font-size:13.5px; }
+  .al small { color:var(--mute); margin-right:6px; }
+  svg.spark { width:100%; height:120px; display:block; }
+  .legend { font-size:12px; color:var(--mute); display:flex; gap:14px; } .legend i { display:inline-block; width:10px; height:3px; border-radius:2px; vertical-align:middle; margin-right:5px; }
+    .show-s { display:none; }
+  @media (max-width: 560px) { .show-s { display:inline-block; } h2 .r.opt { display:none; } .hide-s { display:none; } th, td { padding:8px 4px; } .kpi .v { font-size:20px; } main { padding:10px; } section { padding:11px; } }
 </style>
+
 </head>
 <body>
-<header><span id="dot" class="dot"></span><h1>Live market</h1><div class="meta" id="meta">loading…</div><button id="gear" title="Settings">⚙︎</button></header>
+<header><span id="dot" class="dot"></span><h1>Live market</h1><span class="grow"></span><div class="meta" id="meta">loading…</div><button class="iconbtn" id="gear" title="Settings">⚙︎</button></header>
+<nav class="tabs" id="tabs">
+  <button data-v="market" class="on">Market</button>
+  <button data-v="mid10">MID 10</button>
+  <button data-v="main">MOMENTUM 20</button>
+  <button data-v="watch">Watchlist</button>
+  <button data-v="alerts">Alerts<span id="abadge"></span></button>
+</nav>
 <main>
-  <section id="setup" class="hidden">
-    <h2>Settings (kept only on this device)</h2>
+  <section id="setup" style="display:none">
+    <h2>Settings · kept only on this device</h2>
     <p class="hint" style="margin-top:0">Your keys are saved only in this app on this device. They go only to Upstox and GitHub, never to any other server. Never send them to anyone.</p>
     <label>Upstox Analytics Token</label><input id="tUp" type="password" autocomplete="off" placeholder="paste the long token">
-    <label>GitHub read-only token (for MID 10 holdings and levels)</label><input id="tGh" type="password" autocomplete="off" placeholder="github_pat_…">
-    <button id="save">Save and start</button> <button id="notif">Allow notifications</button>
+    <label>GitHub read-only token (paper portfolios and levels)</label><input id="tGh" type="password" autocomplete="off" placeholder="github_pat_…">
+    <button class="btn pri" id="save">Save and start</button> <button class="btn" id="notif">Allow notifications</button>
     <p class="hint">Alerts show here and as notifications only while the app is open. The evening run's Telegram alerts keep working as before.</p>
   </section>
-  <div id="alerts"></div>
-  <section><h2>Indices</h2><div class="tiles" id="idx"></div></section>
-  <section>
-    <h2>Market breadth (500 most-traded stocks)</h2>
-    <div class="tiles" id="br"></div>
-    <p class="hint">MID 10 market rule (checked on the month's first trading day): 40%+ above the 200-day average → fully in stocks; 25–40% → half stocks, half gold; under 25% → all gold. Live numbers here are info only.</p>
-  </section>
-  <section>
-    <h2>MID 10 holdings</h2>
-    <div class="tiles" id="pf" style="margin-bottom:10px"></div>
-    <div class="wrap"><table id="hold"></table></div>
-    <p class="hint">Closest to the exit first. Exit = weekly SuperTrend line; a stock is sold only when a week closes (Friday) with SuperTrend turned down. To exit = how far the price is above that line. Orange = within 2%, red = below it right now.</p>
-  </section>
-  <section>
-    <h2>Top candidates today</h2>
-    <div class="wrap"><table id="cand"></table></div>
-    <p class="hint">From last evening's ranking (all sizes, top 20). ★ = already a MID 10 holding. 50D = above its 50-day average; 20D high = above its 20-day high.</p>
-  </section>
+  <div id="empty" class="banner" style="display:none"></div>
+
+  <div class="view on" id="v-market">
+    <div class="banner" id="mood"></div>
+    <section><h2>Indices</h2><div class="tiles" id="idx"></div></section>
+    <section><h2>Market breadth <span class="r mute">500 most-traded stocks · live</span></h2><div class="tiles" id="br"></div>
+      <p class="hint">MID 10 market rule (applied on the month's first trading day): 40%+ above the 200-day average → fully in stocks; 25–40% → half stocks, half gold; under 25% → all gold.</p></section>
+    <div class="two">
+      <section><h2>FII / DII cash <span class="r mute">₹ Cr, last evenings</span></h2><div class="wrap"><table id="fii"></table></div></section>
+      <section><h2>Sectors <span class="r mute">median return, last evening</span></h2><div class="wrap" style="max-height:420px;overflow-y:auto"><table id="sec"></table></div></section>
+    </div>
+  </div>
+
+  <div class="view" id="v-mid10"></div>
+  <div class="view" id="v-main"></div>
+
+  <div class="view" id="v-watch">
+    <section><h2>Top candidates <span class="r mute">last evening's ranking, all sizes</span></h2><div class="wrap"><table id="cand"></table></div>
+      <p class="hint">★ = held in MID 10 or MOMENTUM 20. 50D = above its 50-day average; 20D high = above its 20-day high. Buying happens only on the rebalance day by the rules.</p></section>
+  </div>
+
+  <div class="view" id="v-alerts">
+    <section><h2>Today's alerts</h2><div id="alerts"><p class="hint">No alerts today.</p></div>
+      <p class="hint">Live alerts follow the same rules as Telegram: a holding at or near its exit level, Friday-close warning, a 12% fall, NIFTY −2%, VIX +15%, breadth under 40% / 25%. Shown only while the app is open.</p></section>
+  </div>
   <p class="hint" id="foot" style="text-align:center"></p>
 </main>
 <script>
 'use strict';
 // Serverless live app (Dec 2026): this page talks straight to Upstox (live prices, websocket) and GitHub (the evening
-// run's state/live_app.json). No server of ours in between; tokens stay in this device's storage. Info only.
+// run's state/live_app.json). No server of ours in between; tokens stay in this device's storage. Info only: the
+// HOLD / WATCH / SELL tags only restate the existing rules; the evening run makes every paper trade.
 const REPO = 'pareshnayak2001-bit/nse-engine';
 const CRASH_1D = 12, NEAR_EXIT = 2, NIFTY_MOVE = 2, VIX_JUMP = 15, LINES = [40, 25];
 const $ = id => document.getElementById(id);
 const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
              set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-let D = LS.get('appdata', null);           // state/live_app.json
-const P = {};                              // instrument key -> {ltp, cp, h, l, vol}
+let D = LS.get('appdata', null);
+const P = {};
 let ws = null, wsState = 'idle', lastTick = null, segStatus = '', errMsg = '', reconnectDelay = 3000;
+let view = LS.get('view', 'market'), sortBy = LS.get('sort2', { mid10: { k: 'status', asc: true }, main: { k: 'pnlp', asc: false } });
 
 // ───── time (IST) ─────
 function ist() { const d = new Date(Date.now() + 5.5 * 3600e3); return { day: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes(),
-  date: d.toISOString().slice(0, 10), txt: d.toISOString().slice(11, 19) }; }
-const inWindow = () => { const t = ist(); return t.day >= 1 && t.day <= 5 && t.min >= 540 && t.min <= 940; };   // 9:00–15:40
-const inMarket = () => { const t = ist(); return t.day >= 1 && t.day <= 5 && t.min >= 556 && t.min <= 930; };   // 9:16–15:30
+  date: d.toISOString().slice(0, 10), txt: d.toISOString().slice(11, 19), y: d.getUTCFullYear(), m: d.getUTCMonth() }; }
+const inWindow = () => { const t = ist(); return t.day >= 1 && t.day <= 5 && t.min >= 540 && t.min <= 940; };
+const inMarket = () => { const t = ist(); return t.day >= 1 && t.day <= 5 && t.min >= 556 && t.min <= 930; };
+function nextRebalance() {        // first weekday of next month (NSE holidays not counted)
+  const t = ist(); const d = new Date(Date.UTC(t.y, t.m + 1, 1)); while ([0, 6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
 
 // ───── tiny protobuf reader for Upstox MarketDataFeed v3 ─────
 function vint(u, i) { let r = 0, m = 1, x; do { x = u[i++]; r += (x & 0x7f) * m; m *= 128; } while (x >= 0x80); return [r, i]; }
@@ -147,6 +198,7 @@ function onFeed(buf) {
 
 // ───── data ─────
 const up = () => LS.get('tUp', ''), gh = () => LS.get('tGh', '');
+const ports = () => (D && D.ports) || (D ? [{ id: 'mid10', title: 'MID 10', rule: '', capital: 1e6, cash: D.mid10.cash, exposure: D.mid10.exposure, rows: D.mid10.rows, nav: [], bench0: {} }] : []);
 async function loadData(force) {
   const age = D ? (Date.now() - (D._at || 0)) / 3600e3 : 99;
   if (!force && D && age < 3) return;
@@ -154,18 +206,19 @@ async function loadData(force) {
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/contents/state/live_app.json`,
       { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
-    if (!r.ok) throw new Error('GitHub said ' + r.status + (r.status === 401 ? ' (check the GitHub token)' : r.status === 404 ? ' (no app data yet: tonight\'s run makes it)' : ''));
+    if (!r.ok) throw new Error('GitHub said ' + r.status + (r.status === 401 ? ' (check the GitHub token)' : r.status === 404 ? ' (no app data yet: the evening run makes it)' : ''));
     const old = JSON.stringify(D && keys()); D = await r.json(); D._at = Date.now(); LS.set('appdata', D);
-    if (ws && JSON.stringify(keys()) !== old) ws.close();       // new list: resubscribe
+    if (ws && JSON.stringify(keys()) !== old) ws.close();
   } catch (e) { errMsg = String(e.message || e); }
 }
 function keys() {
   if (!D) return { full: [], ltpc: [] };
-  const full = new Set([...D.indices.map(i => i.key), ...D.mid10.rows.map(r => r.key), D.gold.key].filter(Boolean));
+  const hold = ports().flatMap(p => p.rows.map(r => r.key));
+  const full = new Set([...D.indices.map(i => i.key), ...hold, D.gold.key].filter(Boolean));
   const all = new Set([...full, ...D.cands.map(c => c.key), ...D.ref.map(r => r[1])].filter(Boolean));
   return { full: [...full].slice(0, 100), ltpc: [...all].filter(k => !full.has(k)).slice(0, 1800) };
 }
-async function snapshot() {        // last prices by REST (outside market hours, and to fill the page at once)
+async function snapshot() {
   if (!D || !up()) return;
   const k = keys(), all = [...k.full, ...k.ltpc];
   for (let i = 0; i < all.length; i += 450) {
@@ -213,8 +266,36 @@ function disconnect() { if (ws) { const w = ws; ws = null; w.onclose = null; w.c
 
 // ───── numbers ─────
 const chg = (l, c) => l && c ? 100 * (l / c - 1) : null;
-function compute() {
-  const idx = D.indices.map(i => { const p = P[i.key] || {}; return { name: i.name, ltp: p.ltp, chg: chg(p.ltp, p.cp) }; });
+let refOf = {};
+function price(sym, key) { const p = P[key] || {}, r = refOf[sym]; const c = p.cp || (r ? r[2] : null); return { ltp: p.ltp, cp: c, lv: p.ltp || c, h: p.h, l: p.l }; }
+function status(pid, row, x) {
+  const t = ist(), fri = t.day === 5 && t.min >= 885;
+  if (pid !== 'mid10' || !row.exit || !x.lv) return { k: 'hold', t: 'HOLD', why: pid === 'mid10' ? '' : 'until the ' + nextRebalance() + ' review' };
+  const g = 100 * (x.lv / row.exit - 1);
+  if (g <= 0) return fri && inMarket() ? { k: 'sell', t: 'SELL at close', why: 'Friday, below the weekly SuperTrend line' }
+                                       : { k: 'below', t: 'WATCH · below', why: 'below the line; the rule decides at Friday close' };
+  if (g <= NEAR_EXIT) return { k: 'watch', t: 'WATCH', why: 'within 2% of the exit line' };
+  return { k: 'hold', t: 'HOLD', why: '' };
+}
+const RANK = { sell: 0, below: 1, watch: 2, hold: 3 };
+function portfolio(p) {
+  let value = p.cash, prev = p.cash, cost = 0;
+  const rows = p.rows.map(r => {
+    const x = price(r.sym, r.key), val = x.lv ? r.units * x.lv : null;
+    if (val) value += val; if (x.cp) prev += r.units * x.cp;
+    const st = status(p.id, r, x);
+    return { ...r, ...x, val, today: chg(x.ltp, x.cp), todayRs: x.ltp && x.cp ? r.units * (x.ltp - x.cp) : null,
+             pnl: r.entry && x.lv ? r.units * (x.lv - r.entry) : null, pnlp: r.entry && x.lv ? 100 * (x.lv / r.entry - 1) : null,
+             gap: r.exit && x.lv ? 100 * (x.lv / r.exit - 1) : null, st };
+  });
+  if (p.gold_units && D.gold.key) { const g = P[D.gold.key] || {}; if (g.ltp || g.cp) { value += p.gold_units * (g.ltp || g.cp); prev += p.gold_units * (g.cp || g.ltp); } }
+  for (const r of rows) r.w = r.val && value ? 100 * r.val / value : null;
+  const n500 = D.indices.find(i => i.name === 'NIFTY 500'), nb = n500 ? P[n500.key] || {} : {};
+  const bench = p.bench0 && p.bench0.NIFTY500 && (nb.ltp || nb.cp) ? 100 * ((nb.ltp || nb.cp) / p.bench0.NIFTY500 - 1) : null;
+  return { rows, value, dayRs: value - prev, day: chg(value, prev), total: 100 * (value / p.capital - 1), totalRs: value - p.capital, bench };
+}
+function market() {
+  const idx = D.indices.map(i => { const p = P[i.key] || {}; return { name: i.name, ltp: p.ltp || p.cp, chg: chg(p.ltp, p.cp) }; });
   let n = 0, a200 = 0, a50 = 0, a20 = 0, adv = 0, dec = 0, up4 = 0, dn4 = 0, hi = 0, live = 0;
   for (const [s, k, close, s199, s49, s19, hi20, top] of D.ref) {
     if (!top) continue; const p = P[k] || {}; if (p.ltp) live++;
@@ -224,100 +305,158 @@ function compute() {
     if (hi20 && l > hi20) hi++;
   }
   const pct = x => n ? 100 * x / n : null;
-  const refOf = {}; for (const r of D.ref) refOf[r[0]] = r;
-  let value = D.mid10.cash, prev = D.mid10.cash;
-  const rows = D.mid10.rows.map(h => {
-    const p = P[h.key] || {}, rc = refOf[h.sym] ? refOf[h.sym][2] : null, c = p.cp || rc, lv = p.ltp || c;
-    if (lv) value += h.units * lv; if (c) prev += h.units * c;
-    return { sym: h.sym, ltp: p.ltp, chg: chg(p.ltp, c), exit: h.exit, gap: lv && h.exit ? 100 * (lv / h.exit - 1) : null, h: p.h, l: p.l };
-  }).sort((a, b) => (a.gap == null) - (b.gap == null) || (a.gap || 0) - (b.gap || 0));
   const g = P[D.gold.key] || {};
-  if (D.gold.units && (g.ltp || g.cp)) { value += D.gold.units * (g.ltp || g.cp); prev += D.gold.units * (g.cp || g.ltp); }
-  const held = new Set(D.mid10.rows.map(r => r.sym));
-  const cands = D.cands.map((c, i) => { const p = P[c.key] || {}, r = refOf[c.sym] || []; const lv = p.ltp || r[2];
-    return { rank: i + 1, sym: c.sym, held: held.has(c.sym), ltp: p.ltp, chg: chg(p.ltp, p.cp || r[2]), a50: lv && r[4] ? lv > r[4] / 49 : null, hi20: lv && r[6] ? lv > r[6] : null }; });
-  return { idx, gold: { ltp: g.ltp, chg: chg(g.ltp, g.cp) }, br: { n, live, above200: pct(a200), above50: pct(a50), above20: pct(a20), adv, dec, up4, dn4, hi20: hi },
-           rows, value, dayChg: chg(value, prev), cands };
+  return { idx, gold: { ltp: g.ltp || g.cp, chg: chg(g.ltp, g.cp) }, br: { n, live, above200: pct(a200), above50: pct(a50), above20: pct(a20), adv, dec, up4, dn4, hi20: hi } };
 }
 
 // ───── alerts (only while the app is open) ─────
-function alerts(S) {
+function alerts(M, PF) {
   if (!inMarket() || wsState !== 'live' || !lastTick) return;
   const t = ist(), sent = LS.get('sent', {}), today = t.date, out = [];
   for (const k of Object.keys(sent)) if (sent[k] < today) delete sent[k];
   const once = (k, msg) => { if (!sent[k]) { sent[k] = today; out.push(msg); } };
-  const friday = t.day === 5 && t.min >= 885;   // Friday after 14:45
-  for (const h of S.rows) {
+  const mid = PF.find(x => x.id === 'mid10');
+  for (const h of mid ? mid.rows : []) {
     if (!h.ltp) continue; const L = h.exit;
-    if (L && h.ltp <= L) {
-      if (friday) once('fri|' + h.sym, `⏰ Friday ${t.txt.slice(0, 5)}: ${h.sym} ₹${f2(h.ltp)} is below its exit level ₹${f2(L)}. If it closes below it today, the weekly SuperTrend likely turns down and the rule sells it at today's close. Tonight's run confirms.`);
-      else once('below|' + h.sym, `🛑 ${h.sym} ₹${f2(h.ltp)} is below its weekly SuperTrend exit level ₹${f2(L)}. Not a sell by itself: the rule only acts on a Friday close.`);
-    } else if (L && h.ltp <= L * (1 + NEAR_EXIT / 100)) once('near|' + h.sym, `🟠 ${h.sym} ₹${f2(h.ltp)} is within ${(100 * (h.ltp / L - 1)).toFixed(1)}% of its exit level ₹${f2(L)}.`);
-    if (h.chg != null && h.chg <= -CRASH_1D) once('crash|' + h.sym, `🚨 ${h.sym} is down ${h.chg.toFixed(1)}% today. Check the news; sell only for serious news.`);
+    if (h.st.k === 'sell') once('fri|' + h.sym, `⏰ Friday ${t.txt.slice(0, 5)}: ${h.sym} ₹${f2(h.ltp)} is below its exit level ₹${f2(L)}. If it closes below it today, the weekly SuperTrend likely turns down and the rule sells it at today's close. The evening run confirms.`);
+    else if (h.st.k === 'below') once('below|' + h.sym, `🛑 ${h.sym} ₹${f2(h.ltp)} is below its weekly SuperTrend exit level ₹${f2(L)}. Not a sell by itself: the rule only acts on a Friday close.`);
+    else if (h.st.k === 'watch') once('near|' + h.sym, `🟠 ${h.sym} ₹${f2(h.ltp)} is within ${h.gap.toFixed(1)}% of its exit level ₹${f2(L)}.`);
   }
-  for (const i of S.idx) {
+  for (const pf of PF) for (const h of pf.rows) if (h.today != null && h.today <= -CRASH_1D) once('crash|' + h.sym, `🚨 ${h.sym} (${pf.title}) is down ${h.today.toFixed(1)}% today. Check the news; sell only for serious news.`);
+  for (const i of M.idx) {
     if (i.name === 'NIFTY 50' && i.chg != null && i.chg <= -NIFTY_MOVE) once('nifty', `📉 NIFTY 50 is down ${i.chg.toFixed(1)}% today.`);
     if (i.name === 'INDIA VIX' && i.chg != null && i.chg >= VIX_JUMP) once('vix', `⚡ India VIX is up ${i.chg.toFixed(1)}% today: fear is rising.`);
   }
-  const b = S.br;
+  const b = M.br;
   if (b.above200 != null && b.live >= .8 * b.n && t.min >= 600)
-    for (const line of LINES) if (b.above200 < line) once('br' + line, `🌡 Live breadth ${b.above200.toFixed(0)}% (under ${line}%) of the 500 most-traded stocks above their 200-day average. Info only: the rule is applied on the month's first trading day.`);
+    for (const line of LINES) if (b.above200 < line) once('br' + line, `🌡 Live breadth ${b.above200.toFixed(0)}% (under ${line}%) above the 200-day average. Info only: the rule is applied on the month's first trading day.`);
   if (!out.length) return;
   LS.set('sent', sent);
   const log = LS.get('alertlog', []).filter(a => a.d === today);
-  for (const m of out) {
-    log.unshift({ d: today, t: t.txt.slice(0, 5), m });
-    try { if ('Notification' in window && Notification.permission === 'granted') new Notification('Live market', { body: m, icon: 'icons/icon-192.png' }); } catch (e) {}
-  }
-  LS.set('alertlog', log.slice(0, 30));
+  for (const m of out) { log.unshift({ d: today, t: t.txt.slice(0, 5), m });
+    try { if ('Notification' in window && Notification.permission === 'granted') new Notification('Live market', { body: m, icon: 'icons/icon-192.png' }); } catch (e) {} }
+  LS.set('alertlog', log.slice(0, 40));
   if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
 }
 
-// ───── page ─────
+// ───── formatting ─────
 const f2 = x => x == null ? '–' : x.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const f0 = x => x == null ? '–' : Math.round(x).toLocaleString('en-IN');
-const pc = x => x == null ? '<span>–</span>' : `<span class="${x > 0 ? 'up' : x < 0 ? 'dn' : ''}">${x > 0 ? '+' : ''}${x.toFixed(2)}%</span>`;
-const tv = s => `<a href="https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(s)}" target="_blank" rel="noopener">${s}</a>`;
+const sgn = (x, s) => x == null ? '–' : `<span class="${x > 0 ? 'up' : x < 0 ? 'dn' : ''}">${x > 0 ? '+' : ''}${s}</span>`;
+const pc = x => sgn(x, x == null ? '' : x.toFixed(2) + '%');
+const rs = x => x == null ? '–' : `<span class="${x > 0 ? 'up' : x < 0 ? 'dn' : ''}">${x > 0 ? '+' : x < 0 ? '−' : ''}₹${f0(Math.abs(x))}</span>`;
+const tvUrl = s => `https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(s)}`;
+const sym = s => `<a class="sym" href="${tvUrl(s)}" target="_blank" rel="noopener">${s}</a>`;
 const tile = (k, v, c) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="c">${c || ''}</div></div>`;
 const brColor = v => v == null ? 'var(--mute)' : v >= 40 ? 'var(--up)' : v >= 25 ? 'var(--warn)' : 'var(--dn)';
 const fp = x => x == null ? '–' : x.toFixed(1) + '%';
+function spark(nav) {
+  if (!nav || nav.length < 2) return '<p class="hint">The chart fills in as the paper portfolio runs.</p>';
+  const W = 600, H = 120, pad = 6, a = nav.map(r => r[2]), b = nav.map(r => r[3]);
+  const lo = Math.min(0, ...a, ...b), hi = Math.max(0, ...a, ...b), sc = v => H - pad - (v - lo) / ((hi - lo) || 1) * (H - 2 * pad);
+  const line = arr => arr.map((v, i) => `${(i / (arr.length - 1) * W).toFixed(1)},${sc(v).toFixed(1)}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${sc(0)}" y2="${sc(0)}" stroke="var(--line)" stroke-dasharray="4 4"/>
+    <polyline points="${line(b)}" fill="none" stroke="var(--mute)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <polyline points="${line(a)}" fill="none" stroke="var(--acc)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+    <div class="legend"><span><i style="background:var(--acc)"></i>Paper portfolio ${a[a.length - 1] >= 0 ? '+' : ''}${a[a.length - 1].toFixed(2)}%</span><span><i style="background:var(--mute)"></i>NIFTY 500 ${b[b.length - 1] >= 0 ? '+' : ''}${b[b.length - 1].toFixed(2)}%</span><span>since ${nav[0][0]}, at evening closes</span></div>`;
+}
+
+// ───── views ─────
+function renderMarket(M) {
+  const m = D.mood || {};
+  $('mood').innerHTML = m.signal ? `<b>${m.signal}</b> <span class="mute">· last evening (${m.date})</span><div style="margin-top:4px">${m.action || ''}</div>`
+    + (m.warnings && m.warnings.length ? `<div class="warn" style="margin-top:4px">⚠ ${m.warnings.join(' · ')}</div>` : '') : '<span class="mute">Market mood appears after the evening run.</span>';
+  $('idx').innerHTML = M.idx.map(i => tile(i.name, i.name === 'INDIA VIX' ? f2(i.ltp) : f0(i.ltp), pc(i.chg))).join('') + tile('GOLD (GOLDBEES)', f2(M.gold.ltp), pc(M.gold.chg));
+  const b = M.br, rule = b.above200 == null ? '' : b.above200 >= 40 ? 'Rule now: 100% stocks' : b.above200 >= 25 ? 'Rule now: 50% stocks, 50% gold' : 'Rule now: all gold';
+  $('br').innerHTML = `<div class="tile" style="grid-column:span 2"><div class="k">Above 200-day average</div><div class="big" style="color:${brColor(b.above200)}">${fp(b.above200)}</div>
+      <div class="bar"><i style="width:${b.above200 || 0}%;background:${brColor(b.above200)}"></i><b style="left:25%"></b><b style="left:40%"></b></div><div class="c" style="margin-top:6px">${rule}</div></div>`
+    + tile('Above 50-day', fp(b.above50)) + tile('Above 20-day', fp(b.above20))
+    + tile('Advances / declines', `<span class="up">${b.adv}</span> / <span class="dn">${b.dec}</span>`, b.dec ? 'ratio ' + (b.adv / b.dec).toFixed(2) : '')
+    + tile('Up 4%+ / down 4%+', `<span class="up">${b.up4}</span> / <span class="dn">${b.dn4}</span>`)
+    + tile('New 20-day highs', b.hi20, m.n ? `52-wk highs/lows last eve: ${m.n.new_highs ?? '–'} / ${m.n.new_lows ?? '–'}` : '')
+    + tile('Live prices', `${b.live} / ${b.n}`, D.date ? 'averages to ' + D.date : '');
+  $('fii').innerHTML = '<tr><th>Date</th><th>FII net</th><th>DII net</th></tr>' + (D.fii || []).slice().reverse().map(r => `<tr><td>${r[0]}</td><td>${sgn(r[1], f0(Math.abs(r[1])))}</td><td>${sgn(r[2], f0(Math.abs(r[2])))}</td></tr>`).join('');
+  $('sec').innerHTML = '<tr><th>Sector</th><th>1 month</th><th>3 months</th><th class="hide-s">Stocks</th></tr>' + (D.sectors || []).slice().sort((a, b) => b[3] - a[3]).map(r => `<tr><td>${r[0]}</td><td>${pc(r[2])}</td><td>${pc(r[3])}</td><td class="hide-s">${r[1]}</td></tr>`).join('');
+}
+const COLS = {
+  status: r => RANK[r.st.k] * 1000 + (r.gap ?? 999), sym: r => r.sym, ltp: r => r.lv, today: r => r.today ?? -1e9, pnl: r => r.pnl ?? -1e12,
+  pnlp: r => r.pnlp ?? -1e9, val: r => r.val ?? 0, gap: r => r.gap ?? 1e9,
+};
+function renderPort(p, x) {
+  const el = $('v-' + p.id), so = sortBy[p.id] || { k: 'pnlp', asc: false }, key = so.k, asc = so.asc, f = COLS[key] || COLS.pnlp;
+  const rows = x.rows.slice().sort((a, b) => { const va = f(a), vb = f(b); const c = typeof va === 'string' ? va.localeCompare(vb) : va - vb; return (asc ? c : -c) || a.sym.localeCompare(b.sym); });
+  const counts = x.rows.reduce((o, r) => (o[r.st.k] = (o[r.st.k] || 0) + 1, o), {});
+  const isMid = p.id === 'mid10';
+  const th = (k, label, cls = '') => `<th data-s="${k}" class="${cls} ${key === k ? 's' + (asc ? ' asc' : '') : ''}">${label}</th>`;
+  el.innerHTML = `<section>
+      <h2>${p.title} · paper portfolio <span class="r mute opt">${p.rule || ''}</span></h2>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Value now</div><div class="v">₹${f0(x.value)}</div><div class="c mute">started ₹${f0(p.capital)} on ${p.start || '–'}</div></div>
+        <div class="kpi"><div class="k">Total P&amp;L</div><div class="v">${rs(x.totalRs)}</div><div class="c">${pc(x.total)} <span class="mute">vs NIFTY 500 ${x.bench == null ? '–' : (x.bench >= 0 ? '+' : '') + x.bench.toFixed(2) + '%'}</span></div></div>
+        <div class="kpi"><div class="k">Today</div><div class="v">${rs(x.dayRs)}</div><div class="c">${pc(x.day)}</div></div>
+        <div class="kpi"><div class="k">Status</div><div class="v" style="font-size:16px;line-height:1.9">
+          ${counts.sell ? `<span class="pill p-sell">${counts.sell} SELL</span> ` : ''}${counts.below ? `<span class="pill p-below">${counts.below} below line</span> ` : ''}${counts.watch ? `<span class="pill p-watch">${counts.watch} WATCH</span> ` : ''}<span class="pill p-hold">${counts.hold || 0} HOLD</span></div>
+          <div class="c mute">${isMid ? 'In stocks ' + Math.round(100 * p.exposure) + '%' + (p.gold_units ? ' · rest in gold' : '') : 'Next review ' + nextRebalance()}${p.pending ? ' · orders pending' : ''}</div></div>
+      </div></section>
+    <section><h2>Holdings <span class="r mute">tap a column to sort</span></h2><div class="wrap"><table>
+      <tr>${th('sym', 'Stock')}${th('ltp', 'Price')}${th('today', 'Today', 'hide-s')}${th('pnl', 'P&amp;L')}${th('val', 'Value', 'hide-s')}${isMid ? th('gap', 'To exit') : ''}${th('status', 'Status', 'hide-s')}</tr>
+      ${rows.map(r => `<tr>
+        <td>${sym(r.sym)}<small><span class="show-s pill p-${r.st.k}" style="font-size:9.5px;padding:1px 6px;margin:2px 0">${r.st.t}</span><span class="hide-s">${f0(r.units)} @ ${f2(r.entry)}${r.since ? ' · ' + r.since.slice(5) : ''}</span></small></td>
+        <td>${f2(r.lv)}<small><span class="hide-s">${r.l ? f2(r.l) + '–' + f2(r.h) : '&nbsp;'}</span><span class="show-s">${pc(r.today)}</span></small></td>
+        <td class="hide-s">${pc(r.today)}<small>${rs(r.todayRs)}</small></td>
+        <td>${rs(r.pnl)}<small>${pc(r.pnlp)}</small></td>
+        <td class="hide-s">₹${f0(r.val)}<small>${r.w == null ? '' : r.w.toFixed(1) + '%'}</small></td>
+        ${isMid ? `<td class="${r.gap != null && r.gap <= NEAR_EXIT ? 'dn' : ''}">${r.gap == null ? '–' : r.gap.toFixed(1) + '%'}<small>${f2(r.exit)}</small></td>` : ''}
+        <td class="hide-s"><span class="pill p-${r.st.k}" title="${r.st.why}">${r.st.t}</span></td></tr>`).join('')}
+    </table></div>
+    <p class="hint">${isMid ? 'Exit = weekly SuperTrend(10,3) line. HOLD = above it. WATCH = within 2%, or below it before Friday (the rule only acts on a Friday close). SELL at close = Friday after 2:45 PM and below the line. The evening run makes the paper trade.'
+      : 'MOMENTUM 20 has no daily stop: every stock is held until the monthly review on the first trading day (' + nextRebalance() + '), when the list is re-ranked and the evening run trades.'}
+      P&amp;L is against the entry price (units @ entry price · date bought, shown on wider screens).</p></section>
+    <section><h2>Paper vs NIFTY 500</h2>${spark(p.nav)}</section>`;
+  el.querySelectorAll('th[data-s]').forEach(h => h.onclick = () => { const k = h.dataset.s;
+    sortBy[p.id] = k === key ? { k, asc: !asc } : { k, asc: ['status', 'sym', 'gap'].includes(k) }; LS.set('sort2', sortBy); render(); });
+}
+function renderWatch() {
+  const held = new Set(ports().flatMap(p => p.rows.map(r => r.sym)));
+  $('cand').innerHTML = '<tr><th>#</th><th style="text-align:left">Stock</th><th>Price</th><th>Today</th><th>50D</th><th>20D high</th></tr>' +
+    D.cands.map((c, i) => { const x = price(c.sym, c.key), r = refOf[c.sym] || [];
+      const a50 = x.lv && r[4] ? x.lv > r[4] / 49 : null, hi = x.lv && r[6] ? x.lv > r[6] : null;
+      return `<tr><td>${i + 1}</td><td style="text-align:left">${sym(c.sym)}${held.has(c.sym) ? ' ★' : ''}</td><td>${f2(x.lv)}</td><td>${pc(chg(x.ltp, x.cp))}</td>
+        <td>${a50 == null ? '–' : a50 ? '<span class="up">✓</span>' : '<span class="dn">✗</span>'}</td><td>${hi ? '<span class="up">new high</span>' : ''}</td></tr>`; }).join('');
+}
 function render() {
   const t = ist(), live = wsState === 'live';
   $('dot').className = 'dot ' + (live ? 'on' : inWindow() ? 'off' : '');
   $('meta').innerHTML = `${t.txt.slice(0, 5)} IST<br>` + (inWindow() ? (live ? `live · ${lastTick || 'waiting'}${segStatus ? ' · ' + segStatus : ''}` : wsState === 'connecting' ? 'connecting…' : 'not connected')
     : 'market closed · last prices') + (errMsg ? `<div class="err">${errMsg}</div>` : '');
-  if (!D) { $('foot').textContent = (up() && gh()) ? 'Loading data…' : 'Open ⚙︎ and add your two tokens to start.'; return; }
-  const S = compute(); alerts(S);
-  $('alerts').innerHTML = LS.get('alertlog', []).filter(a => a.d === t.date).slice(0, 8).map(a => `<div class="al"><small>${a.t}</small> ${a.m}</div>`).join('');
-  $('idx').innerHTML = S.idx.map(i => tile(i.name, i.name === 'INDIA VIX' ? f2(i.ltp) : f0(i.ltp), pc(i.chg))).join('') + tile('GOLD (GOLDBEES)', f2(S.gold.ltp), pc(S.gold.chg));
-  const b = S.br;
-  $('br').innerHTML = `<div class="tile" style="grid-column:span 2"><div class="k">Above 200-day average</div><div class="big" style="color:${brColor(b.above200)}">${fp(b.above200)}</div>
-      <div class="bar"><i style="width:${b.above200 || 0}%;background:${brColor(b.above200)}"></i><b style="left:25%"></b><b style="left:40%"></b></div></div>`
-    + tile('Above 50-day', fp(b.above50)) + tile('Above 20-day', fp(b.above20))
-    + tile('Up / down today', `<span class="up">${b.adv}</span> / <span class="dn">${b.dec}</span>`, b.dec ? 'ratio ' + (b.adv / b.dec).toFixed(2) : '')
-    + tile('Up 4%+ / down 4%+', `<span class="up">${b.up4}</span> / <span class="dn">${b.dn4}</span>`) + tile('New 20-day highs', b.hi20)
-    + tile('Live prices', `${b.live} / ${b.n}`, D.date ? 'averages to ' + D.date : '');
-  $('pf').innerHTML = tile('Paper value', '₹' + f0(S.value), pc(S.dayChg) + ' today') + tile('In stocks', Math.round(100 * D.mid10.exposure) + '%');
-  $('hold').innerHTML = '<tr><th>Stock</th><th>Price</th><th>Today</th><th class="hide-s">Day low–high</th><th class="hide-s">Exit</th><th>To exit</th></tr>' +
-    S.rows.map(h => `<tr class="${h.gap != null && h.gap <= 0 ? 'alarm' : h.gap != null && h.gap <= 2 ? 'near' : ''}"><td>${tv(h.sym)}</td><td>${f2(h.ltp)}</td><td>${pc(h.chg)}</td>
-      <td class="hide-s">${h.l ? f2(h.l) + '–' + f2(h.h) : '–'}</td><td class="hide-s">${f2(h.exit)}</td><td class="${h.gap != null && h.gap <= 2 ? 'dn' : ''}">${h.gap == null ? '–' : h.gap.toFixed(1) + '%'}</td></tr>`).join('');
-  $('cand').innerHTML = '<tr><th>#</th><th style="text-align:left">Stock</th><th>Price</th><th>Today</th><th>50D</th><th>20D high</th></tr>' +
-    S.cands.map(c => `<tr><td>${c.rank}</td><td style="text-align:left">${tv(c.sym)}${c.held ? ' ★' : ''}</td><td>${f2(c.ltp)}</td><td>${pc(c.chg)}</td>
-      <td>${c.a50 == null ? '–' : c.a50 ? '<span class="up">✓</span>' : '<span class="dn">✗</span>'}</td><td>${c.hi20 ? '<span class="up">new high</span>' : ''}</td></tr>`).join('');
-  $('foot').textContent = `Holdings and levels from the evening run of ${D.date} (fetched ${D.made || ''} IST).`;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
+  if (!D) { $('empty').style.display = 'block'; $('empty').textContent = (up() && gh()) ? 'Loading data…' : 'Tap ⚙︎ and add your two tokens to start.'; return; }
+  $('empty').style.display = 'none';
+  refOf = {}; for (const r of D.ref) refOf[r[0]] = r;
+  const M = market(), PF = ports().map(p => ({ id: p.id, title: p.title, ...portfolio(p) }));
+  alerts(M, PF);
+  if (view === 'market') renderMarket(M);
+  ports().forEach((p, i) => { if (view === p.id) renderPort(p, PF[i]); });
+  if (view === 'watch') renderWatch();
+  const log = LS.get('alertlog', []).filter(a => a.d === t.date);
+  $('abadge').innerHTML = log.length ? `<span class="badge">${log.length}</span>` : '';
+  if (view === 'alerts') $('alerts').innerHTML = log.length ? log.map(a => `<div class="al"><small>${a.t}</small>${a.m}</div>`).join('') : '<p class="hint">No alerts today.</p>';
+  $('foot').textContent = `Paper holdings and levels from the evening run of ${D.date} (made ${D.made || ''} IST). Info only, not advice.`;
 }
 let pending = false;
 function dirty() { if (!pending) { pending = true; setTimeout(() => { pending = false; render(); }, 1000); } }
 
 // ───── start ─────
-function showSetup(on) { $('setup').classList.toggle('hidden', !on); if (on) { $('tUp').value = up(); $('tGh').value = gh(); } }
-$('gear').onclick = () => showSetup($('setup').classList.contains('hidden'));
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { view = b.dataset.v; LS.set('view', view); render(); window.scrollTo(0, 0); });
+function showSetup(on) { $('setup').style.display = on ? 'block' : 'none'; if (on) { $('tUp').value = up(); $('tGh').value = gh(); } }
+$('gear').onclick = () => showSetup($('setup').style.display === 'none');
 $('save').onclick = async () => {
   LS.set('tUp', $('tUp').value.trim()); LS.set('tGh', $('tGh').value.trim()); showSetup(false); errMsg = '';
   disconnect(); await loadData(true); await snapshot(); connect(); render();
 };
-$('notif').onclick = () => { if ('Notification' in window) Notification.requestPermission(); else alert('This browser has no notifications here. On iPhone, add the app to the Home Screen first.'); };
-async function tick() {             // every minute: open/close the feed with market hours, refresh data
+$('notif').onclick = () => { if ('Notification' in window) Notification.requestPermission(); else alert('No notifications here. On iPhone, add the app to the Home Screen first.'); };
+async function tick() {
   if (document.visibilityState !== 'visible') return;
   await loadData(false);
   if (inWindow()) connect(); else if (ws) { disconnect(); snapshot(); }
@@ -325,11 +464,11 @@ async function tick() {             // every minute: open/close the feed with ma
 }
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState === 'visible') { await loadData(false); if (!inWindow() || !ws) snapshot(); connect(); render(); }
-  else disconnect();                 // phones stop background pages anyway; this frees one of Upstox's 2 connections
+  else disconnect();
 });
 (async () => {
   if (!up() || !gh()) showSetup(true);
-  render(); await loadData(false); await snapshot(); connect(); render();
+  render(); await loadData(!D || !D.ports); await snapshot(); connect(); render();
   setInterval(tick, 60000);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
