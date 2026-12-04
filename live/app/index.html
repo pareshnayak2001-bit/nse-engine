@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Live market</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Live market">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1216">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.upstox.com wss://*.upstox.com https://api.github.com; manifest-src 'self'">
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --ink:#14181d; --mute:#68717d; --line:#e4e7eb; --up:#0b8a4a; --dn:#d12c2c; --warn:#c27400; --chip:#f0f2f5; --acc:#2563eb; --tab:#ffffffee; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0c0f13; --card:#151a20; --ink:#e8ebef; --mute:#8d97a3; --line:#242b34; --up:#34c27a; --dn:#ff6464; --warn:#f2a33a; --chip:#1d232b; --acc:#5b8cff; --tab:#151a20ee; } }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14.5px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 16px 8px; padding-top:max(10px, env(safe-area-inset-top)); display:flex; gap:10px; align-items:center; border-bottom:1px solid var(--line); }
+  header h1 { font-size:17px; margin:0; letter-spacing:-.01em; }
+  .grow { flex:1; }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--mute); display:inline-block; }
+  .dot.on { background:var(--up); box-shadow:0 0 0 4px color-mix(in srgb, var(--up) 22%, transparent); animation:pulse 2s infinite; }
+  .dot.off { background:var(--dn); }
+  @keyframes pulse { 50% { box-shadow:0 0 0 7px color-mix(in srgb, var(--up) 0%, transparent); } }
+  .meta { color:var(--mute); font-size:12px; text-align:right; line-height:1.3; }
+  .iconbtn { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:9px; width:34px; height:34px; font-size:16px; cursor:pointer; }
+  nav.tabs { display:flex; gap:4px; padding:8px 16px 0; max-width:1100px; margin:0 auto; overflow-x:auto; scrollbar-width:none; }
+  nav.tabs button { flex:none; border:0; background:none; color:var(--mute); font:600 14px/1 inherit; padding:10px 12px; border-radius:9px; cursor:pointer; }
+  nav.tabs button.on { background:var(--card); color:var(--ink); box-shadow:0 1px 2px #0000000f, 0 0 0 1px var(--line); }
+  nav.tabs .badge { display:inline-block; min-width:17px; padding:1px 5px; margin-left:4px; border-radius:9px; background:var(--dn); color:#fff; font-size:11px; }
+  @media (max-width: 700px) {
+    nav.tabs { position:fixed; bottom:0; left:0; right:0; z-index:6; margin:0; padding:6px 6px max(6px, env(safe-area-inset-bottom)); background:var(--tab); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--line); justify-content:space-around; }
+    nav.tabs button { padding:8px 6px; font-size:12px; }
+    main { padding-bottom:84px !important; }
+  }
+  main { padding:12px 16px; max-width:1100px; margin:0 auto; }
+  .view { display:none; } .view.on { display:block; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; }
+  h2 { font-size:12px; margin:0 0 10px; color:var(--mute); font-weight:650; text-transform:uppercase; letter-spacing:.06em; display:flex; align-items:center; gap:8px; }
+  h2 .r { margin-left:auto; text-transform:none; letter-spacing:0; font-weight:500; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px; }
+  .tile { background:var(--chip); border-radius:11px; padding:9px 11px; }
+  .tile .k { font-size:11.5px; color:var(--mute); }
+  .tile .v { font-size:19px; font-weight:680; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .tile .c { font-size:12.5px; font-variant-numeric:tabular-nums; color:var(--mute); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; }
+  .kpi .k { font-size:12px; color:var(--mute); } .kpi .v { font-size:24px; font-weight:720; font-variant-numeric:tabular-nums; letter-spacing:-.02em; } .kpi .c { font-size:13px; font-variant-numeric:tabular-nums; }
+  .up { color:var(--up); } .dn { color:var(--dn); } .warn { color:var(--warn); } .mute { color:var(--mute); }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { padding:9px 7px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; vertical-align:middle; }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-size:11.5px; color:var(--mute); font-weight:600; cursor:pointer; user-select:none; position:sticky; top:0; background:var(--card); }
+  th.s::after { content:' ↓'; } th.s.asc::after { content:' ↑'; }
+  td small { display:block; color:var(--mute); font-size:11.5px; }
+  tr:last-child td { border-bottom:0; }
+  .wrap { overflow-x:auto; }
+  a.sym { color:inherit; text-decoration:none; font-weight:650; }
+  a.sym:hover { color:var(--acc); }
+  .pill { display:inline-block; padding:3px 8px; border-radius:999px; font-size:11.5px; font-weight:700; letter-spacing:.02em; }
+  .p-hold { background:color-mix(in srgb, var(--up) 16%, transparent); color:var(--up); }
+  .p-watch { background:color-mix(in srgb, var(--warn) 18%, transparent); color:var(--warn); }
+  .p-sell { background:var(--dn); color:#fff; }
+  .p-below { background:color-mix(in srgb, var(--dn) 16%, transparent); color:var(--dn); }
+  .p-buy { background:color-mix(in srgb, var(--acc) 16%, transparent); color:var(--acc); }
+  .hint { color:var(--mute); font-size:12px; margin:10px 0 0; }
+  .big { font-size:32px; font-weight:750; letter-spacing:-.02em; }
+  .bar { height:8px; background:var(--chip); border-radius:4px; overflow:hidden; margin-top:6px; position:relative; }
+  .bar i { display:block; height:100%; } .bar b { position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--ink); opacity:.45; }
+  .err { color:var(--dn); font-size:12px; }
+  .banner { border-radius:12px; padding:12px 14px; margin-bottom:12px; border:1px solid var(--line); background:var(--card); }
+  .banner b { font-size:15px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width: 800px) { .two { grid-template-columns:1fr; } }
+  .seg { display:inline-flex; background:var(--chip); border-radius:9px; padding:2px; }
+  .seg button { border:0; background:none; color:var(--mute); padding:5px 9px; border-radius:7px; font:600 12px inherit; cursor:pointer; } .seg button.on { background:var(--card); color:var(--ink); }
+  button.btn { font:inherit; border:1px solid var(--line); background:var(--chip); color:var(--ink); border-radius:9px; padding:8px 12px; cursor:pointer; }
+  button.btn.pri { background:var(--acc); color:#fff; border-color:var(--acc); }
+  input { font:inherit; width:100%; padding:10px; border-radius:9px; border:1px solid var(--line); background:var(--bg); color:var(--ink); margin:4px 0 12px; }
+  label { font-size:12.5px; color:var(--mute); }
+  .al { border-left:4px solid var(--warn); padding:8px 11px; margin:7px 0; background:var(--chip); border-radius:8px; font-size:13.5px; }
+  .al small { color:var(--mute); margin-right:6px; }
+  svg.spark { width:100%; height:120px; display:block; }
+  .legend { font-size:12px; color:var(--mute); display:flex; gap:14px; } .legend i { display:inline-block; width:10px; height:3px; border-radius:2px; vertical-align:middle; margin-right:5px; }
+    .show-s { display:none; }
+  @media (max-width: 560px) { .show-s { display:inline-block; } h2 .r.opt { display:none; } .hide-s { display:none; } th, td { padding:8px 4px; } .kpi .v { font-size:20px; } main { padding:10px; } section { padding:11px; } }
+</style>
+
+</head>
+<body>
+<header><span id="dot" class="dot"></span><h1>Live market</h1><span class="grow"></span><div class="meta" id="meta">loading…</div><button class="iconbtn" id="gear" title="Settings">⚙︎</button></header>
+<nav class="tabs" id="tabs">
+  <button data-v="market" class="on">Market</button>
+  <button data-v="mid10">MID 10</button>
+  <button data-v="main">MOMENTUM 20</button>
+  <button data-v="watch">Watchlist</button>
+  <button data-v="alerts">Alerts<span id="abadge"></span></button>
+</nav>
+<main>
+  <section id="setup" style="display:none">
+    <h2>Settings · kept only on this device</h2>
+    <p class="hint" style="margin-top:0">Your keys are saved only in this app on this device. They go only to Upstox and GitHub, never to any other server. Never send them to anyone.</p>
+    <label>Upstox Analytics Token</label><input id="tUp" type="password" autocomplete="off" placeholder="paste the long token">
+    <label>GitHub read-only token (paper portfolios and levels)</label><input id="tGh" type="password" autocomplete="off" placeholder="github_pat_…">
+    <button class="btn pri" id="save">Save and start</button> <button class="btn" id="notif">Allow notifications</button>
+    <p class="hint">Alerts show here and as notifications only while the app is open. The evening run's Telegram alerts keep working as before.</p>
+  </section>
+  <div id="empty" class="banner" style="display:none"></div>
+
+  <div class="view on" id="v-market">
+    <div class="banner" id="mood"></div>
+    <section><h2>Indices</h2><div class="tiles" id="idx"></div></section>
+    <section><h2>Market breadth <span class="r mute">500 most-traded stocks · live</span></h2><div class="tiles" id="br"></div>
+      <p class="hint">MID 10 market rule (applied on the month's first trading day): 40%+ above the 200-day average → fully in stocks; 25–40% → half stocks, half gold; under 25% → all gold.</p></section>
+    <div class="two">
+      <section><h2>FII / DII cash <span class="r mute">₹ Cr, last evenings</span></h2><div class="wrap"><table id="fii"></table></div></section>
+      <section><h2>Sectors <span class="r mute">median return, last evening</span></h2><div class="wrap" style="max-height:420px;overflow-y:auto"><table id="sec"></table></div></section>
+    </div>
+  </div>
+
+  <div class="view" id="v-mid10"></div>
+  <div class="view" id="v-main"></div>
+
+  <div class="view" id="v-watch">
+    <section><h2>Top candidates <span class="r mute">last evening's ranking, all sizes</span></h2><div class="wrap"><table id="cand"></table></div>
+      <p class="hint">★ = held in MID 10 or MOMENTUM 20. 50D = above its 50-day average; 20D high = above its 20-day high. Buying happens only on the rebalance day by the rules.</p></section>
+  </div>
+
+  <div class="view" id="v-alerts">
+    <section><h2>Today's alerts</h2><div id="alerts"><p class="hint">No alerts today.</p></div>
+      <p class="hint">Live alerts follow the same rules as Telegram: a holding at or near its exit level, Friday-close warning, a 12% fall, NIFTY −2%, VIX +15%, breadth under 40% / 25%. Shown only while the app is open.</p></section>
+  </div>
+  <p class="hint" id="foot" style="text-align:center"></p>
+</main>
+<script>
+'use strict';
+// Serverless live app (Dec 2026): this page talks straight to Upstox (live prices, websocket) and GitHub (the evening
+// run's state/live_app.json). No server of ours in between; tokens stay in this device's storage. Info only: the
+// HOLD / WATCH / SELL tags only restate the existing rules; the evening run makes every paper trade.
+const REPO = 'pareshnayak2001-bit/nse-engine';
+const CRASH_1D = 12, NEAR_EXIT = 2, NIFTY_MOVE = 2, VIX_JUMP = 15, LINES = [40, 25];
+const $ = id => document.getElementById(id);
+const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+             set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+let D = LS.get('appdata', null);
+const P = {};
+let ws = null, wsState = 'idle', lastTick = null, segStatus = '', errMsg = '', reconnectDelay = 3000;
+let view = LS.get('view', 'market'), sortBy = LS.get('sort2', { mid10: { k: 'status', asc: true }, main: { k: 'pnlp', asc: false } });
+
+// ───── time (IST) ─────
+function ist() { const d = new Date(Date.now() + 5.5 * 3600e3); return { day: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes(),
+  date: d.toISOString().slice(0, 10), txt: d.toISOString().slice(11, 19), y: d.getUTCFullYear(), m: d.getUTCMonth() }; }
+const inWindow = () => { const t = ist(); return t.day >= 1 && t.day <= 5 && t.min >= 540 && t.min <= 940; };
+const inMarket = () => { const t = ist(); return t.day >= 1 && t.day <= 5 && t.min >= 556 && t.min <= 930; };
+function nextRebalance() {        // first weekday of next month (NSE holidays not counted)
+  const t = ist(); const d = new Date(Date.UTC(t.y, t.m + 1, 1)); while ([0, 6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+
+// ───── tiny protobuf reader for Upstox MarketDataFeed v3 ─────
+function vint(u, i) { let r = 0, m = 1, x; do { x = u[i++]; r += (x & 0x7f) * m; m *= 128; } while (x >= 0x80); return [r, i]; }
+function pb(u) {
+  const out = {}, dv = new DataView(u.buffer, u.byteOffset, u.byteLength); let i = 0;
+  while (i < u.length) {
+    let k; [k, i] = vint(u, i); const f = Math.floor(k / 8), wt = k % 8; let v;
+    if (wt === 0) [v, i] = vint(u, i);
+    else if (wt === 1) { v = dv.getFloat64(i, true); i += 8; }
+    else if (wt === 2) { let l; [l, i] = vint(u, i); v = u.subarray(i, i + l); i += l; }
+    else if (wt === 5) { v = dv.getFloat32(i, true); i += 4; }
+    else throw new Error('wire type ' + wt);
+    (out[f] || (out[f] = [])).push(v);
+  }
+  return out;
+}
+const one = (m, f) => m[f] ? m[f][m[f].length - 1] : undefined;
+const TD = new TextDecoder();
+function ltpc(b) { const m = pb(b), o = {}; if (m[1]) o.ltp = one(m, 1); if (m[4]) o.cp = one(m, 4); return o; }
+function day(b) { for (const raw of pb(b)[1] || []) { const o = pb(raw); if (o[1] && TD.decode(one(o, 1)) === '1d') return { h: one(o, 3), l: one(o, 4) }; } return {}; }
+function feed(b) {
+  const m = pb(b); let o = {};
+  if (m[1]) Object.assign(o, ltpc(one(m, 1)));
+  if (m[2]) { const ff = pb(one(m, 2));
+    if (ff[1]) { const mf = pb(one(ff, 1)); if (mf[1]) Object.assign(o, ltpc(one(mf, 1))); if (mf[4]) Object.assign(o, day(one(mf, 4))); if (mf[6]) o.vol = one(mf, 6); }
+    if (ff[2]) { const xf = pb(one(ff, 2)); if (xf[1]) Object.assign(o, ltpc(one(xf, 1))); if (xf[2]) Object.assign(o, day(one(xf, 2))); } }
+  if (m[3]) { const fl = pb(one(m, 3)); if (fl[1]) Object.assign(o, ltpc(one(fl, 1))); }
+  return o;
+}
+const SEG = ['pre-open', 'pre-open end', 'open', 'closed', 'closing', 'closing end'];
+function onFeed(buf) {
+  const m = pb(new Uint8Array(buf));
+  for (const e of m[2] || []) { const x = pb(e); if (!x[1] || !x[2]) continue; const k = TD.decode(one(x, 1)); Object.assign(P[k] || (P[k] = {}), feed(one(x, 2))); }
+  if (m[4]) for (const e of pb(one(m, 4))[1] || []) { const x = pb(e); if (x[1] && TD.decode(one(x, 1)) === 'NSE_EQ') segStatus = SEG[one(x, 2) || 0] || ''; }
+  if (m[2]) lastTick = ist().txt;
+  dirty();
+}
+
+// ───── data ─────
+const up = () => LS.get('tUp', ''), gh = () => LS.get('tGh', '');
+const ports = () => (D && D.ports) || (D ? [{ id: 'mid10', title: 'MID 10', rule: '', capital: 1e6, cash: D.mid10.cash, exposure: D.mid10.exposure, rows: D.mid10.rows, nav: [], bench0: {} }] : []);
+async function loadData(force) {
+  const age = D ? (Date.now() - (D._at || 0)) / 3600e3 : 99;
+  if (!force && D && age < 3) return;
+  if (!gh()) return;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/state/live_app.json`,
+      { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (!r.ok) throw new Error('GitHub said ' + r.status + (r.status === 401 ? ' (check the GitHub token)' : r.status === 404 ? ' (no app data yet: the evening run makes it)' : ''));
+    const old = JSON.stringify(D && keys()); D = await r.json(); D._at = Date.now(); LS.set('appdata', D);
+    if (ws && JSON.stringify(keys()) !== old) ws.close();
+  } catch (e) { errMsg = String(e.message || e); }
+}
+function keys() {
+  if (!D) return { full: [], ltpc: [] };
+  const hold = ports().flatMap(p => p.rows.map(r => r.key));
+  const full = new Set([...D.indices.map(i => i.key), ...hold, D.gold.key].filter(Boolean));
+  const all = new Set([...full, ...D.cands.map(c => c.key), ...D.ref.map(r => r[1])].filter(Boolean));
+  return { full: [...full].slice(0, 100), ltpc: [...all].filter(k => !full.has(k)).slice(0, 1800) };
+}
+async function snapshot() {
+  if (!D || !up()) return;
+  const k = keys(), all = [...k.full, ...k.ltpc];
+  for (let i = 0; i < all.length; i += 450) {
+    try {
+      const r = await fetch('https://api.upstox.com/v3/market-quote/ltp?instrument_key=' + encodeURIComponent(all.slice(i, i + 450).join(',')),
+        { headers: { Authorization: 'Bearer ' + up(), Accept: 'application/json' } });
+      const j = await r.json();
+      if (!r.ok) { errMsg = 'Upstox said ' + r.status + (r.status === 401 ? ' (token wrong or expired: make a new Analytics Token)' : ''); return; }
+      for (const v of Object.values(j.data || {})) {
+        const key = v.instrument_token; if (!key) continue; const p = P[key] || (P[key] = {});
+        if (v.last_price != null) p.ltp = v.last_price; if (v.cp != null && p.cp == null) p.cp = v.cp;
+      }
+    } catch (e) { errMsg = 'Upstox not reachable: ' + (e.message || e); }
+  }
+  dirty();
+}
+
+// ───── websocket ─────
+async function connect() {
+  if (ws || !inWindow() || !up() || !D || document.visibilityState !== 'visible') return;
+  wsState = 'connecting'; dirty();
+  try {
+    const r = await fetch('https://api.upstox.com/v3/feed/market-data-feed/authorize', { headers: { Authorization: 'Bearer ' + up(), Accept: 'application/json' } });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error('Upstox said ' + r.status + (r.status === 401 ? ' (token wrong or expired: make a new Analytics Token)' : ''));
+    const url = (j.data || {}).authorized_redirect_uri || (j.data || {}).authorizedRedirectUri;
+    if (!url) throw new Error('no feed address from Upstox');
+    ws = new WebSocket(url); ws.binaryType = 'arraybuffer';
+    ws.onopen = () => {
+      wsState = 'live'; errMsg = ''; reconnectDelay = 3000; const k = keys(), enc = new TextEncoder();
+      for (const [mode, list] of [['full', k.full], ['ltpc', k.ltpc]])
+        for (let i = 0; i < list.length; i += 100)
+          ws.send(enc.encode(JSON.stringify({ guid: Math.random().toString(36).slice(2, 14), method: 'sub', data: { mode, instrumentKeys: list.slice(i, i + 100) } })));
+      dirty();
+    };
+    ws.onmessage = e => { if (typeof e.data !== 'string') { try { onFeed(e.data); } catch (x) { console.warn(x); } } };
+    ws.onerror = () => { errMsg = 'live feed error'; };
+    ws.onclose = () => { ws = null; wsState = 'idle'; dirty(); if (inWindow() && document.visibilityState === 'visible') { setTimeout(connect, reconnectDelay); reconnectDelay = Math.min(reconnectDelay * 2, 60000); } };
+  } catch (e) {
+    ws = null; wsState = 'idle'; errMsg = String(e.message || e); dirty();
+    setTimeout(connect, reconnectDelay); reconnectDelay = Math.min(reconnectDelay * 2, 60000);
+  }
+}
+function disconnect() { if (ws) { const w = ws; ws = null; w.onclose = null; w.close(); } wsState = 'idle'; }
+
+// ───── numbers ─────
+const chg = (l, c) => l && c ? 100 * (l / c - 1) : null;
+let refOf = {};
+function price(sym, key) { const p = P[key] || {}, r = refOf[sym]; const c = p.cp || (r ? r[2] : null); return { ltp: p.ltp, cp: c, lv: p.ltp || c, h: p.h, l: p.l }; }
+function status(pid, row, x) {
+  const t = ist(), fri = t.day === 5 && t.min >= 885;
+  if (pid !== 'mid10' || !row.exit || !x.lv) return { k: 'hold', t: 'HOLD', why: pid === 'mid10' ? '' : 'until the ' + nextRebalance() + ' review' };
+  const g = 100 * (x.lv / row.exit - 1);
+  if (g <= 0) return fri && inMarket() ? { k: 'sell', t: 'SELL at close', why: 'Friday, below the weekly SuperTrend line' }
+                                       : { k: 'below', t: 'WATCH · below', why: 'below the line; the rule decides at Friday close' };
+  if (g <= NEAR_EXIT) return { k: 'watch', t: 'WATCH', why: 'within 2% of the exit line' };
+  return { k: 'hold', t: 'HOLD', why: '' };
+}
+const RANK = { sell: 0, below: 1, watch: 2, hold: 3 };
+function portfolio(p) {
+  let value = p.cash, prev = p.cash, cost = 0;
+  const rows = p.rows.map(r => {
+    const x = price(r.sym, r.key), val = x.lv ? r.units * x.lv : null;
+    if (val) value += val; if (x.cp) prev += r.units * x.cp;
+    const st = status(p.id, r, x);
+    return { ...r, ...x, val, today: chg(x.ltp, x.cp), todayRs: x.ltp && x.cp ? r.units * (x.ltp - x.cp) : null,
+             pnl: r.entry && x.lv ? r.units * (x.lv - r.entry) : null, pnlp: r.entry && x.lv ? 100 * (x.lv / r.entry - 1) : null,
+             gap: r.exit && x.lv ? 100 * (x.lv / r.exit - 1) : null, st };
+  });
+  if (p.gold_units && D.gold.key) { const g = P[D.gold.key] || {}; if (g.ltp || g.cp) { value += p.gold_units * (g.ltp || g.cp); prev += p.gold_units * (g.cp || g.ltp); } }
+  for (const r of rows) r.w = r.val && value ? 100 * r.val / value : null;
+  const n500 = D.indices.find(i => i.name === 'NIFTY 500'), nb = n500 ? P[n500.key] || {} : {};
+  const bench = p.bench0 && p.bench0.NIFTY500 && (nb.ltp || nb.cp) ? 100 * ((nb.ltp || nb.cp) / p.bench0.NIFTY500 - 1) : null;
+  return { rows, value, dayRs: value - prev, day: chg(value, prev), total: 100 * (value / p.capital - 1), totalRs: value - p.capital, bench };
+}
+function market() {
+  const idx = D.indices.map(i => { const p = P[i.key] || {}; return { name: i.name, ltp: p.ltp || p.cp, chg: chg(p.ltp, p.cp) }; });
+  let n = 0, a200 = 0, a50 = 0, a20 = 0, adv = 0, dec = 0, up4 = 0, dn4 = 0, hi = 0, live = 0;
+  for (const [s, k, close, s199, s49, s19, hi20, top] of D.ref) {
+    if (!top) continue; const p = P[k] || {}; if (p.ltp) live++;
+    const l = p.ltp || close, c = p.cp || close; if (!l) continue; n++;
+    if (s199 && l > s199 / 199) a200++; if (s49 && l > s49 / 49) a50++; if (s19 && l > s19 / 19) a20++;
+    if (c) { const d = l / c - 1; if (d > 0) adv++; if (d < 0) dec++; if (d >= .04) up4++; if (d <= -.04) dn4++; }
+    if (hi20 && l > hi20) hi++;
+  }
+  const pct = x => n ? 100 * x / n : null;
+  const g = P[D.gold.key] || {};
+  return { idx, gold: { ltp: g.ltp || g.cp, chg: chg(g.ltp, g.cp) }, br: { n, live, above200: pct(a200), above50: pct(a50), above20: pct(a20), adv, dec, up4, dn4, hi20: hi } };
+}
+
+// ───── alerts (only while the app is open) ─────
+function alerts(M, PF) {
+  if (!inMarket() || wsState !== 'live' || !lastTick) return;
+  const t = ist(), sent = LS.get('sent', {}), today = t.date, out = [];
+  for (const k of Object.keys(sent)) if (sent[k] < today) delete sent[k];
+  const once = (k, msg) => { if (!sent[k]) { sent[k] = today; out.push(msg); } };
+  const mid = PF.find(x => x.id === 'mid10');
+  for (const h of mid ? mid.rows : []) {
+    if (!h.ltp) continue; const L = h.exit;
+    if (h.st.k === 'sell') once('fri|' + h.sym, `⏰ Friday ${t.txt.slice(0, 5)}: ${h.sym} ₹${f2(h.ltp)} is below its exit level ₹${f2(L)}. If it closes below it today, the weekly SuperTrend likely turns down and the rule sells it at today's close. The evening run confirms.`);
+    else if (h.st.k === 'below') once('below|' + h.sym, `🛑 ${h.sym} ₹${f2(h.ltp)} is below its weekly SuperTrend exit level ₹${f2(L)}. Not a sell by itself: the rule only acts on a Friday close.`);
+    else if (h.st.k === 'watch') once('near|' + h.sym, `🟠 ${h.sym} ₹${f2(h.ltp)} is within ${h.gap.toFixed(1)}% of its exit level ₹${f2(L)}.`);
+  }
+  for (const pf of PF) for (const h of pf.rows) if (h.today != null && h.today <= -CRASH_1D) once('crash|' + h.sym, `🚨 ${h.sym} (${pf.title}) is down ${h.today.toFixed(1)}% today. Check the news; sell only for serious news.`);
+  for (const i of M.idx) {
+    if (i.name === 'NIFTY 50' && i.chg != null && i.chg <= -NIFTY_MOVE) once('nifty', `📉 NIFTY 50 is down ${i.chg.toFixed(1)}% today.`);
+    if (i.name === 'INDIA VIX' && i.chg != null && i.chg >= VIX_JUMP) once('vix', `⚡ India VIX is up ${i.chg.toFixed(1)}% today: fear is rising.`);
+  }
+  const b = M.br;
+  if (b.above200 != null && b.live >= .8 * b.n && t.min >= 600)
+    for (const line of LINES) if (b.above200 < line) once('br' + line, `🌡 Live breadth ${b.above200.toFixed(0)}% (under ${line}%) above the 200-day average. Info only: the rule is applied on the month's first trading day.`);
+  if (!out.length) return;
+  LS.set('sent', sent);
+  const log = LS.get('alertlog', []).filter(a => a.d === today);
+  for (const m of out) { log.unshift({ d: today, t: t.txt.slice(0, 5), m });
+    try { if ('Notification' in window && Notification.permission === 'granted') new Notification('Live market', { body: m, icon: 'icons/icon-192.png' }); } catch (e) {} }
+  LS.set('alertlog', log.slice(0, 40));
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+}
+
+// ───── formatting ─────
+const f2 = x => x == null ? '–' : x.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const f0 = x => x == null ? '–' : Math.round(x).toLocaleString('en-IN');
+const sgn = (x, s) => x == null ? '–' : `<span class="${x > 0 ? 'up' : x < 0 ? 'dn' : ''}">${x > 0 ? '+' : ''}${s}</span>`;
+const pc = x => sgn(x, x == null ? '' : x.toFixed(2) + '%');
+const rs = x => x == null ? '–' : `<span class="${x > 0 ? 'up' : x < 0 ? 'dn' : ''}">${x > 0 ? '+' : x < 0 ? '−' : ''}₹${f0(Math.abs(x))}</span>`;
+const tvUrl = s => `https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(s)}`;
+const sym = s => `<a class="sym" href="${tvUrl(s)}" target="_blank" rel="noopener">${s}</a>`;
+const tile = (k, v, c) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="c">${c || ''}</div></div>`;
+const brColor = v => v == null ? 'var(--mute)' : v >= 40 ? 'var(--up)' : v >= 25 ? 'var(--warn)' : 'var(--dn)';
+const fp = x => x == null ? '–' : x.toFixed(1) + '%';
+function spark(nav) {
+  if (!nav || nav.length < 2) return '<p class="hint">The chart fills in as the paper portfolio runs.</p>';
+  const W = 600, H = 120, pad = 6, a = nav.map(r => r[2]), b = nav.map(r => r[3]);
+  const lo = Math.min(0, ...a, ...b), hi = Math.max(0, ...a, ...b), sc = v => H - pad - (v - lo) / ((hi - lo) || 1) * (H - 2 * pad);
+  const line = arr => arr.map((v, i) => `${(i / (arr.length - 1) * W).toFixed(1)},${sc(v).toFixed(1)}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${sc(0)}" y2="${sc(0)}" stroke="var(--line)" stroke-dasharray="4 4"/>
+    <polyline points="${line(b)}" fill="none" stroke="var(--mute)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <polyline points="${line(a)}" fill="none" stroke="var(--acc)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+    <div class="legend"><span><i style="background:var(--acc)"></i>Paper portfolio ${a[a.length - 1] >= 0 ? '+' : ''}${a[a.length - 1].toFixed(2)}%</span><span><i style="background:var(--mute)"></i>NIFTY 500 ${b[b.length - 1] >= 0 ? '+' : ''}${b[b.length - 1].toFixed(2)}%</span><span>since ${nav[0][0]}, at evening closes</span></div>`;
+}
+
+// ───── views ─────
+function renderMarket(M) {
+  const m = D.mood || {};
+  $('mood').innerHTML = m.signal ? `<b>${m.signal}</b> <span class="mute">· last evening (${m.date})</span><div style="margin-top:4px">${m.action || ''}</div>`
+    + (m.warnings && m.warnings.length ? `<div class="warn" style="margin-top:4px">⚠ ${m.warnings.join(' · ')}</div>` : '') : '<span class="mute">Market mood appears after the evening run.</span>';
+  $('idx').innerHTML = M.idx.map(i => tile(i.name, i.name === 'INDIA VIX' ? f2(i.ltp) : f0(i.ltp), pc(i.chg))).join('') + tile('GOLD (GOLDBEES)', f2(M.gold.ltp), pc(M.gold.chg));
+  const b = M.br, rule = b.above200 == null ? '' : b.above200 >= 40 ? 'Rule now: 100% stocks' : b.above200 >= 25 ? 'Rule now: 50% stocks, 50% gold' : 'Rule now: all gold';
+  $('br').innerHTML = `<div class="tile" style="grid-column:span 2"><div class="k">Above 200-day average</div><div class="big" style="color:${brColor(b.above200)}">${fp(b.above200)}</div>
+      <div class="bar"><i style="width:${b.above200 || 0}%;background:${brColor(b.above200)}"></i><b style="left:25%"></b><b style="left:40%"></b></div><div class="c" style="margin-top:6px">${rule}</div></div>`
+    + tile('Above 50-day', fp(b.above50)) + tile('Above 20-day', fp(b.above20))
+    + tile('Advances / declines', `<span class="up">${b.adv}</span> / <span class="dn">${b.dec}</span>`, b.dec ? 'ratio ' + (b.adv / b.dec).toFixed(2) : '')
+    + tile('Up 4%+ / down 4%+', `<span class="up">${b.up4}</span> / <span class="dn">${b.dn4}</span>`)
+    + tile('New 20-day highs', b.hi20, m.n ? `52-wk highs/lows last eve: ${m.n.new_highs ?? '–'} / ${m.n.new_lows ?? '–'}` : '')
+    + tile('Live prices', `${b.live} / ${b.n}`, D.date ? 'averages to ' + D.date : '');
+  $('fii').innerHTML = '<tr><th>Date</th><th>FII net</th><th>DII net</th></tr>' + (D.fii || []).slice().reverse().map(r => `<tr><td>${r[0]}</td><td>${sgn(r[1], f0(Math.abs(r[1])))}</td><td>${sgn(r[2], f0(Math.abs(r[2])))}</td></tr>`).join('');
+  $('sec').innerHTML = '<tr><th>Sector</th><th>1 month</th><th>3 months</th><th class="hide-s">Stocks</th></tr>' + (D.sectors || []).slice().sort((a, b) => b[3] - a[3]).map(r => `<tr><td>${r[0]}</td><td>${pc(r[2])}</td><td>${pc(r[3])}</td><td class="hide-s">${r[1]}</td></tr>`).join('');
+}
+const COLS = {
+  status: r => RANK[r.st.k] * 1000 + (r.gap ?? 999), sym: r => r.sym, ltp: r => r.lv, today: r => r.today ?? -1e9, pnl: r => r.pnl ?? -1e12,
+  pnlp: r => r.pnlp ?? -1e9, val: r => r.val ?? 0, gap: r => r.gap ?? 1e9,
+};
+function renderPort(p, x) {
+  const el = $('v-' + p.id), so = sortBy[p.id] || { k: 'pnlp', asc: false }, key = so.k, asc = so.asc, f = COLS[key] || COLS.pnlp;
+  const rows = x.rows.slice().sort((a, b) => { const va = f(a), vb = f(b); const c = typeof va === 'string' ? va.localeCompare(vb) : va - vb; return (asc ? c : -c) || a.sym.localeCompare(b.sym); });
+  const counts = x.rows.reduce((o, r) => (o[r.st.k] = (o[r.st.k] || 0) + 1, o), {});
+  const isMid = p.id === 'mid10';
+  const th = (k, label, cls = '') => `<th data-s="${k}" class="${cls} ${key === k ? 's' + (asc ? ' asc' : '') : ''}">${label}</th>`;
+  el.innerHTML = `<section>
+      <h2>${p.title} · paper portfolio <span class="r mute opt">${p.rule || ''}</span></h2>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Value now</div><div class="v">₹${f0(x.value)}</div><div class="c mute">started ₹${f0(p.capital)} on ${p.start || '–'}</div></div>
+        <div class="kpi"><div class="k">Total P&amp;L</div><div class="v">${rs(x.totalRs)}</div><div class="c">${pc(x.total)} <span class="mute">vs NIFTY 500 ${x.bench == null ? '–' : (x.bench >= 0 ? '+' : '') + x.bench.toFixed(2) + '%'}</span></div></div>
+        <div class="kpi"><div class="k">Today</div><div class="v">${rs(x.dayRs)}</div><div class="c">${pc(x.day)}</div></div>
+        <div class="kpi"><div class="k">Status</div><div class="v" style="font-size:16px;line-height:1.9">
+          ${counts.sell ? `<span class="pill p-sell">${counts.sell} SELL</span> ` : ''}${counts.below ? `<span class="pill p-below">${counts.below} below line</span> ` : ''}${counts.watch ? `<span class="pill p-watch">${counts.watch} WATCH</span> ` : ''}<span class="pill p-hold">${counts.hold || 0} HOLD</span></div>
+          <div class="c mute">${isMid ? 'In stocks ' + Math.round(100 * p.exposure) + '%' + (p.gold_units ? ' · rest in gold' : '') : 'Next review ' + nextRebalance()}${p.pending ? ' · orders pending' : ''}</div></div>
+      </div></section>
+    <section><h2>Holdings <span class="r mute">tap a column to sort</span></h2><div class="wrap"><table>
+      <tr>${th('sym', 'Stock')}${th('ltp', 'Price')}${th('today', 'Today', 'hide-s')}${th('pnl', 'P&amp;L')}${th('val', 'Value', 'hide-s')}${isMid ? th('gap', 'To exit') : ''}${th('status', 'Status', 'hide-s')}</tr>
+      ${rows.map(r => `<tr>
+        <td>${sym(r.sym)}<small><span class="show-s pill p-${r.st.k}" style="font-size:9.5px;padding:1px 6px;margin:2px 0">${r.st.t}</span><span class="hide-s">${f0(r.units)} @ ${f2(r.entry)}${r.since ? ' · ' + r.since.slice(5) : ''}</span></small></td>
+        <td>${f2(r.lv)}<small><span class="hide-s">${r.l ? f2(r.l) + '–' + f2(r.h) : '&nbsp;'}</span><span class="show-s">${pc(r.today)}</span></small></td>
+        <td class="hide-s">${pc(r.today)}<small>${rs(r.todayRs)}</small></td>
+        <td>${rs(r.pnl)}<small>${pc(r.pnlp)}</small></td>
+        <td class="hide-s">₹${f0(r.val)}<small>${r.w == null ? '' : r.w.toFixed(1) + '%'}</small></td>
+        ${isMid ? `<td class="${r.gap != null && r.gap <= NEAR_EXIT ? 'dn' : ''}">${r.gap == null ? '–' : r.gap.toFixed(1) + '%'}<small>${f2(r.exit)}</small></td>` : ''}
+        <td class="hide-s"><span class="pill p-${r.st.k}" title="${r.st.why}">${r.st.t}</span></td></tr>`).join('')}
+    </table></div>
+    <p class="hint">${isMid ? 'Exit = weekly SuperTrend(10,3) line. HOLD = above it. WATCH = within 2%, or below it before Friday (the rule only acts on a Friday close). SELL at close = Friday after 2:45 PM and below the line. The evening run makes the paper trade.'
+      : 'MOMENTUM 20 has no daily stop: every stock is held until the monthly review on the first trading day (' + nextRebalance() + '), when the list is re-ranked and the evening run trades.'}
+      P&amp;L is against the entry price (units @ entry price · date bought, shown on wider screens).</p></section>
+    <section><h2>Paper vs NIFTY 500</h2>${spark(p.nav)}</section>`;
+  el.querySelectorAll('th[data-s]').forEach(h => h.onclick = () => { const k = h.dataset.s;
+    sortBy[p.id] = k === key ? { k, asc: !asc } : { k, asc: ['status', 'sym', 'gap'].includes(k) }; LS.set('sort2', sortBy); render(); });
+}
+function renderWatch() {
+  const held = new Set(ports().flatMap(p => p.rows.map(r => r.sym)));
+  $('cand').innerHTML = '<tr><th>#</th><th style="text-align:left">Stock</th><th>Price</th><th>Today</th><th>50D</th><th>20D high</th></tr>' +
+    D.cands.map((c, i) => { const x = price(c.sym, c.key), r = refOf[c.sym] || [];
+      const a50 = x.lv && r[4] ? x.lv > r[4] / 49 : null, hi = x.lv && r[6] ? x.lv > r[6] : null;
+      return `<tr><td>${i + 1}</td><td style="text-align:left">${sym(c.sym)}${held.has(c.sym) ? ' ★' : ''}</td><td>${f2(x.lv)}</td><td>${pc(chg(x.ltp, x.cp))}</td>
+        <td>${a50 == null ? '–' : a50 ? '<span class="up">✓</span>' : '<span class="dn">✗</span>'}</td><td>${hi ? '<span class="up">new high</span>' : ''}</td></tr>`; }).join('');
+}
+function render() {
+  const t = ist(), live = wsState === 'live';
+  $('dot').className = 'dot ' + (live ? 'on' : inWindow() ? 'off' : '');
+  $('meta').innerHTML = `${t.txt.slice(0, 5)} IST<br>` + (inWindow() ? (live ? `live · ${lastTick || 'waiting'}${segStatus ? ' · ' + segStatus : ''}` : wsState === 'connecting' ? 'connecting…' : 'not connected')
+    : 'market closed · last prices') + (errMsg ? `<div class="err">${errMsg}</div>` : '');
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
+  if (!D) { $('empty').style.display = 'block'; $('empty').textContent = (up() && gh()) ? 'Loading data…' : 'Tap ⚙︎ and add your two tokens to start.'; return; }
+  $('empty').style.display = 'none';
+  refOf = {}; for (const r of D.ref) refOf[r[0]] = r;
+  const M = market(), PF = ports().map(p => ({ id: p.id, title: p.title, ...portfolio(p) }));
+  alerts(M, PF);
+  if (view === 'market') renderMarket(M);
+  ports().forEach((p, i) => { if (view === p.id) renderPort(p, PF[i]); });
+  if (view === 'watch') renderWatch();
+  const log = LS.get('alertlog', []).filter(a => a.d === t.date);
+  $('abadge').innerHTML = log.length ? `<span class="badge">${log.length}</span>` : '';
+  if (view === 'alerts') $('alerts').innerHTML = log.length ? log.map(a => `<div class="al"><small>${a.t}</small>${a.m}</div>`).join('') : '<p class="hint">No alerts today.</p>';
+  $('foot').textContent = `Paper holdings and levels from the evening run of ${D.date} (made ${D.made || ''} IST). Info only, not advice.`;
+}
+let pending = false;
+function dirty() { if (!pending) { pending = true; setTimeout(() => { pending = false; render(); }, 1000); } }
+
+// ───── start ─────
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { view = b.dataset.v; LS.set('view', view); render(); window.scrollTo(0, 0); });
+function showSetup(on) { $('setup').style.display = on ? 'block' : 'none'; if (on) { $('tUp').value = up(); $('tGh').value = gh(); } }
+$('gear').onclick = () => showSetup($('setup').style.display === 'none');
+$('save').onclick = async () => {
+  LS.set('tUp', $('tUp').value.trim()); LS.set('tGh', $('tGh').value.trim()); showSetup(false); errMsg = '';
+  disconnect(); await loadData(true); await snapshot(); connect(); render();
+};
+$('notif').onclick = () => { if ('Notification' in window) Notification.requestPermission(); else alert('No notifications here. On iPhone, add the app to the Home Screen first.'); };
+async function tick() {
+  if (document.visibilityState !== 'visible') return;
+  await loadData(false);
+  if (inWindow()) connect(); else if (ws) { disconnect(); snapshot(); }
+  render();
+}
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState === 'visible') { await loadData(false); if (!inWindow() || !ws) snapshot(); connect(); render(); }
+  else disconnect();
+});
+(async () => {
+  if (!up() || !gh()) showSetup(true);
+  render(); await loadData(!D || !D.ports); await snapshot(); connect(); render();
+  setInterval(tick, 60000);
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>

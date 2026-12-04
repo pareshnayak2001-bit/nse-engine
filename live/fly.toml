@@ -1,0 +1,22 @@
+# Fly.io settings for the live price server (live/SETUP.md). The app name is given on the command line (-a).
+primary_region = "bom"          # Mumbai, next to Upstox
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  GIT_PULL = "0"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"    # must stay on all day: it holds the live feed and sends alerts
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"              # the server uses well under 100 MB
+
+swap_size_mb = 256

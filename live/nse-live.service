@@ -1,0 +1,18 @@
+[Unit]
+Description=Live NSE prices page + Telegram alerts (nse-engine/live/live.py)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__REPO__
+EnvironmentFile=/etc/nse-live.env
+ExecStart=__REPO__/live/.venv/bin/python -u __REPO__/live/live.py
+Restart=always
+RestartSec=10
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+MemoryMax=400M
+Nice=5
+
+[Install]
+WantedBy=multi-user.target
