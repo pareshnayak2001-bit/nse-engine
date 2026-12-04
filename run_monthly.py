@@ -109,6 +109,7 @@ def write_live_app(c=None):
                 'gold_units': float(st.get('gold_units') or 0), 'pending': bool(st.get('pending')), 'rows': rows,
                 'nav': nav[['date', 'paper_value_rs', 'paper_return_%', 'nifty500_return_%']].astype({'date': str}).values.tolist() if len(nav) else []}
     ports = [port('mid10', 'MID 10', 'Mid caps, top 10 · exit: weekly SuperTrend at Friday close · breadth rule with gold'),
+             *([port('mid10b', 'MID 10 B', 'Second half of MID 10 · same rule, rebalanced on trading day 11')] if 'mid10b' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['mid10b'], 'holdings.json'))) else []),
              port('main', 'MOMENTUM 20', 'All stocks ≥ ₹10 Cr/day, top 20 · monthly rebalance · half when NIFTY < 200-DMA')]
     gk = keys.get('GOLDBEES')
     mood = {}
@@ -161,9 +162,20 @@ def run_portfolio(c, a, F, I, t, P):
         tgt = [s for s in p['target'] if pd.notna(px.get(s))]
         w = p['exposure'] / len(tgt) if tgt else 0
         new_units, traded, rows = {}, 0.0, []
+        band = float(P.get('rebalance_band') or 0)   # 4 Dec 2026 (PARESH chose): leave a holding alone unless it is > band away from its equal share
+        goals, held_extra = {}, 0.0
         for s in set(units) | set(tgt):
             price = px.get(s) if pd.notna(px.get(s)) else p['last'].get(s, np.nan)
             cur = units.get(s, 0.0) * price; goal = value * w * (1 - cost) if s in tgt else 0.0
+            if band and s in units and s in tgt and goal > 0 and abs(cur / goal - 1) <= band:
+                held_extra += cur - goal; goal = cur
+            goals[s] = (price, cur, goal)
+        if held_extra > 0:   # kept holdings above their share: new buys share what is left, so cash never goes below zero
+            nb = [s for s in tgt if s not in units]; tot = sum(goals[s][2] for s in nb)
+            f = max(0.0, 1 - held_extra / tot) if tot else 1.0
+            for s in nb: goals[s] = (goals[s][0], goals[s][1], goals[s][2] * f)
+        for s in set(units) | set(tgt):
+            price, cur, goal = goals[s]
             traded += abs(goal - cur)
             if goal > 0: new_units[s] = goal / price
             act = 'BUY' if s in tgt and s not in units else ('SELL' if s not in tgt else 'HOLD/REBALANCE')
@@ -246,14 +258,16 @@ def run_portfolio(c, a, F, I, t, P):
 
     # 3) signal day?
     prev = F['C'].index[-2] if len(F['C'].index) > 1 else t
-    signal_day = (t.month != prev.month) or a.force
+    k = int(P.get('rebalance_day') or 1)   # k-th trading day of the month (4 Dec 2026: MID 10 half B rebalances on day 11)
+    idx = F['C'].index; nth = int(((idx.year == t.year) & (idx.month == t.month) & (idx <= t)).sum())
+    signal_day = (nth == k if k > 1 else t.month != prev.month) or a.force
     # a portfolio with regime_daily re-ranks on the day its market rule changes (as in the backtest)
     regime_change = bool(P.get('regime_daily')) and st.get('start') and not st.get('pending') and core.exposure(F, t, c, P) != st.get('exposure', core.exposure(F, t, c, P))
     if signal_day or regime_change:
         if regime_change and not signal_day: core.log.info('[%s] market rule changed -> exposure %s', P.get('id'), core.exposure(F, t, c, P))
         make_signal(c, F, t, P, st, navp)
     else:
-        core.log.info('[%s] %s is not a signal day (first trading day of the month); nothing to rebalance', P.get('id'), t.date())
+        core.log.info('[%s] %s is not a signal day (trading day %d of the month); nothing to rebalance', P.get('id'), t.date(), k)
     if (ts or P.get('exit')) and (st['units'] or st.get('gold_units')):
         try: stop_tab(c, P, st, px, t, ts)
         except Exception as e: core.log.error('stop tab failed: %s', e)

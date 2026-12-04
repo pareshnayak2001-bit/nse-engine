@@ -50,11 +50,23 @@ def pdate(s, fmt=None):
         try: return pd.to_datetime(str(s).strip()[:11], dayfirst=True).date()
         except Exception: return None
 
+HALVES = ('mid10', 'mid10b')   # 4 Dec 2026: MID 10 runs as two halves (day 1 and day 11); alerts cover both
+
 def watched(c):
-    P = {p['id']: p for p in c.get('portfolios', [])}.get(MAIN, {})
-    hp = core.paper_path(core.paper_file(P, 'holdings.json'))
-    st = json.load(open(hp)) if os.path.exists(hp) else {}
-    syms = sorted(st.get('units', {})) or list((st.get('pending') or {}).get('target', []))
+    PP = {p['id']: p for p in c.get('portfolios', [])}; P = PP.get(MAIN, {})
+    st = {'units': {}, 'peak': {}, 'exit_level': {}, 'bought': {}, 'cash': 0.0, 'gold_units': 0.0, 'gold_px': None, 'logs': []}; tgt = []
+    for pid in HALVES:
+        if pid not in PP: continue
+        hp = core.paper_path(core.paper_file(PP[pid], 'holdings.json'))
+        h = json.load(open(hp)) if os.path.exists(hp) else {}
+        if not h: continue
+        for s, u in (h.get('units') or {}).items(): st['units'][s] = st['units'].get(s, 0.0) + float(u)
+        for k in ('peak', 'exit_level', 'bought'): st[k].update(h.get(k) or {})
+        st['cash'] += float(h.get('cash') or 0) if h.get('start') else 0.0
+        st['gold_units'] += float(h.get('gold_units') or 0); st['gold_px'] = h.get('gold_px') or st['gold_px']
+        if h.get('start'): st['logs'].append(os.path.join(core.HERE, core.paper_file(PP[pid], 'paper_log.csv')))
+        tgt += [s for s in (h.get('pending') or {}).get('target', []) if s not in tgt]
+    syms = sorted(st['units']) or tgt
     return P, st, syms
 
 def results_dates(nse, syms, today):
@@ -147,10 +159,11 @@ def daily_summary(c, P, st, syms, A, t, dist, new):
     L = [f"📋 MID 10 today ({t:%a %d %b})"]
     units = st.get('units', {})
     if units:
-        lp = os.path.join(core.HERE, core.paper_file(P, 'paper_log.csv')); cost = {}
-        if os.path.exists(lp):
-            g = pd.read_csv(lp); g = g[g['action'].astype(str).str.upper() == 'BUY']
-            cost = g.groupby('symbol')['exec_price'].last().to_dict()
+        cost = {}
+        for lp in st.get('logs') or [os.path.join(core.HERE, core.paper_file(P, 'paper_log.csv'))]:
+            if os.path.exists(lp):
+                g = pd.read_csv(lp); g = g[g['action'].astype(str).str.upper() == 'BUY']
+                cost.update(g.groupby('symbol')['exec_price'].last().to_dict())
         val = float(st.get('cash', 0)) + float(st.get('gold_units', 0) or 0) * float(st.get('gold_px') or 0)
         rows = []
         for s_ in sorted(units, key=lambda x: dist.get(x, (9, 0))[0]):
@@ -162,7 +175,7 @@ def daily_summary(c, P, st, syms, A, t, dist, new):
             f = lambda x, fm='+.1f': '-' if pd.isna(x) else f"{100*x:{fm}}%"
             rows.append(f"{s_}: {f(d1)} today, {f(sb_)} since buy, {f(ex, '.0f')} above exit{warn}")
         L += rows
-        L.append(f"Paper value ₹{val:,.0f} (start ₹10,00,000)")
+        L.append(f"Paper value ₹{val:,.0f} (start ₹{10 * max(1, len(st.get('logs') or []))} lakh; MID 10 + MID 10 B)")
     else:
         L.append('Not bought yet. Buy list: ' + ', '.join(syms))
     try:

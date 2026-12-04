@@ -66,7 +66,25 @@ portfolios:                      # each runs as its own paper portfolio with its
     regime_daily: true           # re-rank on the day the market rule flips (not only on the 1st)
     ipo_min_days: 126            # 29 Nov 2026 (PARESH pre-approved): new listings can enter after ~6 months of trading (backtest/ipo_bt.py)
     # 30 Nov 2026 (PARESH chose): restarted so the first list uses the IPO + promoter rules; the 1 Dec signal (fresh, no holdings) fills at the 2 Dec close, same as the real-money buys
+    rebalance_band: 0.25         # 4 Dec 2026 (PARESH chose; backtest/improve_bt.py): a holding kept on the list is only trimmed/topped up when > 25% away from its equal share
     sheet_tab: "🚀 MID 10"
+  - id: mid10b                   # 4 Dec 2026 (PARESH chose): second half of MID 10, same rule, rebalanced on trading day 11 (two halves: 26.6%/yr, worst fall -26.9% vs 25.9%/-32.5%)
+    name: MID 10 B - second half of MID 10 (same rule, rebalanced on trading day 11)
+    min_turnover_cr: 5
+    size_rank: [101, 250]
+    top_n: 10
+    keep_rank: 20
+    exit: supertrend_weekly
+    regime: breadth200_twostep
+    gold: GOLDBEES
+    promoter_filter:
+      holding_drop: 1
+      net_sold: 1
+    regime_daily: true
+    ipo_min_days: 126
+    rebalance_day: 11            # k-th trading day of the month (first list 15 Dec 2026, filled at the 16 Dec close)
+    rebalance_band: 0.25
+    sheet_tab: "🚀 MID 10 B"
 prices:                          # separate Google Sheet with 300 days of NSE closes for the Sheet's Apps Script
   sheet_id: 17anK7IWM34QHgNxDmHqE4Cec6VqxOu2_f5fAG4kggMY
   days: 300
