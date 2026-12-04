@@ -1,4 +1,4 @@
-name: Backtest - MID 10 improvements: buffer, sizing, tranches (research only)
+name: Backtest - MID 10 improvements (buffer, sizing, tranches; research only)
 
 # Research run on the claude/project-thread-qupnoi branch only. Does not touch the live engine, paper portfolios or sheets.
 on:
