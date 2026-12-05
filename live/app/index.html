@@ -1161,7 +1161,18 @@ function ratingsHtml() {
   const S = mySyms(), V = (r, k) => num(r[k]);
   const R0 = F0.map(r => ({ ...r, x: live(r.symbol) }));
   const n = { all: R0.length, mine: R0.filter(r => S.has(r.symbol)).length, holding: R0.filter(r => r.why === 'holding').length, quality: R0.filter(r => r.why === 'quality').length, top150: R0.filter(r => r.why === 'top150').length };
-  const R = R0.filter(r => rFilt === 'all' || (rFilt === 'mine' ? S.has(r.symbol) : r.why === rFilt));
+  // Screener-style screens, rebuilt from the same Screener data (info only, not tested as buy rules)
+  const g = (r, k) => V(r, k), SCR = {
+    compound: ['Quality compounders', 'ROCE > 20%, 3-yr profit growth > 15%, debt/equity < 0.5', r => g(r, 'roce') > 20 && g(r, 'pg3') > 15 && g(r, 'de') != null && g(r, 'de') < 0.5],
+    growth: ['Fast growers (our test)', 'EPS +30% vs a year ago, 3-yr sales growth > 20%', r => g(r, 'eps_g') > 30 && g(r, 'sg3') > 20],
+    garp: ['Growth at fair price', 'PEG < 1, 3-yr profit growth > 15%, P/E > 0', r => g(r, 'peg') != null && g(r, 'peg') < 1 && g(r, 'pg3') > 15 && g(r, 'pe') > 0],
+    value: ['Value + quality', 'P/E < 20, ROCE > 15%, debt/equity < 1', r => g(r, 'pe') > 0 && g(r, 'pe') < 20 && g(r, 'roce') > 15 && (g(r, 'de') ?? 9) < 1],
+    nodebt: ['Debt-free growers', 'Debt/equity < 0.1, 3-yr profit growth > 20%', r => g(r, 'de') != null && g(r, 'de') < 0.1 && g(r, 'pg3') > 20],
+    smart: ['Smart money buying', 'FII + DII holding up last quarter, promoter not selling', r => ((g(r, 'fii_chg') || 0) + (g(r, 'dii_chg') || 0)) > 0.5 && (g(r, 'prom_chg') ?? 0) >= 0],
+    cheapiv: ['Below Graham value', 'Graham value above price, ROCE > 12%', r => g(r, 'val_iv') > 1 && g(r, 'roce') > 12],
+    strong: ['Strong business + bullish', 'Fundamentals ≥ 65 and technicals ≥ 65 in this list', r => g(r, 'fund') >= 65 && g(r, 'tech') >= 65] };
+  for (const k in SCR) n['scr:' + k] = R0.filter(SCR[k][2]).length;
+  const R = R0.filter(r => rFilt === 'all' || (rFilt.startsWith('scr:') ? (SCR[rFilt.slice(4)] || [0, 0, () => true])[2](r) : rFilt === 'mine' ? S.has(r.symbol) : r.why === rFilt));
   // each value is shaded by where it stands in this list (percentile), soft colours; middle values stay plain
   const P = {}; const dir = { roce: 1, eps_g: 1, pg3: 1, pe: -1, peg: -1, de: -1, prom: 1, fii_chg: 1, dii_chg: 1, ps: -1, val_iv: 1, r5: 1, mcap: 0 };
   for (const k in dir) { const v = R0.map(r => V(r, k)).filter(x => x != null && !(k === 'pe' && x <= 0)).sort((a, b) => a - b); P[k] = v; }
@@ -1176,6 +1187,8 @@ function ratingsHtml() {
   const hold = (r, k) => { const v = V(r, k), c = V(r, k + '_chg'); return `<td class="hide-s x" style="${shade(k + '_chg', c)}">${v == null ? '–' : v.toFixed(1) + '%'}${c == null ? '' : `<small class="${c > 0 ? 'up' : c < 0 ? 'dn' : 'mute'}">${c > 0 ? '+' : ''}${c.toFixed(2)}</small>`}</td>`; };
   return `<div class="card"><h3>📊 Ratings: fundamentals + technicals <span class="r mute">${F0.length} selected stocks · best first</span></h3>
     <div class="chips">${[['all', 'All ' + n.all], ['mine', '★ Mine ' + n.mine], ['holding', 'Paper holdings ' + n.holding], ['top150', 'Top 150 ' + n.top150], ['quality', 'Quality ' + n.quality]].map(([k, l]) => `<button data-rf="${k}" class="${rFilt === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="chips"><span class="mute" style="font-size:12px;align-self:center">🔍 Screens:</span>${Object.entries(SCR).map(([k, v]) => `<button data-rf="scr:${k}" title="${v[1]}" class="${rFilt === 'scr:' + k ? 'on' : ''}">${v[0]} ${n['scr:' + k]}</button>`).join('')}</div>
+    ${rFilt.startsWith('scr:') && SCR[rFilt.slice(4)] ? `<p class="hint" style="margin:0 0 6px"><b>${SCR[rFilt.slice(4)][0]}:</b> ${SCR[rFilt.slice(4)][1]}. Screener-style filter on the stocks below, info only (not a tested buy rule).</p>` : ''}
     <p class="hint" style="margin:0 0 8px">Name colour: <b class="up">green</b> strong on both · <b class="warn">amber</b> mixed · <b class="dn">red</b> weak. Cells: greener = better than most of this list, redder = worse, plain = middle.</p>
     <div class="wrap"><table><thead><tr>${sth('r', so, 'rank', '#', 'hide-s')}${sth('r', so, 'sym', 'Stock')}${sth('r', so, 'rating', 'Rating')}${sth('r', so, 'fund', 'Fund.', 'sx')}${sth('r', so, 'tech', 'Tech.', 'sx')}
       ${sth('r', so, 'roce', 'ROCE')}${sth('r', so, 'eps', 'EPS growth', 'sx')}${sth('r', so, 'pe', 'P/E')}${sth('r', so, 'peg', 'PEG', 'sx')}${sth('r', so, 'de', 'Debt/Eq', 'hide-s')}
@@ -1370,7 +1383,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v10.3 · 5 Dec';
+const APPV = 'v10.4 · 6 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
