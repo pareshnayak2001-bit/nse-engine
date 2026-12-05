@@ -66,4 +66,4 @@ def breadth():
     print('breadth saved', br.dropna().index.min(), flush=True)
 
 if __name__ == '__main__':
-    yahoo(); fred(); breadth()
+    yahoo(); breadth()   # FRED (DEXINUS) is unreachable from GitHub runners (HTTP/2 errors), so the rupee starts in Dec 2003
