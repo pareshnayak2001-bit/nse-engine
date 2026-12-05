@@ -166,7 +166,7 @@ def run(c=None, budget_s=600):
     old = pd.read_csv(AI_FILE, dtype=str).fillna('') if os.path.exists(AI_FILE) else pd.DataFrame(columns=['link'])
     A = A[~A['link'].isin(old['link'])]
     head = A['subject'].str.replace(r'\s+', ' ', regex=True)
-    routine = head.str.contains(ROUTINE)
+    routine = head.str.contains(re.sub(r'\((?!\?)', '(?:', ROUTINE.pattern), flags=re.I, regex=True) if len(head) else head.astype(bool)
     skip = A[routine]; A = A[~routine]
     # holdings and IPOs first, then the rest; newest first inside each
     pri = A['symbol'].map(lambda s: {'holding': 0, 'ipo': 1}.get(U.get(s), 2))
