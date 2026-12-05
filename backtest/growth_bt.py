@@ -1,4 +1,5 @@
-"""Fast-growth + uptrend test (PARESH 5 Dec 2026, after MACPOWER: "search such stocks which has strong business and are
+"""PARESH 11:10 PM: "lets do it for top 50 mid+small. and search for strong business stocks and run it." -> t50 variants.
+Fast-growth + uptrend test (PARESH 5 Dec 2026, after MACPOWER: "search such stocks which has strong business and are
 bullish and backtest. Can they beat our mid 10"). Same harness as improve_bt.py / rs_bt.py: live MID 10 execution (two
 half-portfolios day 1 + 11, 25% band, weekly SuperTrend(10,3) exit, two-step breadth gold, after tax, delisted in prices).
 Growth = Screener chart data (TTM EPS and TTM sales, points dated when results were published, 7-day extra lag):
@@ -132,7 +133,7 @@ def yoy(s, k, t):
 
 # 2) rank lists per signal / week-end day
 RSS = 0.4 * (Cf / Cf.shift(63) - 1) + 0.2 * (Cf / Cf.shift(126) - 1) + 0.2 * (Cf / Cf.shift(189) - 1) + 0.2 * (Cf / Cf.shift(252) - 1)
-KEYS = ['live', 'live_g', 'ms', 'ms_g', 'ms_epsrank', 'ms_blend', 'ms_fast_rs']
+KEYS = ['t50_g', 't50_gfirst', 't50_g20', 'live', 'live_g', 'ms', 'ms_g', 'ms_epsrank', 'ms_blend', 'ms_fast_rs']
 RKS = {k: {} for k in KEYS}; cover = []
 for n_, d in enumerate(need):
     t = dates[d]
@@ -148,6 +149,10 @@ for n_, d in enumerate(need):
     RKS['ms_epsrank'][d] = top(eg[grow.reindex(eg.index).fillna(False)].sort_values(ascending=False).index)
     bl = (ls.rank(pct=True) + eg.rank(pct=True)).dropna()
     RKS['ms_blend'][d] = top(bl[grow.reindex(bl.index).fillna(False)].sort_values(ascending=False).index)
+    t50 = list(ls.index[:50]); g50 = [s for s in t50 if grow.get(s, False)]
+    RKS['t50_g'][d] = top(g50)                                                       # top-50 mid+small momentum, only strong growers, momentum order
+    RKS['t50_gfirst'][d] = top(g50 + [s for s in t50 if s not in g50])                # growers first, then the rest of the top 50 (always 10 held)
+    RKS['t50_g20'][d] = top(eg.reindex(g50).sort_values(ascending=False).index)       # strong growers in the top 50, fastest EPS growth first
     rs = RSS.loc[t][[s for s in ls.index if fast.get(s, False)]].dropna()
     RKS['ms_fast_rs'][d] = top(rs.sort_values(ascending=False).index)
     if n_ % 100 == 0: sb.log('ranked', t.date(), 'growth data on', f'{cover[-1]:.0%}', 'growers', int(grow.sum()), f'{time.time()-t0:.0f}s')
@@ -166,6 +171,9 @@ def make(keep=20, band=0.25, cost=0.003):
 Cx = A.to_numpy(); Ox = O.to_numpy(); Hx = H.to_numpy(); Lx = Lo.to_numpy()
 VAR = {
     'MID 10 live (mid caps, live score)': 'live',
+    'Top 50 mid+small momentum -> strong growers only, best momentum first': 't50_g',
+    'Top 50 mid+small -> strong growers first, rest of top 50 fills empty slots': 't50_gfirst',
+    'Top 50 mid+small -> strong growers, fastest EPS growth first': 't50_g20',
     'MID 10 + only fast growers (EPS +30%, sales +20%)': 'live_g',
     'Mid+small live score (no growth rule; control)': 'ms',
     'Mid+small live score, only fast growers': 'ms_g',
