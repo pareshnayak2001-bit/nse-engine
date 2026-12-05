@@ -303,7 +303,7 @@ def report():
          'a year, so it is kept as an info gauge. On MID 10 it helps only at one threshold (65/55: +1.2 pts/yr) and not at its neighbours '
          '(60/50: -0.5, 70/55: -0.1, 75/60: -0.1), so MID 10 is unchanged. The only input that came BEFORE falls is breadth divergence '
          '(NIFTY near its high while under half of stocks are above their 200-DMA): 4 of 10 falls since 2014, ~3 months ahead, but 70-80% false-alarm spells; shown as an early-warning flag.'), '',
-         'Data: Yahoo (NIFTY 50 from 2007 with Sensex before, India VIX, INR, DXY, gold, silver, Brent, US 10y, US VIX, S&P 500, HYG, EEM) and NSE bhavcopy breadth (2013+). '
+         ('Data (30-year run): Sensex from Jul 1997, NIFTY 50 from Sep 2007, US VIX and S&P 500 from 1990, emerging markets = Vanguard VEIEX before EEM (2003), rupee from Dec 2003 only (FRED unreachable), India VIX from 2008, NSE bhavcopy breadth from 1996 (built here; matches the 2013+ series at 0.99 correlation). The rebuilt sheet score needs India VIX, so it only means something from 2008. P/E, India bond yield and FII flows are not tested. ' if LONG else '') + 'Data: Yahoo (NIFTY 50 from 2007 with Sensex before, India VIX, INR, DXY, gold, silver, Brent, US 10y, US VIX, S&P 500, HYG, EEM) and NSE bhavcopy breadth (2013+). '
          'FRED and niftyindices P/E were blocked from GitHub, and no free FII history exists, so P/E, India bond yield and FII flows are not tested '
          '(the rebuilt sheet score uses P/E 22, FII 0 and India 10y 6.8 as neutral values).', '',
          '## How well each score ranks risky days (AUC: 0.5 = coin toss, 1.0 = perfect)', '',
