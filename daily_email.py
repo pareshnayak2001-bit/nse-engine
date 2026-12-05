@@ -386,6 +386,8 @@ def main():
                         round(r['m1'], 1) if r['m1'] is not None else '', r['eng'] or '', r['top100'] or '', r['power'] or '', r['action'], r['agree'], r['when'],
                         f"https://www.tradingview.com/chart/?symbol=NSE:{r['sym']}", f"https://www.screener.in/company/{r['sym']}/consolidated/"])
         csv_bytes = '\ufeff' + b.getvalue()
+        try: open(core.paper_path('watch150.csv'), 'w', encoding='utf-8').write(b.getvalue())   # also read by the live app (Lists tab)
+        except Exception as e: core.log.warning('watch150.csv: %s', e)
     # BSE-only top 10 (watch only)
     bp = core.paper_path('bse_only_top.csv')
     if os.path.exists(bp):
