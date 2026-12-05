@@ -764,6 +764,7 @@ function drawDrawer() {
       return `<div class="card" style="margin-top:14px"><h3>${pp.title} paper position <span class="r"><span class="pill p-${s2.k}">${s2.t}</span></span></h3><div class="kv">
         ${st('Units @ entry', f0(q.units) + ' @ ' + f2(q.entry), '<span class="mute">since ' + (q.since || '–') + '</span>')}${st('P&amp;L', rs(pv), q.entry && x.lv ? pc(100 * (x.lv / q.entry - 1)) : '')}
         ${q.exit ? st('Exit line', f2(q.exit), x.lv ? (100 * (x.lv / q.exit - 1)).toFixed(1) + '% away' : '') : ''}</div>${s2.why ? `<p class="hint">${esc(s2.why)}</p>` : ''}</div>`; }).join('')}
+    ${newsOf(sym, 60).length ? `<div class="card" style="margin-top:14px"><h3>Recent filings &amp; news <span class="r mute">60 days · 🤖 = AI summary</span></h3>${newsOf(sym, 60).slice(0, 6).map(newsRow).join('')}</div>` : ''}
     ${sizeHtml(sym, x, exit, daily)}
     <div class="card" style="margin-top:14px"><h3>Price alerts <span class="r mute">${pal.filter(a => !a.done).length} active</span></h3>
       ${pal.map(a => `<div class="row" style="padding:6px 0"><span class="grow">${alertText(a)}</span>${a.done ? `<span class="pill p-hold">hit ${a.at || ''}</span>` : '<span class="pill p-watch">waiting</span>'}<button class="iconbtn" data-delal="${a.id}" style="width:28px;height:28px">✕</button></div>`).join('')}
@@ -907,7 +908,7 @@ function pushAlerts(out) {
 function toast(m) { const el = $('toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 6000); }
 function renderWatch() {
   const w = LS.get('watch', []), u = universe(), A = LS.get('palerts', []);
-  $('v-watch').innerHTML = `<div class="grid">
+  $('v-watch').innerHTML = `<div class="grid">${newsCard()}
     <div class="card c7"><h3>Watchlist <span class="r mute">${w.length} stocks · tap ☆ in any stock panel to add</span></h3>
       <div class="aform" style="margin-bottom:10px"><input class="f" id="wsym" list="symlist2" placeholder="Add any NSE stock, e.g. ZAGGLE" autocapitalize="characters" style="margin:0"><datalist id="symlist2">${[...u.keys()].sort().map(s => `<option value="${s}">`).join('')}</datalist><button class="btn pri" id="wadd">Add</button></div>
       ${w.length ? `<div class="wrap"><table><thead><tr><th style="text-align:left">Stock</th><th>Price</th><th>Today</th><th class="hide-s x">vs 50D</th><th class="hide-s">vs 200D</th><th class="hide-s">Day range</th><th></th></tr></thead><tbody>
@@ -969,7 +970,7 @@ async function resolveKeys() {   // stocks on the lists that the live feed does 
   LS.set('keyx', x); for (let i = 0; i < ks.length; i += 400) await snapshotKeys(ks.slice(i, i + 400)); if (ws) { ws.close(); } render();
 }
 const listKeys = () => { const u = universe(), out = []; for (const n of ['quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv']) for (const r of listRows(n) || []) { const k = u.get(r.symbol); if (k) out.push(k); } return out; };
-const lk = s => `<span class="lks"><a href="${tvUrl(s)}" target="_blank" rel="noopener" title="TradingView">TV</a><a href="https://www.screener.in/company/${encodeURIComponent(s)}/consolidated/" target="_blank" rel="noopener" title="Screener">SC</a></span>`;
+const lk = s => `${badge(s)}<span class="lks"><a href="${tvUrl(s)}" target="_blank" rel="noopener" title="TradingView">TV</a><a href="https://www.screener.in/company/${encodeURIComponent(s)}/consolidated/" target="_blank" rel="noopener" title="Screener">SC</a></span>`;
 const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
 let listSel = LS.get('listSel', 'qual'), qFilt = LS.get('qFilt', 'all'), lSort = LS.get('lSort', {});
 function sortRows(id, rows, cols, def) {
@@ -1117,6 +1118,7 @@ function verdictHtml(M, PF, rule) {
   if (!sell.length && !below.length) L.push(['up', '🟢', `All ${rows.length} MID 10 stocks are HOLD. No buying or selling until the ${nextRebalance()} rebalance${sell.length ? '' : ' (or a Friday exit)'}.`]);
   if (M.br.above200 != null) L.push([M.br.above200 >= 40 ? 'up' : 'warn', '🌡', `Breadth ${M.br.above200.toFixed(0)}% → MID 10 rule now: <b>${rule}</b>. It is applied only on rebalance day.`]);
   const X = listRows('crash_auto.csv'); if (X && X.length) { const r = riskState(X); L.push([r.sc >= 5 ? 'dn' : r.sc >= 3 ? 'warn' : 'up', '🚨', `<span data-gov="risk" style="cursor:pointer">Crash engine risk <b>${r.lvl[0]}</b> (${r.sc} of ${r.flags.length} warnings) →</span>`]); }
+  const fl = flaggedMine(7); if (fl.length) { const r = fl.filter(x => x.lvl === 'red'); L.unshift([r.length ? 'dn' : 'warn', r.length ? '🔴' : '🟠', `<span data-gov="lists" style="cursor:pointer">${r.length ? '<b>Bad news</b>' : 'News to read'} on ${[...new Set(fl.map(x => x.s))].slice(0, 4).join(', ')}: ${esc(fl[0].sub.slice(0, 90))}… →</span>`]); }
   const hit = LS.get('palerts', []).filter(a => a.done && a.at).length; if (hit) L.push(['', '🔔', `${hit} of your price alerts have hit. <span data-gov="lists" style="cursor:pointer;color:var(--acc)">See them →</span>`]);
   return `<div class="card c5"><h3>Today's verdict <span class="r mute">plain English</span></h3>${L.map(([c, ic, t]) => `<div style="display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span>${ic}</span><span class="${c === 'dn' ? 'dn' : ''}">${t}</span></div>`).join('')}</div>`;
 }
@@ -1187,7 +1189,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v7 · 5 Dec';
+const APPV = 'v8 · 5 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
@@ -1199,6 +1201,66 @@ function freshHtml() {
   const want = d.toISOString().slice(0, 10), have = D && D.date, ok = have && have >= want;
   const ev = !have ? '<span class="r"><i></i>No evening data yet</span>' : `<span class="${ok ? 'g' : 'a'}"><i></i>Evening data <b>${dmy(tms(have + 'T12:00:00Z'))}</b>${ok ? '' : ' · newer run not in yet'}</span>`;
   return `${pr}${ev}<span>App ${APPV}</span>`;
+}
+
+// ───── news / filings on your stocks (NSE announcements the collector saves every 3 hours) ─────
+const RED_RX = /fraud|forensic|SEBI.{0,40}(order|show.?cause|investigat)|show.?cause|search.{0,10}seizure|\braid|Enforcement Directorate|\bCBI\b|resignation of (the )?(statutory )?auditor|auditor.{0,30}resign|\bdefault|insolvency|\bNCLT\b|CIRP|suspension of trading|qualified (audit )?opinion|downgrad/i;
+const AMB_RX = /pledge|encumbrance|resignation of (the )?(managing director|md|ceo|chief executive|cfo|chief financial|whole.?time director|chairman)|(ceo|cfo|managing director).{0,30}resign|penalt|fine imposed|tax demand|demand order|\bGST\b.{0,30}(order|demand|notice)|litigation|closure|shut ?down|lock.?out|strike|\bfire\b|accident|cyber|ransomware|withdraw.{0,20}rating|rating.{0,30}(watch|negative)/i;
+let NEWS = null, newsAt = 0;
+async function loadHeadlines(force) {
+  const c = LISTS['headlines.csv']; if (!gh() || (!force && c && Date.now() - c.at < 3600e3)) return c && c.rows;
+  try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/collect/headlines.csv`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (!r.ok) return null; LISTS['headlines.csv'] = { at: Date.now(), rows: csvParse(await r.text()) }; LS.set('lists', LISTS); return LISTS['headlines.csv'].rows; } catch (e) { return c && c.rows; }
+}
+
+async function loadAI(force) {
+  const c = LISTS['ai_filings.csv']; if (!gh() || (!force && c && Date.now() - c.at < 1800e3)) return c && c.rows;
+  try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/collect/ai_filings.csv`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (!r.ok) return c && c.rows; const rows = csvParse(await r.text()).filter(x => x.verdict !== 'routine').map(x => ({ link: x.link, v: x.verdict, s: +x.sev || 1, line: x.line, at: x.at }));
+    LISTS['ai_filings.csv'] = { at: Date.now(), rows }; LS.set('lists', LISTS); return rows; } catch (e) { return c && c.rows; }
+}
+
+async function loadNews(force) {
+  if (!gh() || (!force && NEWS && Date.now() - newsAt < 3600e3)) return;
+  const t = ist(), m0 = t.date.slice(0, 7), pm = new Date(Date.UTC(t.y, t.m - 1, 1)).toISOString().slice(0, 7), out = [];
+  for (const m of [pm, m0]) {
+    const k = 'ann_' + m, c = LISTS[k];
+    if (m === pm && c && c.rows && Date.now() - c.at < 24 * 3600e3) { out.push(...c.rows); continue; }
+    try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/collect/announcements/${m}.csv`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+      if (!r.ok) continue; const rows = csvParse(await r.text()).map(x => ({ s: x.symbol, d: x.pub, sub: (x.subject || '').replace(/\s*\|SUBJECT:\s*/, ' · ').replace(/-XBRL$/, ''), link: x.link, cat: x.category }));
+      if (m === pm) { LISTS[k] = { at: Date.now(), rows }; LS.set('lists', LISTS); } out.push(...rows); } catch (e) {}
+  }
+  const pd = s => { const m = /(\d\d)-(\w{3})-(\d{4}) (\d\d):(\d\d)/.exec(s || ''); return m ? Date.parse(`${m[2]} ${m[1]} ${m[3]} ${m[4]}:${m[5]} GMT+0530`) : 0; };
+  const AI = new Map(((await loadAI(force)) || []).map(a => [a.link, a]));
+  for (const x of out) { x.t = pd(x.d); x.lvl = RED_RX.test(x.sub) ? 'red' : AMB_RX.test(x.sub) || x.cat === 'insolvency' || x.cat === 'pledge' ? 'amber' : '';
+    const a = AI.get(x.link); if (!a) continue; x.ai = a;
+    // the AI read the filing itself: trust it over the keyword guess, but never downgrade a 🔴 keyword hit
+    if (a.v === 'bad') x.lvl = a.s >= 3 || x.lvl === 'red' ? 'red' : 'amber';
+    else if (x.lvl !== 'red') { x.lvl = ''; if (a.v === 'good' && a.s >= 2) x.good = a.s; } }
+  for (const h of (await loadHeadlines(force)) || []) out.push({ s: h.symbol, d: new Date(Date.parse(h.pub) + 5.5 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), t: Date.parse(h.pub) || 0, sub: h.title + (h.source ? ' — ' + h.source : ''), link: h.link, lvl: h.lvl === 'red' ? 'red' : 'amber', src: 'news' });
+  const seenL = new Set(); NEWS = out.filter(x => x.s && !(x.link && seenL.has(x.link)) && (seenL.add(x.link), true)).sort((a, b) => b.t - a.t); newsAt = Date.now(); notifyNews();
+}
+const mySyms = () => new Set([...LS.get('watch', []), ...myHoldings(true).map(h => h.sym), ...myHoldings(true, 'paper').map(h => h.sym), ...ports().flatMap(p => p.rows.map(r => r.sym))]);
+const newsOf = (sym, days = 30) => (NEWS || []).filter(x => x.s === sym && x.t >= Date.now() - days * 864e5);
+const flagOf = sym => { const f = newsOf(sym).filter(x => x.lvl); return f.find(x => x.lvl === 'red') || f[0] || null; };
+const badge = sym => { const f = flagOf(sym); return f ? `<span title="${esc(f.sub)}" style="margin-left:4px;font-size:11px">${f.lvl === 'red' ? '🔴' : '🟠'}</span>` : ''; };
+function flaggedMine(days = 30) { const S = mySyms(); return (NEWS || []).filter(x => x.lvl && S.has(x.s) && x.t >= Date.now() - days * 864e5); }
+function notifyNews() {
+  const seen = LS.get('newsSeen', null), now = flaggedMine(7);
+  if (seen === null) { LS.set('newsSeen', now.map(x => x.link)); return; }   // first run: don't flood
+  const fresh = now.filter(x => !seen.includes(x.link));
+  if (fresh.length) { pushAlerts(fresh.slice(0, 5).map(x => `${x.lvl === 'red' ? '🔴' : '🟠'} ${x.s}: ${x.sub.slice(0, 140)}`)); LS.set('newsSeen', [...seen, ...fresh.map(x => x.link)].slice(-400)); }
+}
+const newsDot = x => x.lvl === 'red' ? '🔴' : x.lvl === 'amber' ? '🟠' : x.good ? '🟢' : '⚪';
+const newsRow = x => { const main = x.ai && x.ai.line ? x.ai.line : x.sub.slice(0, 180);
+  return `<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line,#8882)"><span style="font-size:11px;line-height:20px">${newsDot(x)}</span><div style="flex:1;min-width:0;font-size:13px;line-height:1.4"><b>${x.s}</b> ${esc(main)}<div class="mute" style="font-size:11.5px">${x.t ? new Date(x.t + 19800e3).toUTCString().slice(5, 11) + ' ' + new Date(x.t + 19800e3).toISOString().slice(11, 16) : ''} · ${x.src === 'news' ? 'news headline' : x.ai ? '🤖 AI summary of NSE filing' : 'NSE filing'} · <a href="${esc(x.link)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">read ↗</a>${x.ai ? `<span class="x"> · ${esc(x.sub.slice(0, 100))}</span>` : ''}</div></div></div>`; };
+const goodMine = (days = 14) => { const S = mySyms(); return (NEWS || []).filter(x => x.good && S.has(x.s) && x.t >= Date.now() - days * 864e5); };
+function newsCard() {
+  const f = flaggedMine(30), g = goodMine(14);
+  return `<div class="card c12"><h3>News on your stocks <span class="r mute">your stocks · 30 days · 🤖 AI-checked hourly in market hours</span></h3>
+    ${f.length ? f.slice(0, 12).map(newsRow).join('') : `<div class="mute">${NEWS ? 'No worrying filings on your stocks in the last 30 days. 🟢' : 'Loading filings…'}</div>`}
+    ${g.length ? `<details style="margin-top:6px"><summary class="mute" style="cursor:pointer;font-size:12.5px">🟢 ${g.length} good filing${g.length > 1 ? 's' : ''} on your stocks (14 days)</summary>${g.slice(0, 8).map(newsRow).join('')}</details>` : ''}
+    <p class="hint">🔴 serious · 🟠 worth reading · 🟢 good news. <span class="x">🤖 Google Gemini (free) reads every new NSE filing of about 900 stocks (NIFTY Total Market + recent IPOs + the engine's lists): hourly 9:20–15:20 on weekdays, every 3 hours otherwise, and writes one plain line; routine filings are skipped. Headlines come from Google News and are shown only when they sound worrying. BSE-only filings are not covered (BSE blocks GitHub). You get a phone/Mac alert while the app is open, and Telegram for bad news on paper holdings.</span></p></div>`;
 }
 
 // ───── shell ─────
@@ -1248,7 +1310,7 @@ document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { view = 'paper'; paperSel = g.dataset.go; LS.set('paperSel', paperSel); LS.set('view3', view); render(); window.scrollTo(0, 0); }
 });
 $('scrim').onclick = closeDrawer;
-$('fresh').onclick = async () => { toast('Refreshing…'); await loadData(true); await loadLists(true); await snapshot(); if (!ws) connect(); render(); toast('Up to date: ' + ist().txt.slice(0, 5)); };
+$('fresh').onclick = async () => { toast('Refreshing…'); await loadData(true); await loadLists(true); await loadNews(true); await snapshot(); if (!ws) connect(); render(); toast('Up to date: ' + ist().txt.slice(0, 5)); };
 // search
 let sq = '';
 function doSearch(qv) {
@@ -1274,7 +1336,7 @@ $('gear').onclick = () => { showSetup(!setupOpen); window.scrollTo(0, 0); };
 
 async function tick() {
   if (document.visibilityState !== 'visible') return;
-  await loadData(false); await loadSectors(false); await loadLists(false);
+  await loadData(false); await loadSectors(false); await loadLists(false); await loadNews(false);
   if (inWindow()) connect(); else if (ws) { disconnect(); snapshot(); }
   render();
 }
@@ -1285,7 +1347,7 @@ document.addEventListener('visibilitychange', async () => {
 (async () => {
   if (!TABS.some(t => t[0] === view)) view = 'today';
   if (view === 'watch') { view = 'lists'; listSel = 'watch'; }
-  render(); await loadData(!D || !D.ports); await loadSectors(false); await loadLists(false); await snapshot(); connect(); render();
+  render(); await loadData(!D || !D.ports); await loadSectors(false); await loadLists(false); await snapshot(); connect(); render(); await loadNews(false); render();
   setInterval(tick, 60000);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

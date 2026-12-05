@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: '20 */3 * * *'     # every 3 hours: NSE announcements / corporate actions / board meetings / deals
     - cron: '40 14 * * *'      # 20:10 IST daily: also news (GDELT) for the momentum candidates
+    - cron: '50 3-9 * * 1-5'   # market hours 9:20-15:20 IST, weekdays: NSE filings + AI check only (fast, ~2 min)
   workflow_dispatch:
     inputs:
       news:
@@ -21,19 +22,24 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       TZ: Asia/Kolkata
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: pip
-      - run: pip install pandas pyyaml
+      - run: pip install pandas pyyaml pypdf
       - name: Collect
         run: |
-          if [ "${{ github.event.schedule }}" = "40 14 * * *" ] || [ "${{ inputs.news }}" = "true" ]; then
+          if [ "${{ github.event.schedule }}" = "50 3-9 * * 1-5" ]; then
+            python collector.py --fast
+          elif [ "${{ github.event.schedule }}" = "40 14 * * *" ] || [ "${{ inputs.news }}" = "true" ]; then
             python collector.py --news
           else
             python collector.py
