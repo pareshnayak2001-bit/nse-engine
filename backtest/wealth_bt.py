@@ -323,6 +323,13 @@ def main():
             for k in ('MID10', 'FLEXI', 'MID', 'SMALL'): w[k] += .075 * PLAN_O[k] / .75
         return w
     S['DP6 No cash; half the gold into equity at NIFTY -20%'] = (goldpow, 'monthly', .03)
+    def combo(res, levels):
+        def f(t):
+            base = goldpow(t); return drypow(res, levels, base=base)(t)
+        return f
+    S['DP7 Both: 5% cash at -10/-20/-30% + half gold at -20%'] = (combo(.05, (.10, .20, .30)), 'monthly', .03)
+    S['DP8 Both: 10% cash at -10/-20/-30% + half gold at -20%'] = (combo(.10, (.10, .20, .30)), 'monthly', .03)
+    S['DP9 Both: 10% cash all at -20% + half gold at -20%'] = (combo(.10, (.20,)), 'monthly', .03)
     if os.environ.get('WEALTH_ONLY'): S = {k: v for k, v in S.items() if re.match(os.environ['WEALTH_ONLY'], k)}
     for nm in list(S):
         if nm.startswith(('D ', 'E Fund plan + gold, with 30', 'O ', 'Q ', 'N ')):
