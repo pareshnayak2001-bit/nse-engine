@@ -1,0 +1,60 @@
+name: tmp fill app lists now
+on:
+  push:
+    branches: [claude/ratings-1796479154]
+    paths: ['.github/workflows/tmp-fill-now.yml']
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - name: Google key
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+        run: |
+          if [ -n "$GOOGLE_SA_KEY" ]; then printf '%s' "$GOOGLE_SA_KEY" > "$RUNNER_TEMP/sa.json"; echo "GOOGLE_SA_JSON=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"; fi
+      - name: Top 150
+        continue-on-error: true
+        env:
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+        run: python -c "import daily_email; daily_email.save_watch150()"
+      - name: Quality + EPS/PE
+        continue-on-error: true
+        env:
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          QUALITY_EPS_FETCH: '200'
+        run: timeout 1800 python quality_list.py
+      - name: Patterns + board
+        continue-on-error: true
+        run: python patterns.py
+      - name: Ratings
+        continue-on-error: true
+        env:
+          FUND_FETCH: '150'
+        run: timeout 1800 python fund_app.py
+      - name: Show
+        run: |
+          wc -l state/watch150.csv state/quality_app.csv state/patterns.csv state/universe_board.csv state/fund_app.csv || true
+          head -5 state/fund_app.csv || true
+      - name: Push the state files to main
+        run: |
+          git config user.name "nse-engine bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/s && cp state/watch150.csv state/quality_app.csv state/patterns.csv state/universe_board.csv state/fund_app.csv /tmp/s/ 2>/dev/null || true
+          git fetch origin main && git checkout -B fill origin/main && cp /tmp/s/*.csv state/ && git add state && git commit -m "fill live-app lists now (data to 4 Dec)" && git push origin HEAD:main
