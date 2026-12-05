@@ -104,6 +104,12 @@ jobs:
         continue-on-error: true
         run: python crash_sheet.py
 
+      - name: Market stress score for the live app Risk tab (info only)
+        id: crashrisk
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python crash_risk.py
+
       - name: Watchlists (IPO tracker, VCP breakouts info tab, NSE Ltd on BSE)
         id: watch
         if: github.event.schedule != '37 4 * * 6'
