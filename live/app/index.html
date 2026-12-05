@@ -1010,6 +1010,15 @@ let CRISK = LS.get('crisk', null);
 async function loadRisk(force) { if (!gh() || (!force && CRISK && Date.now() - CRISK.at < 3 * 3600e3)) return;
   try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/state/crash_risk.json`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
     CRISK = { at: Date.now(), j: r.ok ? await r.json() : null }; LS.set('crisk', CRISK); } catch (e) {} }
+function vixLine(v) {   // India VIX-spike rule (info only): OUT after VIX +5 pts in 2 days, back IN when 10 pts below its peak
+  if (!v || !v.state) return '';
+  const out = v.state === 'OUT', ev = (v.last_events || []).slice(-1)[0];
+  return `<div style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:13px"><span style="padding:2px 8px;border-radius:6px;font-weight:800;color:#fff;background:${out ? 'var(--dn)' : 'var(--up)'}">${out ? 'OUT' : 'IN'}</span><span>VIX rule: ${esc((v.text || "").replace(/^(IN|OUT)\s*[:·-]\s*/i, "") || (out ? `India VIX jumped; out since ${v.since || ''} (peak ${v.peak ?? ''})` : `India VIX ${v.vix ?? ''}, no spike`))}${ev ? ` <span class="mute">· last ${esc(ev[1])} ${esc(ev[0])}</span>` : ''}</span></div>`;
+}
+function flowLine(f) {   // risk-off flow (info only): ON when 2+ of gold, gold/silver ratio, dollar index, US 10y yield, junk bonds spike in a week
+  if (!f || f.on == null) return '';
+  return `<div style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px"><span style="padding:2px 8px;border-radius:6px;font-weight:800;color:#fff;background:${f.on ? 'var(--dn)' : 'var(--up)'}">${f.on ? 'ON' : 'Off'}</span><span>Risk-off flow: ${esc((f.text || '').replace(/^(ON|Off)\s*[:·-]\s*/i, '') || `${f.count ?? 0} of 5 signals${(f.which || []).length ? ' (' + f.which.join(', ') + ')' : ''}`)}</span></div>`;
+}
 function stressHtml() {
   const j = CRISK && CRISK.j; if (!j || j.score == null) return '';
   const col = { LOW: 'var(--up)', NORMAL: 'var(--acc)', ELEVATED: 'var(--warn)', HIGH: 'var(--dn)' }[j.level] || 'var(--ink)';
@@ -1019,6 +1028,7 @@ function stressHtml() {
       <div style="flex:1;min-width:240px;font-size:13px"><div style="margin-bottom:8px">${esc(j.meaning || '')}</div>
         ${(j.drivers || []).map(d => `<div style="margin:5px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(d.name)}</span><span class="mute" style="font-size:11.5px;text-align:right">${esc(d.value || '')}</span></div><div style="height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-top:2px"><i style="display:block;height:100%;width:${Math.max(2, +d.risk_pct || 0)}%;background:${+d.risk_pct >= 80 ? 'var(--dn)' : +d.risk_pct >= 60 ? 'var(--warn)' : 'var(--up)'}"></i></div></div>`).join('')}</div></div>
     ${H.length > 20 ? lineChart([{ pts: H.map(x => [tms(x[0] + 'T15:30:00+05:30'), +x[1]]), color: col, area: true }], { h: 110, refs: [{ y: 65, label: 'elevated', color: 'var(--warn)' }, { y: 80, label: 'high', color: 'var(--dn)' }], xfmt: dmy, yfmt: v => v.toFixed(0) }) : ''}
+    ${vixLine(j.vix_rule)}${flowLine(j.risk_off_flow)}
     <p class="hint" style="margin-top:6px">${j.early_warning ? '⚠ ' : ''}Early warning: ${esc(j.early_warning_text || '')}<br>${esc(j.note || 'Info only: a stress gauge, not a sell signal. MID 10 follows its own breadth rule.')}</p></div>`;
 }
 async function loadLists(force) { loadRisk(force); await Promise.all(['fund_app.csv', 'universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv', 'alerts_log.csv', 'stock_checks.csv', 'bse_only_top.csv'].map(n => loadCsv(n, force)).concat(
@@ -1151,7 +1161,17 @@ function ratingsHtml() {
   const S = mySyms(), V = (r, k) => num(r[k]);
   const R0 = F0.map(r => ({ ...r, x: live(r.symbol) }));
   const n = { all: R0.length, mine: R0.filter(r => S.has(r.symbol)).length, holding: R0.filter(r => r.why === 'holding').length, quality: R0.filter(r => r.why === 'quality').length, top150: R0.filter(r => r.why === 'top150').length };
-  const R = R0.filter(r => rFilt === 'all' || (rFilt === 'mine' ? S.has(r.symbol) : r.why === rFilt));
+  // Screener-style screens, rebuilt from the same Screener data (info only, not tested as buy rules)
+  const g = (r, k) => V(r, k), has = (r, k) => g(r, k) != null, gr = (r, a, b) => g(r, a) ?? g(r, b), SCR = {
+    em: ['1. Earnings Momentum', 'CANSLIM-style, a little looser: latest quarter profit +20% and sales +15% vs a year ago, profit growth speeding up (or +40%), RS 70+', r => g(r, 'qp_g') >= 20 && g(r, 'qs_g') >= 15 && (g(r, 'qp_g') >= (g(r, 'qp_prev') ?? 1e9) || g(r, 'qp_g') >= 40) && (g(r, 'rs') ?? 0) >= 70],
+    vcp: ['2. VCP Trend Template', 'Minervini, a little looser: above the 50/150/200-day averages, 200-day rising, within 30% of the 52w high, 25%+ above the low, RS 60+, volume drying up (last 10 days ≤ the 50 before)', r => g(r, 'vs50') > 0 && g(r, 'vs150') > 0 && g(r, 'vs200') > 0 && g(r, 'up200') > 0 && g(r, 'off_high') >= -30 && g(r, 'from_low') >= 25 && (g(r, 'rs') ?? 0) >= 60 && has(r, 'dry') && g(r, 'dry') <= 1.0],
+    darvas: ['3. Darvas Breakout', 'Within 10% of the 52w high, 80%+ above the 52w low, with quality: ROCE 12%+, debt/equity < 1', r => g(r, 'off_high') >= -10 && g(r, 'from_low') >= 80 && g(r, 'roce') >= 12 && (g(r, 'de') ?? 9) < 1],
+    qc: ['4. Quality Compounder', '5-yr profit growth 12%+ and sales 10%+ (3-yr if no 5-yr), ROE and ROCE 15%+, debt/equity ≤ 0.5', r => gr(r, 'pg5', 'pg3') >= 12 && gr(r, 'sg5', 'sg3') >= 10 && g(r, 'roe') >= 15 && g(r, 'roce') >= 15 && has(r, 'de') && g(r, 'de') <= 0.5],
+    gem: ['5. Hidden Gem', 'Small cap (≤ ₹10,000 Cr) with quality at a fair price: ROCE 15%+, ROE 12%+, P/E 0–35, debt/equity ≤ 0.5, 3-yr profit growth 12%+', r => g(r, 'mcap') <= 10000 && g(r, 'roce') >= 15 && g(r, 'roe') >= 12 && g(r, 'pe') > 0 && g(r, 'pe') <= 35 && has(r, 'de') && g(r, 'de') <= 0.5 && g(r, 'pg3') >= 12],
+    growth: ['Fast growers (our test)', 'EPS +30% vs a year ago, 3-yr sales growth 20%+ (the version that beat MID 10 also needs a top-50 momentum rank)', r => g(r, 'eps_g') >= 30 && g(r, 'sg3') >= 20],
+    strong: ['Strong business + bullish', 'Fundamentals ≥ 65 and technicals ≥ 65 in this list', r => g(r, 'fund') >= 65 && g(r, 'tech') >= 65] };
+  for (const k in SCR) n['scr:' + k] = R0.filter(SCR[k][2]).length;
+  const R = R0.filter(r => rFilt === 'all' || (rFilt.startsWith('scr:') ? (SCR[rFilt.slice(4)] || [0, 0, () => true])[2](r) : rFilt === 'mine' ? S.has(r.symbol) : r.why === rFilt));
   // each value is shaded by where it stands in this list (percentile), soft colours; middle values stay plain
   const P = {}; const dir = { roce: 1, eps_g: 1, pg3: 1, pe: -1, peg: -1, de: -1, prom: 1, fii_chg: 1, dii_chg: 1, ps: -1, val_iv: 1, r5: 1, mcap: 0 };
   for (const k in dir) { const v = R0.map(r => V(r, k)).filter(x => x != null && !(k === 'pe' && x <= 0)).sort((a, b) => a - b); P[k] = v; }
@@ -1166,6 +1186,8 @@ function ratingsHtml() {
   const hold = (r, k) => { const v = V(r, k), c = V(r, k + '_chg'); return `<td class="hide-s x" style="${shade(k + '_chg', c)}">${v == null ? '–' : v.toFixed(1) + '%'}${c == null ? '' : `<small class="${c > 0 ? 'up' : c < 0 ? 'dn' : 'mute'}">${c > 0 ? '+' : ''}${c.toFixed(2)}</small>`}</td>`; };
   return `<div class="card"><h3>📊 Ratings: fundamentals + technicals <span class="r mute">${F0.length} selected stocks · best first</span></h3>
     <div class="chips">${[['all', 'All ' + n.all], ['mine', '★ Mine ' + n.mine], ['holding', 'Paper holdings ' + n.holding], ['top150', 'Top 150 ' + n.top150], ['quality', 'Quality ' + n.quality]].map(([k, l]) => `<button data-rf="${k}" class="${rFilt === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="chips"><span class="mute" style="font-size:12px;align-self:center">🔍 Screens:</span>${Object.entries(SCR).map(([k, v]) => `<button data-rf="scr:${k}" title="${v[1]}" class="${rFilt === 'scr:' + k ? 'on' : ''}">${v[0]} ${n['scr:' + k]}</button>`).join('')}</div>
+    ${rFilt.startsWith('scr:') && SCR[rFilt.slice(4)] ? `<p class="hint" style="margin:0 0 6px"><b>${SCR[rFilt.slice(4)][0]}:</b> ${SCR[rFilt.slice(4)][1]}. Rebuilt from public Screener data + our price data, info only (not a tested buy rule). Covers the stocks rated here; the list grows to all ~900 index stocks over the next 2 weeks.</p>` : ''}
     <p class="hint" style="margin:0 0 8px">Name colour: <b class="up">green</b> strong on both · <b class="warn">amber</b> mixed · <b class="dn">red</b> weak. Cells: greener = better than most of this list, redder = worse, plain = middle.</p>
     <div class="wrap"><table><thead><tr>${sth('r', so, 'rank', '#', 'hide-s')}${sth('r', so, 'sym', 'Stock')}${sth('r', so, 'rating', 'Rating')}${sth('r', so, 'fund', 'Fund.', 'sx')}${sth('r', so, 'tech', 'Tech.', 'sx')}
       ${sth('r', so, 'roce', 'ROCE')}${sth('r', so, 'eps', 'EPS growth', 'sx')}${sth('r', so, 'pe', 'P/E')}${sth('r', so, 'peg', 'PEG', 'sx')}${sth('r', so, 'de', 'Debt/Eq', 'hide-s')}
@@ -1360,7 +1382,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v10.1 · 5 Dec';
+const APPV = 'v10.4 · 6 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
