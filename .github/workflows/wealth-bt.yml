@@ -1,0 +1,49 @@
+name: Backtest - whole-wealth allocation (research only)
+
+# Research run on the claude/project-thread-g0g1v1 branch only. Does not touch the live engine, paper portfolios or sheets.
+on:
+  push:
+    branches: [claude/project-thread-g0g1v1]
+    paths: ['.github/workflows/wealth-bt.yml', 'backtest/wealth_bt.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wealth-bt
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      TZ: Asia/Kolkata
+      FETCH_MINUTES: '120'
+      SCREENER_GAP: '3'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      # MID 10 daily NAV (improve_bt.py ONLY=9 SAVE_NAV=1) is already committed in backtest/results/mid10_nav_*.csv
+      - name: Whole-wealth allocation test
+        run: python backtest/wealth_bt.py
+        env:
+          WEALTH_ONLY: '(DP0|DP2|DP6|DP7|DP8|DP9|O )'
+          TAG: '_combo'
+      - name: Job summary
+        if: always()
+        run: if ls backtest/results/wealth_summary_combo.md; then cat backtest/results/wealth_summary_combo.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Commit results to this branch
+        if: always()
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest/results/wealth_* backtest/results/mid10_nav_* || true
+          git commit -m "wealth backtest results $(date +%Y-%m-%d_%H%M) [skip ci]" || echo "nothing to commit"
+          git push
