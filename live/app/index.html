@@ -1308,6 +1308,20 @@ function riskState(X) {
   return { flags, on, sc, lvl };
 }
 // market breadth from the evening market monitor + the all-stocks board (new highs / lows, monthly thrust, 60-session strip)
+function monitorHtml() {   // essentials of Stockbee Market Monitor + MBM + moving-average dashboards, from state/market_monitor.csv
+  const M = listRows('market_monitor.csv'); if (!M || M.length < 5) return '';
+  const n = v => num(v), T = M.slice(-10).reverse(), H = M.slice(-60);
+  const ser = (k, color) => ({ pts: H.map(r => [tms(r.date + 'T15:30:00+05:30'), n(r[k])]).filter(x => x[1] != null), color });
+  const cell = (v, good, bad, fmt = x => x) => { if (v == null) return '<td class="mute">–</td>'; const c = v >= good ? 'var(--up)' : v <= bad ? 'var(--dn)' : ''; return `<td style="${c ? `background:color-mix(in srgb, ${c} 22%, transparent)` : ''}">${fmt(v)}</td>`; };
+  const f1 = x => (+x).toFixed(1), f2_ = x => (+x).toFixed(2), i0 = x => (+x).toFixed(0);
+  return `<div class="card c12"><h3>Market monitor <span class="r mute">Stockbee · MBM · moving averages · last 10 days</span></h3>
+    ${lineChart([ser('above_10dma_%', '#f0a020'), ser('above_20dma_%', '#8bc34a'), ser('above_50dma_%', '#4aa3df'), ser('above_200dma_%', '#e05a8a')], { h: 120, refs: [{ y: 50, label: '50%', color: 'var(--mute)' }], xfmt: dmy, yfmt: v => v.toFixed(0) + '%' })}
+    <div class="mute" style="font-size:11.5px;margin:2px 0 8px">% of stocks above their <b style="color:#f0a020">10</b> · <b style="color:#8bc34a">20</b> · <b style="color:#4aa3df">50</b> · <b style="color:#e05a8a">200</b>-day average (top 500 by trading)</div>
+    <div class="wrap"><table style="font-size:12.5px"><thead><tr><th style="text-align:left">Day</th><th>Up 4%</th><th>Down 4%</th><th>5D ratio</th><th>10D ratio</th><th class="hide-s">Q25 up / down</th><th class="hide-s">M25 up / down</th><th>&gt;10D</th><th>&gt;20D</th><th class="hide-s">&gt;50D</th><th class="hide-s">&gt;200D</th><th class="hide-s">NH − NL</th></tr></thead><tbody>
+    ${T.map(r => `<tr><td style="text-align:left" class="mute">${dmy(tms(r.date + 'T15:30:00+05:30'))}</td>${cell(n(r.sb_4up ?? r['up_4%']), 100, -1, i0)}${cell(n(r.sb_4dn ?? r['down_4%']) == null ? null : -n(r.sb_4dn ?? r['down_4%']), 1e9, -100, x => i0(-x))}${cell(n(r.sb_ratio5 ?? r.ratio_5d), 1.5, 0.7, f2_)}${cell(n(r.sb_ratio10 ?? r.ratio_10d), 1.5, 0.7, f2_)}
+      <td class="hide-s">${r.sb_q25up || '–'} / ${r.sb_q25dn || '–'}</td><td class="hide-s">${r.sb_m25up || '–'} / ${r.sb_m25dn || '–'}</td>${cell(n(r['above_10dma_%']), 60, 25, f1)}${cell(n(r['above_20dma_%']), 60, 25, f1)}${cell(n(r['above_50dma_%']), 60, 25, f1, 'hide-s').replace('<td', '<td class="hide-s"')}${cell(n(r['above_200dma_%']), 60, 40, f1).replace('<td', '<td class="hide-s"')}${cell(n(r.nh_nl), 20, -20, i0).replace('<td', '<td class="hide-s"')}</tr>`).join('')}</tbody></table></div>
+    <p class="hint">Up/down 4% = stocks moving 4%+ in a day on volume (Stockbee). 5D/10D ratio = up-4% days ÷ down-4% days; above 1.5 = buyers in charge, below 0.7 = sellers. Q25/M25 = stocks up/down 25% in a quarter/month. Green = healthy, red = weak. Info only; MID 10 uses its own 200-day breadth rule.</p></div>`;
+}
 function breadthHtml() {
   const M = listRows('market_monitor.csv'), B = listRows('universe_board.csv'); if (!M || !M.length) return '';
   const n = v => num(v), L = M[M.length - 1], last60 = M.slice(-60);
@@ -1343,12 +1357,12 @@ function renderRisk() {
       <div class="stack" style="height:10px">${flags.map(f => `<i style="width:${100 / flags.length}%;background:${f[0] ? lvl[1] : 'var(--chip)'};margin-right:2px"></i>`).join('')}</div>
       <div style="margin-top:12px;font-size:13px">${on.length ? on.map(f => `<div class="warn">⚠ ${esc(f[1])}</div>`).join('') : '<div class="up">No warning lights on.</div>'}</div>
       <p class="hint">A quick read of the crash sheet: each light is one classic warning. More lights = be careful with new buys. MID 10 still follows only its breadth rule.</p></div>
-    <div class="card c8"><h3>🚨 Crash engine · market risk <span class="r mute">rebuilt every evening · ${last.date}</span></h3>
+    <div class="card c8"><h3>🚨 Your CRASH ENGINE sheet <span class="r mute">same readings, rebuilt every evening · ${last.date}</span></h3>
       <div class="kv">${card('NIFTY 500 vs 200-day avg', pc(n(last['200 DMA'])), 'vs 50-day ' + (n(last['50 DMA']) == null ? '–' : pc(n(last['50 DMA']))))}
         ${card('Short-term signal', sigs[0] ? `<span class="${sigs[0].SIGNAL === 'BUY' ? 'up' : 'dn'}">${sigs[0].SIGNAL}</span>` : '–', sigs[0] ? 'since ' + dmy(ts(sigs[0])) : '')}
         ${card('India VIX', (n(last.VIX) ?? 0).toFixed(2), pc(n(last['VIX change %'])))}${card('Distribution days (25d)', dd == null ? '–' : dd.toFixed(0), dd >= 5 ? '<span class="dn">heavy selling</span>' : dd >= 3 ? '<span class="warn">watch</span>' : '<span class="up">calm</span>', dd >= 5 ? 'var(--dn)' : '')}
-        ${xs(card('Gold / silver ratio', (n(last.GSR) ?? 0).toFixed(0), esc(fear)))}${xs(card('Dollar / INR vs 50D', pc(n(last['Dollar/INR']))))}${xs(card('US 10y yield vs 50D', pc(n(last['Bond yield']))))}${xs(card('Crude vs 50D', pc(n(last.Crude))))}</div></div>
-    ${breadthHtml()}
+        ${(card('Gold / silver ratio', (n(last.GSR) ?? 0).toFixed(0), esc(fear)))}${(card('Dollar / INR vs 50D', pc(n(last['Dollar/INR']))))}${(card('US 10y yield vs 50D', pc(n(last['Bond yield']))))}${(card('Crude vs 50D', pc(n(last.Crude))))}</div></div>
+    ${breadthHtml()}${monitorHtml()}
     ${ch('200 DMA', 'NIFTY 500: % above 200-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('VIX', 'India VIX', [{ y: 20, label: '20', color: 'var(--dn)' }])}
     <div class="c12 x grid" style="display:contents">${ch('TREND (dist. days 25d)', 'Distribution days (25 sessions)', [{ y: 5, label: 'heavy', color: 'var(--dn)' }], v => v.toFixed(0))}${ch('GSR', 'Gold / silver ratio', [], v => v.toFixed(0))}</div>
     <div class="card c5"><h3>Crash sheet's short-term signal</h3>${(() => { const g = sigs[0]; if (!g) return '<div class="mute">No signal yet.</div>';
@@ -1358,7 +1372,7 @@ function renderRisk() {
           <div style="font-size:13px;line-height:1.5">${buy ? '🟢 The market got a sharp push up. Fine for new buys if the Risk level is LOW.' : '🔴 The market got a sharp push down. Be slower with new buys for now.'}<br><span class="mute">It changed ${d60} times in the last 2 months, so it is a mood hint, not an order. MID 10 ignores it and follows its own breadth rule (Today tab).</span></div>
           <details style="margin-top:8px"><summary class="mute" style="cursor:pointer;font-size:12.5px">Past signals</summary><table><tbody>${sigs.map(r => `<tr><td style="text-align:left">${dmy(ts(r))}</td><td class="${r.SIGNAL === 'BUY' ? 'up' : 'dn'}"><b>${r.SIGNAL}</b></td><td>NIFTY 500 ${f0(n(r['NIFTY 500']))}</td></tr>`).join('')}</tbody></table>
           <p class="hint">How it works (your CRASH ENGINE sheet): it tracks how far NIFTY 500 is above its 500-day average. When that gap’s 4-day change jumps up by 1.7 points or more in one day it says BUY; when it drops by 1.7 or more it says SELL.</p></details>`; })()}</div>
-    <div class="card c7 x"><h3>Last 20 days <span class="r mute">% from each average</span></h3><div class="wrap"><table><thead><tr><th style="text-align:left">Date</th><th>5D</th><th>50D</th><th>200D</th><th>500D</th><th class="hide-s">Chg 4d</th><th>VIX</th><th class="hide-s">Dist.</th><th class="hide-s">$/INR</th><th class="hide-s">Crude</th></tr></thead><tbody>
+    <div class="card c7"><h3>CRASH ENGINE · last 20 days <span class="r mute">% from each average</span></h3><div class="wrap"><table><thead><tr><th style="text-align:left">Date</th><th>5D</th><th>50D</th><th>200D</th><th>500D</th><th class="hide-s">Chg 4d</th><th>VIX</th><th class="hide-s">Dist.</th><th class="hide-s">$/INR</th><th class="hide-s">Crude</th></tr></thead><tbody>
       ${X.slice(-20).reverse().map(r => `<tr><td style="text-align:left">${r.date.slice(5)}${r.SIGNAL ? ` <b class="${r.SIGNAL === 'BUY' ? 'up' : 'dn'}">${r.SIGNAL}</b>` : ''}</td>${cell(r['5 DMA'], -3, 3)}${cell(r['50 DMA'], -8, 8)}${cell(r['200 DMA'], -15, 15)}${cell(r['500 DMA'], -20, 20)}<td class="hide-s">${(n(r['DMA chg 4d']) ?? 0).toFixed(2)}</td><td>${(n(r.VIX) ?? 0).toFixed(1)}</td><td class="hide-s">${r['TREND (dist. days 25d)'] || ''}</td><td class="hide-s">${(n(r['Dollar/INR']) ?? 0).toFixed(1)}</td><td class="hide-s">${(n(r.Crude) ?? 0).toFixed(1)}</td></tr>`).join('')}</tbody></table></div></div>
     <div class="card c12"><p class="hint" style="margin:0">Info only, same logic as your CRASH ENGINE sheet's auto tab. MID 10's own market rule is the breadth gauge on the Today tab (stocks above their 200-day average); that is the tested one. <a href="https://docs.google.com/spreadsheets/d/1NXK31x8q3ARKWlzmGXljYPsQCxQr9mMts3IxyU33Dzc/edit" target="_blank" rel="noopener">Open the sheet ↗</a></p></div>
   </div>`;
@@ -1446,7 +1460,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v11 · 6 Dec';
+const APPV = 'v11.2 · 6 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
