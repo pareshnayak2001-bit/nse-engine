@@ -103,6 +103,69 @@ def main():
     for s in sq[sq.fillna(False)].index:
         add(s, 'Squeeze', hi52[s], f'daily range shrank to {sq_[s] * 100:.0f}% of normal, {100 * (1 - px[s] / hi52[s]):.1f}% below 52-week high', tight=round(100 * float(sq_[s]), 0))
 
+    # Resistance breakout: a flat ceiling hit at least 3 separate times in ~6 months, cleared in the last 3 days on more volume
+    va50 = V.iloc[-53:-3].mean()
+    for s in C.columns[(ok & (px > s50)).fillna(False)]:
+        h = H[s].iloc[-123:-3].values
+        if np.isnan(h).sum() > 10: continue
+        res = np.nanmax(h); near = np.where(h >= .975 * res)[0]
+        touches = 1 + int((np.diff(near) > 5).sum()) if len(near) else 0
+        if touches < 3 or near[0] > len(h) - 20: continue
+        c3 = Cf[s].iloc[-3:]
+        if c3.max() > res and px[s] <= 1.06 * res and V[s].iloc[-3:].max() >= 1.3 * va50[s]:
+            add(s, 'Resistance breakout', res, f'cleared a level touched {touches} times since {C.index[-123 + int(near[0])]:%d %b} on {V[s].iloc[-3:].max() / va50[s]:.1f}x volume')
+
+    # RS new high before price: relative strength vs NIFTY 500 at a 52-week high while the price is still below its own high
+    try:
+        I = core.load_index(core.cfg())['NIFTY500'].reindex(C.index).ffill()
+        rs = Cf.div(I, axis=0); rs_hi = rs.rolling(250, min_periods=200).max().iloc[-1]
+        rsn = ok & (rs.iloc[-1] >= .995 * rs_hi) & (px <= .97 * hi52) & (px > s200n)
+        for s in rsn[rsn.fillna(False)].index:
+            add(s, 'RS high before price', hi52[s], f'beating NIFTY 500 more than any time in a year, while price is {100 * (1 - px[s] / hi52[s]):.0f}% below its high')
+    except Exception as e:
+        core.log.warning('RS line: %s', e)
+
+    # Flag / pennant: a 20%+ run in about 3 weeks, then 5-12 quiet days within 12% holding the upper half, on less volume
+    for k in range(5, 13):
+        top_ = H.iloc[-k:].max(); bot_ = L.iloc[-k:].min()
+        pole = Cf.iloc[-k - 1] / Cf.iloc[-k - 16] - 1; frng = (top_ - bot_) / top_
+        fl = ok & (pole >= .20) & (frng <= .12) & (bot_ >= Cf.iloc[-k - 16] + .5 * (Cf.iloc[-k - 1] - Cf.iloc[-k - 16])) & (V.iloc[-k:].mean() < V.iloc[-k - 15:-k].mean()) & (px > s50)
+        for s in fl[fl.fillna(False)].index:
+            if not any(r['symbol'] == s and r['pattern'] == 'Flag / pennant' for r in rows):
+                add(s, 'Flag / pennant', top_[s], f'+{pole[s] * 100:.0f}% pole, then {k} days within {frng[s] * 100:.0f}% on lighter volume', tight=round(100 * float(frng[s]), 1), days=k)
+
+    # Gap-up on results / news: last 10 days, the low stayed above the previous day's high, close +4% or more on 2x volume, gap still held
+    ann = set()
+    try:
+        import glob as _g
+        for f in sorted(_g.glob(os.path.join(core.HERE, 'collect', 'announcements', '*.csv')))[-2:]:
+            a = pd.read_csv(f, dtype=str).fillna('')
+            a = a[a['category'].str.contains('results') | a['subject'].str.contains('Financial Result', case=False)]
+            for sy, pb in zip(a['symbol'], a['pub']):
+                d = pd.to_datetime(pb, errors='coerce')
+                if sy and pd.notna(d): ann.add((sy, d.normalize()))
+    except Exception: pass
+    ch = Cf.pct_change(fill_method=None)
+    for k in range(1, 11):
+        i = n - k; va = V.iloc[i - 50:i].mean()
+        gp = ok & (L.iloc[i] > H.iloc[i - 1]) & (ch.iloc[i] >= .04) & (V.iloc[i] >= 2 * va) & (px > H.iloc[i - 1])
+        for s in gp[gp.fillna(False)].index:
+            if any(r['symbol'] == s and r['pattern'] == 'Gap-up' for r in rows): continue
+            day = C.index[i].normalize(); res_ = any((s, day - pd.Timedelta(days=dd)) in ann for dd in range(0, 4))
+            add(s, 'Gap-up', H[s].iloc[i - 1], f"{'results ' if res_ else ''}gap-up {C.index[i]:%d %b}: +{ch.iloc[i][s] * 100:.0f}% on {V.iloc[i][s] / va[s]:.1f}x volume, gap still open", days=k - 1)
+
+    # Weekly inside bar: this week's high and low inside last week's, in an uptrend
+    wH, wL = H.resample('W-FRI').max(), L.resample('W-FRI').min()
+    if len(wH) >= 3:
+        wi = ok & (wH.iloc[-1] <= wH.iloc[-2]) & (wL.iloc[-1] >= wL.iloc[-2]) & (px > s50) & (px > s200n)
+        for s in wi[wi.fillna(False)].index:
+            add(s, 'Weekly inside bar', wH[s].iloc[-2], f'this week inside last week ({(wH[s].iloc[-2] - wL[s].iloc[-2]) / wH[s].iloc[-2] * 100:.0f}% range)')
+
+    # Volume surge: today 3x+ the 50-day volume and up 3%+
+    vs = ok & (V.iloc[-1] >= 3 * V.iloc[-51:-1].mean()) & (ch.iloc[-1] >= .03)
+    for s in vs[vs.fillna(False)].index:
+        add(s, 'Volume surge', H[s].iloc[-1], f'{V[s].iloc[-1] / V[s].iloc[-51:-1].mean():.1f}x normal volume, +{ch.iloc[-1][s] * 100:.1f}% today')
+
     P = pd.DataFrame(rows)
     if P.empty: P = pd.DataFrame(columns=['symbol', 'pattern', 'close', 'pivot', 'to_pivot', 'detail', 'r6', 'cr_day', 'date', 'tight', 'days'])
     P['hits'] = P.groupby('symbol')['symbol'].transform('count')
@@ -139,6 +202,14 @@ def board(C, V, Cf):
             d = b.idxmax(); bd.append(f"{b.max():.1f}x {'▲' if chg.loc[d, s] > 0 else '▼'} {d:%d %b}" + (f' (+{len(b) - 1} more)' if len(b) > 1 else ''))
         else: bd.append('')
     B['bigvol'] = bd
+    # RS rating 1-99 (IBD-style: 12-month return with the latest 3 months counted twice), new highs / lows today
+    r_ = lambda k: px / c.iloc[-1 - k] - 1 if len(c) > k else pd.Series(np.nan, index=syms)
+    rsr = .4 * r_(63) + .2 * r_(126) + .2 * r_(189) + .2 * r_(min(252, len(c) - 2))
+    B['rs'] = (rsr.rank(pct=True) * 98 + 1).round(0)
+    B['r20'] = (100 * r_(20)).round(1)
+    for k, n_ in [('h1m', 21), ('h6m', 126), ('h52', 252)]:
+        B[k] = (px >= c.rolling(n_, min_periods=min(n_, 60)).max().iloc[-1] * .9999).astype(int)
+    B['l52'] = (px <= c.rolling(252, min_periods=60).min().iloc[-1] * 1.0001).astype(int)
     B['cr_day'] = ((c * v).iloc[-20:].median() / 1e7).round(1)
     pr = lambda x: x.rank(pct=True).fillna(0)
     sc = .30 * pr(B.get('r100', B['r30'])) + .25 * pr(B['r30']) + .10 * pr(B['r10']) + .15 * pr(B['vs200']) + .10 * pr(B['off_high']) + .10 * pr(up_vol)

@@ -207,6 +207,24 @@ def scorecard(P):
            '(MID 10 worst year about −20%). The real test is whether MID 10 keeps beating NIFTY 500 over 12+ months.</p>']
     return out
 
+def save_watch150():
+    """Write state/watch150.csv (the live app's 🎯 Top 150) without sending the email; used when the email already went out."""
+    import io, csv
+    c = core.cfg(); core.setup_logging(c, 'daily_email')
+    P = {p['id']: p for p in c.get('portfolios', [])}; p10 = P.get(MAIN, {})
+    A, TV = core.build_panel(c); F = core.features(A, TV, core.load_index(c)); t = F['C'].index[-1]
+    hp = core.paper_path(core.paper_file(p10, 'holdings.json')) if p10 else ''
+    st = json.load(open(hp)) if hp and os.path.exists(hp) else {}
+    mid10 = list(st['pending']['target']) if st.get('pending') else sorted(st.get('units', {}))
+    W, L, fr = watch150(c, F, t, mid10)
+    b = io.StringIO(); w = csv.writer(b)
+    w.writerow(['rank', 'symbol', 'verdict', 'sector', 'close', 'from_52w_high_%', '1m_%', 'engine_rank', 'top100_rank', 'power_rank', 'power_action', 'frameworks_agree', 'when_to_buy', 'tradingview', 'screener'])
+    for i, r in enumerate(W, 1):
+        w.writerow([i, r['sym'], r['verdict'], r['sector'], round(r['close'], 2) if r['close'] else '', round(r['from_hi'], 1) if r['from_hi'] is not None else '',
+                    round(r['m1'], 1) if r['m1'] is not None else '', r['eng'] or '', r['top100'] or '', r['power'] or '', r['action'], r['agree'], r['when'],
+                    f"https://www.tradingview.com/chart/?symbol=NSE:{r['sym']}", f"https://www.screener.in/company/{r['sym']}/consolidated/"])
+    open(core.paper_path('watch150.csv'), 'w', encoding='utf-8').write(b.getvalue()); core.log.info('watch150.csv: %d rows', len(W))
+
 MAX_HTML = 95_000   # Gmail clips the message body at ~102 KB; past that the rest (and its colours) is hidden
 
 def main():
@@ -221,7 +239,11 @@ def main():
         core.log.info('daily email waits for the %02d:%02d IST run (sheets finish their evening runs first)', *SEND_AFTER); return
     sent = core.paper_path('email_sent.txt')
     if os.path.exists(sent) and open(sent).read().strip() == day and os.environ.get('FORCE_EMAIL') != 'true':
-        core.log.info('daily email for %s already sent (back-up run)', day); return
+        core.log.info('daily email for %s already sent (back-up run)', day)
+        if not os.path.exists(core.paper_path('watch150.csv')):
+            try: save_watch150()
+            except Exception as e: core.log.warning('watch150.csv: %s', e)
+        return
     P = {p['id']: p for p in c.get('portfolios', [])}; p10 = P.get(MAIN, {})
     A, TV = core.build_panel(c); px = A.ffill(limit=5).iloc[-1]
     F = core.features(A, TV, core.load_index(c)); t = F['C'].index[-1]
