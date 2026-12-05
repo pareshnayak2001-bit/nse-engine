@@ -1,0 +1,70 @@
+name: tmp fill app lists now
+on:
+  push:
+    branches: [claude/ratings-1796479154]
+    paths: ['.github/workflows/tmp-fill-now.yml']
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      TZ: Asia/Kolkata
+      SHEET_ID: ${{ secrets.SHEET_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - name: Google key
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+        run: |
+          if [ -n "$GOOGLE_SA_KEY" ]; then printf '%s' "$GOOGLE_SA_KEY" > "$RUNNER_TEMP/sa.json"; echo "GOOGLE_SA_JSON=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"; fi
+      - name: Patterns + board
+        continue-on-error: true
+        run: python patterns.py
+      - name: Top 150
+        continue-on-error: true
+        run: python -c "import daily_email; daily_email.save_watch150()"
+      - name: Push setups, board, Top 150
+        if: always()
+        run: |
+          mkdir -p /tmp/s && rm -f /tmp/s/*; for f in patterns.csv universe_board.csv watch150.csv; do [ -e state/$f ] && cp state/$f /tmp/s/; done; ls /tmp/s
+          git stash -q -u || true; git fetch -q origin main && git checkout -q -f -B fill origin/main && cp /tmp/s/* state/ && git add state
+          if ! git diff --cached --quiet; then git commit -qm "live app: setups, board, Top 150 (data to 4 Dec)" && git push origin HEAD:main; fi
+          git checkout -q -f $GITHUB_SHA && (git stash pop -q || true)
+      - name: Ratings
+        continue-on-error: true
+        env:
+          FUND_FETCH: '40'
+        run: timeout 1200 python fund_app.py
+      - name: Push ratings
+        if: always()
+        run: |
+          mkdir -p /tmp/s && rm -f /tmp/s/*; for f in fund_app.csv; do [ -e state/$f ] && cp state/$f /tmp/s/; done; ls /tmp/s
+          git stash -q -u || true; git fetch -q origin main && git checkout -q -f -B fill origin/main && cp /tmp/s/* state/ && git add state
+          if ! git diff --cached --quiet; then git commit -qm "live app: ratings (data to 4 Dec)" && git push origin HEAD:main; fi
+          git checkout -q -f $GITHUB_SHA && (git stash pop -q || true)
+      - name: Quality + EPS/PE
+        continue-on-error: true
+        env:
+          QUALITY_EPS_FETCH: '60'
+        run: timeout 2700 python quality_list.py
+      - name: Push quality EPS/PE
+        if: always()
+        run: |
+          mkdir -p /tmp/s && rm -f /tmp/s/*; for f in quality_app.csv quality_list.csv; do [ -e state/$f ] && cp state/$f /tmp/s/; done; ls /tmp/s
+          git stash -q -u || true; git fetch -q origin main && git checkout -q -f -B fill origin/main && cp /tmp/s/* state/ && git add state
+          if ! git diff --cached --quiet; then git commit -qm "live app: quality EPS/PE (data to 4 Dec)" && git push origin HEAD:main; fi
+          git checkout -q -f $GITHUB_SHA && (git stash pop -q || true)
