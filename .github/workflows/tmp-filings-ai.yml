@@ -1,33 +1,35 @@
-name: tmp filings AI test
+name: tmp board test
 on:
   push:
     branches: [claude/project-thread-37n7p3]
-    paths: ['.github/workflows/tmp-filings-ai.yml', 'filings_ai.py']
+    paths: ['.github/workflows/tmp-filings-ai.yml', 'patterns.py']
 jobs:
   t:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       TZ: Asia/Kolkata
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pandas pyyaml pypdf
-      - name: test
-        run: |
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - run: |
+          python patterns.py
           python - <<'P'
-          import core, collector, filings_ai, logging, pandas as pd
-          logging.basicConfig(level=logging.INFO)
-          c = core.cfg()
-          collector.collect_feeds()
-          filings_ai.MAX_CALLS = 3
-          filings_ai.run(None, budget_s=500)
-          u = pd.read_csv('collect/universe.csv'); print('UNIVERSE', len(u), u.why.value_counts().to_dict())
-          d = pd.read_csv('collect/ai_filings.csv'); print(d.verdict.value_counts())
-          pd.set_option('display.width', 250); pd.set_option('display.max_colwidth', 140)
-          print(d[d.verdict != 'routine'][['symbol', 'verdict', 'sev', 'line']].to_string())
-          print(d[d.verdict != 'routine'].subject.str[:100].head(20).to_string())
+          import pandas as pd; pd.set_option('display.width', 250)
+          B = pd.read_csv('state/universe_board.csv'); print(len(B), B.why.value_counts().to_dict())
+          print(B.head(25).to_string()); print(B.tail(5).to_string()); print(B[B.bigvol.notna()].head(10).to_string())
           P
+      - uses: actions/upload-artifact@v4
+        with:
+          name: board
+          path: |
+            state/universe_board.csv
+            collect/universe.csv
