@@ -25,11 +25,12 @@ concurrency:
 jobs:
   guidance:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     env:
       TZ: Asia/Kolkata
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GUIDANCE_CALLS: ${{ inputs.calls || (github.event_name == 'push' && '4') || '25' }}
+      GUIDANCE_CALLS: ${{ inputs.calls || (github.event_name == 'push' && '60') || '25' }}
+      GUIDANCE_BUDGET_S: ${{ github.event_name == 'push' && '2700' || '1500' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
