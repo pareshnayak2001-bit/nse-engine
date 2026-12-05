@@ -4,7 +4,7 @@ name: Research - crash engine data (research only)
 on:
   push:
     branches: [claude/project-thread-gjtvn0]
-    paths: ['.github/workflows/crash-bt.yml', 'backtest/crash_fetch.py']
+    paths: ['.github/workflows/crash-bt.yml', 'backtest/crash_long_fetch.py']
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 170
     env:
       TZ: Asia/Kolkata
     steps:
@@ -29,7 +29,7 @@ jobs:
       - name: Install
         run: pip install -r requirements.txt
       - name: Download free history
-        run: python backtest/crash_fetch.py
+        run: python backtest/crash_long_fetch.py
       - name: Commit data to this branch
         if: always()
         run: |
