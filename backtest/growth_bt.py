@@ -134,7 +134,7 @@ def yoy(s, k, t):
 # 2) rank lists per signal / week-end day
 RSS = 0.4 * (Cf / Cf.shift(63) - 1) + 0.2 * (Cf / Cf.shift(126) - 1) + 0.2 * (Cf / Cf.shift(189) - 1) + 0.2 * (Cf / Cf.shift(252) - 1)
 KEYS = ['t100_g', 't100_g20', 't50_g', 't50_gfirst', 't50_g20', 'live', 'live_g', 'ms', 'ms_g', 'ms_epsrank', 'ms_blend', 'ms_fast_rs']
-ROBUST = bool(os.environ.get('ROBUST')); THR = [(0.2, 0.1), (0.3, 0.2), (0.5, 0.3)]; TOPS = [30, 40, 50, 60, 75]
+ROBUST = bool(os.environ.get('ROBUST')); BIAS = bool(os.environ.get('BIAS')); THR = [(0.2, 0.1), (0.3, 0.2), (0.5, 0.3)]; TOPS = [30, 40, 50, 60, 75]
 RKS = {k: {} for k in KEYS}; cover = []; CNT = []; ME_SET = set(me)
 need = sorted(set(need) | set(me))
 for n_, d in enumerate(need):
@@ -161,6 +161,16 @@ for n_, d in enumerate(need):
     RKS['t50_g20'][d] = top(eg.reindex(g50).sort_values(ascending=False).index)       # strong growers in the top 50, fastest EPS growth first
     rs = RSS.loc[t][[s for s in ls.index if fast.get(s, False)]].dropna()
     RKS['ms_fast_rs'][d] = top(rs.sort_values(ascending=False).index)
+    if BIAS:   # survivorship check: same rules but only stocks that HAVE growth data (no-data stocks are often later delisted)
+        known = [x for x in ls.index if pd.notna(eg.get(x, np.nan))]
+        RKS.setdefault('k_ctrl', {})[d] = top(known)
+        for (ea, sa) in [(0.3, 0.2), (0.5, 0.3)]:
+            gg = (eg >= ea) & (sg >= sa)
+            for n in (50, 60):
+                tn = known[:n]; gn = [x for x in tn if gg.get(x, False)]
+                RKS.setdefault(f'k{n}_{ea}_{sa}', {})[d] = top(gn + [x for x in tn if x not in gn])
+                tn = list(ls.index[:n]); gn = [x for x in tn if gg.get(x, False)]
+                RKS.setdefault(f'ms{n}_{ea}_{sa}', {})[d] = top(gn + [x for x in tn if x not in gn])
     if ROBUST:
         for (ea, sa) in THR:
             gg = (eg >= ea) & (sg >= sa)
@@ -202,6 +212,12 @@ if ROBUST:
     for (ea, sa) in THR:
         for n in TOPS: VAR[f'Top {n} mid+small, growers first (EPS +{ea:.0%}, sales +{sa:.0%})'] = f'ms{n}_{ea}_{sa}'
         VAR[f'MID 10 top 30, growers first (EPS +{ea:.0%}, sales +{sa:.0%})'] = f'mid30_{ea}_{sa}'
+if BIAS:
+    VAR = {'MID 10 live': 'live', 'Mid+small top 10 (all stocks)': 'ms', 'Mid+small top 10, ONLY stocks with growth data (control)': 'k_ctrl'}
+    for (ea, sa) in [(0.3, 0.2), (0.5, 0.3)]:
+        for n in (50, 60):
+            VAR[f'Top {n}, growers first (EPS +{ea:.0%}, sales +{sa:.0%}), all stocks'] = f'ms{n}_{ea}_{sa}'
+            VAR[f'Top {n}, growers first (EPS +{ea:.0%}, sales +{sa:.0%}), ONLY stocks with growth data'] = f'k{n}_{ea}_{sa}'
 rows = []; yearly = {}; held = {}
 for name, key in VAR.items():
     sim = make(keep=20)
@@ -215,7 +231,7 @@ for name, key in VAR.items():
     ln = [len(v) for d, v in RKS[key].items() if d in SIG[0]]; held[name] = np.mean([min(10, x) for x in ln]) if ln else 0
     sb.log(name, f'{time.time()-t0:.0f}s')
 
-R = pd.DataFrame(rows); R.to_csv(os.path.join(sb.RES, 'growth_runs' + ('_robust' if ROBUST else '') + '.csv'), index=False)
+R = pd.DataFrame(rows); R.to_csv(os.path.join(sb.RES, 'growth_runs' + ('_bias' if BIAS else '_robust' if ROBUST else '') + '.csv'), index=False)
 pd.DataFrame(yearly).to_csv(os.path.join(sb.RES, 'growth_yearly.csv'))
 S = R.groupby('v', sort=False).agg(cagr=('cagr', 'mean'), cmin=('cagr', 'min'), dd=('maxdd', 'mean'), ddw=('maxdd', 'min'), wy=('worst_year', 'mean'),
         sh=('sharpe', 'mean'), a=('cagr_2015_20', 'mean'), b=('cagr_2021_now', 'mean'), win=('win', 'mean'), trades=('trades', 'mean'),
@@ -253,4 +269,4 @@ L += ['', '## How many of the top momentum stocks have a strong business (EPS +3
       '| Group | horizon | stock-months | avg return | median return | % that rose | avg biggest fall from peak | avg lowest point vs buy | % fell 20%+ from buy |', '|---|---|---|---|---|---|---|---|---|']
 for (g_, h_), z_ in UF.groupby(['grp', 'h']):
     L.append(f"| {'Strong growers' if g_ == 'grow' else 'Others (growth data known)'} | {h_} | {len(z_)} | {p(z_.ret.mean())}% | {p(z_.ret.median())}% | {p((z_.ret > 0).mean())}% | {p(z_.dd.mean())}% | {p(z_.low.mean())}% | {p((z_.low <= -0.2).mean())}% |")
-open(os.path.join(sb.RES, 'growth_summary' + ('_robust' if ROBUST else '') + '.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+open(os.path.join(sb.RES, 'growth_summary' + ('_bias' if BIAS else '_robust' if ROBUST else '') + '.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
