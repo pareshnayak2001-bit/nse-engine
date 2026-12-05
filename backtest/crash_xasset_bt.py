@@ -35,9 +35,44 @@ def spikes(idx):
         if s is None: continue
         s = s[s > 0] if lg else s
         S[k] = fo(z10(s, up, lg).astype(float).where(s.shift(10).notna()))
+    ok = lambda *a: all(v is not None for v in a)
+    xlu, xlp, xlk, xlf, spx = rd('xlu'), rd('xlp'), rd('xlk'), rd('xlf'), rd('spx')
+    more = {'Defensives beat tech (US utilities+staples vs tech)': ((xlu * xlp) ** 0.5 / xlk if ok(xlu, xlp, xlk) else None, True, True),
+            'US banks lag S&P 500': (xlf / spx if ok(xlf, spx) else None, False, True),
+            'Hong Kong drops': (rd('hsi'), False, True), 'Shanghai drops': (rd('shanghai'), False, True),
+            'Bond volatility (MOVE) spikes': (rd('move'), True, True), 'Silver surges': (rd('silver'), True, True),
+            'Platinum drops': (rd('platinum'), False, True), 'Swiss franc strengthens': (rd('usdchf'), False, True),
+            'US small caps lag (Russell 2000 vs S&P)': (rd('rut') / spx if ok(rd('rut'), spx) else None, False, True),
+            'Emerging markets drop': (cb.splice(rd('eem'), rd('veiex')), False, True)}
+    for k, (s, up, lg) in more.items():
+        if s is None: continue
+        s = s.dropna(); s = s[s > 0]
+        S[k] = fo(z10(s, up, lg).astype(float).where(s.shift(10).notna()))
+    # Indian relative moves (same-day, Indian close)
+    nb, n50, sc, mc = rd('niftybank'), rd('nifty50'), rd('smallcap_nse'), rd('midcap_nse')
+    for k, a in [('Indian banks lag NIFTY', nb), ('Indian small caps lag NIFTY', sc), ('Indian midcaps lag NIFTY', mc)]:
+        if a is not None and n50 is not None:
+            rr = (a / n50).dropna(); S[k] = z10(rr, False).astype(float).where(rr.shift(10).notna()).reindex(idx, method='ffill', limit=5)
+    # US yield curve 10y - 3m (both from Yahoo, x1 percent): inverted
+    tnx, irx = rd('ust10'), rd('irx')
+    if ok(tnx, irx):
+        cv = (tnx - irx).dropna(); S['US curve 10y-3m inverted'] = fo((cv < 0).astype(float))
+        S['US curve re-steepens after inversion (+0.5 in 20d, was inverted)'] = fo(((cv - cv.shift(20) >= 0.5) & (cv.rolling(120).min() < 0)).astype(float))
+    # global breadth: % of world indices above their 200-day average
+    W = {k: rd(k) for k in ['spx', 'ftse', 'dax', 'n225', 'axjo', 'bvsp', 'gsptsc', 'ks11', 'twii', 'fchi', 'mxx', 'jkse', 'hsi']}
+    W = {k: v for k, v in W.items() if v is not None}
+    if len(W) >= 8:
+        G = pd.DataFrame({k: v[~v.index.duplicated()] for k, v in W.items()}).sort_index().ffill(limit=5)
+        gb = 100 * (G > G.rolling(200, min_periods=180).mean()).sum(axis=1) / G.rolling(200, min_periods=180).mean().notna().sum(axis=1).replace(0, np.nan)
+        gb = gb[G.notna().sum(axis=1) >= 8]
+        S['Global breadth < 40% of world indices above 200-DMA'] = fo((gb < 40).astype(float).where(gb.notna()))
+        S['Global breadth falls 30+ pts in 20 days'] = fo(((gb - gb.shift(20)) <= -30).astype(float).where(gb.notna()))
     D = pd.DataFrame(S)
-    D['2+ different spikes within 5 days'] = (D.fillna(0).rolling(5).max().sum(axis=1) >= 2).astype(float)
-    D['3+ different spikes within 5 days'] = (D.drop(columns=['2+ different spikes within 5 days']).fillna(0).rolling(5).max().sum(axis=1) >= 3).astype(float)
+    flow = ['Gold surges', 'Gold/silver ratio surges', 'Dollar index jumps', 'US 10y yield jumps', 'Junk bonds fall (credit stress)']
+    D['RISK-OFF FLOW: 2+ of gold, gold/silver, dollar, US yield, junk within 5 days'] = (D[flow].fillna(0).rolling(5).max().sum(axis=1) >= 2).astype(float)
+    base_cols = [c for c in raw if c in D.columns]   # the original 13 spike signals
+    D['2+ different spikes within 5 days'] = (D[base_cols].fillna(0).rolling(5).max().sum(axis=1) >= 2).astype(float)
+    D['3+ different spikes within 5 days'] = (D[base_cols].fillna(0).rolling(5).max().sum(axis=1) >= 3).astype(float)
     return D
 
 def main():
