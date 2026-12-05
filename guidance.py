@@ -9,8 +9,9 @@ Stocks (up to GUIDANCE_STOCKS, default 100), in this order:
 
 Transcript: the newest of
   - an NSE filing of the transcript seen by collector.py (collect/announcements, PDF on nsearchives.nseindia.com), or
-  - the latest "Transcript" link in the Concalls box of the public Screener page (often a BSE link; BSE refuses GitHub's
-    servers, so for those Gemini reads the PDF itself through its URL tool; if that also fails the stock is skipped).
+  - the stock's NSE announcements over the last ~6 months (www.nseindia.com API, the same session alerts.py uses), or
+  - the latest "Transcript" link in the Concalls box of the public Screener page (often a BSE PDF, fetched with a BSE
+    Referer; a stock whose transcript cannot be read is skipped and retried next run).
   If a quarter has no transcript, its investor presentation (PPT) is used instead and the row says so.
 
 Gemini (free tier, GEMINI_API_KEY) writes, from the transcript only: tone (positive / mixed / cautious), a one-line outlook,
@@ -68,7 +69,7 @@ def screener_concall(c, sym):
     return None
 
 def nse_transcripts():
-    """{symbol: (date, pdf link)} newest transcript PDFs filed on NSE (from collector.py's announcement files)."""
+    """{symbol: (date, pdf link)} newest transcript PDFs filed on NSE in the last few weeks (collector.py's announcement files)."""
     out = {}
     for f in sorted(glob.glob(os.path.join(core.HERE, 'collect', 'announcements', '*.csv')))[-5:]:
         try: A = pd.read_csv(f, dtype=str).fillna('')
@@ -79,14 +80,40 @@ def nse_transcripts():
             if pd.notna(d) and (s not in out or d > out[s][0]): out[s] = (d, l)
     return out
 
+_nse = None
+def nse_api_transcript(sym, days=200):
+    """Newest transcript PDF in the stock's NSE announcements (www.nseindia.com API, works from GitHub): (date, link) or None."""
+    global _nse
+    if _nse is None:
+        try:
+            from alerts import NSE
+            _nse = NSE()
+        except Exception as e:
+            log('NSE session failed:', e); _nse = False
+    if not _nse: return None
+    F = lambda d: d.strftime('%d-%m-%Y'); today = dt.date.today()
+    j = _nse.get('corporate-announcements', index='equities', symbol=sym, from_date=F(today - dt.timedelta(days=days)), to_date=F(today))
+    best = None
+    for r in (j if isinstance(j, list) else (j or {}).get('data', []) if isinstance(j, dict) else []):
+        txt = f"{r.get('desc', '')} {r.get('attchmntText', '')}"
+        link = str(r.get('attchmntFile') or '')
+        if not re.search(r'transcript', txt, re.I) or not link.lower().endswith('.pdf'): continue
+        if re.search(r'audio|recording|intimation of (schedule|meet)', txt, re.I) and not re.search(r'transcript of', txt, re.I): continue
+        d = pd.to_datetime(r.get('an_dt') or r.get('sort_date') or r.get('dt'), errors='coerce', dayfirst=True)
+        if pd.notna(d) and (best is None or d > best[0]): best = (d, link)
+    return best
+
 def month_of(label):
     try: mo, y = label.split(); return dt.date(int(y), MON[mo.lower()[:3]], 1)
     except Exception: return None
 
 # ───────────── text + Gemini ─────────────
 def pdf_text(url, n=70000):
-    try: raw = core.http_get(url, timeout=40, tries=2)
-    except Exception: return ''
+    try:
+        hdr = {**core.UA, 'Referer': 'https://www.bseindia.com/'} if 'bseindia.com' in url else core.UA
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=40).read()
+    except Exception as e:
+        log(f'pdf fetch failed ({type(e).__name__} {str(e)[:80]}): {url}'); return ''
     if not raw or raw[:4] != b'%PDF': return ''
     try:
         from pypdf import PdfReader
@@ -116,25 +143,15 @@ def _models(key):
 
 def gemini(key, models, sym, url, text, kind):
     what = 'call transcript' if kind == 'transcript' else 'investor presentation'
-    if text:
-        prompt = PROMPT.format(what=what) + f'\nCompany: {sym} (NSE)\n\n{what.upper()}:\n' + text
-        gen = {'responseMimeType': 'application/json', 'temperature': 0.1, 'maxOutputTokens': 2048}
-        body = {'contents': [{'parts': [{'text': prompt}]}], 'generationConfig': gen}
-    else:   # Gemini fetches the PDF itself (BSE links)
-        prompt = PROMPT.format(what=what) + f'\nCompany: {sym} (NSE). Read this document first: {url}\nReply with the JSON only.'
-        body = {'contents': [{'parts': [{'text': prompt}]}], 'tools': [{'url_context': {}}],
-                'generationConfig': {'temperature': 0.1, 'maxOutputTokens': 2048}}
+    prompt = PROMPT.format(what=what) + f'\nCompany: {sym} (NSE)\n\n{what.upper()}:\n' + text
+    body = {'contents': [{'parts': [{'text': prompt}]}],
+            'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.1, 'maxOutputTokens': 2048}}
     data = json.dumps(body).encode()
     for m in models:
         try:
             r = urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent',
-                                       data=data, headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=180)
+                                       data=data, headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=120)
             cand = json.loads(r.read())['candidates'][0]
-            if not text:     # only trust the answer if Gemini really read the document
-                meta = (cand.get('urlContextMetadata') or cand.get('url_context_metadata') or {}).get('urlMetadata') or []
-                st = [str(x.get('urlRetrievalStatus', '')) for x in meta]
-                if not any('SUCCESS' in s for s in st):
-                    log(f'{sym}: Gemini could not open the document ({", ".join(st) or "no fetch"})'); return None
             t = ''.join(p.get('text', '') for p in cand['content']['parts'])
             j = json.loads(re.search(r'\{[\s\S]*\}', t).group(0))
             clean = lambda k, n: re.sub(r'\s+', ' ', str(j.get(k, '') or '')).strip()[:n]
@@ -162,9 +179,9 @@ def run(c):
         except Exception as e: sc = None; log(f'{s}: screener failed {e}')
         src = None
         if sc and sc[1]: src = (month_of(sc[0]), sc[1], 'transcript', sc[0])
-        n = NSE.get(s)
-        if n and (src is None or src[0] is None or n[0].date() >= src[0]):
-            src = (n[0].date(), n[1], 'transcript', n[0].strftime('%b %Y'))
+        n = NSE.get(s) or nse_api_transcript(s)
+        if n and (src is None or src[0] is None or n[0].date() >= src[0] - dt.timedelta(days=31)):
+            src = (n[0].date(), n[1], 'transcript', n[0].strftime('%b %Y'))   # the NSE copy opens from GitHub; prefer it
         if src is None and sc and sc[2]: src = (month_of(sc[0]), sc[2], 'presentation', sc[0])
         if src is None: continue
         if src[0] and src[0] < dt.date.today() - dt.timedelta(days=270): continue   # no call in 9 months: nothing current to say
@@ -174,12 +191,12 @@ def run(c):
     rows, calls = [], 0
     for s, (d, url, kind, label) in todo:
         if calls >= MAX_CALLS or time.time() - t0 > budget: break
-        text = pdf_text(url) if 'bseindia.com' not in url else ''
-        if text and len(text) < 1500: text = ''
+        text = pdf_text(url)
+        if len(text) < 1500: log(f'{s}: transcript not readable, skipped'); continue
         r = gemini(key, models, s, url, text, kind); calls += 1
         if r:
             if not r['call']: r['call'] = label
-            rows.append({'symbol': s, 'kind': kind, 'source': url, 'via': 'pdf' if text else 'gemini-url',
+            rows.append({'symbol': s, 'kind': kind, 'source': url, 'via': 'nse' if 'nseindia' in url else 'bse' if 'bseindia' in url else 'web',
                          'at': dt.datetime.now().isoformat(timespec='minutes'), **r})
             log(f"{s}: {r['tone']} · {r['outlook'][:90]}")
         time.sleep(7)    # free tier: stay well under the per-minute limit
