@@ -36,7 +36,7 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - run: pip install pandas numpy pyyaml pypdf
+      - run: pip install pandas numpy pyyaml pypdf requests
       - name: Restore Screener page cache (read only)
         uses: actions/cache/restore@v4
         with:
