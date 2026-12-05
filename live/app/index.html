@@ -561,6 +561,26 @@ function renderToday(M, PF) {
   if (nk) candles(nk, 'intra').then(c => { const el = $('niftyChart'); if (!el || view !== 'today') return;
     el.innerHTML = lineChart([{ pts: c.map(x => [tms(x[0]), x[4]]), color: (n50.chg || 0) >= 0 ? 'var(--up)' : 'var(--dn)', area: true, w: 2.2 }], { h: 230, refs: [{ y: (P[nk] || {}).cp, label: 'prev close' }], xfmt: hhmm, yfmt: f0, empty: 'Chart appears once Upstox returns today’s candles.' }); });
 }
+// sector rotation (RRG-style): each sector's 30-day and last-10-day return vs the whole ~900-stock list (medians)
+function rotationHtml() {
+  const B = listRows('universe_board.csv'); if (!B) return '';
+  const med = a => { const v = a.filter(x => x != null && !isNaN(x)).sort((p, q) => p - q); return v.length ? v[Math.floor(v.length / 2)] : null; };
+  const m30 = med(B.map(r => num(r.r30))), m10 = med(B.map(r => num(r.r10))), G = {};
+  for (const r of B) { const sc = sectorOf(r.symbol); if (!sc || sc === '–' || sc === 'Other') continue; (G[sc] || (G[sc] = [])).push(r); }
+  const S = Object.entries(G).filter(([, a]) => a.length >= 5).map(([n, a]) => ({ n, k: a.length, x: med(a.map(r => num(r.r30))) - m30, y: med(a.map(r => num(r.r10))) - m10 }));
+  if (S.length < 3) return '';
+  const Q = [['Leading', 'up', s => s.x >= 0 && s.y >= 0, 'stronger than the market and still pulling ahead'], ['Improving', 'acc', s => s.x < 0 && s.y >= 0, 'weak over the month but turning up lately'],
+             ['Weakening', 'warn', s => s.x >= 0 && s.y < 0, 'strong over the month but slowing lately'], ['Lagging', 'dn', s => s.x < 0 && s.y < 0, 'weaker than the market and still slipping']];
+  const W = 560, H = 300, P = 30, mx = Math.max(2, ...S.map(s => Math.abs(s.x))) * 1.15, my = Math.max(1, ...S.map(s => Math.abs(s.y))) * 1.15;
+  const X = v => W / 2 + v / mx * (W / 2 - P), Y = v => H / 2 - v / my * (H / 2 - P);
+  const col = s => s.x >= 0 ? (s.y >= 0 ? 'var(--up)' : 'var(--warn)') : (s.y >= 0 ? 'var(--acc)' : 'var(--dn)');
+  const svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:320px" class="hide-s"><line x1="${W / 2}" y1="8" x2="${W / 2}" y2="${H - 8}" stroke="var(--line)"/><line x1="8" y1="${H / 2}" x2="${W - 8}" y2="${H / 2}" stroke="var(--line)"/>
+    <text x="${W - 10}" y="18" text-anchor="end" font-size="11" fill="var(--up)">LEADING</text><text x="10" y="18" font-size="11" fill="var(--acc)">IMPROVING</text><text x="${W - 10}" y="${H - 10}" text-anchor="end" font-size="11" fill="var(--warn)">WEAKENING</text><text x="10" y="${H - 10}" font-size="11" fill="var(--dn)">LAGGING</text>
+    ${S.map(s => `<circle cx="${X(s.x).toFixed(1)}" cy="${Y(s.y).toFixed(1)}" r="${Math.min(9, 3 + Math.sqrt(s.k))}" fill="${col(s)}" fill-opacity=".55"/><text x="${(X(s.x) + 8).toFixed(1)}" y="${(Y(s.y) + 4).toFixed(1)}" font-size="10.5" fill="var(--ink)">${esc(s.n)}</text>`).join('')}</svg>`;
+  return `<div class="card" style="margin-bottom:14px"><h3>Sector rotation <span class="r mute">30-day vs last 10 days, against all ~900 stocks</span></h3>${svg}
+    <div class="grid" style="gap:8px;margin-top:6px">${Q.map(([q, c, f, why]) => { const a = S.filter(f).sort((p, r) => (r.x + r.y) - (p.x + p.y)); return `<div class="c6" style="font-size:12.5px"><b class="${c === 'acc' ? '' : c}" style="${c === 'acc' ? 'color:var(--acc)' : ''}">${q}</b> <span class="mute">${why}</span><div>${a.map(s => esc(s.n)).join(' · ') || '<span class="mute">none</span>'}</div></div>`; }).join('')}</div>
+    <p class="hint">Right = beat the market over 30 days; up = beating it in the last 10 days. Sectors usually move round clockwise: Improving → Leading → Weakening → Lagging. Info only.</p></div>`;
+}
 function renderHeat() {
   const u = universe(), held = new Set(ports().flatMap(p => p.rows.map(r => r.sym))), mid = new Set((ports().find(p => p.id === 'mid10') || { rows: [] }).rows.map(r => r.sym)),
         mom = new Set((ports().find(p => p.id === 'main') || { rows: [] }).rows.map(r => r.sym)), cand = new Set(D.cands.map(c => c.sym)), top = new Set(D.ref.filter(r => r[7]).map(r => r[0]));
@@ -573,7 +593,7 @@ function renderHeat() {
   const secs = Object.entries(groups).map(([n, a]) => ({ n, a: a.sort((p, q) => (q.v ?? -99) - (p.v ?? -99)), m: med(a) })).sort((p, q) => (q.m ?? -99) - (p.m ?? -99));
   const scale = heatMetric === 'today' ? 1 : 3;
   const chip = (k, l, cur, fn) => `<button data-${fn}="${k}" class="${cur === k ? 'on' : ''}">${l}</button>`;
-  $('v-heat').innerHTML = `<div class="card"><h3>Heatmap <span class="r legendbar">${heatMetric === 'today' ? '−4%' : '−12%'} <i></i> ${heatMetric === 'today' ? '+4%' : '+12%'}</span></h3>
+  $('v-heat').innerHTML = `${rotationHtml()}<div class="card"><h3>Heatmap <span class="r legendbar">${heatMetric === 'today' ? '−4%' : '−12%'} <i></i> ${heatMetric === 'today' ? '+4%' : '+12%'}</span></h3>
     <div class="chips">${chip('all', 'All 500', heatFilter, 'hf')}${chip('mid10', 'MID 10', heatFilter, 'hf')}${chip('main', 'MOMENTUM 20', heatFilter, 'hf')}${chip('cand', 'Candidates', heatFilter, 'hf')}
       <span style="width:12px"></span>${chip('today', 'Today %', heatMetric, 'hm')}${chip('d50', 'vs 50-day avg', heatMetric, 'hm')}${chip('d200', 'vs 200-day avg', heatMetric, 'hm')}</div>
     ${secs.map(g => `<div class="sector"><h4>${esc(g.n)} <span class="${cls(g.m)}">${g.m == null ? '' : (g.m > 0 ? '+' : '') + g.m.toFixed(2) + '%'}</span> <span class="mute">· ${g.a.length}</span></h4>
@@ -1121,7 +1141,7 @@ let patSel = LS.get('patSel', 'all');
 function renderSetups() {
   const P0 = listRows('patterns.csv');
   if (!P0) { $('v-setups').innerHTML = '<div class="card empty">The pattern scanner runs with the evening engine; the first list arrives after Monday evening’s run.</div>'; return; }
-  const pats = ['VCP setup', 'Volume breakout', 'Cup & handle', 'Flat base', '3 weeks tight', 'NR7 / inside', 'Squeeze'];
+  const pats = ['VCP setup', 'Volume breakout', 'Resistance breakout', 'RS high before price', 'Flag / pennant', 'Gap-up', 'Cup & handle', 'Flat base', '3 weeks tight', 'Weekly inside bar', 'NR7 / inside', 'Squeeze', 'Volume surge'].filter(p => P0.some(r => r.pattern === p) || ['VCP setup', 'Volume breakout'].includes(p));
   const cnt = p => P0.filter(r => r.pattern === p).length, multi = P0.filter(r => +r.hits >= 2);
   let R = patSel === 'all' ? P0 : patSel === 'multi' ? multi : P0.filter(r => r.pattern === patSel);
   const held = new Set(ports().flatMap(p => p.rows.map(r => r.sym)));
@@ -1129,7 +1149,12 @@ function renderSetups() {
   const { so, rows } = sortRows('p', R, cols, { k: 'piv', asc: true });
   const desc = { 'VCP setup': 'uptrend, base ≤35% deep, three shrinking ranges, last 10 days ≤12%, volume drying up, within 8% of the base high', 'Volume breakout': 'closed above its 60-day high on ≥1.5× volume in the last 5 days, still near the pivot',
     'Cup & handle': 'rounded 12–35% cup over 3–6 months, back near the left lip, short handle ≤12% in the upper half', 'Flat base': '25 days within 15% after a 20%+ six-month run', '3 weeks tight': 'last three weekly closes within 1.5%',
-    'NR7 / inside': 'narrowest day of the last 7, or an inside day, in an uptrend', 'Squeeze': 'daily range under 55% of normal, near the 52-week high' };
+    'NR7 / inside': 'narrowest day of the last 7, or an inside day, in an uptrend', 'Squeeze': 'daily range under 55% of normal, near the 52-week high',
+    'Resistance breakout': 'cleared a flat ceiling it had hit at least 3 separate times in about 6 months, in the last 3 days, on 1.3×+ volume',
+    'RS high before price': 'beating NIFTY 500 by more than at any time in a year while the price is still below its own 52-week high (often leads the price)',
+    'Flag / pennant': 'a 20%+ run in about 3 weeks, then 5–12 quiet days within 12% holding the upper half of the run, on lighter volume',
+    'Gap-up': 'opened above the previous day\'s high and closed 4%+ up on 2×+ volume in the last 10 days, gap not filled yet; "results" when it came within 3 days of a results filing',
+    'Weekly inside bar': 'this week\'s high and low stayed inside last week\'s, in an uptrend', 'Volume surge': 'today 3×+ the normal volume and up 3%+' };
   $('v-setups').innerHTML = `<div class="card"><h3>📐 Tightening setups <span class="r mute">${(P0[0] || {}).date || ''} · ${P0.length} hits</span></h3>
     <div class="chips"><button data-pat="all" class="${patSel === 'all' ? 'on' : ''}">All ${P0.length}</button><button data-pat="multi" class="${patSel === 'multi' ? 'on' : ''}">2+ patterns ${new Set(multi.map(r => r.symbol)).size}</button>${pats.map(p => `<button data-pat="${p}" class="${patSel === p ? 'on' : ''}">${p} ${cnt(p)}</button>`).join('')}</div>
     ${desc[patSel] ? `<p class="hint" style="margin-top:0">${patSel}: ${desc[patSel]}.</p>` : ''}
