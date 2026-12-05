@@ -202,6 +202,14 @@ def board(C, V, Cf):
             d = b.idxmax(); bd.append(f"{b.max():.1f}x {'▲' if chg.loc[d, s] > 0 else '▼'} {d:%d %b}" + (f' (+{len(b) - 1} more)' if len(b) > 1 else ''))
         else: bd.append('')
     B['bigvol'] = bd
+    # RS rating 1-99 (IBD-style: 12-month return with the latest 3 months counted twice), new highs / lows today
+    r_ = lambda k: px / c.iloc[-1 - k] - 1 if len(c) > k else pd.Series(np.nan, index=syms)
+    rsr = .4 * r_(63) + .2 * r_(126) + .2 * r_(189) + .2 * r_(min(252, len(c) - 2))
+    B['rs'] = (rsr.rank(pct=True) * 98 + 1).round(0)
+    B['r20'] = (100 * r_(20)).round(1)
+    for k, n_ in [('h1m', 21), ('h6m', 126), ('h52', 252)]:
+        B[k] = (px >= c.rolling(n_, min_periods=min(n_, 60)).max().iloc[-1] * .9999).astype(int)
+    B['l52'] = (px <= c.rolling(252, min_periods=60).min().iloc[-1] * 1.0001).astype(int)
     B['cr_day'] = ((c * v).iloc[-20:].median() / 1e7).round(1)
     pr = lambda x: x.rank(pct=True).fillna(0)
     sc = .30 * pr(B.get('r100', B['r30'])) + .25 * pr(B['r30']) + .10 * pr(B['r10']) + .15 * pr(B['vs200']) + .10 * pr(B['off_high']) + .10 * pr(up_vol)
