@@ -31,6 +31,7 @@ jobs:
           GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
         run: |
           if [ -n "$GOOGLE_SA_KEY" ]; then printf '%s' "$GOOGLE_SA_KEY" > "$RUNNER_TEMP/sa.json"; echo "GOOGLE_SA_JSON=$RUNNER_TEMP/sa.json" >> "$GITHUB_ENV"; fi
+      - run: git config --global user.name "nse-engine bot" && git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Patterns + board
         continue-on-error: true
         run: python patterns.py
