@@ -296,6 +296,10 @@ def main():
             parts.append('<h3 style="margin:16px 0 4px">📋 Other breadth readings</h3>')
             parts.append(table(['Reading', 'Today', '5 days ago', 'How to read'], rows))
     # MID 10
+    if (c.get('wealth') or {}).get('email'):
+        try:
+            import wealth; parts.append(wealth.email_section(esc))
+        except Exception as e: core.log.error('wealth email section failed: %s', e)
     parts.append(f'<h2 style="margin:16px 0 4px">🚀 {esc(p10.get("name", "MID 10"))}</h2>')
     logp = os.path.join(core.HERE, core.paper_file(p10, 'paper_log.csv'))
     if os.path.exists(logp):
