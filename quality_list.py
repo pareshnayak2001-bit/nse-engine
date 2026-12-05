@@ -39,6 +39,32 @@ def refresh(c, adv, budget=120):
     N.index.name = 'symbol'; N.reset_index().to_csv(STATE, index=False)
     core.log.info('quality list refreshed: fetched %d pages, %d judged, STRICT %d, BROAD %d', n, len(N), (N['list'] == 'STRICT').sum(), (N['list'] == 'BROAD').sum())
 
+def eps_pe(c, sym, fetch):
+    """EPS / PE trend from Screener's 5-year chart data (cached ~6 days; fetched only when `fetch`). Info only.
+    eps_streak = TTM EPS rises in a row, eps_yoy = TTM EPS vs about a year earlier, pe / pe_1y = P/E now and a year ago, pe_med = 5y median."""
+    import json, time as _t
+    cp = os.path.join(c['data']['path'], 'screener', sym + '.chart.json')
+    if fetch or os.path.exists(cp): core.pe_eps_info(c, sym)
+    if not os.path.exists(cp): return {}
+    out = {}
+    for d in json.load(open(cp)).get('datasets', []):
+        v = [(x[0], float(x[1])) for x in d.get('values', []) if x[1] is not None]
+        if not v: continue
+        if d.get('metric') == 'EPS':
+            e = [x for i, x in enumerate(v) if i == 0 or x[1] != v[i - 1][1]]; n = 0
+            for i in range(len(e) - 1, 0, -1):
+                if e[i][1] > e[i - 1][1]: n += 1
+                else: break
+            out['eps_streak'] = n; out['eps'] = e[-1][1]
+            yr = [x for x in e if x[0] <= str(dt.date.fromisoformat(e[-1][0][:10]) - dt.timedelta(days=330))]
+            if yr and yr[-1][1] > 0: out['eps_yoy'] = round(e[-1][1] / yr[-1][1] - 1, 4)
+        elif d.get('metric') == 'Price to Earning':
+            out['pe'] = v[-1][1]
+            yr = [x for x in v if x[0] <= str(dt.date.fromisoformat(v[-1][0][:10]) - dt.timedelta(days=365))]
+            if yr: out['pe_1y'] = yr[-1][1]
+        elif 'Median' in str(d.get('label', '')): out['pe_med'] = v[-1][1]
+    return out
+
 def main():
     c = core.cfg(); core.setup_logging(c, 'quality_list')
     A, TV = core.build_panel(c); Cf = A.ffill(limit=5)
@@ -56,6 +82,20 @@ def main():
     sy = M['symbol']; mom = (z((r6 / vol)[sy]) + z((r12 / vol)[sy])) / 2
     M['mom'] = mom.values; M['up'] = (C[sy] > d200[sy]).values
     M = M.sort_values(['up', 'mom'], ascending=False)
+    try:   # compact copy for the phone / Mac live app (⭐ Quality tab); info only
+        Q = M[['symbol', 'list', 'fy', 'roce3', 'de', 'np_cagr3', 'sales_cagr3', 'cfo_np', 'fin', 'up']].copy()
+        sq = Q['symbol']
+        Q['mom'] = M['mom'].round(3).values; Q['r6'] = r6[sq].round(4).values; Q['r12'] = r12[sq].round(4).values
+        Q['from_hi'] = (C[sq] / hi[sq] - 1).round(4).values; Q['cr_day'] = (adv[sq] / 1e7).round(1).values; Q['date'] = str(t.date())
+        E, budget = {}, int(os.environ.get('QUALITY_EPS_FETCH', '40'))
+        for sym in sq:
+            cp = os.path.join(c['data']['path'], 'screener', sym + '.chart.json'); new = not os.path.exists(cp) or dt.datetime.now().timestamp() - os.path.getmtime(cp) > 6 * 86400
+            try: E[sym] = eps_pe(c, sym, fetch=new and budget > 0)
+            except Exception as e: core.log.warning('eps/pe %s: %s', sym, e); E[sym] = {}
+            if new and budget > 0: budget -= 1
+        for k in ['eps', 'eps_streak', 'eps_yoy', 'pe', 'pe_1y', 'pe_med']: Q[k] = [E[x].get(k) for x in sq]
+        Q.to_csv(os.path.join(core.HERE, 'state', 'quality_app.csv'), index=False)
+    except Exception as e: core.log.warning('quality_app.csv: %s', e)
     pct = lambda x: '' if pd.isna(x) else round(100 * float(x), 1)
     hdr = ['#', 'Symbol (TradingView)', 'Screener', 'List', 'Momentum rank in list', 'Above 200-DMA', 'Close', 'From 52w high %', '6m %', '12m %',
            'ROCE 3y avg %', 'Debt/equity', 'Profit growth 3y %/yr', 'Sales growth 3y %/yr', 'Cash flow / profit %', 'Rs Cr/day', 'Latest annual']

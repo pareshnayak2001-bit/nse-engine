@@ -115,6 +115,12 @@ jobs:
         continue-on-error: true
         run: python quality_list.py
 
+      - name: Pattern scanner for the live app (info only)
+        id: patterns
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python patterns.py
+
       - name: BSE-only watch tab (stocks on BSE but not NSE)
         id: bse
         if: github.event.schedule != '37 4 * * 6'
