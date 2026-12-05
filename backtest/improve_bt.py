@@ -122,6 +122,8 @@ for name, (kw, refill, tr2) in VAR.items():
             rows.append({'v': name, 'offset': f'{a_}+{b_}', **st, 'win': np.mean(np.array(tr) > 0), 'trades': len(tr) / 2,
                          'exits': (out[a_][2] + out[b_][2]) / 2, 'tax': (out[a_][3] + out[b_][3]) / 2})
             if a_ == 0: yearly[name] = y
+            if os.environ.get('SAVE_NAV'):
+                pd.DataFrame({'mid10': nav, 'br200': br.reindex(nav.index), 'gold': G.reindex(nav.index)}).to_csv(os.path.join(sb.RES, f'mid10_nav_{a_}_{b_}.csv'))
     sb.log(name, f'{time.time()-t0:.0f}s')
 
 R = pd.DataFrame(rows); R.to_csv(os.path.join(sb.RES, 'improve_runs' + os.environ.get('TAG', '') + '.csv'), index=False)

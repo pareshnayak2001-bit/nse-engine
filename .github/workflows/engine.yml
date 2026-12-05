@@ -115,11 +115,25 @@ jobs:
         continue-on-error: true
         run: python quality_list.py
 
+      - name: Pattern scanner for the live app (info only)
+        id: patterns
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python patterns.py
+
       - name: BSE-only watch tab (stocks on BSE but not NSE)
         id: bse
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         run: python bse_watch.py
+
+      - name: Whole-wealth plan (💰 tabs, gold crash rule + March band check on Telegram)
+        id: wealth
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        env:
+          TEST_ALERT: ${{ inputs.test_alerts }}
+        run: python wealth.py
 
       - name: MID 10 alerts on Telegram (near stop, results date, bulk/block deals, promoter / insider filings)
         id: alerts
@@ -179,7 +193,7 @@ jobs:
         if: always()
         env:
           JOB: ${{ job.status }}
-          FAILED: ${{ steps.monitor.outcome == 'failure' && 'market monitor, ' || '' }}${{ steps.crash.outcome == 'failure' && 'crash sheet, ' || '' }}${{ steps.email.outcome == 'failure' && 'daily email, ' || '' }}${{ steps.watch.outcome == 'failure' && 'watchlists, ' || '' }}${{ steps.bse.outcome == 'failure' && 'BSE-only tab, ' || '' }}${{ steps.dash.outcome == 'failure' && 'dashboard, ' || '' }}${{ steps.botdata.outcome == 'failure' && 'Telegram bot data, ' || '' }}
+          FAILED: ${{ steps.monitor.outcome == 'failure' && 'market monitor, ' || '' }}${{ steps.crash.outcome == 'failure' && 'crash sheet, ' || '' }}${{ steps.email.outcome == 'failure' && 'daily email, ' || '' }}${{ steps.watch.outcome == 'failure' && 'watchlists, ' || '' }}${{ steps.bse.outcome == 'failure' && 'BSE-only tab, ' || '' }}${{ steps.dash.outcome == 'failure' && 'dashboard, ' || '' }}${{ steps.botdata.outcome == 'failure' && 'Telegram bot data, ' || '' }}${{ steps.wealth.outcome == 'failure' && 'wealth plan, ' || '' }}
           URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ "$JOB" != "success" ] || [ -n "$FAILED" ]; then

@@ -135,3 +135,12 @@ smart_money:                     # smart_money.py: names matched (case-insensiti
     Matthews: 'MATTHEWS'
     IFC (World Bank): 'INTERNATIONAL FINANCE CORPORATION'
   no_deal_alerts: 'MORGAN STANLEY|SOCIETE GENERALE|NOMURA|GOLDMAN SACHS'   # these trade daily as brokers / market makers: their deals stay in the sheet only
+wealth:                          # 💰 whole-wealth plan (wealth.py): alerts only, never trades, MID 10 rules untouched
+  targets: {mid10: 40, funds: 35, us: 10, gold: 15}   # % of all long-term money (PARESH 5 Dec 2026; backtest/wealth_bt.py)
+  band: 5                        # act only when a part is more than 5 points from its target (checked every March)
+  mid10_cap: 45                  # MID 10 never above 45% of the total
+  crash_drawdown: 20             # gold crash rule: NIFTY 50 month-end close 20%+ below its high -> half the gold into equity
+  transition_until: '2028-03-31' # build-up phase: fix gaps with new money, don't sell funds
+  input_tab: "💰 WEALTH INPUT"     # PARESH types values here; the engine only reads it
+  plan_tab: "💰 WEALTH PLAN"
+  email: true                    # daily email section (PARESH approved the preview 5 Dec 2026)

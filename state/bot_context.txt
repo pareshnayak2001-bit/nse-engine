@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 04 Dec 2026 23:22 IST from the nse-engine; prices are NSE closing prices of Fri 04 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 05 Dec 2026 04:45 IST from the nse-engine; prices are NSE closing prices of Fri 04 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -35,8 +35,8 @@ Breadth trend, last 10 trading days (date, above_20dma_%, above_50dma_%, above_2
   2026-12-02, 55.0, 61.0, 61.4, 14, 7, 29, 2, 25670.0
   2026-12-03, 54.8, 62.2, 61.8, 26, 10, 35, 4, 25648.5
   2026-12-04, 54.4, 61.2, 61.4, 19, 7, 36, 5, 25698.9
-Crash engine (latest): date = 2026-12-04; NIFTY 500 = 24066.25; 200 DMA = 5.43; 500 DMA = 5.87; DMA chg 4d = -1.50; SIGNAL = SELL; VIX = 15.06; VIX change % = -1.60; TREND (dist. days 25d) = 1.00; Dollar/INR = -1.68; Dollar index = 2.18; Bond yield = -1.21; Gold = -4.90; Crude = -7.54; GSR risk = 🔴 EXTREME FEAR
-Last crash-engine BUY/SELL signal (500-DMA 4-day change beyond ±1.7): SELL on 2026-12-04
+Crash engine (latest): date = 2026-12-03; NIFTY 500 = 24049.25; 200 DMA = 5.36; 500 DMA = 5.81; DMA chg 4d = 0.35; SIGNAL = -; VIX = 15.31; VIX change % = -4.90; TREND (dist. days 25d) = 1.00; Dollar/INR = -1.72; Dollar index = 2.44; Bond yield = 0.07; Gold = -5.59; Crude = -6.19; GSR risk = 🔴 EXTREME FEAR
+Last crash-engine BUY/SELL signal (500-DMA 4-day change beyond ±1.7): SELL on 2026-12-01
 Sector strength (n stocks, average return % over 1 month = r1, 3 months = r3), strongest first:
   Realty, 17, 14.31, 4.2
   Textiles, 12, 8.6, 2.11
@@ -133,6 +133,7 @@ Paper portfolios (latest row: date, value Rs, return %, NIFTY 500 return % over 
   🚀 MID+SMALL 20: 2026-12-04, Rs 1035977, 3.60%, NIFTY 500 1.34%, Momentum 30 2.57%, 20 holdings (since 2026-11-25)
   🚀 QUALITY 10: 2026-12-04, Rs 1025114, 2.51%, NIFTY 500 -0.08%, Momentum 30 1.45%, 10 holdings (since 2026-11-26)
   🚀 MID 10: 2026-12-04, Rs 998886, -0.11%, NIFTY 500 0.05%, Momentum 30 0.03%, 10 holdings (since 2026-12-02)
+  🚀 MID 10 B: no paper value yet
 
 === STOCKS ===
 All figures after the 2026-12-04 close. Columns: symbol | sector | close Rs | 1-day % | 1-week % | 1-month % | 6-month % | 12-month % | 1-yr volatility % | Rs crore/day (20-day median) | size rank (by liquidity; MID 10 uses 101-250) | % vs 200-DMA | 50-DMA above 200-DMA | % of 52-week high | MID 10 status today (rank among the 61 mid caps that pass every rule, and score; or the rules it fails)
