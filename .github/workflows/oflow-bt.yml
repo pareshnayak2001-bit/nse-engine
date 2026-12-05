@@ -1,0 +1,75 @@
+name: Backtest - MID 10 free order-flow test (F&O OI, FII, PCR; research only)
+
+# Research run on the claude/project-thread-javune branch only. Does not touch the live engine, paper portfolios or sheets.
+on:
+  push:
+    branches: [claude/project-thread-javune]
+    paths: ['.github/workflows/oflow-bt.yml', 'backtest/oflow_bt.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oflow-bt
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      TZ: Asia/Kolkata
+      FETCH_MINUTES: '210'
+      SCREENER_GAP: '3'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Restore NSE history cache
+        uses: actions/cache/restore@v4
+        with:
+          path: bt_data
+          key: bt-data-v1-${{ github.run_id }}-q
+          restore-keys: bt-data-v1-
+      - name: Download NSE bhavcopies since 2013 (skips cached days)
+        run: python backtest/fetch_history.py
+      - name: Save NSE history cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: bt_data
+          key: bt-data-v1-${{ github.run_id }}-h
+      - name: Restore F&O history cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            bt_data/fo
+            bt_data/part
+          key: bt-fo-v1-${{ github.run_id }}
+          restore-keys: bt-fo-v1-
+      - name: MID 10 order-flow variants
+        run: python backtest/oflow_bt.py
+      - name: Save F&O history cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            bt_data/fo
+            bt_data/part
+          key: bt-fo-v1-${{ github.run_id }}-s
+      - name: Job summary
+        if: always()
+        run: if ls backtest/results/oflow_summary.md; then cat backtest/results/oflow_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Commit results to this branch
+        if: always()
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest/results/oflow_* || true
+          git commit -m "order-flow backtest results $(date +%Y-%m-%d_%H%M) [skip ci]" || echo "nothing to commit"
+          git push
