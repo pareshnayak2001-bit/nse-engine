@@ -145,6 +145,8 @@
     .movers { grid-template-columns:1fr; }
     .tiles { grid-template-columns:repeat(auto-fill, minmax(66px, 1fr)); }
   }
+  @media (max-width: 760px) { body:not(.full) .sx { display:none; } }
+  .heat td.h { font-variant-numeric:tabular-nums; font-size:12.5px; }
   @media (min-width: 761px) { .show-s { display:none; } .mbtn { display:none; } }
 </style>
 
@@ -958,21 +960,21 @@ async function loadCsv(name, force) {
     if (!r.ok) { LISTS[name] = { at: Date.now(), rows: null }; return null; }
     LISTS[name] = { at: Date.now(), rows: csvParse(await r.text()) }; LS.set('lists', LISTS); return LISTS[name].rows; } catch (e) { return c && c.rows; }
 }
-async function loadLists(force) { await Promise.all(['quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv'].map(n => loadCsv(n, force))); resolveKeys(); }
+async function loadLists(force) { await Promise.all(['universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv'].map(n => loadCsv(n, force))); resolveKeys(); }
 const listRows = n => (LISTS[n] || {}).rows || null;
 let keysTried = false;
 async function resolveKeys() {   // stocks on the lists that the live feed does not track yet: look their Upstox keys up once
   if (!D) return; const u = universe(), need = new Set();
-  for (const n of ['quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv']) for (const r of listRows(n) || []) if (r.symbol && (r.exch || 'NSE') === 'NSE' && !u.has(r.symbol)) need.add(r.symbol);
+  for (const n of ['universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv']) for (const r of listRows(n) || []) if (r.symbol && (r.exch || 'NSE') === 'NSE' && !u.has(r.symbol)) need.add(r.symbol);
   if (!need.size || keysTried) return; keysTried = true;
   const m = await loadMaster(), x = LS.get('keyx', {}), ks = [];
   for (const s of need) if (m[s]) { x[s] = m[s][0]; ks.push(m[s][0]); }
   LS.set('keyx', x); for (let i = 0; i < ks.length; i += 400) await snapshotKeys(ks.slice(i, i + 400)); if (ws) { ws.close(); } render();
 }
-const listKeys = () => { const u = universe(), out = []; for (const n of ['quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv']) for (const r of listRows(n) || []) { const k = u.get(r.symbol); if (k) out.push(k); } return out; };
+const listKeys = () => { const u = universe(), out = []; for (const n of ['universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv']) for (const r of listRows(n) || []) { const k = u.get(r.symbol); if (k) out.push(k); } return out; };
 const lk = s => `${badge(s)}<span class="lks"><a href="${tvUrl(s)}" target="_blank" rel="noopener" title="TradingView">TV</a><a href="https://www.screener.in/company/${encodeURIComponent(s)}/consolidated/" target="_blank" rel="noopener" title="Screener">SC</a></span>`;
 const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
-let listSel = LS.get('listSel', 'qual'), qFilt = LS.get('qFilt', 'all'), lSort = LS.get('lSort', {});
+let listSel = LS.get('listSel', 'all'), qFilt = LS.get('qFilt', 'all'), lSort = LS.get('lSort', {});
 function sortRows(id, rows, cols, def) {
   const so = lSort[id] || def, f = cols[so.k] || (() => 0);
   return { so, rows: rows.slice().sort((a, b) => { const va = f(a), vb = f(b); const c = typeof va === 'string' || typeof vb === 'string' ? String(va).localeCompare(String(vb)) : (va ?? -1e12) - (vb ?? -1e12); return so.asc ? c : -c; }) };
@@ -980,10 +982,11 @@ function sortRows(id, rows, cols, def) {
 const sth = (id, so, k, l, c = '') => `<th data-ls="${id}|${k}" class="${c} ${so.k === k ? 's' + (so.asc ? ' asc' : '') : ''}">${l}</th>`;
 const live = s => { const x = price(s, universe().get(s)); return { ...x, c: chg(x.ltp, x.cp) }; };
 function renderLists() {
-  const seg = [['qual', '⭐ Quality'], ['top', '🎯 Top 150'], ['ipo', '🆕 IPOs'], ['watch', '★ Watchlist']].map(([k, l]) => `<button data-lsel="${k}" class="${listSel === k ? 'on' : ''}">${l}</button>`).join('');
+  const seg = [['all', '🌐 All'], ['qual', '⭐ Quality'], ['top', '🎯 Top 150'], ['ipo', '🆕 IPOs'], ['watch', '★ Watch']].map(([k, l]) => `<button data-lsel="${k}" class="${listSel === k ? 'on' : ''}">${l}</button>`).join('');
   let body = '';
   if (listSel === 'watch') { $('v-lists').innerHTML = `<div class="seg" style="margin-bottom:12px">${seg}</div><div id="v-watch"></div>`; renderWatch(); bindLists(); return; }
-  if (listSel === 'qual') {
+  if (listSel === 'all') body = boardHtml();
+  else if (listSel === 'qual') {
     const qa = listRows('quality_app.csv'), ql = listRows('quality_list.csv'), rich = !!qa;
     let R = (qa || (ql || []).filter(r => r.list === 'STRICT' || r.list === 'BROAD')).map((r, i) => {
       const x = live(r.symbol), e = num(r.eps_yoy), pe = num(r.pe), pe1 = num(r.pe_1y), st = num(r.eps_streak);
@@ -1033,8 +1036,45 @@ function renderLists() {
 function bindLists() {
   const el = $('v-lists');
   el.querySelectorAll('[data-lsel]').forEach(b => b.onclick = () => { listSel = b.dataset.lsel; LS.set('listSel', listSel); render(); });
+  el.querySelectorAll('[data-bf]').forEach(b => b.onclick = () => { bFilt = b.dataset.bf; LS.set('bFilt', bFilt); bAll = false; render(); });
+  const ba = el.querySelector('#ball'); if (ba) ba.onclick = () => { bAll = true; render(); };
+  const bq = el.querySelector('#bq'); if (bq) bq.oninput = () => { bQ = bq.value.trim(); const p = bq.selectionStart; render(); const nb = $('bq'); if (nb) { nb.focus(); nb.setSelectionRange(p, p); } };
   el.querySelectorAll('[data-qf]').forEach(b => b.onclick = () => { qFilt = b.dataset.qf; LS.set('qFilt', qFilt); render(); });
-  el.querySelectorAll('th[data-ls]').forEach(h => h.onclick = e => { e.stopPropagation(); const [id, k] = h.dataset.ls.split('|'), cur = lSort[id]; lSort[id] = cur && cur.k === k ? { k, asc: !cur.asc } : { k, asc: ['i', 'rank', 'sym', 'o', 'eng', 'sec', 'listed', 'de', 'ped'].includes(k) }; LS.set('lSort', lSort); render(); });
+  el.querySelectorAll('th[data-ls]').forEach(h => h.onclick = e => { e.stopPropagation(); const [id, k] = h.dataset.ls.split('|'), cur = lSort[id]; lSort[id] = cur && cur.k === k ? { k, asc: !cur.asc } : { k, asc: ['i', 'n', 'rank', 'sym', 'o', 'eng', 'sec', 'listed', 'de', 'ped'].includes(k) }; LS.set('lSort', lSort); render(); });
+}
+
+// ───── 🌐 All ~900: NIFTY Total Market + recent IPOs + engine lists (state/universe_board.csv, made each evening by patterns.py) ─────
+let bFilt = LS.get('bFilt', 'all'), bAll = false, bQ = '';
+const HZ = [['r1', '1D', 3], ['r2', '2D', 4], ['r5', '5D', 6], ['r10', '10D', 10], ['r30', '30D', 20], ['r100', '100D', 40]];
+function heatTd(v, scale, cl = '') {   // return cell with green/red background whose strength grows with the move
+  if (v == null || isNaN(v)) return `<td class="h ${cl}"><span class="mute">–</span></td>`;
+  const a = Math.min(.55, .08 + Math.abs(v) / scale * .47).toFixed(2);
+  return `<td class="h ${cl}" style="background:${v >= 0 ? `rgba(34,170,90,${a})` : `rgba(225,60,60,${a})`}">${v > 0 ? '+' : ''}${Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)}%</td>`;
+}
+function boardHtml() {
+  const B0 = listRows('universe_board.csv');
+  if (!B0) return '<div class="card empty">The all-stocks board is made by the evening engine run; it appears after the next run.</div>';
+  const S = mySyms();
+  const R0 = B0.map((r, i) => { const x = live(r.symbol), lv = x.lv || num(r.close), c1 = x.c != null && !isNaN(x.c) && x.lv ? x.c : num(r.r1);
+    return { ...r, n: i + 1, x, lv, c1, sc: +r.score, big: r.bigvol && r.bigvol !== 'nan' ? r.bigvol : '' }; });
+  const n = { all: R0.length, top: R0.filter(r => r.sc >= 80).length, vol: R0.filter(r => r.big).length, ipo: R0.filter(r => r.why === 'ipo').length, mine: R0.filter(r => S.has(r.symbol)).length, weak: R0.filter(r => r.sc < 25).length };
+  let R = R0.filter(r => bFilt === 'all' || (bFilt === 'top' && r.sc >= 80) || (bFilt === 'vol' && r.big) || (bFilt === 'ipo' && r.why === 'ipo') || (bFilt === 'mine' && S.has(r.symbol)) || (bFilt === 'weak' && r.sc < 25));
+  if (bQ) R = R.filter(r => r.symbol.includes(bQ.toUpperCase()));
+  const cols = { n: r => r.n, sym: r => r.symbol, ltp: r => r.lv, r1: r => r.c1, r2: r => num(r.r2), r5: r => num(r.r5), r10: r => num(r.r10), r30: r => num(r.r30), r100: r => num(r.r100), v200: r => num(r.vs200), hi: r => num(r.off_high), sc: r => r.sc, cr: r => num(r.cr_day) };
+  const { so, rows } = sortRows('b', R, cols, { k: 'n', asc: true });
+  const show = bAll || bQ ? rows : rows.slice(0, 100);
+  const vis = { r1: '', r2: 'sx', r5: 'sx', r10: 'sx', r30: '', r100: 'sx' };
+  const scCol = v => v >= 80 ? 'var(--up)' : v >= 60 ? '#7cc47f' : v >= 40 ? 'var(--mute)' : v >= 25 ? 'var(--warn)' : 'var(--dn)';
+  return `<div class="card"><h3>🌐 All index stocks + IPOs, best to worst <span class="r mute">${B0.length} stocks · evening ${esc((B0[0] || {}).date || '')} · 1D live</span></h3>
+    <div class="chips">${[['all', 'All ' + n.all], ['top', 'Strong (80+) ' + n.top], ['vol', '🔊 Big volume ' + n.vol], ['mine', '★ Mine ' + n.mine], ['ipo', '🆕 IPOs ' + n.ipo], ['weak', 'Weakest ' + n.weak]].map(([k, l]) => `<button data-bf="${k}" class="${bFilt === k ? 'on' : ''}">${l}</button>`).join('')}
+      <input id="bq" class="f" placeholder="Find…" value="${esc(bQ)}" style="width:110px;padding:5px 9px;font-size:12.5px"></div>
+    <div class="wrap"><table class="heat"><thead><tr>${sth('b', so, 'n', '#', 'hide-s')}${sth('b', so, 'sym', 'Stock')}${sth('b', so, 'ltp', 'Price', 'hide-s')}${HZ.map(([k, l]) => sth('b', so, k, l, vis[k])).join('')}${sth('b', so, 'v200', 'vs 200D', 'hide-s x')}${sth('b', so, 'hi', 'From high', 'hide-s x')}${sth('b', so, 'sc', 'Score')}<th class="hide-s" style="text-align:left">Big volume (10 days)</th></tr></thead><tbody>
+    ${show.map(r => `<tr data-s="${r.symbol}"><td class="mute hide-s">${r.n}</td><td style="text-align:left"><span class="symb">${r.symbol}</span>${lk(r.symbol)}${S.has(r.symbol) ? ' <span title="in your watchlist or holdings">★</span>' : ''}<small>${r.why === 'ipo' ? '🆕 IPO · ' : r.why === 'holding' ? 'paper holding · ' : ''}<span class="show-s">${f2(r.lv)}${r.big ? ' · 🔊' + esc(r.big.split(' ')[0]) : ''}</span><span class="hide-s">${num(r.cr_day) != null ? '₹' + (+r.cr_day).toFixed(0) + ' Cr/day' : ''}</span></small></td>
+      <td class="hide-s">${f2(r.lv)}</td>${HZ.map(([k, , sc]) => heatTd(k === 'r1' ? r.c1 : num(r[k]), sc, vis[k])).join('')}
+      <td class="hide-s x">${pc(num(r.vs200))}</td><td class="hide-s x">${pc(num(r.off_high))}</td><td><b style="color:${scCol(r.sc)}">${r.sc}</b></td>
+      <td class="hide-s" style="text-align:left;font-size:12px;white-space:nowrap">${r.big ? `<span class="${r.big.includes('▲') ? 'up' : 'dn'}">🔊 ${esc(r.big)}</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="14" class="mute">No stocks match.</td></tr>'}</tbody></table></div>
+    ${!bAll && !bQ && rows.length > 100 ? `<button class="btn" id="ball" style="margin-top:10px;width:100%">Show all ${rows.length}</button>` : ''}
+    <p class="hint">Sorted by <b>score</b> (0–100, higher = stronger trend): 100-day return 30%, 30-day 25%, 10-day 10%, above the 200-day average 15%, near the 52-week high 10%, volume on up days vs down days 10%. Colours: deeper green/red = bigger move for that period. 🔊 = a day in the last 10 with at least 2.5× normal volume (▲ up day, ▼ down day). <span class="show-s">Tap ⋯ for 2D, 5D, 10D and 100D.</span> Tap a column to sort, a stock for its chart. A ranking aid only: MID 10 buys only its own tested picks.</p></div>`;
 }
 
 // ───── 📐 Setups (patterns.csv) ─────
