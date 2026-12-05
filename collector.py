@@ -102,13 +102,14 @@ def gdelt(url):
             core.log.info('gdelt retry (%s)', e)
     return None
 
-def collect_news():
+def collect_news(budget_s=900):
     """GDELT: number of articles and average tone (-10..+10) in the last 24h for each candidate company."""
     raw = core.http_get('https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv')
     e = pd.read_csv(io.BytesIO(raw)); e.columns = [c.strip() for c in e.columns]
     names = dict(zip(e['SYMBOL'].str.strip(), e['NAME OF COMPANY'].str.strip()))
-    rows = []
+    rows = []; t_end = time.time() + budget_s
     for s in candidates()[:60]:
+        if time.time() > t_end: core.log.info('news: time budget reached'); break
         nm = re.sub(r'\b(Limited|Ltd\.?)\b', '', names.get(s, s)).strip()
         q = urllib.parse.quote(f'"{nm}"')
         n, tone, titles = None, None, ''
@@ -124,12 +125,69 @@ def collect_news():
         rows.append({'date': str(dt.date.today()), 'symbol': s, 'query': nm, 'articles_24h': n, 'avg_tone': tone, 'top_titles': titles, 'key': f'{dt.date.today()}|{s}'})
     core.log.info('news: %d new rows', append('news', pd.DataFrame(rows), 'key'))
 
+NEG = re.compile(r'fraud|raid|probe|arrest|forensic|whistle.?blower|default|insolven|NCLT|auditor.{0,20}resign|SEBI|\bED\b|\bCBI\b|income.?tax (search|survey)|'
+                 r'resign|downgrad|penalt|\bfined?\b|\bban\b|plunge|crash|slump|tumble|\bsinks?\b|\btanks?\b|lower circuit|52-week low|'
+                 r'loss widens|net loss|profit (falls|drops|declines|slumps|plunges)|misses? (estimates|expectations)|weak (quarter|q[1-4])|'
+                 r'\bfire\b|blast|accident|on strike|workers.{0,15}strike|shut ?down|recall|lawsuit|litigation|tax demand|show.?cause|pledge|promoters? (sell|offload)|stake sale|warning', re.I)
+SEVERE = re.compile(r'fraud|raid|probe|arrest|forensic|whistle.?blower|default|insolven|NCLT|auditor.{0,20}resign|SEBI.{0,30}(ban|order|bar)|\bED\b|\bCBI\b|income.?tax (search|survey)', re.I)
+
+def collect_headlines(wide=False, budget_s=600):
+    """Google News RSS headlines (last 2 days) for the stocks the app shows; keeps only worrying ones (NEG words).
+    Rolling 14-day file collect/headlines.csv, read by the live app to flag bad news on the user's stocks. Info only."""
+    raw = core.http_get('https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv')
+    e = pd.read_csv(io.BytesIO(raw)); e.columns = [c.strip() for c in e.columns]
+    names = dict(zip(e['SYMBOL'].str.strip(), e['NAME OF COMPANY'].str.strip()))
+    syms = []          # paper holdings first (most important if the time budget runs out), then candidates
+    for f in ['holdings_mid10.json', 'holdings_mid10b.json', 'holdings.json']:
+        p = core.paper_path(f)
+        if os.path.exists(p): syms += list(json.load(open(p)).get('units', {}))
+    syms += candidates()
+    if wide:
+        for f, col in [('live_ref.csv', 'symbol'), ('ipo_tracker.csv', 'symbol'), ('watch150.csv', 'symbol'), ('quality_app.csv', 'symbol')]:
+            p = core.paper_path(f)
+            if os.path.exists(p):
+                try: syms += list(pd.read_csv(p)[col].astype(str))
+                except Exception: pass
+    syms = [s for s in dict.fromkeys(syms) if s in names]
+    rows = []; t_end = time.time() + budget_s
+    for s in syms:
+        if time.time() > t_end: core.log.info('headlines: time budget reached after some stocks'); break
+        nm = re.sub(r'\b(Limited|Ltd\.?)\b', '', names[s]).strip()
+        url = 'https://news.google.com/rss/search?q=' + urllib.parse.quote(f'"{nm}" when:2d') + '&hl=en-IN&gl=IN&ceid=IN:en'
+        try:
+            x = urllib.request.urlopen(urllib.request.Request(url, headers=core.UA), timeout=30).read()
+            for it in ET.fromstring(x).iter('item'):
+                t = (it.findtext('title') or '').strip()
+                if not NEG.search(t): continue
+                src = (it.find('source').text if it.find('source') is not None else '') or ''
+                rows.append({'symbol': s, 'pub': it.findtext('pubDate') or '', 'title': t[:240], 'source': src[:60], 'link': it.findtext('link') or '',
+                             'lvl': 'red' if SEVERE.search(t) else 'amber'})
+        except Exception as ex:
+            core.log.info('headlines %s: %s', s, ex)
+        time.sleep(1.2)
+    p = os.path.join(OUT, 'headlines.csv'); old = pd.read_csv(p, dtype=str) if os.path.exists(p) else pd.DataFrame()
+    N = pd.concat([old, pd.DataFrame(rows, dtype=str)], ignore_index=True).drop_duplicates(['symbol', 'title'], keep='first')
+    if len(N):
+        d = pd.to_datetime(N['pub'], errors='coerce', utc=True)
+        N = N[d >= pd.Timestamp.now(tz='UTC') - pd.Timedelta(days=14)]
+    os.makedirs(OUT, exist_ok=True); N.to_csv(p, index=False)
+    core.log.info('headlines: %d stocks checked, %d new worrying, %d kept', len(syms), len(rows), len(N))
+
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('--news', action='store_true'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--news', action='store_true')
+    ap.add_argument('--fast', action='store_true', help='market-hours run: NSE filings + AI check only'); a = ap.parse_args()
     c = core.cfg(); core.setup_logging(c, 'collector')
-    for step in (collect_feeds, collect_deals):
+    T0 = time.time()
+    steps = (collect_feeds,) if a.fast else (collect_feeds, collect_deals)
+    for step in steps:
         try: step()
         except Exception as e: core.log.error('%s failed: %s', step.__name__, e)
+    try:
+        import filings_ai; filings_ai.run(c, budget_s=420 if a.fast else 600)
+    except Exception as e: core.log.error('filings AI failed: %s', e)
+    if a.fast: sys.exit(0)
+    try: collect_headlines(wide=a.news, budget_s=600 if a.news else 300)
+    except Exception as e: core.log.error('headlines failed: %s', e)
     if a.news:
-        try: collect_news()
+        try: collect_news(budget_s=max(120, 32 * 60 - (time.time() - T0)))
         except Exception as e: core.log.error('news failed: %s', e)
