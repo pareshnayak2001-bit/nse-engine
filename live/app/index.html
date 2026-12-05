@@ -523,7 +523,7 @@ function renderToday(M, PF) {
   const all = []; for (const [s, k] of universe()) { const x = price(s, k), c = chg(x.ltp, x.cp); if (c != null) all.push([s, c, x.lv]); }
   all.sort((a, b2) => b2[1] - a[1]);
   const adl = (LS.get('adl', {})[ist().date] || []);
-  const mv = arr => arr.map(([s, c, l]) => `<div class="mv" data-s="${s}"><span class="symb">${s}</span>${lk(s)}<span>${f2(l)} &nbsp;${pc(c)}</span></div>`).join('');
+  const mv = arr => arr.map(([s, c, l]) => `<div class="mv" data-s="${s}"><span class="symb">${s}</span><span>${f2(l)} &nbsp;${pc(c)}</span></div>`).join('');
   const myH = myHoldings(true).length ? myHoldings().filter(h => h.qty > 0) : [], myV = myH.reduce((a, h) => a + h.val, 0), myD = myH.reduce((a, h) => a + h.todayRs, 0);
   const cdh = countdowns().map(([k, v, c]) => `<div><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`).join('') + (myH.length
     ? `<div data-gov="my" style="cursor:pointer"><div class="k">My portfolio today</div><div class="v">${rs(myD)} <span style="font-size:13px">${myV - myD ? pc(100 * myD / (myV - myD)) : ''}</span></div></div>`
@@ -600,6 +600,7 @@ function renderPort(p, x) {
       <div class="mute" style="font-size:12px;margin-top:6px"><span style="color:var(--acc)">━</span> paper &nbsp; <span>━</span> NIFTY 500 · hover for values</div></div>
     <div class="card c5"><h3>Sector mix</h3><div class="stack" style="height:14px;margin-bottom:12px">${secs.map(([n, v], i) => `<i title="${esc(n)}" style="width:${100 * v / tot}%;background:${pal[i % pal.length]}"></i>`).join('')}</div>
       ${secs.map(([n, v], i) => `<div style="display:flex;gap:8px;align-items:center;padding:3px 0;font-size:13px"><i style="width:9px;height:9px;border-radius:2px;background:${pal[i % pal.length]}"></i><span class="grow">${esc(n)}</span><span class="num mute">${(100 * v / tot).toFixed(1)}%</span></div>`).join('')}</div>
+    ${(ANAH[p.id] = x.rows.filter(r => r.val).map(r => ({ sym: r.sym, w: r.w })), anaHtml(p.id, null, x.value))}
   </div>`;
   el.querySelectorAll('[data-psel]').forEach(b => b.onclick = () => { paperSel = b.dataset.psel; LS.set('paperSel', paperSel); render(); });
   el.querySelectorAll('th[data-s]').forEach(h => h.onclick = e => { e.stopPropagation(); const k = h.dataset.s; sortBy[p.id] = k === key ? { k, asc: !asc } : { k, asc: ['status', 'sym', 'gap'].includes(k) }; LS.set('sort3', sortBy); render(); });
@@ -718,7 +719,7 @@ function depthHtml(p) {
   const q = p.depth.slice(0, 5), mx = Math.max(...q.flatMap(r => [r[0], r[2]])) || 1, tb = p.tbq || 0, ts = p.tsq || 0, bp = tb + ts ? 100 * tb / (tb + ts) : 50;
   return `<div class="card" style="margin-top:14px"><h3>Market depth <span class="r mute">live · top 5</span></h3>
     <table class="depth"><thead><tr><th style="text-align:left">Bid qty</th><th>Bid</th><th>Offer</th><th>Offer qty</th></tr></thead><tbody>
-    ${q.map(r => `<tr><td style="text-align:left;background:linear-gradient(90deg, color-mix(in srgb, var(--up) 16%, transparent) ${100 * r[0] / mx}%, transparent 0)">${f0(r[0])}</td><td class="up">${f2(r[1])}</td><td class="dn">${f2(r[3])}</td><td style="background:linear-gradient(270deg, color-mix(in srgb, var(--dn) 16%, transparent) ${100 * r[2] / mx}%, transparent 0)">${f0(r[2])}</td></tr>`).join('')}</tbody></table>
+    ${q.map(r => `<tr><td style="text-align:left;background-image:linear-gradient(color-mix(in srgb, var(--up) 18%, transparent), color-mix(in srgb, var(--up) 18%, transparent));background-size:${100 * r[0] / mx}% 100%;background-repeat:no-repeat;background-position:left">${f0(r[0])}</td><td class="up">${f2(r[1])}</td><td class="dn">${f2(r[3])}</td><td style="background-image:linear-gradient(color-mix(in srgb, var(--dn) 18%, transparent), color-mix(in srgb, var(--dn) 18%, transparent));background-size:${100 * r[2] / mx}% 100%;background-repeat:no-repeat;background-position:right">${f0(r[2])}</td></tr>`).join('')}</tbody></table>
     <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:10px"><span class="up">Buyers ${f0(tb)}</span><span class="dn">Sellers ${f0(ts)}</span></div>
     <div class="stack" style="margin-top:4px"><i style="width:${bp}%;background:var(--up)"></i><i style="width:${100 - bp}%;background:var(--dn)"></i></div></div>`;
 }
@@ -753,6 +754,7 @@ function drawDrawer() {
       return `<div class="card" style="margin-top:14px"><h3>${pp.title} paper position <span class="r"><span class="pill p-${s2.k}">${s2.t}</span></span></h3><div class="kv">
         ${st('Units @ entry', f0(q.units) + ' @ ' + f2(q.entry), '<span class="mute">since ' + (q.since || '–') + '</span>')}${st('P&amp;L', rs(pv), q.entry && x.lv ? pc(100 * (x.lv / q.entry - 1)) : '')}
         ${q.exit ? st('Exit line', f2(q.exit), x.lv ? (100 * (x.lv / q.exit - 1)).toFixed(1) + '% away' : '') : ''}</div>${s2.why ? `<p class="hint">${esc(s2.why)}</p>` : ''}</div>`; }).join('')}
+    ${sizeHtml(sym, x, exit, daily)}
     <div class="card" style="margin-top:14px"><h3>Price alerts <span class="r mute">${pal.filter(a => !a.done).length} active</span></h3>
       ${pal.map(a => `<div class="row" style="padding:6px 0"><span class="grow">${alertText(a)}</span>${a.done ? `<span class="pill p-hold">hit ${a.at || ''}</span>` : '<span class="pill p-watch">waiting</span>'}<button class="iconbtn" data-delal="${a.id}" style="width:28px;height:28px">✕</button></div>`).join('')}
       <div class="aform"><select id="dak"><option value="above">Price above</option><option value="below">Price below</option><option value="up">Up % today</option><option value="down">Down % today</option></select>
@@ -760,7 +762,7 @@ function drawDrawer() {
     <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><a class="btn" href="${tvUrl(sym)}" target="_blank" rel="noopener">TradingView ↗</a><a class="btn" href="https://www.screener.in/company/${encodeURIComponent(sym)}/" target="_blank" rel="noopener">Screener ↗</a>
       <a class="btn" href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(sym)}" target="_blank" rel="noopener">NSE ↗</a><a class="btn" href="https://kite.zerodha.com/chart/ext/tvc/NSE/${encodeURIComponent(sym)}" target="_blank" rel="noopener">Kite chart ↗</a></div>`;
   $('drawer').scrollTop = scroll;
-  $('dclose').onclick = closeDrawer;
+  $('dclose').onclick = closeDrawer; bindSize(sym);
   $('dstar').onclick = () => { toggleWatch(sym); drawDrawer(); };
   $('dadd').onclick = () => { const v = parseFloat($('dav').value); if (!isNaN(v)) { addAlert(sym, $('dak').value, v); drawDrawer(); } };
   $('drawer').querySelectorAll('[data-delal]').forEach(b => b.onclick = () => { delAlert(+b.dataset.delal); drawDrawer(); });
@@ -854,6 +856,7 @@ function renderMy(PF) {
       <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="texp">Back up to a file</button><label class="btn" style="color:var(--ink);font-size:13px">Restore from a file<input type="file" id="timp" accept=".json,application/json" hidden></label></div></div>
     <div class="card c7"><h3>Trades <span class="r mute">${TR(book).length}</span></h3><div class="wrap" style="max-height:340px;overflow-y:auto"><table><thead><tr><th style="text-align:left" class="hide-s">Date</th><th style="text-align:left">Stock</th><th>Side</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>
       ${TR(book).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id - a.id).map(t => `<tr><td style="text-align:left" class="hide-s">${t.date || ''}</td><td style="text-align:left"><b>${esc(t.sym)}</b><small class="show-s">${t.date || ''}</small></td><td class="${t.side === 'S' ? 'dn' : 'up'}">${t.side === 'S' ? 'SELL' : 'BUY'}</td><td>${f0(t.qty)}</td><td>${f2(t.price)}</td><td><button class="iconbtn" data-deltr="${t.id}" style="width:26px;height:26px;font-size:12px">✕</button></td></tr>`).join('') || '<tr><td colspan="6" class="mute">No trades yet.</td></tr>'}</tbody></table></div></div>
+    ${H.length >= 2 ? (ANAH['my_' + book] = H.map(h => ({ sym: h.sym, w: val ? 100 * h.val / val : 0 })), anaHtml('my_' + book, null, val)) : ''}
     ${plan}
   </div>`;
   $('tadd').onclick = async () => {
@@ -1028,13 +1031,13 @@ let patSel = LS.get('patSel', 'all');
 function renderSetups() {
   const P0 = listRows('patterns.csv');
   if (!P0) { $('v-setups').innerHTML = '<div class="card empty">The pattern scanner runs with the evening engine; the first list arrives after Monday evening’s run.</div>'; return; }
-  const pats = ['VCP setup', 'VCP breakout', 'Cup & handle', 'Flat base', '3 weeks tight', 'NR7 / inside', 'Squeeze'];
+  const pats = ['VCP setup', 'Volume breakout', 'Cup & handle', 'Flat base', '3 weeks tight', 'NR7 / inside', 'Squeeze'];
   const cnt = p => P0.filter(r => r.pattern === p).length, multi = P0.filter(r => +r.hits >= 2);
   let R = patSel === 'all' ? P0 : patSel === 'multi' ? multi : P0.filter(r => r.pattern === patSel);
   const held = new Set(ports().flatMap(p => p.rows.map(r => r.sym)));
   const cols = { sym: r => r.symbol, pat: r => r.pattern, ltp: r => live(r.symbol).lv, c: r => live(r.symbol).c, piv: r => { const x = live(r.symbol); return num(r.pivot) && x.lv ? 100 * (r.pivot / x.lv - 1) : null; }, r6: r => num(r.r6), cr: r => num(r.cr_day), hits: r => +r.hits, tight: r => num(r.tight) };
   const { so, rows } = sortRows('p', R, cols, { k: 'piv', asc: true });
-  const desc = { 'VCP setup': 'uptrend, base ≤35% deep, three shrinking ranges, last 10 days ≤12%, volume drying up, within 8% of the base high', 'VCP breakout': 'closed above its 60-day high on ≥1.5× volume in the last 5 days, still near the pivot',
+  const desc = { 'VCP setup': 'uptrend, base ≤35% deep, three shrinking ranges, last 10 days ≤12%, volume drying up, within 8% of the base high', 'Volume breakout': 'closed above its 60-day high on ≥1.5× volume in the last 5 days, still near the pivot',
     'Cup & handle': 'rounded 12–35% cup over 3–6 months, back near the left lip, short handle ≤12% in the upper half', 'Flat base': '25 days within 15% after a 20%+ six-month run', '3 weeks tight': 'last three weekly closes within 1.5%',
     'NR7 / inside': 'narrowest day of the last 7, or an inside day, in an uptrend', 'Squeeze': 'daily range under 55% of normal, near the 52-week high' };
   $('v-setups').innerHTML = `<div class="card"><h3>📐 Tightening setups <span class="r mute">${(P0[0] || {}).date || ''} · ${P0.length} hits</span></h3>
@@ -1118,6 +1121,59 @@ function ideasHtml() {
   return `<div class="card c7"><h3>Ideas most lists agree on <span class="r mute">quality · momentum · patterns · engine rank</span></h3><div class="list">${A.map(x => { const v = live(x.s);
     return `<div class="row" data-s="${x.s}"><span class="symb">${x.s}</span>${lk(x.s)}<span class="grow" style="font-size:11.5px;line-height:1.9">${x.t.map(t => `<span class="pill p-blue" style="font-size:10px;padding:1px 6px;margin-right:3px">${t}</span>`).join('')}</span><span class="num" style="white-space:nowrap">${f2(v.lv)} ${pc(v.c)}</span></div>`; }).join('')}</div>
     <p class="hint">Watch list, not buy signals: only MID 10 is the tested system. A name here has passed several separate checks, so it is worth a look on the chart.</p></div>`;
+}
+
+// ───── fund-style risk analytics (1 year of daily closes from Upstox) ─────
+const ANA = {};
+async function analyse(id, hold) {   // hold: [{sym, w}] weights in % of the stock part
+  const u = universe(), nk = (D.indices.find(i => i.name === 'NIFTY 500') || {}).key, ks = hold.map(h => u.get(h.sym));
+  ANA[id] = { busy: true }; render();
+  const all = await Promise.all([nk, ...ks].map(k => k ? candles(k, 'daily') : Promise.resolve([])));
+  const days = (all[0] || []).slice(-251).map(c => c[0].slice(0, 10)), rets = a => { const m = new Map(a.map(c => [c[0].slice(0, 10), c[4]])); const out = []; for (let i = 1; i < days.length; i++) { const p0 = m.get(days[i - 1]), p1 = m.get(days[i]); out.push(p0 && p1 ? p1 / p0 - 1 : 0); } return out; };
+  const B = rets(all[0]), R = all.slice(1).map(rets), W = hold.map(h => h.w / 100), tw = W.reduce((s, v) => s + v, 0) || 1;
+  const pr = B.map((_, i) => R.reduce((s, r, j) => s + r[i] * W[j] / tw, 0));
+  const mean = a => a.reduce((s, v) => s + v, 0) / (a.length || 1), sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(v => (v - m) ** 2))); };
+  const cov = (a, b) => { const ma = mean(a), mb = mean(b); return mean(a.map((v, i) => (v - ma) * (b[i] - mb))); };
+  let eq = 1, pk = 1, mdd = 0, beq = 1; const curve = [];
+  pr.forEach((r, i) => { eq *= 1 + r; beq *= 1 + B[i]; pk = Math.max(pk, eq); mdd = Math.min(mdd, eq / pk - 1); curve.push([tms(days[i + 1] + 'T15:30:00+05:30'), 100 * (eq - 1), 100 * (beq - 1)]); });
+  const vol = sd(pr) * Math.sqrt(250), bvol = sd(B) * Math.sqrt(250), beta = cov(pr, B) / (sd(B) ** 2 || 1), sorted = pr.slice().sort((a, b) => a - b), var95 = -sorted[Math.floor(.05 * sorted.length)];
+  let cs = 0, cn = 0; for (let a = 0; a < R.length; a++) for (let b = a + 1; b < R.length; b++) { const d = sd(R[a]) * sd(R[b]); if (d) { cs += cov(R[a], R[b]) / d; cn++; } }
+  const hhi = W.reduce((s, v) => s + (v / tw) ** 2, 0), ret = eq - 1, bret = beq - 1, sharpe = vol ? (mean(pr) * 250 - .065) / vol : null;
+  const worst = R.map((r, j) => ({ s: hold[j].sym, v: sd(r) * Math.sqrt(250) })).sort((a, b) => b.v - a.v).slice(0, 3);
+  ANA[id] = { at: Date.now(), vol, bvol, beta, var95, corr: cn ? cs / cn : null, effN: 1 / hhi, mdd, ret, bret, sharpe, worst, curve };
+  render();
+}
+function anaHtml(id, hold, value) {
+  const a = ANA[id];
+  if (!a || a.busy) return `<div class="card c12"><h3>Risk analytics <span class="r mute">how a fund would look at it</span></h3>${a && a.busy ? '<div class="mute">Working out the last year from daily prices…</div>' : `<button class="btn pri" data-ana="${id}">Analyse risk (1 year of daily prices)</button><p class="hint">Volatility, beta, worst fall, value-at-risk, diversification and a back-test of today's weights against NIFTY 500.</p>`}</div>`;
+  const k = (l, v, s) => `<div><div class="k">${l}</div><div class="v" style="font-size:18px">${v}</div>${s ? `<div class="s mute">${s}</div>` : ''}</div>`;
+  return `<div class="card c12"><h3>Risk analytics <span class="r mute">today's weights, held for the last year · <a href="#" data-ana="${id}">refresh</a></span></h3>
+    <div class="kv">${k('1-year return (same weights)', pc(100 * a.ret), 'NIFTY 500 ' + (100 * a.bret).toFixed(1) + '%')}${k('Volatility (yearly)', (100 * a.vol).toFixed(1) + '%', 'NIFTY 500 ' + (100 * a.bvol).toFixed(1) + '%')}
+      ${k('Beta vs NIFTY 500', a.beta.toFixed(2), a.beta > 1.2 ? 'swings more than the market' : a.beta < .8 ? 'calmer than the market' : 'moves with the market')}${k('Worst fall (1y)', `<span class="dn">${(100 * a.mdd).toFixed(1)}%</span>`)}
+      ${k('1-day loss, 1-in-20 days', value ? '₹' + f0(a.var95 * value) : (100 * a.var95).toFixed(1) + '%', (100 * a.var95).toFixed(1) + '% of value (95% VaR)')}${k('Sharpe ratio', a.sharpe == null ? '–' : a.sharpe.toFixed(2), 'return per unit of risk, after 6.5% risk-free')}
+      ${k('Diversification', a.effN.toFixed(1) + ' effective stocks', 'average correlation ' + (a.corr == null ? '–' : a.corr.toFixed(2)))}${k('Most volatile', a.worst.map(w => w.s).join(', '), a.worst.map(w => (100 * w.v).toFixed(0) + '%').join(' · '))}</div>
+    <div style="margin-top:12px">${lineChart([{ pts: a.curve.map(p => [p[0], p[1]]), color: 'var(--acc)', area: true, w: 2.2 }, { pts: a.curve.map(p => [p[0], p[2]]), color: 'var(--mute)' }], { h: 170, refs: [{ y: 0, label: '' }], xfmt: dmy, yfmt: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' })}
+      <div class="mute" style="font-size:12px"><span style="color:var(--acc)">━</span> these stocks at today's weights &nbsp;<span>━</span> NIFTY 500 · a look-back, not a forecast (it ignores what you actually held when)</div></div></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ana]'); if (!b) return; e.preventDefault(); const id = b.dataset.ana, h = ANAH[id]; if (h) analyse(id, h); });
+const ANAH = {};
+
+// ───── position size (risk-based) ─────
+function sizeHtml(sym, x, exit, daily) {
+  if (!x.lv) return '';
+  const cap = LS.get('szcap', 1000000), rk = LS.get('szrisk', 1);
+  let atr = null; if (daily && daily.length > 15) { const d = daily.slice(-15); let s = 0; for (let i = 1; i < d.length; i++) s += Math.max(d[i][2] - d[i][3], Math.abs(d[i][2] - d[i - 1][4]), Math.abs(d[i][3] - d[i - 1][4])); atr = s / (d.length - 1); }
+  const stop = LS.get('szstop_' + sym, null) || (exit && exit < x.lv ? +exit.toFixed(2) : atr ? +(x.lv - 2 * atr).toFixed(2) : +(x.lv * .92).toFixed(2));
+  const per = x.lv - stop, qty = per > 0 ? Math.floor(cap * rk / 100 / per) : 0, val = qty * x.lv;
+  return `<div class="card" style="margin-top:14px"><h3>Position size <span class="r mute">risk-based</span></h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div><label>Capital ₹</label><input class="f" id="szcap" type="number" value="${cap}" style="margin:2px 0"></div><div><label>Risk per trade %</label><input class="f" id="szrisk" type="number" step="0.25" value="${rk}" style="margin:2px 0"></div><div><label>Stop ₹</label><input class="f" id="szstop" type="number" step="any" value="${stop}" style="margin:2px 0"></div></div>
+    <div class="kv" style="margin-top:8px"><div><div class="k">Buy</div><div class="v" style="font-size:18px">${f0(qty)} shares</div><div class="s mute">₹${f0(val)} · ${cap ? (100 * val / cap).toFixed(1) : 0}% of capital</div></div>
+      <div><div class="k">If the stop hits</div><div class="v dn" style="font-size:18px">−₹${f0(qty * per)}</div><div class="s mute">${(100 * per / x.lv).toFixed(1)}% below the price</div></div>${atr ? `<div><div class="k">Daily range (ATR 14)</div><div class="v" style="font-size:18px">${f2(atr)}</div><div class="s mute">${(100 * atr / x.lv).toFixed(1)}% · default stop = ${exit && exit < x.lv ? 'exit line' : '2 × ATR'}</div></div>` : ''}</div>
+    <p class="hint">How pros size a trade: decide the most you'll lose (here ${rk}% of capital), then buy only as many shares as that loss allows to the stop. MID 10 itself uses equal weights.</p></div>`;
+}
+function bindSize(sym) {
+  const on = (id, f) => { const el = $(id); if (el) el.onchange = () => { f(parseFloat(el.value)); drawDrawer(); }; };
+  on('szcap', v => LS.set('szcap', v || 1000000)); on('szrisk', v => LS.set('szrisk', v || 1)); on('szstop', v => LS.set('szstop_' + sym, v || null));
 }
 
 // ───── shell ─────

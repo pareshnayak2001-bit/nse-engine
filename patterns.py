@@ -5,7 +5,7 @@ Never trades and never changes MID 10. VCP-style breakouts lost to the momentum 
 
 Patterns (latest day; liquid stocks only: >= Rs 5 Cr/day median traded value, price >= 50):
   VCP setup      uptrend template, 60-day base <= 35% deep, three 20-day ranges shrinking, last 10 days <= 12%, volume drying up, close within 8% of the base high
-  VCP breakout   close above the prior 60-day high in the last 5 days on >= 1.5x average volume, uptrend template
+  Volume breakout close above the prior 60-day high in the last 5 days on >= 1.5x average volume, uptrend template
   Cup & handle   rounded 12-35% cup over ~3-6 months, right side back near the left lip, short handle (<= 12% pullback) in the upper half, above the 200-day average
   Flat base      last 25 days within 15%, after a prior advance (6-month return >= 20%), above the 200-day average
   3 weeks tight  last three weekly closes within 1.5% of each other, above the 50-day average
@@ -52,8 +52,8 @@ def main():
         i = n - k; pv = H.iloc[i - 60:i].max(); va = V.iloc[i - 50:i].mean()
         bo = ok & trend & (C.iloc[i] > pv) & (V.iloc[i] >= 1.5 * va) & (px >= .97 * pv) & (px <= 1.10 * pv)
         for s in bo[bo.fillna(False)].index:
-            if not any(r['symbol'] == s and r['pattern'] == 'VCP breakout' for r in rows):
-                add(s, 'VCP breakout', pv[s], f'broke out {C.index[i].date()} on {V.iloc[i][s] / va[s]:.1f}x volume', days=k - 1)
+            if not any(r['symbol'] == s and r['pattern'] == 'Volume breakout' for r in rows):
+                add(s, 'Volume breakout', pv[s], f'broke out {C.index[i].date()} on {V.iloc[i][s] / va[s]:.1f}x volume', days=k - 1)
 
     # Cup & handle (heuristic)
     W = 130
