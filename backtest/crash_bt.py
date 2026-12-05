@@ -10,7 +10,10 @@ import os, sys, json
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, 'crash_data'); R = os.path.join(HERE, 'results')
-TRAIN = ('2007-10-01', '2016-12-31'); TEST = ('2017-01-01', '2026-12-31'); EVAL0 = '2007-10-01'
+LONG = os.environ.get('LONG') == '1'   # 30-year run: Sensex from 1997, EM fund VEIEX before 2003, FRED rupee, NSE breadth from 1996
+if LONG: TRAIN = ('1998-07-01', '2011-12-31'); TEST = ('2012-01-01', '2026-12-31'); EVAL0 = '1998-07-01'
+else: TRAIN = ('2007-10-01', '2016-12-31'); TEST = ('2017-01-01', '2026-12-31'); EVAL0 = '2007-10-01'
+SFX = '_long' if LONG else ''
 
 def rd(name):
     p = os.path.join(D, name + '.csv')
@@ -19,6 +22,13 @@ def rd(name):
     return s[~s.index.duplicated(keep='last')].sort_index().astype(float)
 
 # ───────── market series (NIFTY 50, older history from Sensex returns) ─────────
+def splice(new, old):
+    """Use `new` where it exists; before that, `old` scaled to join it (returns of `old`)."""
+    if old is None: return new
+    if new is None: return old
+    old = old[old > 0]; first = new.index[0]; pre = old[old.index < first]
+    return pd.concat([pre * (new.iloc[0] / old.asof(first)), new]) if len(pre) else new
+
 def market():
     n = rd('nifty50'); s = rd('sensex')
     if s is not None:
@@ -69,7 +79,7 @@ def auc(score, y):
 
 # ───────── inputs ─────────
 def build():
-    px = market(); idx = px.index[px.index >= '2005-01-01']; px = px.reindex(idx)
+    px = market(); idx = px.index[px.index >= ('1997-07-01' if LONG else '2005-01-01')]; px = px.reindex(idx)
     al = lambda s, lag=0: None if s is None else s.shift(lag, freq='D').reindex(idx, method='ffill', limit=10) if lag else s.reindex(idx, method='ffill', limit=10)
     F = pd.DataFrame(index=idx)
     ma200 = px.rolling(200).mean(); ma50 = px.rolling(50).mean()
@@ -89,10 +99,12 @@ def build():
     if uv is not None: F['us_vix'] = uv; F['us_vix_jump'] = (uv / uv.rolling(50, min_periods=30).mean() - 1) * 100
     spx = al(rd('spx'))
     if spx is not None: F['sp500_below_200dma'] = -(spx / spx.rolling(200).mean() - 1) * 100; F['sp500_1m_fall'] = -(spx / spx.shift(21) - 1) * 100
+    fx = rd('fred_DEXINUS')
+    INR = splice(rd('usdinr'), fx)
     for name, lab in [('usdinr', 'rupee_weak_3m'), ('dxy', 'dollar_up_3m'), ('brent', 'brent_up_3m'), ('gold', 'gold_up_3m')]:
-        s = al(rd(name))
+        s = al(INR) if name == 'usdinr' else al(rd(name))
         if s is not None: F[lab] = (s / s.shift(63) - 1) * 100
-    inr = al(rd('usdinr'))
+    inr = al(INR)
     if inr is not None: F['rupee_vs_50dma'] = (inr / inr.rolling(50).mean() - 1) * 100
     br = al(rd('brent'))
     if br is None: br = al(rd('fred_DCOILBRENTEU'), 1)
@@ -111,7 +123,7 @@ def build():
     if hy is not None: F['us_junk_spread'] = hy
     hyg = al(rd('hyg'))
     if hyg is not None: F['junk_bonds_1m_fall'] = -(hyg / hyg.shift(21) - 1) * 100
-    eem = al(rd('eem'))
+    eem = al(splice(rd('eem'), rd('veiex')))
     if eem is not None: F['em_below_200dma'] = -(eem / eem.rolling(200).mean() - 1) * 100
     iy = rd('fred_INDIRLTLT01STM')
     if iy is not None:
@@ -124,6 +136,12 @@ def build():
         F['div_yield_low'] = -p['dy'].reindex(idx, method='ffill', limit=10)
         if ty is not None: F['bond_minus_earnings_yield'] = ty / 10 * 0 + (iy if iy is not None else np.nan) - 100 / F['nifty_pe']
     b = pd.read_csv(os.path.join(R, 'regime_breadth_daily.csv'), parse_dates=['date']).set_index('date')
+    bl = os.path.join(D, 'breadth_long.csv')
+    if LONG and os.path.exists(bl):   # NSE bhavcopy breadth before 2013 (crash_long_fetch.py)
+        L = pd.read_csv(bl, parse_dates=['date']).set_index('date'); L = L[L.index < b['br200'].first_valid_index()]
+        b = pd.concat([L[['br200', 'nl_pct']], b[b.index >= b['br200'].first_valid_index()]]).sort_index()
+        for k in ['br50', 'mcclellan']:
+            if k not in b: b[k] = np.nan
     b = b.reindex(idx, method='ffill', limit=5)
     F['breadth200_weak'] = -b['br200']; F['breadth50_weak'] = -b['br50']
     F['new_lows_pct'] = b['nl_pct']; F['mcclellan_weak'] = -b['mcclellan']
@@ -239,8 +257,8 @@ def main():
     px, F = build()
     ev = px.index >= EVAL0; pxe = px[ev]
     y63 = fwd_fall(px, 63); y21 = fwd_fall(px, 21)
-    eps = episodes(px[px.index >= '2007-01-01']); eps = eps[eps['hit'] >= EVAL0].reset_index(drop=True)
-    eps.to_csv(os.path.join(R, 'crash_episodes.csv'), index=False)
+    eps = episodes(px[px.index >= ('1997-07-01' if LONG else '2007-01-01')]); eps = eps[eps['hit'] >= EVAL0].reset_index(drop=True)
+    eps.to_csv(os.path.join(R, f'crash_episodes{SFX}.csv'), index=False)
     P = F.apply(lambda s: pct_rank(s.dropna()).reindex(F.index) if s.notna().sum() > 300 else pd.Series(np.nan, F.index))
     P['sheet_sell_signal'] = F['sheet_sell_signal'] * 100 if 'sheet_sell_signal' in F else np.nan
     old = old_score(px, F); P['current_sheet_score'] = pct_rank(old.dropna()).reindex(F.index); F['current_sheet_score'] = old
@@ -252,7 +270,7 @@ def main():
                          auc63_2008_16=round(a_tr, 3), auc63_2017_26=round(a_te, 3),
                          auc21_2008_16=round(auc(P.loc[tr, k], y21[tr]), 3), auc21_2017_26=round(auc(P.loc[te, k], y21[te]), 3),
                          top20pct_hit63=round(100 * y63[ev & (P[k] >= 80)].mean(), 1), base63=round(100 * y63[ev].mean(), 1)))
-    T = pd.DataFrame(rows).sort_values('auc63_2008_16', ascending=False); T.to_csv(os.path.join(R, 'crash_inputs.csv'), index=False)
+    T = pd.DataFrame(rows).sort_values('auc63_2008_16', ascending=False); T.to_csv(os.path.join(R, f'crash_inputs{SFX}.csv'), index=False)
     print(T.to_string(index=False))
     return px, F, P, y63, y21, eps, old
 
@@ -276,23 +294,23 @@ def report():
     ev = P.index >= EVAL0; tr = (P.index >= TRAIN[0]) & (P.index <= TRAIN[1]); te = (P.index >= TEST[0]) & (P.index <= TEST[1])
     S = {'NEW score': new_score(P), 'NEW score + breadth': new_score(P, ['breadth_divergence']),
          'Current sheet score (rebuilt)': old}
-    L = ['# Crash engine backtest (free data, NIFTY 50, Oct 2007 to Dec 2026)', '',
-         f'10%+ NIFTY falls in this period: {len(eps)} ({sum(eps.hit < TEST[0])} in 2007-16, {sum(eps.hit >= TEST[0])} in 2017-26). '
-         f'On an average day the chance of a 10% fall within 3 months is {100*y63[ev].mean():.0f}%.', '',
-         '**Verdict (5 Dec 2026):** no free input predicts a 10% fall in advance reliably. Every score mostly lights up once a fall is already '
+    L = ['# Crash engine backtest (free data, ' + ('Sensex/NIFTY 50, Jul 1998' if LONG else 'NIFTY 50, Oct 2007') + ' to Dec 2026)', '',
+         f'10%+ NIFTY falls in this period: {len(eps)} ({sum(eps.hit < TEST[0])} in the first half, {sum(eps.hit >= TEST[0])} in the second). '
+         f'On an average day the chance of a 10% fall within 3 months is {100*y63[ev].mean():.0f}%. Halves: {TRAIN[0][:4]}-{TRAIN[1][:4]} and {TEST[0][:4]}-{TEST[1][:4]}.', '',
+         ('' if LONG else '**Verdict (5 Dec 2026):** no free input predicts a 10% fall in advance reliably. Every score mostly lights up once a fall is already '
          'about 8-11% under way. The current sheet score is worse than a coin toss since 2017 (AUC 0.36) and its BUY/SELL flips ~30 times a year '
          'with 83% false alarms. The NEW 5-input stress score ranks 1-month risk well in both halves (AUC 0.77 / 0.73) and changes level ~1.5 times '
          'a year, so it is kept as an info gauge. On MID 10 it helps only at one threshold (65/55: +1.2 pts/yr) and not at its neighbours '
          '(60/50: -0.5, 70/55: -0.1, 75/60: -0.1), so MID 10 is unchanged. The only input that came BEFORE falls is breadth divergence '
-         '(NIFTY near its high while under half of stocks are above their 200-DMA): 4 of 10 falls since 2014, ~3 months ahead, but 70-80% false-alarm spells; shown as an early-warning flag.', '',
+         '(NIFTY near its high while under half of stocks are above their 200-DMA): 4 of 10 falls since 2014, ~3 months ahead, but 70-80% false-alarm spells; shown as an early-warning flag.'), '',
          'Data: Yahoo (NIFTY 50 from 2007 with Sensex before, India VIX, INR, DXY, gold, silver, Brent, US 10y, US VIX, S&P 500, HYG, EEM) and NSE bhavcopy breadth (2013+). '
          'FRED and niftyindices P/E were blocked from GitHub, and no free FII history exists, so P/E, India bond yield and FII flows are not tested '
          '(the rebuilt sheet score uses P/E 22, FII 0 and India 10y 6.8 as neutral values).', '',
          '## How well each score ranks risky days (AUC: 0.5 = coin toss, 1.0 = perfect)', '',
-         '| Score | 3-month fall, 2007-16 | 3-month fall, 2017-26 | 1-month fall, 2007-16 | 1-month fall, 2017-26 |', '|---|---|---|---|---|']
+         '| Score | 3-month fall, 1st half | 3-month fall, 2nd half | 1-month fall, 1st half | 1-month fall, 2nd half |', '|---|---|---|---|---|']
     for k, s in S.items():
         L.append(f'| {k} | {auc(s[tr], y63[tr]):.2f} | {auc(s[te], y63[te]):.2f} | {auc(s[tr], y21[tr]):.2f} | {auc(s[te], y21[te]):.2f} |')
-    L += ['', '## Calibration: chance of a 10% fall in the next 3 months by NEW score level', '', '| Level | Score | Days % | 2007-16 % | 2017-26 % | All % |', '|---|---|---|---|---|---|']
+    L += ['', '## Calibration: chance of a 10% fall in the next 3 months by NEW score level', '', '| Level | Score | Days % | 1st half % | 2nd half % | All % |', '|---|---|---|---|---|---|']
     ns = S['NEW score']; edges = [t for t, _ in LEVELS] + [101]
     for i, (t, lab) in enumerate(LEVELS):
         m = ev & (ns >= t) & (ns < edges[i + 1])
@@ -303,7 +321,8 @@ def report():
          'NEW + breadth HIGH (on >= 75, off < 60)': hysteresis(S['NEW score + breadth'], 75, 60),
          'Current sheet: ELEVATED or worse (score >= 5.5)': (old >= 5.5).astype(float).where(old.notna()),
          'Current sheet BUY/SELL: SELL in last 5 days': F['sheet_sell_signal'],
-         'NIFTY below 200-day average': (px < px.rolling(200).mean()).astype(float)}
+         'NIFTY below 200-day average': (px < px.rolling(200).mean()).astype(float),
+         'Early warning: NIFTY within 5% of 52w high and breadth < 50% (3 days)': hysteresis(((-F['off_52w_high'] > -5) & (-F['breadth200_weak'] < 50)).astype(float).where(F['breadth200_weak'].notna()) * 100, 50, 50)}
     L += ['', '## Warnings: hit rate, false alarms, lead time, flips', '',
           '| Warning | Falls warned | Median lead (days before -10%) | Fall already at warning % | Warning days followed by 10% fall % | Other days % | Spells | False-alarm spells % | Time in warning % | Flips/yr | NIFTY, half to cash: CAGR % / max fall % |',
           '|---|---|---|---|---|---|---|---|---|---|---|']
@@ -324,8 +343,8 @@ def report():
               '| Extra rule | CAGR % / max fall % / 2015-20 % / 2021-26 % |', '|---|---|', f'| none (MID 10 today) | {mo(pd.Series(0.0, m.index))} |']
         for k in list(W)[:3] + [list(W)[3]]: L.append(f'| {k} | {mo(W[k])} |')
     except Exception as e: L.append(f'MID 10 overlay skipped: {e}')
-    L += ['', '## Each input on its own (AUC)', '', pd.read_csv(os.path.join(R, 'crash_inputs.csv')).to_markdown(index=False)]
-    open(os.path.join(R, 'crash_summary.md'), 'w').write('\n'.join(L)); print('\n'.join(L[:60]))
+    L += ['', '## Each input on its own (AUC)', '', pd.read_csv(os.path.join(R, f'crash_inputs{SFX}.csv')).to_markdown(index=False)]
+    open(os.path.join(R, f'crash_summary{SFX}.md'), 'w').write('\n'.join(L)); print('\n'.join(L[:60]))
     return px, F, P, S, ns
 
 if __name__ == '__main__':

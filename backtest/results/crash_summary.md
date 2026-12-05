@@ -1,6 +1,6 @@
 # Crash engine backtest (free data, NIFTY 50, Oct 2007 to Dec 2026)
 
-10%+ NIFTY falls in this period: 17 (9 in 2007-16, 8 in 2017-26). On an average day the chance of a 10% fall within 3 months is 17%.
+10%+ NIFTY falls in this period: 17 (9 in the first half, 8 in the second). On an average day the chance of a 10% fall within 3 months is 17%. Halves: 2007-2016 and 2017-2026.
 
 **Verdict (5 Dec 2026):** no free input predicts a 10% fall in advance reliably. Every score mostly lights up once a fall is already about 8-11% under way. The current sheet score is worse than a coin toss since 2017 (AUC 0.36) and its BUY/SELL flips ~30 times a year with 83% false alarms. The NEW 5-input stress score ranks 1-month risk well in both halves (AUC 0.77 / 0.73) and changes level ~1.5 times a year, so it is kept as an info gauge. On MID 10 it helps only at one threshold (65/55: +1.2 pts/yr) and not at its neighbours (60/50: -0.5, 70/55: -0.1, 75/60: -0.1), so MID 10 is unchanged. The only input that came BEFORE falls is breadth divergence (NIFTY near its high while under half of stocks are above their 200-DMA): 4 of 10 falls since 2014, ~3 months ahead, but 70-80% false-alarm spells; shown as an early-warning flag.
 
@@ -8,7 +8,7 @@ Data: Yahoo (NIFTY 50 from 2007 with Sensex before, India VIX, INR, DXY, gold, s
 
 ## How well each score ranks risky days (AUC: 0.5 = coin toss, 1.0 = perfect)
 
-| Score | 3-month fall, 2007-16 | 3-month fall, 2017-26 | 1-month fall, 2007-16 | 1-month fall, 2017-26 |
+| Score | 3-month fall, 1st half | 3-month fall, 2nd half | 1-month fall, 1st half | 1-month fall, 2nd half |
 |---|---|---|---|---|
 | NEW score | 0.70 | 0.54 | 0.77 | 0.73 |
 | NEW score + breadth | 0.70 | 0.63 | 0.77 | 0.78 |
@@ -16,7 +16,7 @@ Data: Yahoo (NIFTY 50 from 2007 with Sensex before, India VIX, INR, DXY, gold, s
 
 ## Calibration: chance of a 10% fall in the next 3 months by NEW score level
 
-| Level | Score | Days % | 2007-16 % | 2017-26 % | All % |
+| Level | Score | Days % | 1st half % | 2nd half % | All % |
 |---|---|---|---|---|---|
 | LOW | 0-49 | 55 | 15 | 9 | 12 |
 | NORMAL | 50-64 | 24 | 28 | 8 | 19 |
@@ -33,6 +33,7 @@ Data: Yahoo (NIFTY 50 from 2007 with Sensex before, India VIX, INR, DXY, gold, s
 | Current sheet: ELEVATED or worse (score >= 5.5) | 3/17 | 5 | -8.7 | 6.3 | 17.1 | 42 | 93.0 | 5.8 | 4.5 | 8.7 / -59.9 |
 | Current sheet BUY/SELL: SELL in last 5 days | 17/17 | 66 | -3.3 | 19.6 | 14.0 | 285 | 83.0 | 47.0 | 30.6 | 9.4 / -39.0 |
 | NIFTY below 200-day average | 11/17 | 4 | -8.5 | 23.0 | 14.0 | 75 | 91.0 | 29.4 | 8.0 | 9.0 / -44.0 |
+| Early warning: NIFTY within 5% of 52w high and breadth < 50% (3 days) | 4/17 | 66 | -4.1 | 38.0 | 7.7 | 11 | 82.0 | 6.4 | 1.7 | 8.8 / -59.9 |
 | Stay invested | | | | | | | | | | 9.1 / -59.9 |
 
 ## MID 10 (backtest NAV, already has its breadth->gold rule): extra switch of half the stocks to gold on warning
