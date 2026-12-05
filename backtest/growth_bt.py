@@ -133,8 +133,9 @@ def yoy(s, k, t):
 
 # 2) rank lists per signal / week-end day
 RSS = 0.4 * (Cf / Cf.shift(63) - 1) + 0.2 * (Cf / Cf.shift(126) - 1) + 0.2 * (Cf / Cf.shift(189) - 1) + 0.2 * (Cf / Cf.shift(252) - 1)
-KEYS = ['t50_g', 't50_gfirst', 't50_g20', 'live', 'live_g', 'ms', 'ms_g', 'ms_epsrank', 'ms_blend', 'ms_fast_rs']
-RKS = {k: {} for k in KEYS}; cover = []
+KEYS = ['t100_g', 't100_g20', 't50_g', 't50_gfirst', 't50_g20', 'live', 'live_g', 'ms', 'ms_g', 'ms_epsrank', 'ms_blend', 'ms_fast_rs']
+RKS = {k: {} for k in KEYS}; cover = []; CNT = []; ME_SET = set(me)
+need = sorted(set(need) | set(me))
 for n_, d in enumerate(need):
     t = dates[d]
     lm = core.momentum_scores(F, t, c, PM); ls = core.momentum_scores(F, t, c, PS)
@@ -150,6 +151,10 @@ for n_, d in enumerate(need):
     bl = (ls.rank(pct=True) + eg.rank(pct=True)).dropna()
     RKS['ms_blend'][d] = top(bl[grow.reindex(bl.index).fillna(False)].sort_values(ascending=False).index)
     t50 = list(ls.index[:50]); g50 = [s for s in t50 if grow.get(s, False)]
+    t100 = list(ls.index[:100]); g100 = [s for s in t100 if grow.get(s, False)]
+    RKS['t100_g'][d] = top(g100); RKS['t100_g20'][d] = top(eg.reindex(g100).sort_values(ascending=False).index)
+    if d in ME_SET: CNT.append({'date': t, 'list': len(ls), 'top50': len(t50), 'growers50': len(g50), 'top100': len(t100), 'growers100': len(g100),
+                               'grow': [ci[s] for s in g100], 'rest': [ci[s] for s in t100 if s not in g100 and s in eg.index and pd.notna(eg[s])]})
     RKS['t50_g'][d] = top(g50)                                                       # top-50 mid+small momentum, only strong growers, momentum order
     RKS['t50_gfirst'][d] = top(g50 + [s for s in t50 if s not in g50])                # growers first, then the rest of the top 50 (always 10 held)
     RKS['t50_g20'][d] = top(eg.reindex(g50).sort_values(ascending=False).index)       # strong growers in the top 50, fastest EPS growth first
@@ -171,6 +176,8 @@ def make(keep=20, band=0.25, cost=0.003):
 Cx = A.to_numpy(); Ox = O.to_numpy(); Hx = H.to_numpy(); Lx = Lo.to_numpy()
 VAR = {
     'MID 10 live (mid caps, live score)': 'live',
+    'Top 100 mid+small momentum -> strong growers only, best momentum first': 't100_g',
+    'Top 100 mid+small -> strong growers, fastest EPS growth first': 't100_g20',
     'Top 50 mid+small momentum -> strong growers only, best momentum first': 't50_g',
     'Top 50 mid+small -> strong growers first, rest of top 50 fills empty slots': 't50_gfirst',
     'Top 50 mid+small -> strong growers, fastest EPS growth first': 't50_g20',
@@ -206,4 +213,30 @@ L = [f'# Fast growers + uptrend vs live MID 10 ({sb.TRADE_FROM.date()} to {dates
      '| Variant | %/yr | worst start | 2018-20 | 2021-now | worst fall avg / worst | worst year | Sharpe | win rate | trades | avg stocks held at signal | SuperTrend exits |',
      '|---|---|---|---|---|---|---|---|---|---|---|---|']
 L += [f"| {r.v} | {p(r.cagr)} | {p(r.cmin)} | {p(r.a)} | {p(r.b)} | {p(r.dd)} / {p(r.ddw)} | {p(r.wy)} | {r.sh:.2f} | {p(r.win)} | {r.trades:.0f} | {held[r.v]:.1f} | {r.exits:.0f} |" for r in S.itertuples()]
+# ups and falls: each month-end, top 100 mid+small, strong growers vs the rest; next 3 / 6 months (close to close, before costs)
+def fwd(lst, d, h):
+    out = []
+    for j in lst:
+        seg = Cf.iloc[d:d + h + 1, j].to_numpy()
+        if len(seg) < 2 or not np.isfinite(seg[0]): continue
+        seg = seg[np.isfinite(seg)]; r = seg[-1] / seg[0] - 1; dd = (seg / np.maximum.accumulate(seg) - 1).min()
+        out.append((r, dd, seg.min() / seg[0] - 1))
+    return np.array(out) if out else np.empty((0, 3))
+UF = []
+for x in CNT:
+    d = dates.get_loc(x['date'])
+    for grp in ('grow', 'rest'):
+        for h, hn in [(63, '3m'), (126, '6m')]:
+            if d + h >= len(dates): continue
+            a = fwd(x[grp], d, h)
+            for r, dd, lo in a: UF.append({'grp': grp, 'h': hn, 'ret': r, 'dd': dd, 'low': lo})
+UF = pd.DataFrame(UF); CN = pd.DataFrame([{k: v for k, v in x.items() if k not in ('grow', 'rest')} for x in CNT])
+CN.to_csv(os.path.join(sb.RES, 'growth_counts.csv'), index=False)
+L += ['', '## How many of the top momentum stocks have a strong business (EPS +30%, sales +20% over a year), month-ends', '',
+      f"Top 50 mid+small: on average {CN.growers50.mean():.1f} strong growers (min {CN.growers50.min()}, max {CN.growers50.max()}). "
+      f"Top 100: on average {CN.growers100.mean():.1f} (min {CN.growers100.min()}, max {CN.growers100.max()}). Latest ({CN.date.iloc[-1].date()}): {CN.growers50.iloc[-1]} in top 50, {CN.growers100.iloc[-1]} in top 100.", '',
+      '## Ups and falls after the month-end pick (top 100 mid+small, each stock, before costs)', '',
+      '| Group | horizon | stock-months | avg return | median return | % that rose | avg biggest fall from peak | avg lowest point vs buy | % fell 20%+ from buy |', '|---|---|---|---|---|---|---|---|---|']
+for (g_, h_), z_ in UF.groupby(['grp', 'h']):
+    L.append(f"| {'Strong growers' if g_ == 'grow' else 'Others (growth data known)'} | {h_} | {len(z_)} | {p(z_.ret.mean())}% | {p(z_.ret.median())}% | {p((z_.ret > 0).mean())}% | {p(z_.dd.mean())}% | {p(z_.low.mean())}% | {p((z_.low <= -0.2).mean())}% |")
 open(os.path.join(sb.RES, 'growth_summary.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
