@@ -292,11 +292,44 @@ def main():
     S['P 40/35/10/15 + silver 5% (from gold)'] = (lambda t: {'MID10': .4, 'FLEXI': .15, 'MID': .12, 'SMALL': .08, 'US': .10, 'GOLD': .10, 'SILVER': .05}, 'april', .05)
 
     S['Q 40% MID 10 / 30% funds / 10% US / 15% gold / 5% debt'] = (lambda t: {'MID10': .4, 'FLEXI': .12, 'MID': .12, 'SMALL': .06, 'US': .10, 'GOLD': .15, 'DEBT': .05}, 'april', .05)
+    # DRY POWDER (PARESH 5 Dec): keep a reserve in the liquid fund, deploy it in thirds when NIFTY 50 is 10/20/30% below its
+    # all-time high (month-end), rebuild the reserve once NIFTY makes a new high. Deterministic from the price path.
+    PLAN_O = {'MID10': .4, 'FLEXI': .15, 'MID': .12, 'SMALL': .08, 'US': .10, 'GOLD': .15}
+    n50 = P['N50']; n50dd = n50 / n50.cummax() - 1
+    def tiers(t, levels):
+        i = t
+        while i > 0 and n50dd.iloc[i] < 0: i -= 1      # back to the last all-time high
+        worst = n50dd.iloc[i:t + 1].min()
+        if n50dd.iloc[t] >= 0: return 0.0
+        return sum(1 for l in levels if worst <= -l) / len(levels)
+    def drypow(res, levels, base=PLAN_O, eq=('MID10', 'FLEXI', 'MID', 'SMALL')):
+        def f(t):
+            dep = tiers(t, levels) * res; w = {k: x * (1 - res) for k, x in base.items()}
+            es = sum(base[k] for k in eq)
+            for k in eq: w[k] += dep * base[k] / es
+            w['LIQ'] = res - dep; return w
+        return f
+    S['DP0 Plan O checked monthly (5-pt band), for comparison'] = (lambda t: PLAN_O, 'monthly', .05)
+    S['DP1 10% reserve, deploy at NIFTY -10/-20/-30%'] = (drypow(.10, (.10, .20, .30)), 'monthly', .03)
+    S['DP2 15% reserve, deploy at NIFTY -10/-20/-30%'] = (drypow(.15, (.10, .20, .30)), 'monthly', .03)
+    S['DP3 20% reserve, deploy at NIFTY -10/-20/-30%'] = (drypow(.20, (.10, .20, .30)), 'monthly', .03)
+    S['DP4 15% reserve, deploy all at NIFTY -20%'] = (drypow(.15, (.20,)), 'monthly', .03)
+    S['DP5 15% reserve, deploy at NIFTY -5/-10/-15%'] = (drypow(.15, (.05, .10, .15)), 'monthly', .03)
+    # gold as the dry powder: no cash; when NIFTY is 20% below its high, half the gold moves into equity until a new high
+    def goldpow(t):
+        w = dict(PLAN_O)
+        if tiers(t, (.20,)) > 0:
+            w['GOLD'] = .075
+            for k in ('MID10', 'FLEXI', 'MID', 'SMALL'): w[k] += .075 * PLAN_O[k] / .75
+        return w
+    S['DP6 No cash; half the gold into equity at NIFTY -20%'] = (goldpow, 'monthly', .03)
+    if os.environ.get('WEALTH_ONLY'): S = {k: v for k, v in S.items() if re.match(os.environ['WEALTH_ONLY'], k)}
     for nm in list(S):
         if nm.startswith(('D ', 'E Fund plan + gold, with 30', 'O ', 'Q ', 'N ')):
             f, fr, bd = S[nm]
             S['STRESS (MID 10 -8 pts/yr) ' + nm] = (lambda t, f=f: {('MID10H' if k == 'MID10' else k): x for k, x in f(t).items()}, fr, bd)
     rows = []; navs = {}
+    TAG = os.environ.get('TAG', '')
     windows = [('full', '2015-01-31', None), ('2015-20', '2015-01-31', '2020-12-31'), ('2021-now', '2020-12-31', None)]
     for name, (f, fr, band) in S.items():
         r = {'strategy': name}
@@ -315,8 +348,8 @@ def main():
         v, fin, tax, fl, _ = simulate(P, f, '2015-01-31', None, fr, band, contrib=lambda i: 110000 * 1.05 ** (i // 12))
         r['sip_xirr'] = xirr(fl, v.index, fin); r['sip_final_cr'] = fin / 1e7; r['sip_paid_cr'] = fl.sum() / 1e7
         rows.append(r); log(name, f"{r['cagr']*100:.1f}%", f'{time.time()-t0:.0f}s')
-    T = pd.DataFrame(rows); T.to_csv(os.path.join(RES, 'wealth_summary.csv'), index=False)
-    pd.DataFrame(navs).to_csv(os.path.join(RES, 'wealth_navs.csv'))
+    T = pd.DataFrame(rows); T.to_csv(os.path.join(RES, f'wealth_summary{TAG}.csv'), index=False)
+    pd.DataFrame(navs).to_csv(os.path.join(RES, f'wealth_navs{TAG}.csv'))
     # simple asset stats
     arows = []
     for k in P.columns:
@@ -339,7 +372,7 @@ def main():
     L += ['', '## Monthly return correlations', '', '```\n' + C.to_string() + '\n```']
     try: L += ['', '## Sources', '', '```', open(os.path.join(RES, 'wealth_sources.json')).read(), '```']
     except Exception: pass
-    open(os.path.join(RES, 'wealth_summary.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+    open(os.path.join(RES, f'wealth_summary{TAG}.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
 
 if __name__ == '__main__':
     main()

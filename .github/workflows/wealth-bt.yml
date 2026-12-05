@@ -33,9 +33,12 @@ jobs:
       # MID 10 daily NAV (improve_bt.py ONLY=9 SAVE_NAV=1) is already committed in backtest/results/mid10_nav_*.csv
       - name: Whole-wealth allocation test
         run: python backtest/wealth_bt.py
+        env:
+          WEALTH_ONLY: '(DP|O |A |B )'
+          TAG: '_drypowder'
       - name: Job summary
         if: always()
-        run: if ls backtest/results/wealth_summary.md; then cat backtest/results/wealth_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+        run: if ls backtest/results/wealth_summary_drypowder.md; then cat backtest/results/wealth_summary_drypowder.md >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Commit results to this branch
         if: always()
         run: |
