@@ -108,6 +108,46 @@ def main():
     P['hits'] = P.groupby('symbol')['symbol'].transform('count')
     P.sort_values(['pattern', 'hits', 'r6'], ascending=[True, False, False]).to_csv(OUT, index=False)
     core.log.info('patterns %s: %s', t.date(), P['pattern'].value_counts().to_dict())
+    try: board(C, V, Cf)
+    except Exception as e: core.log.error('universe board failed: %s', e)
+
+
+def board(C, V, Cf):
+    """🌐 ALL ~900 (live app Lists tab): every NIFTY Total Market stock + recent IPOs + the engine's lists, with 1/2/5/10/30/100-day
+    returns, distance from the 200-day average and the 52-week high, big-volume days in the last 10 sessions and a 0-100 score
+    (best first). Score = percentile blend: 100-day return 30%, 30-day 25%, 10-day 10%, above 200-day average 15%, near 52-week
+    high 10%, volume behind the moves 10%. A sorting aid only (info); MID 10 keeps its own tested rule."""
+    import filings_ai
+    U = filings_ai.universe()
+    syms = [x for x in U if x in C.columns]
+    c, v = Cf[syms], V.reindex(columns=syms)
+    px = c.iloc[-1]
+    R = {f'r{k}': 100 * (px / c.iloc[-1 - k] - 1) for k in (1, 2, 5, 10, 30, 100) if len(c) > k}
+    s200 = c.rolling(200, min_periods=120).mean().iloc[-1]
+    hi52 = c.rolling(252, min_periods=60).max().iloc[-1]
+    v50 = v.iloc[-60:-10].mean()
+    rel = v.iloc[-10:] / v50                                     # volume vs the 50 days before
+    chg = c.pct_change().iloc[-10:]
+    big = rel.where(rel >= 2.5)
+    up_vol = (rel.where(chg > 0).sum() - rel.where(chg < 0).sum()) / 10   # volume on up days minus down days
+    B = pd.DataFrame({'symbol': syms, 'close': px.round(2), **{k: r.round(1) for k, r in R.items()},
+                      'vs200': (100 * (px / s200 - 1)).round(1), 'off_high': (100 * (px / hi52 - 1)).round(1)}).set_index('symbol')
+    bd = []
+    for s in syms:
+        b = big[s].dropna()
+        if len(b):
+            d = b.idxmax(); bd.append(f"{b.max():.1f}x {'▲' if chg.loc[d, s] > 0 else '▼'} {d:%d %b}" + (f' (+{len(b) - 1} more)' if len(b) > 1 else ''))
+        else: bd.append('')
+    B['bigvol'] = bd
+    B['cr_day'] = ((c * v).iloc[-20:].median() / 1e7).round(1)
+    pr = lambda x: x.rank(pct=True).fillna(0)
+    sc = .30 * pr(B.get('r100', B['r30'])) + .25 * pr(B['r30']) + .10 * pr(B['r10']) + .15 * pr(B['vs200']) + .10 * pr(B['off_high']) + .10 * pr(up_vol)
+    B['score'] = (100 * sc).round(0).astype(int)
+    B['why'] = [U.get(s, '') for s in B.index]
+    B['date'] = str(C.index[-1].date())
+    B = B.sort_values('score', ascending=False).reset_index()
+    B.to_csv(core.paper_path('universe_board.csv'), index=False)
+    core.log.info('universe board: %d stocks (top: %s)', len(B), ', '.join(B['symbol'].head(5)))
 
 
 if __name__ == '__main__':
