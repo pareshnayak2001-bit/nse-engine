@@ -121,6 +121,12 @@ jobs:
         continue-on-error: true
         run: python patterns.py
 
+      - name: Ratings for the live app (Screener fundamentals + technicals, info only)
+        id: fund
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python fund_app.py
+
       - name: BSE-only watch tab (stocks on BSE but not NSE)
         id: bse
         if: github.event.schedule != '37 4 * * 6'
