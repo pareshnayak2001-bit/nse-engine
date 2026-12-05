@@ -7,7 +7,7 @@ The ACTION signal is the rule that passed the 2015-2026 backtest (backtest-stops
   % of the 500 most-traded stocks above their 200-day average < 40%  ->  🔴 MID 10 50% stocks + 50% gold; < 25% -> all gold
 All other numbers are WARNINGS (shown, not acted on): NIFTY below its 200-DMA, new lows beating new highs, weak 4% ratio,
 Hindenburg Omen in the last 30 days, 50/200 'death cross'. Zweig breadth thrust = strong 'safe to buy' signal.
-Mutual funds: SIPs never stop. Reserve (HDFC Short Duration) is deployed into mid/small cap funds when NIFTY is 25%+ below its high."""
+Mutual funds: SIPs never stop. Crashes are handled by the whole-wealth plan's gold crash rule (wealth.py): the old debt-reserve rule lost in the 5 Dec 2026 dry-powder test."""
 import os, io, json, math
 import numpy as np, pandas as pd
 import core, outputs
@@ -84,8 +84,7 @@ def verdict(row):
     else:
         sig, act = '🟢 RISK ON', 'Stock system: fully invested.'
     mf = 'Mutual funds: keep all SIPs running.'
-    if row['nifty_from_high_%'] <= -25: mf += ' NIFTY is 25%+ below its high: deploy the HDFC Short Duration reserve into Bandhan Small Cap + Invesco Midcap, add 50% extra SIP.'
-    elif row['nifty_from_high_%'] <= -15: mf += ' NIFTY is 15%+ below its high: get the reserve ready (deploy at -25%).'
+    if row['nifty_from_high_%'] <= -15: mf += ' NIFTY is 15%+ below its high: the gold crash rule (💰 WEALTH PLAN tab) moves half the gold into equity if a month ends 20%+ below the all-time high.'
     if row['zweig_thrust_60d']: warn.append('(positive) Zweig breadth thrust in the last 60 days: historically a strong "safe to buy" sign')
     return sig, act, mf, warn
 
