@@ -4,9 +4,6 @@ name: Management guidance (earnings-call transcripts)
 # (guidance.py -> state/guidance.csv, shown in the live app). Info only: MID 10 rules are not touched.
 # Free: Gemini free tier, ~25 calls a run at most; a stock is redone only when a newer transcript appears.
 on:
-  push:
-    branches: [claude/project-thread-tw8veu]
-    paths: [guidance.py, .github/workflows/guidance.yml]
   schedule:
     - cron: '17 17 * * *'      # 22:47 IST daily, after the engine's evening runs
   workflow_dispatch:
@@ -29,8 +26,8 @@ jobs:
     env:
       TZ: Asia/Kolkata
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GUIDANCE_CALLS: ${{ inputs.calls || (github.event_name == 'push' && '60') || '25' }}
-      GUIDANCE_BUDGET_S: ${{ github.event_name == 'push' && '2700' || '1500' }}
+      GUIDANCE_CALLS: ${{ inputs.calls || '25' }}
+      GUIDANCE_BUDGET_S: ${{ (inputs.calls && '2700') || '1500' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
