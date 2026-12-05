@@ -110,6 +110,7 @@ def write_live_app(c=None):
                 'nav': nav[['date', 'paper_value_rs', 'paper_return_%', 'nifty500_return_%']].astype({'date': str}).values.tolist() if len(nav) else []}
     ports = [port('mid10', 'MID 10', 'Mid caps, top 10 · exit: weekly SuperTrend at Friday close · breadth rule with gold'),
              *([port('mid10b', 'MID 10 B', 'Second half of MID 10 · same rule, rebalanced on trading day 11')] if 'mid10b' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['mid10b'], 'holdings.json'))) else []),
+             *([port('midsmall', 'MID+SMALL 20', 'Mid + small caps (size rank 101-500, ≥ ₹5 Cr/day), top 20 · monthly rebalance · paper only')] if 'midsmall' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['midsmall'], 'holdings.json'))) else []),
              port('main', 'MOMENTUM 20', 'All stocks ≥ ₹10 Cr/day, top 20 · monthly rebalance · half when NIFTY < 200-DMA')]
     gk = keys.get('GOLDBEES')
     mood = {}
