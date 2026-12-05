@@ -22,7 +22,7 @@ jobs:
       TZ: Asia/Kolkata
       FETCH_MINUTES: '210'
       SCREENER_GAP: '3'
-      ROBUST: '1'
+      BIAS: '1'
       FETCH_MIN: '5'
     steps:
       - uses: actions/checkout@v4
@@ -56,7 +56,7 @@ jobs:
           key: bt-data-v1-${{ github.run_id }}-g
       - name: Job summary
         if: always()
-        run: if ls backtest/results/growth_summary_robust.md; then cat backtest/results/growth_summary_robust.md >> "$GITHUB_STEP_SUMMARY"; fi
+        run: if ls backtest/results/growth_summary_bias.md; then cat backtest/results/growth_summary_bias.md >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Commit results to this branch
         if: always()
         run: |
