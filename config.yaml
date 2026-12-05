@@ -143,4 +143,4 @@ wealth:                          # 💰 whole-wealth plan (wealth.py): alerts on
   transition_until: '2028-03-31' # build-up phase: fix gaps with new money, don't sell funds
   input_tab: "💰 WEALTH INPUT"     # PARESH types values here; the engine only reads it
   plan_tab: "💰 WEALTH PLAN"
-  email: false                   # daily email section: off until PARESH approves the preview
+  email: true                    # daily email section (PARESH approved the preview 5 Dec 2026)
