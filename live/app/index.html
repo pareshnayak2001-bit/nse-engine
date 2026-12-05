@@ -1006,7 +1006,22 @@ async function loadCsv(name, force, dir = 'state/', keep = 0) {
     let rows = csvParse(await r.text()); if (keep) rows = rows.slice(-keep);
     LISTS[name] = { at: Date.now(), rows }; LS.set('lists', LISTS); return LISTS[name].rows; } catch (e) { return c && c.rows; }
 }
-async function loadLists(force) { await Promise.all(['fund_app.csv', 'universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv', 'alerts_log.csv', 'stock_checks.csv', 'bse_only_top.csv'].map(n => loadCsv(n, force)).concat(
+let CRISK = LS.get('crisk', null);
+async function loadRisk(force) { if (!gh() || (!force && CRISK && Date.now() - CRISK.at < 3 * 3600e3)) return;
+  try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/state/crash_risk.json`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    CRISK = { at: Date.now(), j: r.ok ? await r.json() : null }; LS.set('crisk', CRISK); } catch (e) {} }
+function stressHtml() {
+  const j = CRISK && CRISK.j; if (!j || j.score == null) return '';
+  const col = { LOW: 'var(--up)', NORMAL: 'var(--acc)', ELEVATED: 'var(--warn)', HIGH: 'var(--dn)' }[j.level] || 'var(--ink)';
+  const H = (j.history || []).filter(x => x[1] != null);
+  return `<div class="card c12"><h3>Market stress <span class="r mute">backtested gauge · ${esc(j.date || '')}</span></h3>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center"><div style="text-align:center;min-width:120px"><div style="font-size:40px;font-weight:800;color:${col}">${(+j.score).toFixed(0)}</div><div style="font-weight:700;color:${col}">${esc(j.level)}</div><div class="mute" style="font-size:11px">0–100 · ${Object.entries(j.levels || {}).map(([k, v]) => k[0] + ' ' + v).join(' · ')}</div></div>
+      <div style="flex:1;min-width:240px;font-size:13px"><div style="margin-bottom:8px">${esc(j.meaning || '')}</div>
+        ${(j.drivers || []).map(d => `<div style="margin:5px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(d.name)}</span><span class="mute" style="font-size:11.5px;text-align:right">${esc(d.value || '')}</span></div><div style="height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-top:2px"><i style="display:block;height:100%;width:${Math.max(2, +d.risk_pct || 0)}%;background:${+d.risk_pct >= 80 ? 'var(--dn)' : +d.risk_pct >= 60 ? 'var(--warn)' : 'var(--up)'}"></i></div></div>`).join('')}</div></div>
+    ${H.length > 20 ? lineChart([{ pts: H.map(x => [tms(x[0] + 'T15:30:00+05:30'), +x[1]]), color: col, area: true }], { h: 110, refs: [{ y: 65, label: 'elevated', color: 'var(--warn)' }, { y: 80, label: 'high', color: 'var(--dn)' }], xfmt: dmy, yfmt: v => v.toFixed(0) }) : ''}
+    <p class="hint" style="margin-top:6px">${j.early_warning ? '⚠ ' : ''}Early warning: ${esc(j.early_warning_text || '')}<br>${esc(j.note || 'Info only: a stress gauge, not a sell signal. MID 10 follows its own breadth rule.')}</p></div>`;
+}
+async function loadLists(force) { loadRisk(force); await Promise.all(['fund_app.csv', 'universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv', 'alerts_log.csv', 'stock_checks.csv', 'bse_only_top.csv'].map(n => loadCsv(n, force)).concat(
   [loadCsv('market_monitor.csv', force, 'state/', 70)], ['paper_nav_mid10.csv', 'paper_nav_mid10b.csv', 'paper_nav.csv', 'paper_nav_mid.csv', 'paper_nav_midsmall.csv', 'paper_nav_q10.csv'].map(n => loadCsv(n, force, '', 400)))); resolveKeys(); }
 const listRows = n => (LISTS[n] || {}).rows || null;
 let keysTried = false;
@@ -1236,8 +1251,9 @@ function renderRisk() {
   const cell = (v, lo, hi) => { const x = n(v); if (x == null) return '<td class="mute">–</td>'; const t = Math.max(-1, Math.min(1, x / (x >= 0 ? hi : -lo)));
     return `<td style="background:${t >= 0 ? `color-mix(in srgb, var(--up) ${Math.round(t * 28)}%, transparent)` : `color-mix(in srgb, var(--dn) ${Math.round(-t * 28)}%, transparent)`}">${x.toFixed(2)}</td>`; };
   const { flags, on, sc, lvl } = riskState(X);
-  $('v-risk').innerHTML = `<div class="grid">
-    <div class="card c4"><h3>Risk level <span class="r mute">${sc} of ${flags.length} warnings on</span></h3><div style="text-align:center;font-size:34px;font-weight:800;color:${lvl[1]};margin:6px 0">${lvl[0]}</div>
+  const hasStress = !!(CRISK && CRISK.j && CRISK.j.score != null);
+  $('v-risk').innerHTML = `<div class="grid">${stressHtml()}
+    <div class="card c4 ${hasStress ? 'x' : ''}"><h3>Risk level <span class="r mute">${sc} of ${flags.length} warnings on</span></h3><div style="text-align:center;font-size:34px;font-weight:800;color:${lvl[1]};margin:6px 0">${lvl[0]}</div>
       <div class="stack" style="height:10px">${flags.map(f => `<i style="width:${100 / flags.length}%;background:${f[0] ? lvl[1] : 'var(--chip)'};margin-right:2px"></i>`).join('')}</div>
       <div style="margin-top:12px;font-size:13px">${on.length ? on.map(f => `<div class="warn">⚠ ${esc(f[1])}</div>`).join('') : '<div class="up">No warning lights on.</div>'}</div>
       <p class="hint">A quick read of the crash sheet: each light is one classic warning. More lights = be careful with new buys. MID 10 still follows only its breadth rule.</p></div>
@@ -1344,7 +1360,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v10 · 5 Dec';
+const APPV = 'v10.1 · 5 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
