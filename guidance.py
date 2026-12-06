@@ -214,6 +214,17 @@ def run(c):
     N = pd.concat([old[~old['symbol'].isin([r['symbol'] for r in rows])], pd.DataFrame(rows, columns=COLS)], ignore_index=True)[COLS]
     N.sort_values('symbol').to_csv(OUT, index=False)
     log(f'guidance: {len(rows)} new summaries ({calls} Gemini calls) in {time.time() - t0:.0f}s; {len(N)} stocks on file')
+    if rows:    # news bot only (never the portfolio bot): one message with the new summaries
+        H = set(holdings() + holdings('holdings_growth*.json')); rows.sort(key=lambda r: r['symbol'] not in H)
+        icon = {'positive': '🟢', 'mixed': '🟡', 'cautious': '🔴'}
+        L = [f'🎙 New earnings-call guidance ({len(rows)} stocks)']
+        for r in rows[:25]:
+            L.append(f"{icon.get(str(r.get('tone', '')).lower(), '⚪')} {r['symbol']}{' ★' if r['symbol'] in H else ''} ({r.get('call', '')}): {str(r.get('outlook', ''))[:220]}")
+        L.append('★ = in your portfolios. Info only. Full notes in the app (🎙).')
+        try:
+            import outputs; outputs.telegram(c, '\n'.join(L), bot='news', fallback=False)
+        except Exception as e:
+            log(f'guidance telegram failed: {e}')
 
 if __name__ == '__main__':
     c = core.cfg(); core.setup_logging(c, 'guidance'); run(c)
