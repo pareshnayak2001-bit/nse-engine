@@ -1,8 +1,8 @@
 {
- "date": "2026-11-29",
+ "date": "2026-12-06",
  "q_now": "2026-09-30",
- "filings": 4680,
- "parsed": 4680,
+ "filings": 4682,
+ "parsed": 4682,
  "left": 0,
  "investors": [
   "Ashish Kacholia",
@@ -67,7 +67,7 @@
    "prev": 0.0,
    "status": "NEW",
    "sector": "Textiles",
-   "in": "MID 20, MID 10"
+   "in": "MID 20"
   },
   {
    "who": "Capital Group",
@@ -78,7 +78,7 @@
    "prev": 0.0,
    "status": "NEW",
    "sector": "Capital Goods",
-   "in": "MOMENTUM 20, MID+SMALL 20, QUALITY 10"
+   "in": "MOMENTUM 20, MID+SMALL 20, QUALITY 10, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20"
   },
   {
    "who": "Vanguard",
@@ -92,6 +92,17 @@
    "in": "MOMENTUM 20"
   },
   {
+   "who": "Capital Group",
+   "foreign": true,
+   "symbol": "WELCORP",
+   "qtr": "2026-09-30",
+   "now": 4.35,
+   "prev": 1.48,
+   "status": "ADD",
+   "sector": "Capital Goods",
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20"
+  },
+  {
    "who": "Singapore GIC",
    "foreign": true,
    "symbol": "CPPLUS",
@@ -100,7 +111,7 @@
    "prev": 1.67,
    "status": "EXIT",
    "sector": "Capital Goods",
-   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, QUALITY 10"
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, QUALITY 10, MID 10, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20"
   },
   {
    "who": "BlackRock / iShares",
@@ -111,7 +122,7 @@
    "prev": 1.12,
    "status": "EXIT",
    "sector": "Healthcare",
-   "in": "MID 20, MID+SMALL 20, QUALITY 10, MID 10"
+   "in": "MID 20, MID+SMALL 20, QUALITY 10, MID 10, \ud83c\udf31 GROWTH 20"
   },
   {
    "who": "Singapore GIC",
@@ -122,7 +133,18 @@
    "prev": 1.08,
    "status": "EXIT",
    "sector": "Oil Gas & Consumable Fuels",
-   "in": "MID 20, MID 10"
+   "in": "MID 20"
+  },
+  {
+   "who": "Fidelity",
+   "foreign": true,
+   "symbol": "CRAFTSMAN",
+   "qtr": "2026-09-30",
+   "now": 0.0,
+   "prev": 1.02,
+   "status": "EXIT",
+   "sector": "Automobile and Auto Components",
+   "in": "\ud83c\udf31 GROWTH 20"
   },
   {
    "who": "Singapore GIC",
@@ -133,7 +155,7 @@
    "prev": 8.1,
    "status": "CUT",
    "sector": "Automobile and Auto Components",
-   "in": "MID 20, MID+SMALL 20, MID 10"
+   "in": "MID 20, MID+SMALL 20, MID 10, \ud83c\udf31 GROWTH 20"
   },
   {
    "who": "Capital Group",
@@ -155,7 +177,7 @@
    "prev": 3.54,
    "status": "CUT",
    "sector": "Healthcare",
-   "in": "MID 20, QUALITY 10, MID 10"
+   "in": "MID 20, QUALITY 10, MID 10, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20"
   },
   {
    "who": "Singapore GIC",
@@ -167,6 +189,28 @@
    "status": "CUT",
    "sector": "Healthcare",
    "in": "MOMENTUM 20"
+  },
+  {
+   "who": "Singapore GIC",
+   "foreign": true,
+   "symbol": "CRAFTSMAN",
+   "qtr": "2026-09-30",
+   "now": 2.71,
+   "prev": 2.99,
+   "status": "CUT",
+   "sector": "Automobile and Auto Components",
+   "in": "\ud83c\udf31 GROWTH 20"
+  },
+  {
+   "who": "IFC (World Bank)",
+   "foreign": true,
+   "symbol": "SHADOWFAX",
+   "qtr": "2026-09-30",
+   "now": 2.53,
+   "prev": 3.61,
+   "status": "CUT",
+   "sector": "Services",
+   "in": "MID 10"
   },
   {
    "who": "Fidelity",
@@ -188,7 +232,7 @@
    "prev": 1.41,
    "status": "CUT",
    "sector": "Media Entertainment & Publication",
-   "in": "MID 20, MID+SMALL 20, MID 10"
+   "in": "MID 20, MID+SMALL 20"
   },
   {
    "who": "Norway oil fund",
@@ -224,17 +268,6 @@
    "in": "MID 20"
   },
   {
-   "who": "IFC (World Bank)",
-   "foreign": true,
-   "symbol": "FEDERALBNK",
-   "qtr": "2026-09-30",
-   "now": 3.82,
-   "prev": 3.83,
-   "status": "HOLD",
-   "sector": "Financial Services",
-   "in": "MID 20"
-  },
-  {
    "who": "Amansa Capital",
    "foreign": true,
    "symbol": "RUBICON",
@@ -254,7 +287,7 @@
    "prev": 2.57,
    "status": "HOLD",
    "sector": "Healthcare",
-   "in": "MID 20, MID+SMALL 20, QUALITY 10, MID 10"
+   "in": "MID 20, MID+SMALL 20, QUALITY 10, MID 10, \ud83c\udf31 GROWTH 20"
   },
   {
    "who": "Capital Group",
@@ -265,28 +298,6 @@
    "prev": 2.49,
    "status": "HOLD",
    "sector": "Oil Gas & Consumable Fuels",
-   "in": "MID 20, MID 10"
-  },
-  {
-   "who": "Rekha Jhunjhunwala",
-   "foreign": false,
-   "symbol": "FEDERALBNK",
-   "qtr": "2026-09-30",
-   "now": 2.41,
-   "prev": 2.42,
-   "status": "HOLD",
-   "sector": "Financial Services",
-   "in": "MID 20"
-  },
-  {
-   "who": "Vanguard",
-   "foreign": true,
-   "symbol": "FEDERALBNK",
-   "qtr": "2026-09-30",
-   "now": 2.16,
-   "prev": 2.12,
-   "status": "HOLD",
-   "sector": "Financial Services",
    "in": "MID 20"
   },
   {
@@ -298,7 +309,18 @@
    "prev": 2.06,
    "status": "HOLD",
    "sector": "Automobile and Auto Components",
-   "in": "MID 20, MID+SMALL 20, MID 10"
+   "in": "MID 20, MID+SMALL 20, MID 10, \ud83c\udf31 GROWTH 20"
+  },
+  {
+   "who": "Fidelity",
+   "foreign": true,
+   "symbol": "WELCORP",
+   "qtr": "2026-09-30",
+   "now": 1.9,
+   "prev": 1.9,
+   "status": "HOLD",
+   "sector": "Capital Goods",
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20"
   },
   {
    "who": "Singapore GIC",
@@ -320,7 +342,7 @@
    "prev": 1.57,
    "status": "HOLD",
    "sector": "Media Entertainment & Publication",
-   "in": "MID 20, MID+SMALL 20, MID 10"
+   "in": "MID 20, MID+SMALL 20"
   },
   {
    "who": "Akash Bhanshali",
@@ -331,7 +353,7 @@
    "prev": 1.42,
    "status": "HOLD",
    "sector": "Textiles",
-   "in": "MID 20, MID 10"
+   "in": "MID 20"
   },
   {
    "who": "Norway oil fund",
@@ -342,7 +364,18 @@
    "prev": 1.39,
    "status": "HOLD",
    "sector": "Automobile and Auto Components",
-   "in": "MID 20, MID+SMALL 20, MID 10"
+   "in": "MID 20, MID+SMALL 20, MID 10, \ud83c\udf31 GROWTH 20"
+  },
+  {
+   "who": "Mukul Agrawal",
+   "foreign": false,
+   "symbol": "SUDEEPPHRM",
+   "qtr": "2026-09-30",
+   "now": 1.33,
+   "prev": 1.33,
+   "status": "HOLD",
+   "sector": "Chemicals",
+   "in": "\ud83c\udf31 GROWTH 20"
   },
   {
    "who": "Akash Bhanshali",
@@ -364,7 +397,7 @@
    "prev": 1.34,
    "status": "HOLD",
    "sector": "Healthcare",
-   "in": "MID 20, MID 10"
+   "in": "MID 20"
   },
   {
    "who": "Goldman Sachs funds",
@@ -375,7 +408,7 @@
    "prev": 1.23,
    "status": "HOLD",
    "sector": "Healthcare",
-   "in": "MID 20, MID+SMALL 20, QUALITY 10, MID 10"
+   "in": "MID 20, MID+SMALL 20, QUALITY 10, MID 10, \ud83c\udf31 GROWTH 20"
   },
   {
    "who": "Vanguard",
@@ -386,7 +419,7 @@
    "prev": 1.05,
    "status": "HOLD",
    "sector": "Media Entertainment & Publication",
-   "in": "MID 20, MID+SMALL 20, MID 10"
+   "in": "MID 20, MID+SMALL 20"
   },
   {
    "who": "Vanguard",
@@ -397,7 +430,7 @@
    "prev": 1.01,
    "status": "HOLD",
    "sector": "Automobile and Auto Components",
-   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, MID 10"
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, MID 10, \ud83c\udf31 GROWTH 20"
   },
   {
    "who": "Ashish Dhawan",
@@ -1266,17 +1299,6 @@
    "prev": 3.85,
    "status": "ADD",
    "sector": "Realty",
-   "in": ""
-  },
-  {
-   "who": "Capital Group",
-   "foreign": true,
-   "symbol": "WELCORP",
-   "qtr": "2026-09-30",
-   "now": 4.35,
-   "prev": 1.48,
-   "status": "ADD",
-   "sector": "Capital Goods",
    "in": ""
   },
   {
@@ -2490,17 +2512,6 @@
    "in": ""
   },
   {
-   "who": "Fidelity",
-   "foreign": true,
-   "symbol": "CRAFTSMAN",
-   "qtr": "2026-09-30",
-   "now": 0.0,
-   "prev": 1.02,
-   "status": "EXIT",
-   "sector": "Automobile and Auto Components",
-   "in": ""
-  },
-  {
    "who": "Norway oil fund",
    "foreign": true,
    "symbol": "CARTRADE",
@@ -3018,17 +3029,6 @@
    "in": ""
   },
   {
-   "who": "Singapore GIC",
-   "foreign": true,
-   "symbol": "CRAFTSMAN",
-   "qtr": "2026-09-30",
-   "now": 2.71,
-   "prev": 2.99,
-   "status": "CUT",
-   "sector": "Automobile and Auto Components",
-   "in": ""
-  },
-  {
    "who": "T. Rowe Price",
    "foreign": true,
    "symbol": "SAPPHIRE",
@@ -3048,17 +3048,6 @@
    "prev": 3.05,
    "status": "CUT",
    "sector": "Financial Services",
-   "in": ""
-  },
-  {
-   "who": "IFC (World Bank)",
-   "foreign": true,
-   "symbol": "SHADOWFAX",
-   "qtr": "2026-09-30",
-   "now": 2.53,
-   "prev": 3.61,
-   "status": "CUT",
-   "sector": "Services",
    "in": ""
   },
   {
@@ -4822,6 +4811,17 @@
    "in": ""
   },
   {
+   "who": "Ashish Kacholia",
+   "foreign": false,
+   "symbol": "INFINIUM",
+   "qtr": "2026-09-30",
+   "now": 4.62,
+   "prev": null,
+   "status": "HOLD",
+   "sector": "",
+   "in": ""
+  },
+  {
    "who": "Temasek",
    "foreign": true,
    "symbol": "SHIPROCKET",
@@ -5191,6 +5191,17 @@
    "qtr": "2026-09-30",
    "now": 3.82,
    "prev": 3.84,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
+   "who": "IFC (World Bank)",
+   "foreign": true,
+   "symbol": "FEDERALBNK",
+   "qtr": "2026-09-30",
+   "now": 3.82,
+   "prev": 3.83,
    "status": "HOLD",
    "sector": "Financial Services",
    "in": ""
@@ -6483,6 +6494,17 @@
    "in": ""
   },
   {
+   "who": "Rekha Jhunjhunwala",
+   "foreign": false,
+   "symbol": "FEDERALBNK",
+   "qtr": "2026-09-30",
+   "now": 2.41,
+   "prev": 2.42,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
    "who": "Norway oil fund",
    "foreign": true,
    "symbol": "APLAPOLLO",
@@ -6945,6 +6967,17 @@
    "in": ""
   },
   {
+   "who": "Vanguard",
+   "foreign": true,
+   "symbol": "FEDERALBNK",
+   "qtr": "2026-09-30",
+   "now": 2.16,
+   "prev": 2.12,
+   "status": "HOLD",
+   "sector": "Financial Services",
+   "in": ""
+  },
+  {
    "who": "Amansa Capital",
    "foreign": true,
    "symbol": "KIMS",
@@ -7272,17 +7305,6 @@
    "prev": 1.91,
    "status": "HOLD",
    "sector": "Construction",
-   "in": ""
-  },
-  {
-   "who": "Fidelity",
-   "foreign": true,
-   "symbol": "WELCORP",
-   "qtr": "2026-09-30",
-   "now": 1.9,
-   "prev": 1.9,
-   "status": "HOLD",
-   "sector": "Capital Goods",
    "in": ""
   },
   {
@@ -8482,17 +8504,6 @@
    "prev": 1.33,
    "status": "HOLD",
    "sector": "Financial Services",
-   "in": ""
-  },
-  {
-   "who": "Mukul Agrawal",
-   "foreign": false,
-   "symbol": "SUDEEPPHRM",
-   "qtr": "2026-09-30",
-   "now": 1.33,
-   "prev": 1.33,
-   "status": "HOLD",
-   "sector": "Chemicals",
    "in": ""
   },
   {
@@ -9911,7 +9922,7 @@
    "promoter": 74.03,
    "promoter_chg": -9.99,
    "schemes": 2,
-   "in": "MOMENTUM 20, MID+SMALL 20, QUALITY 10"
+   "in": "MOMENTUM 20, MID+SMALL 20, QUALITY 10, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20"
   },
   {
    "symbol": "SHADOWFAX",
@@ -9924,7 +9935,7 @@
    "promoter": 16.46,
    "promoter_chg": -0.05,
    "schemes": 5,
-   "in": ""
+   "in": "MID 10"
   },
   {
    "symbol": "EPL",
@@ -10321,16 +10332,16 @@
  ],
  "deals": [
   {
-   "date": "2026-11-26",
-   "symbol": "RATNAVEER",
-   "who": "Nomura",
-   "client": "NOMURA SINGAPORE LIMITED",
+   "date": "2026-11-30",
+   "symbol": "SHADOWFAX",
+   "who": "BlackRock / iShares",
+   "client": "ISHARES CORE MSCI EMERGING MARKETS ETF",
    "side": "BUY",
    "kind": "bulk",
-   "broker": true,
-   "cr": 30.3,
-   "price": 404.0,
-   "in": "MOMENTUM 20, MID+SMALL 20"
+   "broker": false,
+   "cr": 123.38,
+   "price": 311.58,
+   "in": "MID 10"
   },
   {
    "date": "2026-11-11",
@@ -10342,7 +10353,7 @@
    "broker": false,
    "cr": 232.66,
    "price": 4140.0,
-   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, QUALITY 10"
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, QUALITY 10, MID 10, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20"
   },
   {
    "date": "2026-11-11",
@@ -10354,7 +10365,415 @@
    "broker": false,
    "cr": 348.99,
    "price": 4140.0,
-   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, QUALITY 10"
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, QUALITY 10, MID 10, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20"
+  },
+  {
+   "date": "2026-12-03",
+   "symbol": "IKS",
+   "who": "Abu Dhabi Investment Authority",
+   "client": "ABU DHABI INVESTMENT AUTHORITY",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 113.96,
+   "price": 1628.0,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "APLAPOLLO",
+   "who": "Capital Group",
+   "client": "SMALLCAP WORLD FUND INC",
+   "side": "SELL",
+   "kind": "bulk",
+   "broker": false,
+   "cr": 286.87,
+   "price": 1620.26,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "MEESHO",
+   "who": "Singapore GIC",
+   "client": "GOVERNMENT OF SINGAPORE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 336.11,
+   "price": 256.0,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "MEESHO",
+   "who": "Singapore GIC",
+   "client": "MONETARY AUTHORITY OF SINGAPORE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 63.89,
+   "price": 256.0,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "MEESHO",
+   "who": "Morgan Stanley",
+   "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": true,
+   "cr": 25.02,
+   "price": 256.0,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "MEESHO",
+   "who": "Morgan Stanley",
+   "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": true,
+   "cr": 79.49,
+   "price": 256.0,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "MEESHO",
+   "who": "Norway oil fund",
+   "client": "NORGES BANK ON ACCOUNT OF THE GOVERNMENT PENSION F",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 25.02,
+   "price": 256.0,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "MEESHO",
+   "who": "Societe Generale",
+   "client": "SOCIETE GENERALE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": true,
+   "cr": 238.21,
+   "price": 256.0,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "MEESHO",
+   "who": "Singapore GIC",
+   "client": "GOVERNMENT OF SINGAPORE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 336.11,
+   "price": 256.0,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "MEESHO",
+   "who": "Singapore GIC",
+   "client": "MONETARY AUTHORITY OF SINGAPORE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 63.89,
+   "price": 256.0,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "MEESHO",
+   "who": "Morgan Stanley",
+   "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": true,
+   "cr": 25.02,
+   "price": 256.0,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "MEESHO",
+   "who": "Morgan Stanley",
+   "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": true,
+   "cr": 79.49,
+   "price": 256.0,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "MEESHO",
+   "who": "Norway oil fund",
+   "client": "NORGES BANK ON ACCOUNT OF THE GOVERNMENT PENSION F",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 25.02,
+   "price": 256.0,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "PAYTM",
+   "who": "Societe Generale",
+   "client": "SOCIETE GENERALE - ODI",
+   "side": "BUY",
+   "kind": "block",
+   "broker": true,
+   "cr": 544.16,
+   "price": 1761.6,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "PAYTM",
+   "who": "Abu Dhabi Investment Authority",
+   "client": "ABU DHABI INVESTMENT AUTHORITY",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 41.4,
+   "price": 1761.6,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "PAYTM",
+   "who": "Norway oil fund",
+   "client": "GOVERNMENT PENSION FUND GLOBAL",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 41.4,
+   "price": 1761.6,
+   "in": ""
+  },
+  {
+   "date": "2026-12-02",
+   "symbol": "PAYTM",
+   "who": "Morgan Stanley",
+   "client": "MORGAN STANLEY ASIA SINGAPORE PTE - ODI",
+   "side": "BUY",
+   "kind": "block",
+   "broker": true,
+   "cr": 46.51,
+   "price": 1761.6,
+   "in": ""
+  },
+  {
+   "date": "2026-12-01",
+   "symbol": "TEMPSENS",
+   "who": "Societe Generale",
+   "client": "SOCIETE GENERALE",
+   "side": "BUY",
+   "kind": "bulk",
+   "broker": true,
+   "cr": 25.85,
+   "price": 545.69,
+   "in": ""
+  },
+  {
+   "date": "2026-12-01",
+   "symbol": "ZETWERK",
+   "who": "Capital Group",
+   "client": "SMALLCAP WORLD FUND INC",
+   "side": "BUY",
+   "kind": "bulk",
+   "broker": false,
+   "cr": 244.29,
+   "price": 188.5,
+   "in": ""
+  },
+  {
+   "date": "2026-12-01",
+   "symbol": "ZETWERK",
+   "who": "Capital Group",
+   "client": "AMERICAN FUNDS INSURANCE SERIES GLOBAL SMALL CAPIT",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 5.3,
+   "price": 188.5,
+   "in": ""
+  },
+  {
+   "date": "2026-12-01",
+   "symbol": "ZETWERK",
+   "who": "Capital Group",
+   "client": "CAPITAL GROUP ASIAN HORIZON FUND (LUX)",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 0.22,
+   "price": 188.5,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "COFORGE",
+   "who": "Societe Generale",
+   "client": "SOCIETE GENERALE",
+   "side": "BUY",
+   "kind": "bulk",
+   "broker": true,
+   "cr": 4.55,
+   "price": 2019.44,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "COFORGE",
+   "who": "Societe Generale",
+   "client": "SOCIETE GENERALE",
+   "side": "SELL",
+   "kind": "bulk",
+   "broker": true,
+   "cr": 481.92,
+   "price": 2092.07,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "ITCHOTELS",
+   "who": "Singapore GIC",
+   "client": "GOVERNMENT OF SINGAPORE",
+   "side": "BUY",
+   "kind": "bulk",
+   "broker": false,
+   "cr": 229.17,
+   "price": 181.0,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "ITCHOTELS",
+   "who": "Societe Generale",
+   "client": "SOCIETE GENERALE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": true,
+   "cr": 46.46,
+   "price": 181.0,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "ITCHOTELS",
+   "who": "Vikas Khemani",
+   "client": "CARNELIAN BHARAT AMRITKAAL FUND",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 25.0,
+   "price": 181.0,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "ITCHOTELS",
+   "who": "Morgan Stanley",
+   "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": true,
+   "cr": 55.75,
+   "price": 181.0,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "ITCHOTELS",
+   "who": "Norway oil fund",
+   "client": "NORGES BANK ON ACCOUNT OF THE GOVERNMENT PENSION F",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 25.0,
+   "price": 181.0,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "ITCHOTELS",
+   "who": "Vikas Khemani",
+   "client": "CARNELIAN BHARAT AMRITKAAL FUND",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 25.0,
+   "price": 181.0,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "ITCHOTELS",
+   "who": "Singapore GIC",
+   "client": "GOVERNMENT OF SINGAPORE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 229.17,
+   "price": 181.0,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "ITCHOTELS",
+   "who": "Morgan Stanley",
+   "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": true,
+   "cr": 55.75,
+   "price": 181.0,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "ITCHOTELS",
+   "who": "Norway oil fund",
+   "client": "NORGES BANK ON ACCOUNT OF THE GOVERNMENT PENSION F",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 25.0,
+   "price": 181.0,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "ITCHOTELS",
+   "who": "Societe Generale",
+   "client": "SOCIETE GENERALE",
+   "side": "BUY",
+   "kind": "block",
+   "broker": true,
+   "cr": 46.46,
+   "price": 181.0,
+   "in": ""
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "PIIND",
+   "who": "Societe Generale",
+   "client": "SOCIETE GENERALE",
+   "side": "BUY",
+   "kind": "bulk",
+   "broker": true,
+   "cr": 139.6,
+   "price": 1629.09,
+   "in": ""
   },
   {
    "date": "2026-11-27",
@@ -10414,6 +10833,18 @@
    "broker": false,
    "cr": 337.05,
    "price": 600.16,
+   "in": ""
+  },
+  {
+   "date": "2026-11-26",
+   "symbol": "RATNAVEER",
+   "who": "Nomura",
+   "client": "NOMURA SINGAPORE LIMITED",
+   "side": "BUY",
+   "kind": "bulk",
+   "broker": true,
+   "cr": 30.3,
+   "price": 404.0,
    "in": ""
   },
   {
@@ -10619,432 +11050,12 @@
    "cr": 33.94,
    "price": 3493.0,
    "in": ""
-  },
-  {
-   "date": "2026-11-25",
-   "symbol": "APLAPOLLO",
-   "who": "Capital Group",
-   "client": "SMALLCAP WORLD FUND INC",
-   "side": "SELL",
-   "kind": "bulk",
-   "broker": false,
-   "cr": 433.56,
-   "price": 1411.37,
-   "in": ""
-  },
-  {
-   "date": "2026-11-25",
-   "symbol": "MEDANTA",
-   "who": "Norway oil fund",
-   "client": "NORGES BANK ON ACCOUNT OF THE GOVERNMENT PENSION F",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 57.0,
-   "price": 1460.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-25",
-   "symbol": "MEDANTA",
-   "who": "Kuwait Investment Authority",
-   "client": "KUWAIT INVESTMENT AUTHORITY",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 19.06,
-   "price": 1460.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-25",
-   "symbol": "MEDANTA",
-   "who": "Norway oil fund",
-   "client": "NORGES BANK ON ACCOUNT OF THE GOVERNMENT PENSION F",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 57.0,
-   "price": 1460.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-25",
-   "symbol": "MEDANTA",
-   "who": "Kuwait Investment Authority",
-   "client": "KUWAIT INVESTMENT AUTHORITY",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 19.06,
-   "price": 1460.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-25",
-   "symbol": "MEDANTA",
-   "who": "Norway oil fund",
-   "client": "NORGES BANK ON ACCOUNT OF THE GOVERNMENT PENSION F",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 57.0,
-   "price": 1460.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-25",
-   "symbol": "MEDANTA",
-   "who": "Norway oil fund",
-   "client": "NORGES BANK ON ACCOUNT OF THE GOVERNMENT PENSION F",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 57.0,
-   "price": 1460.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "LENSKART",
-   "who": "Societe Generale",
-   "client": "SOCIETE GENERALE - ODI",
-   "side": "BUY",
-   "kind": "block",
-   "broker": true,
-   "cr": 447.79,
-   "price": 725.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "LENSKART",
-   "who": "Societe Generale",
-   "client": "SOCIETE GENERALE - ODI",
-   "side": "BUY",
-   "kind": "block",
-   "broker": true,
-   "cr": 447.79,
-   "price": 725.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "CARTRADE",
-   "who": "Capital Group",
-   "broker": false,
-   "client": "SMALLCAP World Fund, Inc.",
-   "side": "BUY",
-   "kind": "SAST 3.04% \u2192 6.27%",
-   "cr": null,
-   "price": null,
-   "in": ""
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "LOTUSDEV",
-   "who": "Capital Group",
-   "broker": false,
-   "client": "SMALLCAP World Fund, Inc.",
-   "side": "BUY",
-   "kind": "SAST 0.49% \u2192 5.46%",
-   "cr": null,
-   "price": null,
-   "in": ""
-  },
-  {
-   "date": "2026-11-20",
-   "symbol": "LOTUSDEV",
-   "who": "Capital Group",
-   "broker": false,
-   "client": "SMALLCAP World Fund, Inc.",
-   "side": "BUY",
-   "kind": "SAST 0.49% \u2192 5.46%",
-   "cr": null,
-   "price": null,
-   "in": ""
-  },
-  {
-   "date": "2026-11-19",
-   "symbol": "KRBL",
-   "who": "Anil Kumar Goel",
-   "broker": false,
-   "client": "Anil kumar Goel",
-   "side": "BUY",
-   "kind": "SAST 0.02% \u2192 5.01%",
-   "cr": null,
-   "price": null,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "BlackRock / iShares",
-   "client": "BLACKROCK EMERGING MARKETS EX-CHINA FUND OF BLACKR",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 1.28,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "BlackRock / iShares",
-   "client": "BLACKROCK EMERGING MARKETS FUND INC",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 117.31,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "BlackRock / iShares",
-   "client": "BLACKROCK GLOBAL FUNDS - EMERGING MARKETS EX-CHINA",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 24.9,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "BlackRock / iShares",
-   "client": "BLACKROCK GLOBAL FUNDS - EMERGING MARKETS SUSTAINA",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 23.96,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "BlackRock / iShares",
-   "client": "BLACKROCK GLOBAL FUNDS EMERGING MARKETS EQUITY INC",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 17.48,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "BlackRock / iShares",
-   "client": "BLACKROCK GLOBAL FUNDS EMERGING MARKETS FUND",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 52.56,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "BlackRock / iShares",
-   "client": "BLACKROCK GLOBAL FUNDS INDIA FUND",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 37.41,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "Fidelity",
-   "client": "FIDELITY CONTRAFUND FIDELITY ADVISOR NEW INSIGHTS ",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 76.17,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "Fidelity",
-   "client": "FIDELITY CONTRAFUND: FIDELITY SERIES OPPORTUNISTIC",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 42.39,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "Fidelity",
-   "client": "FIDELITY GLOBAL GROWTH AND VALUE INVESTMENT TRUST",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 6.56,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "Fidelity",
-   "client": "FIDELITY INSIGHTS INVESTMENT TRUST",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 44.97,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "Morgan Stanley",
-   "client": "MORGAN STANLEY ASIA SINGAPORE PTE",
-   "side": "BUY",
-   "kind": "block",
-   "broker": true,
-   "cr": 65.7,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "Norway oil fund",
-   "client": "NORGES BANK ON ACCOUNT OF THE GOVERNMENT PENSION F",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 25.18,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "GROWW",
-   "who": "Societe Generale",
-   "client": "SOCIETE GENERALE",
-   "side": "BUY",
-   "kind": "block",
-   "broker": true,
-   "cr": 237.62,
-   "price": 219.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "HAPPYFORGE",
-   "who": "Fidelity",
-   "client": "FIDELITY FUNDS - INDIA FOCUS FUND",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 159.95,
-   "price": 1845.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-17",
-   "symbol": "HAPPYFORGE",
-   "who": "Fidelity",
-   "client": "FIDELITY INDIA FUND",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 13.65,
-   "price": 1845.0,
-   "in": ""
-  },
-  {
-   "date": "2026-11-13",
-   "symbol": "MEESHO",
-   "who": "Fidelity",
-   "client": "FIDELITY INVESTMENT TR FIDELITY SAI SUSTAINABLE EM",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 3.38,
-   "price": 246.75,
-   "in": ""
-  },
-  {
-   "date": "2026-11-13",
-   "symbol": "MEESHO",
-   "who": "Fidelity",
-   "client": "FIDELITY INVESTMENT TRUST FIDELITY SERIES EMERGING",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 187.78,
-   "price": 246.75,
-   "in": ""
-  },
-  {
-   "date": "2026-11-13",
-   "symbol": "MEESHO",
-   "who": "Fidelity",
-   "client": "FIDELITY INVESTMENT TRUST FIDELITY SUSTAINABLE EME",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 0.99,
-   "price": 246.75,
-   "in": ""
-  },
-  {
-   "date": "2026-11-13",
-   "symbol": "MEESHO",
-   "who": "Fidelity",
-   "client": "FIDELITY RUTLAND SQUARE TRUST II STRATEGIC ADVISER",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 209.14,
-   "price": 246.75,
-   "in": ""
-  },
-  {
-   "date": "2026-11-13",
-   "symbol": "MEESHO",
-   "who": "Fidelity",
-   "client": "FIDELITY RUTLAND SQUARE TRUST II: STRATEGIC ADVISE",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 56.67,
-   "price": 246.75,
-   "in": ""
-  },
-  {
-   "date": "2026-11-13",
-   "symbol": "MEESHO",
-   "who": "Fidelity",
-   "client": "FIDELITY SELECT EMERGING MARKETS EQUITY INSTITUTIO",
-   "side": "BUY",
-   "kind": "block",
-   "broker": false,
-   "cr": 6.85,
-   "price": 246.75,
-   "in": ""
   }
  ],
  "overlap": [
   {
    "symbol": "ACUTAAS",
-   "in": "MID 20, QUALITY 10, MID 10",
+   "in": "MID 20, QUALITY 10, MID 10, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 14.44,
    "mf_chg": 0.27,
@@ -11059,56 +11070,56 @@
    "deals": ""
   },
   {
-   "symbol": "AEGISLOG",
+   "symbol": "BOSCHLTD",
    "in": "MID 20, MID 10",
    "qtr": "2026-09-30",
-   "mf": 3.59,
-   "mf_chg": 0.3,
-   "fii": 19.13,
-   "fii_chg": -0.41,
+   "mf": 7.26,
+   "mf_chg": 0.59,
+   "fii": 7.21,
+   "fii_chg": 0.11,
    "promoter_chg": 0.0,
    "schemes": [
     1,
     1
    ],
-   "big": "\ud83c\udf0d Singapore GIC EXIT; \ud83c\udf0d Capital Group 2.5% HOLD",
+   "big": "",
    "deals": ""
   },
   {
-   "symbol": "GLAND",
-   "in": "MID 20, MID 10",
+   "symbol": "CPPLUS",
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, QUALITY 10, MID 10, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
-   "mf": 29.52,
-   "mf_chg": 1.29,
-   "fii": 10.36,
-   "fii_chg": 1.62,
-   "promoter_chg": -6.02,
+   "mf": 13.57,
+   "mf_chg": 1.84,
+   "fii": 6.78,
+   "fii_chg": 0.43,
+   "promoter_chg": -2.91,
    "schemes": [
-    10,
-    7
+    4,
+    4
    ],
-   "big": "\ud83c\udf0d Norway oil fund 1.3% HOLD",
-   "deals": ""
+   "big": "\ud83c\udf0d Singapore GIC EXIT",
+   "deals": "Mutual fund BUY"
   },
   {
-   "symbol": "PVRINOX",
-   "in": "MID 20, MID+SMALL 20, MID 10",
+   "symbol": "GREAVESCOT",
+   "in": "MID 10, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
-   "mf": 28.21,
-   "mf_chg": -2.26,
-   "fii": 19.12,
-   "fii_chg": 1.04,
-   "promoter_chg": -0.51,
+   "mf": 0.32,
+   "mf_chg": 0.03,
+   "fii": 1.91,
+   "fii_chg": 0.56,
+   "promoter_chg": 0.0,
    "schemes": [
-    7,
-    6
+    0,
+    0
    ],
-   "big": "\ud83c\udf0d Societe Generale 1.2% CUT; \ud83c\udf0d Goldman Sachs funds 1.5% HOLD; \ud83c\udf0d Vanguard 1.1% HOLD",
+   "big": "",
    "deals": ""
   },
   {
    "symbol": "SAILIFE",
-   "in": "MID 20, MID+SMALL 20, QUALITY 10, MID 10",
+   "in": "MID 20, MID+SMALL 20, QUALITY 10, MID 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 29.56,
    "mf_chg": 0.09,
@@ -11124,7 +11135,7 @@
   },
   {
    "symbol": "SANSERA",
-   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, MID 10",
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, MID 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 21.45,
    "mf_chg": -1.47,
@@ -11140,7 +11151,7 @@
   },
   {
    "symbol": "SBC",
-   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, QUALITY 10, MID 10",
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, QUALITY 10, MID 10, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 0.0,
    "mf_chg": 0.0,
@@ -11155,8 +11166,24 @@
    "deals": ""
   },
   {
+   "symbol": "SHADOWFAX",
+   "in": "MID 10",
+   "qtr": "2026-09-30",
+   "mf": 22.13,
+   "mf_chg": 8.02,
+   "fii": 16.35,
+   "fii_chg": 7.57,
+   "promoter_chg": -0.05,
+   "schemes": [
+    5,
+    3
+   ],
+   "big": "\ud83c\udf0d IFC (World Bank) 2.5% CUT",
+   "deals": "BlackRock / iShares BUY"
+  },
+  {
    "symbol": "SONACOMS",
-   "in": "MID 20, MID+SMALL 20, MID 10",
+   "in": "MID 20, MID+SMALL 20, MID 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 37.74,
    "mf_chg": 1.06,
@@ -11172,7 +11199,7 @@
   },
   {
    "symbol": "TFCILTD",
-   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, MID 10",
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, MID 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 0.22,
    "mf_chg": 0.22,
@@ -11187,24 +11214,24 @@
    "deals": ""
   },
   {
-   "symbol": "WELSPUNLIV",
-   "in": "MID 20, MID 10",
+   "symbol": "AEGISLOG",
+   "in": "MID 20",
    "qtr": "2026-09-30",
-   "mf": 6.37,
-   "mf_chg": 1.11,
-   "fii": 9.07,
-   "fii_chg": 3.86,
-   "promoter_chg": -2.59,
+   "mf": 3.59,
+   "mf_chg": 0.3,
+   "fii": 19.13,
+   "fii_chg": -0.41,
+   "promoter_chg": 0.0,
    "schemes": [
-    2,
-    2
+    1,
+    1
    ],
-   "big": "\ud83c\udf0d Fidelity 1.4% NEW; Akash Bhanshali 1.4% HOLD",
+   "big": "\ud83c\udf0d Singapore GIC EXIT; \ud83c\udf0d Capital Group 2.5% HOLD",
    "deals": ""
   },
   {
    "symbol": "ANANDRATHI",
-   "in": "MID+SMALL 20, QUALITY 10",
+   "in": "MOMENTUM 20, MID+SMALL 20, QUALITY 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 9.27,
    "mf_chg": 0.04,
@@ -11235,40 +11262,24 @@
    "deals": ""
   },
   {
-   "symbol": "BOSCHLTD",
-   "in": "MID 20",
+   "symbol": "CRAFTSMAN",
+   "in": "\ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
-   "mf": 7.26,
-   "mf_chg": 0.59,
-   "fii": 7.21,
-   "fii_chg": 0.11,
+   "mf": 24.04,
+   "mf_chg": 0.22,
+   "fii": 16.46,
+   "fii_chg": -0.82,
    "promoter_chg": 0.0,
    "schemes": [
-    1,
-    1
+    9,
+    9
    ],
-   "big": "",
+   "big": "\ud83c\udf0d Fidelity EXIT; \ud83c\udf0d Singapore GIC 2.7% CUT",
    "deals": ""
   },
   {
-   "symbol": "CPPLUS",
-   "in": "MOMENTUM 20, MID 20, MID+SMALL 20, QUALITY 10",
-   "qtr": "2026-09-30",
-   "mf": 13.57,
-   "mf_chg": 1.84,
-   "fii": 6.78,
-   "fii_chg": 0.43,
-   "promoter_chg": -2.91,
-   "schemes": [
-    4,
-    4
-   ],
-   "big": "\ud83c\udf0d Singapore GIC EXIT",
-   "deals": "Mutual fund BUY"
-  },
-  {
    "symbol": "DIACABS",
-   "in": "MOMENTUM 20, MID+SMALL 20, QUALITY 10",
+   "in": "MOMENTUM 20, MID+SMALL 20, QUALITY 10, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 8.85,
    "mf_chg": 8.76,
@@ -11299,24 +11310,8 @@
    "deals": ""
   },
   {
-   "symbol": "FEDERALBNK",
-   "in": "MID 20",
-   "qtr": "2026-09-30",
-   "mf": 37.69,
-   "mf_chg": 0.0,
-   "fii": 28.55,
-   "fii_chg": 0.84,
-   "promoter_chg": null,
-   "schemes": [
-    11,
-    14
-   ],
-   "big": "\ud83c\udf0d IFC (World Bank) 3.8% HOLD; Rekha Jhunjhunwala 2.4% HOLD; \ud83c\udf0d Vanguard 2.2% HOLD",
-   "deals": ""
-  },
-  {
    "symbol": "FILATEX",
-   "in": "MOMENTUM 20",
+   "in": "MOMENTUM 20, MID+SMALL 20, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 3.03,
    "mf_chg": 1.74,
@@ -11332,7 +11327,7 @@
   },
   {
    "symbol": "GCSL",
-   "in": "MOMENTUM 20, MID+SMALL 20",
+   "in": "MOMENTUM 20, MID+SMALL 20, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 0.0,
    "mf_chg": 0.0,
@@ -11344,6 +11339,22 @@
     0
    ],
    "big": "",
+   "deals": ""
+  },
+  {
+   "symbol": "GLAND",
+   "in": "MID 20",
+   "qtr": "2026-09-30",
+   "mf": 29.52,
+   "mf_chg": 1.29,
+   "fii": 10.36,
+   "fii_chg": 1.62,
+   "promoter_chg": -6.02,
+   "schemes": [
+    10,
+    7
+   ],
+   "big": "\ud83c\udf0d Norway oil fund 1.3% HOLD",
    "deals": ""
   },
   {
@@ -11364,7 +11375,7 @@
   },
   {
    "symbol": "KRISHANA",
-   "in": "MOMENTUM 20, MID+SMALL 20, QUALITY 10",
+   "in": "MOMENTUM 20, MID+SMALL 20, QUALITY 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": null,
    "mf_chg": null,
@@ -11427,22 +11438,6 @@
    "deals": ""
   },
   {
-   "symbol": "MENONBE",
-   "in": "MOMENTUM 20",
-   "qtr": "2026-09-30",
-   "mf": null,
-   "mf_chg": null,
-   "fii": 0.21,
-   "fii_chg": 0.07,
-   "promoter_chg": -1.78,
-   "schemes": [
-    0,
-    0
-   ],
-   "big": "",
-   "deals": ""
-  },
-  {
    "symbol": "NYKAA",
    "in": "MID 20",
    "qtr": "2026-09-30",
@@ -11475,6 +11470,22 @@
    "deals": ""
   },
   {
+   "symbol": "PVRINOX",
+   "in": "MID 20, MID+SMALL 20",
+   "qtr": "2026-09-30",
+   "mf": 28.21,
+   "mf_chg": -2.26,
+   "fii": 19.12,
+   "fii_chg": 1.04,
+   "promoter_chg": -0.51,
+   "schemes": [
+    7,
+    6
+   ],
+   "big": "\ud83c\udf0d Societe Generale 1.2% CUT; \ud83c\udf0d Goldman Sachs funds 1.5% HOLD; \ud83c\udf0d Vanguard 1.1% HOLD",
+   "deals": ""
+  },
+  {
    "symbol": "RADICO",
    "in": "MID 20",
    "qtr": "2026-09-30",
@@ -11491,24 +11502,8 @@
    "deals": ""
   },
   {
-   "symbol": "RATNAVEER",
-   "in": "MOMENTUM 20, MID+SMALL 20",
-   "qtr": "2026-09-30",
-   "mf": null,
-   "mf_chg": null,
-   "fii": 3.25,
-   "fii_chg": -0.28,
-   "promoter_chg": -6.78,
-   "schemes": [
-    0,
-    1
-   ],
-   "big": "",
-   "deals": "Nomura BUY"
-  },
-  {
    "symbol": "RAYMOND",
-   "in": "MOMENTUM 20, MID+SMALL 20",
+   "in": "MOMENTUM 20",
    "qtr": "2026-09-30",
    "mf": 3.79,
    "mf_chg": 1.91,
@@ -11518,6 +11513,22 @@
    "schemes": [
     2,
     1
+   ],
+   "big": "",
+   "deals": ""
+  },
+  {
+   "symbol": "RPEL",
+   "in": "\ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20",
+   "qtr": "2026-09-30",
+   "mf": null,
+   "mf_chg": null,
+   "fii": 0.54,
+   "fii_chg": -0.27,
+   "promoter_chg": 0.0,
+   "schemes": [
+    0,
+    0
    ],
    "big": "",
    "deals": ""
@@ -11539,6 +11550,22 @@
    "deals": ""
   },
   {
+   "symbol": "SAMBHV",
+   "in": "\ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20",
+   "qtr": "2026-09-30",
+   "mf": 1.51,
+   "mf_chg": 0.0,
+   "fii": 2.25,
+   "fii_chg": 0.72,
+   "promoter_chg": 0.0,
+   "schemes": [
+    0,
+    0
+   ],
+   "big": "",
+   "deals": ""
+  },
+  {
    "symbol": "SGMART",
    "in": "MOMENTUM 20, MID+SMALL 20, QUALITY 10",
    "qtr": "2026-09-30",
@@ -11556,7 +11583,7 @@
   },
   {
    "symbol": "SHILPAMED",
-   "in": "MOMENTUM 20, MID+SMALL 20",
+   "in": "MOMENTUM 20, MID+SMALL 20, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 4.2,
    "mf_chg": -0.01,
@@ -11588,7 +11615,7 @@
   },
   {
    "symbol": "SKYGOLD",
-   "in": "MID+SMALL 20, QUALITY 10",
+   "in": "MID+SMALL 20, QUALITY 10, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 10.25,
    "mf_chg": -0.78,
@@ -11620,7 +11647,7 @@
   },
   {
    "symbol": "SSWL",
-   "in": "MOMENTUM 20, MID+SMALL 20",
+   "in": "MOMENTUM 20, MID+SMALL 20, \ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20",
    "qtr": "2026-09-30",
    "mf": 0.01,
    "mf_chg": -1.2,
@@ -11632,6 +11659,22 @@
     1
    ],
    "big": "",
+   "deals": ""
+  },
+  {
+   "symbol": "SUDEEPPHRM",
+   "in": "\ud83c\udf31 GROWTH 20",
+   "qtr": "2026-09-30",
+   "mf": 7.43,
+   "mf_chg": 1.96,
+   "fii": 2.93,
+   "fii_chg": 1.12,
+   "promoter_chg": 0.0,
+   "schemes": [
+    2,
+    2
+   ],
+   "big": "Mukul Agrawal 1.3% HOLD",
    "deals": ""
   },
   {
@@ -11664,6 +11707,38 @@
     2
    ],
    "big": "Sunil Singhania 1.4% NEW",
+   "deals": ""
+  },
+  {
+   "symbol": "WELCORP",
+   "in": "MOMENTUM 20, MID 20, MID+SMALL 20",
+   "qtr": "2026-09-30",
+   "mf": 7.57,
+   "mf_chg": -1.49,
+   "fii": 23.09,
+   "fii_chg": 8.48,
+   "promoter_chg": -2.27,
+   "schemes": [
+    3,
+    4
+   ],
+   "big": "\ud83c\udf0d Capital Group 4.3% ADD; \ud83c\udf0d Fidelity 1.9% HOLD",
+   "deals": ""
+  },
+  {
+   "symbol": "WELSPUNLIV",
+   "in": "MID 20",
+   "qtr": "2026-09-30",
+   "mf": 6.37,
+   "mf_chg": 1.11,
+   "fii": 9.07,
+   "fii_chg": 3.86,
+   "promoter_chg": -2.59,
+   "schemes": [
+    2,
+    2
+   ],
+   "big": "\ud83c\udf0d Fidelity 1.4% NEW; Akash Bhanshali 1.4% HOLD",
    "deals": ""
   }
  ]
