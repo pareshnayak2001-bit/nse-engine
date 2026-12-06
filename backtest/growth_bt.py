@@ -134,7 +134,7 @@ def yoy(s, k, t):
 # 2) rank lists per signal / week-end day
 RSS = 0.4 * (Cf / Cf.shift(63) - 1) + 0.2 * (Cf / Cf.shift(126) - 1) + 0.2 * (Cf / Cf.shift(189) - 1) + 0.2 * (Cf / Cf.shift(252) - 1)
 KEYS = ['t100_g', 't100_g20', 't50_g', 't50_gfirst', 't50_g20', 'live', 'live_g', 'ms', 'ms_g', 'ms_epsrank', 'ms_blend', 'ms_fast_rs']
-ROBUST = bool(os.environ.get('ROBUST')); BIAS = bool(os.environ.get('BIAS')); THR = [(0.2, 0.1), (0.3, 0.2), (0.5, 0.3)]; TOPS = [30, 40, 50, 60, 75]
+ROBUST = bool(os.environ.get('ROBUST')); PROTECT = bool(os.environ.get('PROTECT')); BIAS = bool(os.environ.get('BIAS')) or PROTECT; THR = [(0.2, 0.1), (0.3, 0.2), (0.5, 0.3)]; TOPS = [30, 40, 50, 60, 75]
 RKS = {k: {} for k in KEYS}; cover = []; CNT = []; ME_SET = set(me)
 need = sorted(set(need) | set(me))
 for n_, d in enumerate(need):
@@ -183,13 +183,13 @@ for n_, d in enumerate(need):
 
 src = inspect.getsource(sb.simulate)
 for a, b in [('if cash_rate and d > start and cash > 0: cash *= (1 + cash_rate) ** ((dates[d] - dates[d - 1]).days / 365.25)', 'if d > start and cash > 0: cash *= GROW[d]'),
-             ("if stop[0] == 'trail' and cl <= lvl:", "if STDOWN[d, j]:"),
+             ("if stop[0] == 'trail' and cl <= lvl:", "if STDOWN[d, j] or EX[d, j]:"),
              ('keep = 2 * N;', 'keep = KEEP;'),
              ('if cur > goal * 1.02 and j in pos:', 'if cur > goal * (1 + BAND) and j in pos:'),
              ('if goal > cur * 1.02 + 1:', 'if goal > cur * (1 + BAND) + 1:')]:
     assert a in src, a; src = src.replace(a, b)
-def make(keep=20, band=0.25, cost=0.003):
-    ns = dict(sb.__dict__); ns.update(GROW=GROW, STDOWN=STDOWN, KEEP=keep, BAND=band, COST=cost); exec(src, ns)
+def make(keep=20, band=0.25, cost=0.003, ex=None):
+    ns = dict(sb.__dict__); ns.update(GROW=GROW, STDOWN=STDOWN, EX=(ex if ex is not None else NOEX), KEEP=keep, BAND=band, COST=cost); exec(src, ns)
     return ns['simulate']
 
 Cx = A.to_numpy(); Ox = O.to_numpy(); Hx = H.to_numpy(); Lx = Lo.to_numpy()
@@ -212,15 +212,45 @@ if ROBUST:
     for (ea, sa) in THR:
         for n in TOPS: VAR[f'Top {n} mid+small, growers first (EPS +{ea:.0%}, sales +{sa:.0%})'] = f'ms{n}_{ea}_{sa}'
         VAR[f'MID 10 top 30, growers first (EPS +{ea:.0%}, sales +{sa:.0%})'] = f'mid30_{ea}_{sa}'
-if BIAS:
+if BIAS and not PROTECT:
     VAR = {'MID 10 live': 'live', 'Mid+small top 10 (all stocks)': 'ms', 'Mid+small top 10, ONLY stocks with growth data (control)': 'k_ctrl'}
     for (ea, sa) in [(0.3, 0.2), (0.5, 0.3)]:
         for n in (50, 60):
             VAR[f'Top {n}, growers first (EPS +{ea:.0%}, sales +{sa:.0%}), all stocks'] = f'ms{n}_{ea}_{sa}'
             VAR[f'Top {n}, growers first (EPS +{ea:.0%}, sales +{sa:.0%}), ONLY stocks with growth data'] = f'k{n}_{ea}_{sa}'
+NOEX = np.zeros(A.shape, bool); EXS = {'none': NOEX}
+if PROTECT:   # exits aimed at failing growers (checked daily, sell at the next close; cash/gold waits for the next rebalance)
+    Cn = Cf.to_numpy(); ret1 = np.r_[np.full((1, nS), np.nan), Cn[1:] / Cn[:-1] - 1]
+    dv = dates.values.astype('datetime64[D]')
+    fade20 = np.zeros(A.shape, bool); fade0 = np.zeros(A.shape, bool); gap7 = np.zeros(A.shape, bool); gap5 = np.zeros(A.shape, bool); miss = np.zeros(A.shape, bool)
+    for sym, g in GS.items():
+        if 'eps' not in g or sym not in ci: continue
+        j = ci[sym]; dts, v = g['eps']; prevg = None
+        for i in range(len(dts)):
+            k = np.searchsorted(dts, dts[i] - np.timedelta64(330, 'D'), side='right') - 1
+            gi = v[i] / v[k] - 1 if k >= 0 and (dts[i] - dts[k]) <= np.timedelta64(420, 'D') and v[k] > 0 else None
+            dl = int(np.searchsorted(dv, dts[i] + np.timedelta64(7, 'D')))      # known 7 days after the point date
+            dr = int(np.searchsorted(dv, dts[i]))                                # result day
+            if dl < nD:
+                if gi is not None and gi < 0.2 and (prevg is None or prevg >= 0.2): fade20[dl, j] = True
+                if gi is not None and gi < 0 and (prevg is None or prevg >= 0): fade0[dl, j] = True
+                if i > 0 and v[i] < v[i - 1]: miss[dl, j] = True                  # TTM EPS fell vs the previous quarter
+            for q in range(dr, min(dr + 3, nD)):
+                if ret1[q, j] <= -0.07: gap7[q, j] = True
+                if ret1[q, j] <= -0.05: gap5[q, j] = True
+            if gi is not None: prevg = gi
+    EXS = {'none': NOEX, 'fade20': fade20, 'fade0': fade0, 'miss': miss, 'gap7': gap7, 'gap5': gap5, 'fade20+gap7': fade20 | gap7, 'miss+gap7': miss | gap7}
+    sb.log('exit events', {k: int(x.sum()) for k, x in EXS.items()})
+    LAB = {'none': 'no extra exit', 'fade20': 'sell when EPS growth drops below +20%', 'fade0': 'sell when EPS growth turns negative', 'miss': 'sell when TTM EPS falls vs last quarter',
+           'gap7': 'sell on a 7%+ fall within 3 days of results', 'gap5': 'sell on a 5%+ fall within 3 days of results', 'fade20+gap7': 'EPS growth < +20% OR 7% results fall', 'miss+gap7': 'EPS falls OR 7% results fall'}
+    VAR = {}
+    for key, nm in [('live', 'MID 10 live'), ('ms50_0.5_0.3', 'GROWTH 10 (top 50, EPS +50%, sales +30%)'), ('ms50_0.3_0.2', 'Growth top 50 (EPS +30%, sales +20%)')]:
+        for ex in (['none', 'gap7', 'miss+gap7'] if key == 'live' else EXS):
+            VAR[f'{nm} · {LAB[ex]}'] = (key, ex)
 rows = []; yearly = {}; held = {}
 for name, key in VAR.items():
-    sim = make(keep=20)
+    key, exk = key if isinstance(key, tuple) else (key, 'none')
+    sim = make(keep=20, ex=EXS[exk])
     run = lambda k: sim(dates, Cx, Ox, Hx, Lx, None, RKS[key], e, SIG[k], 10, ('trail', .20), False, True, cash_rate=0.06)
     out = {k: run(k) for k in sb.OFFSETS}
     for a_, b_ in [(0, 10), (5, 15)]:
@@ -231,7 +261,7 @@ for name, key in VAR.items():
     ln = [len(v) for d, v in RKS[key].items() if d in SIG[0]]; held[name] = np.mean([min(10, x) for x in ln]) if ln else 0
     sb.log(name, f'{time.time()-t0:.0f}s')
 
-R = pd.DataFrame(rows); R.to_csv(os.path.join(sb.RES, 'growth_runs' + ('_bias' if BIAS else '_robust' if ROBUST else '') + '.csv'), index=False)
+R = pd.DataFrame(rows); R.to_csv(os.path.join(sb.RES, 'growth_runs' + ('_protect' if PROTECT else '_bias' if BIAS else '_robust' if ROBUST else '') + '.csv'), index=False)
 pd.DataFrame(yearly).to_csv(os.path.join(sb.RES, 'growth_yearly.csv'))
 S = R.groupby('v', sort=False).agg(cagr=('cagr', 'mean'), cmin=('cagr', 'min'), dd=('maxdd', 'mean'), ddw=('maxdd', 'min'), wy=('worst_year', 'mean'),
         sh=('sharpe', 'mean'), a=('cagr_2015_20', 'mean'), b=('cagr_2021_now', 'mean'), win=('win', 'mean'), trades=('trades', 'mean'),
@@ -269,4 +299,4 @@ L += ['', '## How many of the top momentum stocks have a strong business (EPS +3
       '| Group | horizon | stock-months | avg return | median return | % that rose | avg biggest fall from peak | avg lowest point vs buy | % fell 20%+ from buy |', '|---|---|---|---|---|---|---|---|---|']
 for (g_, h_), z_ in UF.groupby(['grp', 'h']):
     L.append(f"| {'Strong growers' if g_ == 'grow' else 'Others (growth data known)'} | {h_} | {len(z_)} | {p(z_.ret.mean())}% | {p(z_.ret.median())}% | {p((z_.ret > 0).mean())}% | {p(z_.dd.mean())}% | {p(z_.low.mean())}% | {p((z_.low <= -0.2).mean())}% |")
-open(os.path.join(sb.RES, 'growth_summary' + ('_bias' if BIAS else '_robust' if ROBUST else '') + '.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+open(os.path.join(sb.RES, 'growth_summary' + ('_protect' if PROTECT else '_bias' if BIAS else '_robust' if ROBUST else '') + '.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
