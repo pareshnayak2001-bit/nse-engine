@@ -56,6 +56,15 @@ def parse(html):
         elif n == 'roce': o['roce'] = v
         elif n == 'roe': o['roe'] = v
         elif n.startswith('dividend yield'): o['dy'] = v
+    m = re.search(r'class="[^"]*\babout\b[^"]*"[^>]*>([\s\S]{20,3000}?)</div>', html)
+    if m:   # what the company does (Screener's 'About' box), first sentence or two, for the app's 🌱 Growth list
+        t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(1))).replace('&amp;', '&').replace('&#39;', "'").strip()
+        t = re.sub(r'\[\d+\]', '', t).strip()
+        out_ = ''
+        for sent in re.split(r'(?<=[.!?])\s+', t):
+            if len(out_) + len(sent) > 220 and out_: break
+            out_ += (' ' if out_ else '') + sent
+        o['about'] = out_[:240]
     pl, _ = _table(html, 'profit-loss')
     sales = _row(pl, 'sales', 'revenue'); np_ = _row(pl, 'net profit'); eps = _row(pl, 'eps in rs')
     if sales: o['sales'] = sales[-1]
