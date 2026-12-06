@@ -887,6 +887,7 @@ function drawDrawer() {
         ${st('Units @ entry', f0(q.units) + ' @ ' + f2(q.entry), '<span class="mute">since ' + (q.since || '–') + '</span>')}${st('P&amp;L', rs(pv), q.entry && x.lv ? pc(100 * (x.lv / q.entry - 1)) : '')}
         ${q.exit ? st('Exit line', f2(q.exit), x.lv ? (100 * (x.lv / q.exit - 1)).toFixed(1) + '% away' : '') : ''}</div>${s2.why ? `<p class="hint">${esc(s2.why)}</p>` : ''}</div>`; }).join('')}
     ${guidanceHtml(sym)}
+    ${smartCard(sym)}
     ${newsOf(sym, 60).length ? `<div class="card" style="margin-top:14px"><h3>Recent filings &amp; news <span class="r mute">60 days · 🤖 = AI summary</span></h3>${newsOf(sym, 60).slice(0, 6).map(newsRow).join('')}</div>` : ''}
     ${sizeHtml(sym, x, exit, daily)}
     <div class="card" style="margin-top:14px"><h3>Price alerts <span class="r mute">${pal.filter(a => !a.done).length} active</span></h3>
@@ -1109,7 +1110,11 @@ function stressHtml() {
     ${vixLine(j.vix_rule)}${flowLine(j.risk_off_flow)}
     <p class="hint" style="margin-top:6px">${j.early_warning ? '⚠ ' : ''}Early warning: ${esc(j.early_warning_text || '')}<br>${esc(j.note || 'Info only: a stress gauge, not a sell signal. MID 10 follows its own breadth rule.')}</p></div>`;
 }
-async function loadLists(force) { loadRisk(force); await Promise.all(['fund_app.csv', 'universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv', 'alerts_log.csv', 'stock_checks.csv', 'bse_only_top.csv', 'growth_list.csv', 'guidance.csv'].map(n => loadCsv(n, force)).concat(
+let SMART = LS.get('smart', null);   // 🧠 superstar investors (smart_money.py → state/smart_money/summary.json): who holds / bought what, last quarter
+async function loadSmart(force) { if (!gh() || (!force && SMART && Date.now() - SMART.at < 6 * 3600e3)) return;
+  try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/state/smart_money/summary.json`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (r.ok) { const j = await r.json(); SMART = { at: Date.now(), q: j.q_now, moves: (j.moves || []).map(m => [m.who, m.symbol, m.now, m.prev, m.status, m.foreign ? 1 : 0]), deals: (j.deals || []).filter(d => d.who !== 'Mutual fund').slice(0, 30) }; LS.set('smart', SMART); render(); } } catch (e) {} }
+async function loadLists(force) { loadRisk(force); loadSmart(force); await Promise.all(['fund_app.csv', 'universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv', 'alerts_log.csv', 'stock_checks.csv', 'bse_only_top.csv', 'growth_list.csv', 'guidance.csv'].map(n => loadCsv(n, force)).concat(
   [loadCsv('market_monitor.csv', force, 'state/', 70)], ['paper_nav_mid10.csv', 'paper_nav_mid10b.csv', 'paper_nav.csv', 'paper_nav_mid.csv', 'paper_nav_midsmall.csv', 'paper_nav_q10.csv'].map(n => loadCsv(n, force, '', 400)))); resolveKeys(); }
 const listRows = n => (LISTS[n] || {}).rows || null;
 let keysTried = false;
@@ -1132,7 +1137,7 @@ function sortRows(id, rows, cols, def) {
 const sth = (id, so, k, l, c = '') => `<th data-ls="${id}|${k}" class="${c} ${so.k === k ? 's' + (so.asc ? ' asc' : '') : ''}">${l}</th>`;
 const live = s => { const x = price(s, universe().get(s)); return { ...x, c: chg(x.ltp, x.cp) }; };
 function renderLists() {
-  const seg = [['stocks', '🧭 Stocks'], ['growth', '🌱 Growth'], ['rate', '📊 Ratings'], ['setups', '📐 Setups'], ['all', '🌐 All ~900'], ['watch', '★ Watch'], ['qual', '⭐ Quality', 'x'], ['top', '🎯 Top 150', 'x'], ['ipo', '🆕 IPOs', 'x']].map(([k, l, c]) => `<button data-lsel="${k}" class="${listSel === k ? 'on' : ''} ${c || ''}">${l}</button>`).join('');
+  const seg = [['stocks', '🧭 Stocks'], ['growth', '🌱 Growth'], ['rate', '📊 Ratings'], ['setups', '📐 Setups'], ['all', '🌐 All ~900'], ['watch', '★ Watch'], ['smart', '🧠 Superstars'], ['qual', '⭐ Quality', 'x'], ['top', '🎯 Top 150', 'x'], ['ipo', '🆕 IPOs', 'x']].map(([k, l, c]) => `<button data-lsel="${k}" class="${listSel === k ? 'on' : ''} ${c || ''}">${l}</button>`).join('');
   let body = '';
   if (listSel === 'watch') { $('v-lists').innerHTML = `<div class="seg" style="margin-bottom:12px">${seg}</div><div id="v-watch"></div>`; renderWatch(); bindLists(); return; }
   if (listSel === 'setups') { $('v-lists').innerHTML = `<div class="seg" style="margin-bottom:12px">${seg}</div><div id="v-setups2"></div>`; renderSetups(); bindLists(); return; }
@@ -1140,6 +1145,7 @@ function renderLists() {
   else if (listSel === 'growth') body = growthHtml();
   else if (listSel === 'all') body = boardHtml();
   else if (listSel === 'rate') body = ratingsHtml();
+  else if (listSel === 'smart') body = smartHtml();
   else if (listSel === 'qual') {
     const qa = listRows('quality_app.csv'), ql = listRows('quality_list.csv'), rich = !!qa;
     let R = (qa || (ql || []).filter(r => r.list === 'STRICT' || r.list === 'BROAD')).map((r, i) => {
@@ -1191,6 +1197,8 @@ function bindLists() {
   const el = $('v-lists');
   el.querySelectorAll('[data-lsel]').forEach(b => b.onclick = () => { listSel = b.dataset.lsel; LS.set('listSel2', listSel); render(); });
   el.querySelectorAll('[data-gf]').forEach(b => b.onclick = () => { gFilt = b.dataset.gf; LS.set('gFilt', gFilt); render(); });
+  el.querySelectorAll('[data-smf]').forEach(b => b.onclick = () => { smFilt = b.dataset.smf; LS.set('smFilt', smFilt); render(); });
+  const smw = el.querySelector('#smwho'); if (smw) smw.onchange = () => { smWho = smw.value; LS.set('smWho', smWho); render(); };
   el.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => { sFilt = b.dataset.sf; LS.set('sFilt', sFilt); render(); });
   el.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { rFilt = b.dataset.rf; LS.set('rFilt', rFilt); render(); });
   el.querySelectorAll('[data-bf]').forEach(b => b.onclick = () => { bFilt = b.dataset.bf; LS.set('bFilt', bFilt); bAll = false; render(); });
@@ -1557,7 +1565,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v11.11 · 6 Dec';
+const APPV = 'v11.12 · 7 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
@@ -1607,6 +1615,41 @@ async function loadNews(force) {
     else if (x.lvl !== 'red') { x.lvl = ''; if (a.v === 'good' && a.s >= 2) x.good = a.s; } }
   for (const h of (await loadHeadlines(force)) || []) out.push({ s: h.symbol, d: new Date(Date.parse(h.pub) + 5.5 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), t: Date.parse(h.pub) || 0, sub: h.title + (h.source ? ' — ' + h.source : ''), link: h.link, lvl: h.lvl === 'red' ? 'red' : 'amber', src: 'news' });
   const seenL = new Set(); NEWS = out.filter(x => x.s && !(x.link && seenL.has(x.link)) && (seenL.add(x.link), true)).sort((a, b) => b.t - a.t); newsAt = Date.now(); notifyNews();
+}
+// 🧠 superstar investors: latest-quarter moves (1%+ stakes in shareholding filings) checked against our quality + trend data
+let smFilt = LS.get('smFilt', 'buys'), smWho = LS.get('smWho', '');
+const SMQ = sym => {   // quality + trend from 📊 Ratings / 🌱 Growth / board: ⭐ = ROCE 20%+, debt ≤ 0.5, EPS up; 📈 = above 200-day average
+  const f = (listRows('fund_app.csv') || []).find(r => r.symbol === sym) || (listRows('growth_list.csv') || []).find(r => r.symbol === sym) || {};
+  const b = (listRows('universe_board.csv') || []).find(r => r.symbol === sym) || {};
+  const roce = num(f.roce), de = num(f.de), eps = num(f.eps_g), v200 = num(f.vs200 ?? b.vs200), rs = num(f.rs ?? b.rs);
+  return { roce, de, eps, v200, rs, pe: num(f.pe), q: roce != null && roce >= 20 && (de == null || de <= 0.5) && eps != null && eps > 0, up: v200 != null && v200 > 0 };
+};
+function smartHtml() {
+  if (!SMART || !SMART.moves) { loadSmart(); return '<div class="card empty">Loading superstar investors… (needs the GitHub token in ⚙︎)</div>'; }
+  const M = SMART.moves.map(([who, sym, now, prev, st, fo]) => ({ who, sym, now, prev, st, fo, ...SMQ(sym) }));
+  const whos = [...new Set(M.map(m => m.who))].sort();
+  const F = { buys: m => m.st === 'NEW' || m.st === 'ADD', star: m => (m.st === 'NEW' || m.st === 'ADD') && m.q && m.up, sells: m => m.st === 'EXIT' || m.st === 'CUT', all: () => true };
+  const L = { buys: '🟢 New + added', star: '⭐ Bought + quality + uptrend', sells: '🔴 Cut + exited', all: 'All holdings' };
+  let R = M.filter(m => (!smWho || m.who === smWho) && (F[smFilt] || F.all)(m));
+  const cnt = {}; for (const m of M.filter(m => F.buys(m))) cnt[m.sym] = (cnt[m.sym] || 0) + 1;
+  const cols = { who: m => m.who, sym: m => m.sym, now: m => m.now, chg: m => (m.now || 0) - (m.prev || 0), roce: m => m.roce, eps: m => m.eps, rs: m => m.rs, n: m => cnt[m.sym] || 0 };
+  const { so, rows } = sortRows('sm', R, cols, { k: 'n', asc: false });
+  const pill = st => `<span class="pill ${st === 'NEW' || st === 'ADD' ? 'p-hold' : st === 'HOLD' ? 'p-blue' : 'p-sell'}" style="font-size:9.5px;padding:1px 6px">${st}</span>`;
+  return `<div class="card"><h3>🧠 Superstar investors <span class="r mute">quarter to ${esc(SMART.q || '')} · ${whos.length} investors</span></h3>
+    <div class="chips">${Object.keys(F).map(k => `<button data-smf="${k}" class="${smFilt === k ? 'on' : ''}">${L[k]} ${M.filter(m => (!smWho || m.who === smWho) && F[k](m)).length}</button>`).join('')}
+      <select id="smwho" style="margin-left:6px"><option value="">Everyone</option>${whos.map(w => `<option ${w === smWho ? 'selected' : ''}>${esc(w)}</option>`).join('')}</select></div>
+    <div class="wrap"><table><thead><tr>${sth('sm', so, 'sym', 'Stock')}${sth('sm', so, 'who', 'Investor')}${sth('sm', so, 'now', 'Stake')}${sth('sm', so, 'chg', 'Change', 'hide-s')}${sth('sm', so, 'n', 'Stars buying', 'hide-s')}${sth('sm', so, 'roce', 'ROCE')}${sth('sm', so, 'eps', 'EPS TTM', 'hide-s')}${sth('sm', so, 'rs', 'RS', 'hide-s')}</tr></thead><tbody>
+    ${rows.slice(0, 300).map(m => `<tr data-s="${esc(m.sym)}"><td style="text-align:left"><span class="symb">${esc(m.sym)}</span>${lk(m.sym)} ${m.q ? '⭐' : ''}${m.up ? '📈' : ''}</td><td style="text-align:left;font-size:12px">${m.fo ? '🌍 ' : ''}${esc(m.who)} ${pill(m.st)}</td>
+      <td>${m.now ? m.now.toFixed(2) + '%' : '–'}</td><td class="hide-s">${m.prev == null ? '–' : pc((m.now || 0) - m.prev)}</td><td class="hide-s">${cnt[m.sym] || ''}</td>
+      <td>${m.roce == null ? '–' : m.roce.toFixed(0) + '%'}</td><td class="hide-s">${m.eps == null ? '–' : pc(m.eps)}</td><td class="hide-s">${m.rs == null ? '–' : m.rs.toFixed(0)}</td></tr>`).join('') || '<tr><td colspan="8" class="mute">Nothing here.</td></tr>'}</tbody></table></div>
+    ${(SMART.deals || []).length ? `<h3 style="margin-top:14px">Recent bulk / block deals by these investors <span class="r mute">last 35 days</span></h3><div style="font-size:12.5px;line-height:1.7">${SMART.deals.slice(0, 15).map(d => `<div data-s="${esc(d.symbol)}" style="cursor:pointer"><b>${esc(d.symbol)}</b> · ${esc(d.who)} <b class="${d.side === 'BUY' ? 'up' : 'dn'}">${esc(d.side)}</b> ${d.cr ? '₹' + d.cr + ' Cr' : esc(d.kind || '')} <span class="mute">${esc(d.date)}</span></div>`).join('')}</div>` : ''}
+    <p class="hint">From quarterly shareholding filings: only stakes of 1%+ are disclosed, and they show up about a quarter late. ⭐ = ROCE 20%+, debt/equity ≤ 0.5 and EPS growing; 📈 = above the 200-day average. Our 29 Nov 2026 test: copying big investors' buys did not beat MID 10, so use this to confirm an idea, not to pick. Info only.</p></div>`;
+}
+function smartCard(sym) {
+  const M = ((SMART && SMART.moves) || []).filter(m => m[1] === sym && (m[2] || m[3]));
+  if (!M.length) return '';
+  return `<div class="card" style="margin-top:14px"><h3>🧠 Superstar investors <span class="r mute">quarter to ${esc(SMART.q || '')}</span></h3><div style="font-size:13px;line-height:1.7">
+    ${M.map(([who, , now, prev, st, fo]) => `${fo ? '🌍 ' : ''}<b>${esc(who)}</b> ${now ? now.toFixed(2) + '%' : 'sold out'} <span class="${st === 'NEW' || st === 'ADD' ? 'up' : st === 'HOLD' ? 'mute' : 'dn'}">${st}${prev != null && st !== 'HOLD' ? ' (was ' + (+prev).toFixed(2) + '%)' : ''}</span>`).join('<br>')}</div></div>`;
 }
 // 🎙 management guidance from the latest earnings call (guidance.py → state/guidance.csv; Gemini summary, info only)
 function guidanceHtml(sym) {
