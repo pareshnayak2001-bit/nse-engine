@@ -51,11 +51,13 @@ def pdate(s, fmt=None):
         except Exception: return None
 
 HALVES = ('mid10', 'mid10b')   # 4 Dec 2026: MID 10 runs as two halves (day 1 and day 11); alerts cover both
+# 6 Dec 2026 (PARESH: real money in GROWTH 10 and GROWTH 20 too): alerts cover every real-money portfolio
+GROUPS = [('MID 10', HALVES), ('GROWTH 10', ('growth10',)), ('GROWTH 20', ('growth20',))]
 
-def watched(c):
-    PP = {p['id']: p for p in c.get('portfolios', [])}; P = PP.get(MAIN, {})
+def watched(c, ids=HALVES):
+    PP = {p['id']: p for p in c.get('portfolios', [])}; P = PP.get(ids[0], {})
     st = {'units': {}, 'peak': {}, 'exit_level': {}, 'bought': {}, 'cash': 0.0, 'gold_units': 0.0, 'gold_px': None, 'logs': []}; tgt = []
-    for pid in HALVES:
+    for pid in ids:
         if pid not in PP: continue
         hp = core.paper_path(core.paper_file(PP[pid], 'holdings.json'))
         h = json.load(open(hp)) if os.path.exists(hp) else {}
@@ -153,10 +155,10 @@ def deals(syms, since):
     D['d'] = D['Date'].map(lambda x: pdate(x.title(), '%d-%b-%Y'))
     return D[D['d'].notna() & (D['d'] >= since)]
 
-def daily_summary(c, P, st, syms, A, t, dist, new):
+def daily_summary(c, P, st, syms, A, t, dist, new, name='MID 10'):
     """📋 one short message every trading evening (29 Nov 2026, PARESH): holdings, exit distance, market rule, verdict. Free: no AI call."""
     Cf = A.ffill(limit=5); px, p1 = Cf.iloc[-1], Cf.iloc[-2]
-    L = [f"📋 MID 10 today ({t:%a %d %b})"]
+    L = [f"📋 {name} today ({t:%a %d %b})"]
     units = st.get('units', {})
     if units:
         cost = {}
@@ -175,7 +177,7 @@ def daily_summary(c, P, st, syms, A, t, dist, new):
             f = lambda x, fm='+.1f': '-' if pd.isna(x) else f"{100*x:{fm}}%"
             rows.append(f"{s_}: {f(d1)} today, {f(sb_)} since buy, {f(ex, '.0f')} above exit{warn}")
         L += rows
-        L.append(f"Paper value ₹{val:,.0f} (start ₹{10 * max(1, len(st.get('logs') or []))} lakh; MID 10 + MID 10 B)")
+        L.append(f"Paper value ₹{val:,.0f} (start ₹{10 * max(1, len(st.get('logs') or []))} lakh" + ('; MID 10 + MID 10 B)' if name == 'MID 10' else ')'))
     else:
         L.append('Not bought yet. Buy list: ' + ', '.join(syms))
     try:
@@ -195,8 +197,17 @@ def daily_summary(c, P, st, syms, A, t, dist, new):
 
 def main():
     c = core.cfg(); core.setup_logging(c, 'alerts')
-    P, st, syms = watched(c)
-    if not syms: core.log.info('alerts: no MID 10 stocks yet'); return
+    PP = {p['id'] for p in c.get('portfolios', [])}
+    G = [(name, *watched(c, ids)) for name, ids in GROUPS if ids[0] in PP]
+    G = [g for g in G if g[3]]
+    if not G: core.log.info('alerts: no stocks yet'); return
+    P = G[0][1]; owners = {}
+    st = {'units': {}, 'peak': {}, 'exit_level': {}, 'bought': {}}
+    for name, _, s_, sy in G:
+        for x in sy: owners.setdefault(x, []).append(name)
+        for k in st: st[k].update(s_.get(k) or {})
+    syms = sorted(owners)
+    tag = (lambda x: f" [{' + '.join(owners.get(x, []))}]") if len(G) > 1 else (lambda x: '')
     sp = core.paper_path('alerts_state.json'); S = json.load(open(sp)) if os.path.exists(sp) else {}
     sent = S.setdefault('sent', {}); zone = S.setdefault('stop_zone', {})
     today = dt.date.today(); new = []      # (symbol, kind, text)
@@ -232,7 +243,8 @@ def main():
     except Exception as e: core.log.warning('results dates failed: %s', e)
     nxt = (pd.Timestamp(today) + pd.offsets.BDay(1)).date()
     for s, (d, txt) in rd.items():
-        alert(f'res|{s}|{d}', s, 'results', f"📅 {s}: board meeting for results on {d:%a %d %b}. Expect a big move that day; the weekly SuperTrend exit still decides.")
+        gx = ' GROWTH 10/20 sell at the close if it falls 5% or more after results.' if any(o.startswith('GROWTH') for o in owners.get(s, [])) else ''
+        alert(f'res|{s}|{d}', s, 'results', f"📅 {s}: board meeting for results on {d:%a %d %b}. Expect a big move that day; the weekly SuperTrend exit still decides.{gx}")
         if d <= nxt: alert(f'res-eve|{s}|{d}', s, 'results', f"📅 {s} results {'TODAY' if d == today else 'tomorrow'} ({d:%d %b}).")
     # 💰 bulk / block deals (last 3 days, so a late file is not missed)
     D = pd.DataFrame()
@@ -301,16 +313,21 @@ def main():
     L = L[pd.to_datetime(L['date']) >= pd.Timestamp(today - dt.timedelta(days=KEEP_LOG_DAYS))]
     L.to_csv(lp, index=False)
     core.log.info('alerts: %d new for %s (%s)', len(new), ', '.join(syms), 'holdings' if held else 'pending buy list')
+    new = [(s_, k, x + tag(s_)) for s_, k, x in new]
     for _, _, x in new: core.log.info('  %s', x)
     if DRY: return
     if new:
         urgent = [x for _, k, x in new if k == 'emergency']
-        msg = (f"🚨 MID 10 EMERGENCY after the {t:%d %b} close\n" + '\n'.join(urgent) + '\n\n' if urgent else '') + f"🔔 MID 10 alerts after the {t:%d %b} close\n" + '\n'.join(x for _, k, x in new if k != 'emergency')
+        nm = ' / '.join(g[0] for g in G)
+        msg = (f"🚨 {nm} EMERGENCY after the {t:%d %b} close\n" + '\n'.join(urgent) + '\n\n' if urgent else '') + f"🔔 {nm} alerts after the {t:%d %b} close\n" + '\n'.join(x for _, k, x in new if k != 'emergency')
         try: outputs.telegram(c, msg)
         except Exception as e: core.log.error('telegram failed: %s', e)
     if S.get('daily_sent') != str(t):
         try:
-            outputs.telegram(c, daily_summary(c, P, st, syms, A, t, dist, new)); S['daily_sent'] = str(t)
+            for name, Pg, sg, syg in G:
+                outputs.telegram(c, daily_summary(c, Pg, sg, syg, A, t, {k: v for k, v in dist.items() if k in syg},
+                                                  [n_ for n_ in new if n_[0] in syg], name))
+            S['daily_sent'] = str(t)
         except Exception as e: core.log.error('daily summary failed: %s', e)
     S['sent'] = {k: v for k, v in sent.items() if v >= str(today - dt.timedelta(days=200))}
     json.dump(S, open(sp, 'w'), indent=1)
