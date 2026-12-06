@@ -671,7 +671,7 @@ function renderPort(p, x) {
 // sections of the evening email that fit the app: MID 10 alerts + checks, paper scoreboard, BSE-only top 10
 // 6 Dec 2026 (PARESH): the evening email's charts, read from state/*.png (GitHub token) and shown as data: URLs (CSP allows data: images)
 const ECH = [['market_chart.png', 'Market: NIFTY, breadth and the MID 10 rule'], ['chart_ma4.png', 'Stocks above their 10 / 20 / 50 / 200-day averages'],
-  ['chart_velocity.png', 'Breadth velocity'], ['chart_stockbee.png', 'Stockbee: 4% up vs down days'], ['chart_sma20.png', 'Stocks above their 20-day average'], ['chart_nseltd.png', 'NSE Ltd (on BSE)']];
+  ['chart_velocity.png', 'Breadth velocity'], ['chart_q25.png', 'Stockbee: Q25 primary breadth ratio (stocks up 25% in a quarter ÷ down 25%)'], ['chart_stockbee.png', 'Stockbee: 4% up vs down days'], ['chart_sma20.png', 'Stocks above their 20-day average'], ['chart_nseltd.png', 'NSE Ltd (on BSE)']];
 const IMG = {};
 async function loadImg(f) {
   if (IMG[f] !== undefined) return; IMG[f] = null;
