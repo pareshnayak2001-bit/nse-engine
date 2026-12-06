@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 06 Dec 2026 22:10 IST from the nse-engine; prices are NSE closing prices of Fri 04 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 07 Dec 2026 00:14 IST from the nse-engine; prices are NSE closing prices of Fri 04 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -115,6 +115,7 @@ MID 10 stock checks (from NSE filings; promoter_% = latest quarter, *_net_90d_% 
   RPEL, , 62.89, 62.89, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
   RUBICON, , 51.25, 59.76, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
   SAILIFE, , 34.5, 34.53, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 29.1
+  SAMBHV, , 56.11, 56.11, Oct 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
   SANSERA, , 29.04, 29.21, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 34.3
   SBC, , 50.97, 50.28, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 21.7
   SHADOWFAX, , 16.46, 16.51, Sep 2026, 0.0, 0, -2.56, 1, 0, 0, 1, 0, 34.4

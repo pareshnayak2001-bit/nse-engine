@@ -1,53 +1,4 @@
 {
- "NEOGEN": {
-  "keep": true,
-  "step": "dilution",
-  "score": null,
-  "flag": "promoter holding 53.0% → 48.3% (Sep 2026)",
-  "date": "2026-12-06",
-  "shares_chg_%": 9.7,
-  "promoter_shares_chg_%": 0.0,
-  "noise_%": 0.8,
-  "why": "New shares issued (+9.7%), promoter's own shares +0.0%: dilution, not selling."
- },
- "AEGISLOG": {
-  "keep": false,
-  "step": "gemini",
-  "score": 6.4,
-  "scores": {
-   "reason": 5.0,
-   "institutions": 8.0,
-   "shareholders": 6.0,
-   "growth": 8.0,
-   "profitability": 6.0,
-   "balance_sheet": 5.0,
-   "cash_flow": 9.0,
-   "valuation": 7.0
-  },
-  "flag": "promoter holding 58.1% → 53.7% (Nov 2026)",
-  "date": "2026-12-06",
-  "why": "Promoter holding fell to 53.67%, but strong earnings growth, rising institutional support, and a reasonable PEG (1.60) support holding.",
-  "model": "gemini-3.5-flash-lite"
- },
- "AARTIPHARM": {
-  "keep": false,
-  "step": "gemini",
-  "score": 5.6,
-  "scores": {
-   "reason": 4.0,
-   "institutions": 7.0,
-   "shareholders": 7.0,
-   "growth": 5.0,
-   "profitability": 5.0,
-   "balance_sheet": 7.0,
-   "cash_flow": 9.0,
-   "valuation": 5.0
-  },
-  "flag": "promoter holding 42.9% → 39.7% (Sep 2026)",
-  "date": "2026-12-06",
-  "why": "Promoters sold shares via open market while growth remains modest, making it a neutral hold until clearer momentum emerges.",
-  "model": "gemini-3.5-flash-lite"
- },
  "RUBICON": {
   "keep": true,
   "step": "gemini",
@@ -162,6 +113,55 @@
   "why": "Fosun Pharma sold a large 6% stake in the open market, indicating caution despite good institutional buying and solid cash flow.",
   "model": "gemini-3.5-flash-lite"
  },
+ "NEOGEN": {
+  "keep": true,
+  "step": "dilution",
+  "score": null,
+  "flag": "promoter holding 53.0% → 48.3% (Sep 2026)",
+  "date": "2026-12-06",
+  "shares_chg_%": 9.7,
+  "promoter_shares_chg_%": 0.0,
+  "noise_%": 0.8,
+  "why": "New shares issued (+9.7%), promoter's own shares +0.0%: dilution, not selling."
+ },
+ "AEGISLOG": {
+  "keep": false,
+  "step": "gemini",
+  "score": 6.4,
+  "scores": {
+   "reason": 5.0,
+   "institutions": 8.0,
+   "shareholders": 6.0,
+   "growth": 8.0,
+   "profitability": 6.0,
+   "balance_sheet": 5.0,
+   "cash_flow": 9.0,
+   "valuation": 7.0
+  },
+  "flag": "promoter holding 58.1% → 53.7% (Nov 2026)",
+  "date": "2026-12-06",
+  "why": "Promoter holding fell to 53.67%, but strong earnings growth, rising institutional support, and a reasonable PEG (1.60) support holding.",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "AARTIPHARM": {
+  "keep": false,
+  "step": "gemini",
+  "score": 5.6,
+  "scores": {
+   "reason": 4.0,
+   "institutions": 7.0,
+   "shareholders": 7.0,
+   "growth": 5.0,
+   "profitability": 5.0,
+   "balance_sheet": 7.0,
+   "cash_flow": 9.0,
+   "valuation": 5.0
+  },
+  "flag": "promoter holding 42.9% → 39.7% (Sep 2026)",
+  "date": "2026-12-06",
+  "why": "Promoters sold shares via open market while growth remains modest, making it a neutral hold until clearer momentum emerges.",
+  "model": "gemini-3.5-flash-lite"
+ },
  "PVRINOX": {
   "keep": true,
   "step": "gemini",
@@ -180,5 +180,100 @@
   "date": "2026-12-06",
   "why": "Promoters sold 1.02% in small transactions while retail count fell to 224k and TTM profit surged to ₹601 Cr; keep the stock.",
   "model": "gemini-3.6-flash"
+ },
+ "KDDL": {
+  "keep": false,
+  "step": "gemini",
+  "score": 6.3,
+  "scores": {
+   "reason": 5.0,
+   "institutions": 8.0,
+   "shareholders": 9.0,
+   "growth": 8.0,
+   "profitability": 5.0,
+   "balance_sheet": 6.0,
+   "cash_flow": 5.0,
+   "valuation": 4.0
+  },
+  "flag": "promoter holding 50.1% → 48.1% (Sep 2026)",
+  "date": "2026-12-06",
+  "why": "Promoter cut 2% stake while DIIs absorbed shares and shareholder count plunged 35%; solid sales growth warrants keeping despite high 50.3 P/E.",
+  "model": "gemini-3.8-flash"
+ },
+ "LOTUSDEV": {
+  "keep": true,
+  "step": "gemini",
+  "score": 7.6,
+  "scores": {
+   "reason": 7.0,
+   "institutions": 8.0,
+   "shareholders": 9.0,
+   "growth": 8.0,
+   "profitability": 8.0,
+   "balance_sheet": 9.0,
+   "cash_flow": 2.0,
+   "valuation": 8.0
+  },
+  "flag": "promoter holding 81.9% → 79.9% (Sep 2026); promoters net sold 4.88% in 90 days",
+  "date": "2026-12-06",
+  "why": "Promoter selling 4.88% aligns with 75% minimum public shareholding norms; with FIIs buying and PEG at 0.32, keep the stock.",
+  "model": "gemini-3.8-flash"
+ },
+ "NAZARA": {
+  "keep": false,
+  "step": "gemini",
+  "score": 4.7,
+  "scores": {
+   "reason": 3.0,
+   "institutions": 6.0,
+   "shareholders": 6.0,
+   "growth": 3.0,
+   "profitability": 5.0,
+   "balance_sheet": 9.0,
+   "cash_flow": 8.0,
+   "valuation": 1.0
+  },
+  "flag": "promoter holding 34.0% → 32.0% (Oct 2026)",
+  "date": "2026-12-06",
+  "why": "Promoters repeatedly trimmed stakes amid erratic quarterly losses and an extreme P/E of 1181; exit as valuation disconnects from fundamentals.",
+  "model": "gemini-3.8-flash"
+ },
+ "ALIVUS": {
+  "keep": false,
+  "step": "gemini",
+  "score": 5.9,
+  "scores": {
+   "reason": 5.0,
+   "institutions": 6.0,
+   "shareholders": 8.0,
+   "growth": 7.0,
+   "profitability": 6.0,
+   "balance_sheet": 5.0,
+   "cash_flow": 5.0,
+   "valuation": 6.0
+  },
+  "flag": "promoters net sold 2.99% in 90 days",
+  "date": "2026-12-06",
+  "why": "Nirma trimmed 2.99% possibly to boost liquidity below 75%; with expanding margins to 39% and falling shareholder count, keep the position.",
+  "model": "gemini-3.8-flash"
+ },
+ "HAPPYFORGE": {
+  "keep": true,
+  "step": "gemini",
+  "score": 6.8,
+  "scores": {
+   "reason": 7.0,
+   "institutions": 5.0,
+   "shareholders": 4.0,
+   "growth": 9.0,
+   "profitability": 7.0,
+   "balance_sheet": 8.0,
+   "cash_flow": 9.0,
+   "valuation": 4.0
+  },
+  "flag": "promoters net sold 3.44% in 90 days",
+  "date": "2026-12-06",
+  "why": "Promoters sold 3.44% to comply with 75% public float rules; keep holding given stellar quarterly profit growth and clean 0.24 D/E.",
+  "model": "gemini-3.8-flash"
  }
 }
