@@ -24,7 +24,7 @@ ROUTINE = re.compile(
     r'trading window|newspaper|publication|loss of (share|certificate)|duplicate (share )?certificate|issue of duplicate|share certificate|'
     r'schedule of (analyst|meet)|analysts? or institutional investors? meet|analysts?/institutional investor meet|investor meet para|'
     r'audio recording|recording of|transcript|certificate under reg|compliance certificate|reg(ulation)?\.? ?74 ?\(5\)|74\(5\)|'
-    r'record date|book closure|interest payment|payment of interest|redemption|\besop|\besos|employee stock|'
+    r'interest payment|payment of interest|redemption|\besop|\besos|employee stock|'
     r'registrar|\brta\b|kyc|e-?voting|scrutini[sz]er|postal ballot notice|notice of (the )?(agm|egm|annual general)|annual report|'
     r'business responsibility|secretarial|reg(ulation)? ?7\(3\)|reg(ulation)? ?40\(9\)|reg(ulation)? ?40\(10\)|'
     r'intimation of board meeting|board meeting intimation|prior intimation|change in (the )?(email|website|address|contact)|'

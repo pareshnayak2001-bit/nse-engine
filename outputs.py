@@ -26,7 +26,8 @@ def sheet(c, header, rows, summary_lines, tab=None):
     sh = gspread.service_account(filename=path).open_by_key(sid)
     tab = tab or c['outputs'].get('sheet_tab', 'ENGINE')
     try: ws = sh.worksheet(tab)
-    except gspread.WorksheetNotFound: ws = sh.add_worksheet(tab, rows=200, cols=12)
+    except gspread.WorksheetNotFound: ws = sh.add_worksheet(tab, rows=max(200, len(rows) + 20), cols=max(12, len(header)))
+    if ws.row_count < len(rows) + 20 or ws.col_count < len(header): ws.resize(rows=max(ws.row_count, len(rows) + 20), cols=max(ws.col_count, len(header)))
     ws.clear()
     ws.update([[l] for l in summary_lines] + [[]] + [header] + rows, value_input_option='USER_ENTERED')
     return True
