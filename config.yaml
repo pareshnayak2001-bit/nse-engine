@@ -19,6 +19,7 @@ data:
   screener_gap_seconds: 8        # polite gap between Screener page requests
 outputs:
   telegram: auto                 # auto = on when the bot's token + chat id are set; or true/false. News bot: TELEGRAM_NEWS_BOT_TOKEN/_CHAT_ID (falls back to the main bot)
+  whatsapp: key                  # copy to own WhatsApp via free CallMeBot (secrets WHATSAPP_PHONE + CALLMEBOT_KEY): key = portfolio alerts + news digest, all, off
   sheet: auto                    # auto = on when env GOOGLE_SA_JSON (key file path) and SHEET_ID are set; or true/false
   sheet_tab: "🚀 MOMENTUM 20"     # the tab the Google Sheet reserves for this engine
   extra_sheet_ids:               # the 🚀 portfolio tabs are also copied (daily) into these sheets; nothing else there is touched
