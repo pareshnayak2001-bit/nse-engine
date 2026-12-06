@@ -1,6 +1,6 @@
 name: Management guidance (earnings-call transcripts)
 
-# 🎙 One short summary of what management said on the latest earnings call, for the top ~100 strong stocks
+# 🎙 One short summary of what management said on the latest earnings call, for the top ~150 strong stocks
 # (guidance.py -> state/guidance.csv, shown in the live app). Info only: MID 10 rules are not touched.
 # Free: Gemini free tier, ~25 calls a run at most; a stock is redone only when a newer transcript appears.
 on:

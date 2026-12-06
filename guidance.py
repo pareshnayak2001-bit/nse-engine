@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """🎙 Management guidance from the latest earnings-call transcript, for the top strong stocks (info only; MID 10 unchanged).
 
-Stocks (up to GUIDANCE_STOCKS, default 100), in this order:
-  1. MID 10 holdings (both halves)
+Stocks (up to GUIDANCE_STOCKS, default 150), in this order:
+  1. MID 10 holdings (both halves), then GROWTH 10 / GROWTH 20 paper holdings
+  1b. state/growth_list.csv rows with good_biz = 1 (all-NSE fast growers; bullish first, then by RS)
   2. Top 150 momentum stocks (state/watch150.csv, mid + small caps) that pass a "strong business" test in state/fund_app.csv:
      fast grower (EPS +30% vs a year ago and 3-year sales growth 20%+) or Strong + bullish (fundamentals and technicals both 65+)
   3. then the rest of the Top 150 by momentum rank, until the list is full
@@ -23,16 +24,16 @@ import pandas as pd
 import core
 
 OUT = core.paper_path('guidance.csv')
-N_STOCKS = int(os.environ.get('GUIDANCE_STOCKS', '100'))
+N_STOCKS = int(os.environ.get('GUIDANCE_STOCKS', '150'))
 MAX_CALLS = int(os.environ.get('GUIDANCE_CALLS', '25'))
 COLS = ['symbol', 'call', 'kind', 'tone', 'outlook', 'numbers', 'watch', 'source', 'via', 'model', 'at']
 
 def log(*a): core.log.info(' '.join(str(x) for x in a))
 
 # ───────────── which stocks ─────────────
-def holdings():
+def holdings(pattern='holdings_mid10*.json'):
     out = []
-    for p in glob.glob(os.path.join(core.HERE, 'state', 'holdings_mid10*.json')):
+    for p in sorted(glob.glob(os.path.join(core.HERE, 'state', pattern))):
         try:
             s = json.load(open(p)); out += list(s.get('units', {})) + list((s.get('pending') or {}).get('target', []))
         except Exception: pass
@@ -45,7 +46,17 @@ def stock_list():
     if len(F):
         g = lambda k: pd.to_numeric(F.get(k), errors='coerce')
         strong = set(F.index[((g('eps_g') >= 30) & (g('sg3') >= 20)) | ((g('fund') >= 65) & (g('tech') >= 65))])
-    out = holdings()
+    out = holdings() + holdings('holdings_growth*.json')
+    gp = core.paper_path('growth_list.csv')       # all-NSE fast growers (growth_list.py); good businesses, bullish first, then RS
+    if os.path.exists(gp):
+        try:
+            G = pd.read_csv(gp)
+            G = G[pd.to_numeric(G['good_biz'], errors='coerce') == 1].assign(
+                _b=lambda d: -pd.to_numeric(d.get('bullish', 0), errors='coerce').fillna(0),
+                _r=lambda d: -pd.to_numeric(d.get('rs', 0), errors='coerce').fillna(0)).sort_values(['_b', '_r'])
+            out += list(G['symbol'].astype(str)); strong |= set(G['symbol'].astype(str))
+        except Exception as e:
+            log('growth_list.csv unreadable:', e)
     out += [s for s in W['symbol'] if s in strong]
     out += list(W['symbol'])
     return list(dict.fromkeys(out))[:N_STOCKS], strong
