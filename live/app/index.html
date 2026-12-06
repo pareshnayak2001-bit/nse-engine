@@ -198,7 +198,7 @@ const P = {};
 let ws = null, wsState = 'idle', lastTick = null, segStatus = '', errMsg = '', reconnectDelay = 3000;
 let view = LS.get('view3', 'today'), sortBy = LS.get('sort3', { mid10: { k: 'status', asc: true }, main: { k: 'pnlp', asc: false } });
 let heatFilter = 'all', heatMetric = 'today', idxChartKey = null, drawerSym = null;
-const TABS = [['today', 'Today', '◉'], ['heat', 'Heatmap', '▦'], ['paper', 'Paper', '◆'], ['lists', 'Lists', '⭐'], ['setups', 'Setups', '📐'], ['risk', 'Risk', '🚨'], ['my', 'My portfolio', '₹'], ['more', 'More', '☰']], MTABS = ['today', 'paper', 'lists', 'setups', 'my', 'more'];
+const TABS = [['today', 'Today', '◉'], ['heat', 'Heatmap', '▦'], ['paper', 'Paper', '◆'], ['lists', 'Lists', '⭐'], ['risk', 'Risk', '🚨'], ['my', 'My portfolio', '₹'], ['more', 'More', '☰']], MTABS = ['today', 'paper', 'lists', 'my', 'more'];
 let paperSel = LS.get('paperSel', 'mid10');
 const applyTheme = () => { const t = LS.get('theme', 'auto'); if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; };
 applyTheme();
@@ -522,6 +522,16 @@ function statusPills(rows) {
   const c = rows.reduce((o, r) => (o[r.st.k] = (o[r.st.k] || 0) + 1, o), {});
   return `${c.sell ? `<span class="pill p-sell">${c.sell} SELL</span> ` : ''}${c.below ? `<span class="pill p-below">${c.below} below line</span> ` : ''}${c.watch ? `<span class="pill p-watch">${c.watch} WATCH</span> ` : ''}<span class="pill p-hold">${c.hold || 0} HOLD</span>`;
 }
+function fiiCard() {   // FII / DII cash flows on Today (PARESH 6 Dec: keep visible, not in More)
+  const F = (D && D.fii) || []; if (!F.length) return '';
+  const last = F[F.length - 1], sum = i => F.reduce((a, r) => a + (+r[i] || 0), 0), mx = Math.max(1, ...F.flatMap(r => [Math.abs(+r[1] || 0), Math.abs(+r[2] || 0)]));
+  const cr = v => `<b class="${v >= 0 ? 'up' : 'dn'}">${v >= 0 ? '+' : '−'}₹${f0(Math.abs(v))}</b>`;
+  const bar = v => `<i style="display:inline-block;height:8px;width:${Math.max(2, 46 * Math.abs(v) / mx)}px;background:${v >= 0 ? 'var(--up)' : 'var(--dn)'};border-radius:2px"></i>`;
+  return `<div class="card c4"><h3>FII / DII cash <span class="r mute">₹ Cr · ${dmy(tms(last[0] + 'T18:00:00+05:30'))}</span></h3>
+    <div style="display:flex;gap:16px;font-size:14px"><div>FII ${cr(+last[1])}</div><div>DII ${cr(+last[2])}</div></div>
+    <table style="margin-top:6px;font-size:12px"><tbody>${F.slice(-5).reverse().map(r => `<tr><td class="mute" style="text-align:left">${dmy(tms(r[0] + 'T18:00:00+05:30'))}</td><td>${bar(+r[1])} ${f0(+r[1])}</td><td>${bar(+r[2])} ${f0(+r[2])}</td></tr>`).join('')}
+      <tr><td class="mute" style="text-align:left">${F.length} days</td><td>FII ${cr(sum(1))}</td><td>DII ${cr(sum(2))}</td></tr></tbody></table></div>`;
+}
 function renderToday(M, PF) {
   const b = M.br, m = D.mood || {}, n50 = M.idx.find(i => i.name === 'NIFTY 50') || {};
   const rule = b.above200 == null ? '' : b.above200 >= 40 ? '100% stocks' : b.above200 >= 25 ? '50% stocks · 50% gold' : 'All gold';
@@ -541,6 +551,7 @@ function renderToday(M, PF) {
     : `<div data-gov="my" style="cursor:pointer"><div class="k">My portfolio</div><div class="v" style="font-size:14px;color:var(--acc)">Add your real trades →</div></div>`);
   $('v-today').innerHTML = `<div class="grid"><div class="c12 cd">${cdh}</div>${verdictHtml(M, PF, rule)}${ideasHtml()}
     <div class="card c8"><h3>NIFTY 50 · today <span class="r">${n50.ltp ? `<b class="num" style="font-size:15px;color:var(--ink)">${f2(n50.ltp)}</b> ${pc(n50.chg)}` : ''}</span></h3><div id="niftyChart"><div class="empty">Loading chart…</div></div></div>
+    ${fiiCard()}
     <div class="card c4"><h3>Market regime <span class="r mute">live</span></h3>${gauge(b.above200)}
       <div style="text-align:center"><div class="mute" style="font-size:12px">stocks above their 200-day average</div><div style="font-weight:700;margin-top:4px">MID 10 rule now: <span style="color:${brColor(b.above200)}">${rule}</span></div></div>
       <div style="margin-top:12px;font-size:12.5px">${m.signal ? `<b>${esc(m.signal)}</b> <span class="mute">last evening</span>` : ''}${(m.warnings || []).map(w => `<div class="warn">⚠ ${esc(w)}</div>`).join('')}</div></div>
@@ -1046,7 +1057,7 @@ async function resolveKeys() {   // stocks on the lists that the live feed does 
 const listKeys = () => { const u = universe(), out = []; for (const n of ['universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv']) for (const r of listRows(n) || []) { const k = u.get(r.symbol); if (k) out.push(k); } return out; };
 const lk = s => `${badge(s)}<span class="lks"><a href="${tvUrl(s)}" target="_blank" rel="noopener" title="TradingView">TV</a><a href="https://www.screener.in/company/${encodeURIComponent(s)}/consolidated/" target="_blank" rel="noopener" title="Screener">SC</a></span>`;
 const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
-let listSel = LS.get('listSel', 'all'), qFilt = LS.get('qFilt', 'all'), lSort = LS.get('lSort', {});
+let listSel = LS.get('listSel2', 'stocks'), qFilt = LS.get('qFilt', 'all'), lSort = LS.get('lSort', {});
 function sortRows(id, rows, cols, def) {
   const so = lSort[id] || def, f = cols[so.k] || (() => 0);
   return { so, rows: rows.slice().sort((a, b) => { const va = f(a), vb = f(b); const c = typeof va === 'string' || typeof vb === 'string' ? String(va).localeCompare(String(vb)) : (va ?? -1e12) - (vb ?? -1e12); return so.asc ? c : -c; }) };
@@ -1054,10 +1065,12 @@ function sortRows(id, rows, cols, def) {
 const sth = (id, so, k, l, c = '') => `<th data-ls="${id}|${k}" class="${c} ${so.k === k ? 's' + (so.asc ? ' asc' : '') : ''}">${l}</th>`;
 const live = s => { const x = price(s, universe().get(s)); return { ...x, c: chg(x.ltp, x.cp) }; };
 function renderLists() {
-  const seg = [['all', '🌐 All'], ['rate', '📊 Ratings'], ['qual', '⭐ Quality'], ['top', '🎯 Top 150'], ['ipo', '🆕 IPOs'], ['watch', '★ Watch']].map(([k, l]) => `<button data-lsel="${k}" class="${listSel === k ? 'on' : ''}">${l}</button>`).join('');
+  const seg = [['stocks', '🧭 Stocks'], ['rate', '📊 Ratings'], ['setups', '📐 Setups'], ['all', '🌐 All ~900'], ['watch', '★ Watch'], ['qual', '⭐ Quality', 'x'], ['top', '🎯 Top 150', 'x'], ['ipo', '🆕 IPOs', 'x']].map(([k, l, c]) => `<button data-lsel="${k}" class="${listSel === k ? 'on' : ''} ${c || ''}">${l}</button>`).join('');
   let body = '';
   if (listSel === 'watch') { $('v-lists').innerHTML = `<div class="seg" style="margin-bottom:12px">${seg}</div><div id="v-watch"></div>`; renderWatch(); bindLists(); return; }
-  if (listSel === 'all') body = boardHtml();
+  if (listSel === 'setups') { $('v-lists').innerHTML = `<div class="seg" style="margin-bottom:12px">${seg}</div><div id="v-setups2"></div>`; renderSetups(); bindLists(); return; }
+  if (listSel === 'stocks') body = stocksHtml();
+  else if (listSel === 'all') body = boardHtml();
   else if (listSel === 'rate') body = ratingsHtml();
   else if (listSel === 'qual') {
     const qa = listRows('quality_app.csv'), ql = listRows('quality_list.csv'), rich = !!qa;
@@ -1108,13 +1121,60 @@ function renderLists() {
 }
 function bindLists() {
   const el = $('v-lists');
-  el.querySelectorAll('[data-lsel]').forEach(b => b.onclick = () => { listSel = b.dataset.lsel; LS.set('listSel', listSel); render(); });
+  el.querySelectorAll('[data-lsel]').forEach(b => b.onclick = () => { listSel = b.dataset.lsel; LS.set('listSel2', listSel); render(); });
+  el.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => { sFilt = b.dataset.sf; LS.set('sFilt', sFilt); render(); });
   el.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { rFilt = b.dataset.rf; LS.set('rFilt', rFilt); render(); });
   el.querySelectorAll('[data-bf]').forEach(b => b.onclick = () => { bFilt = b.dataset.bf; LS.set('bFilt', bFilt); bAll = false; render(); });
   const ba = el.querySelector('#ball'); if (ba) ba.onclick = () => { bAll = true; render(); };
   const bq = el.querySelector('#bq'); if (bq) bq.oninput = () => { bQ = bq.value.trim(); const p = bq.selectionStart; render(); const nb = $('bq'); if (nb) { nb.focus(); nb.setSelectionRange(p, p); } };
   el.querySelectorAll('[data-qf]').forEach(b => b.onclick = () => { qFilt = b.dataset.qf; LS.set('qFilt', qFilt); render(); });
   el.querySelectorAll('th[data-ls]').forEach(h => h.onclick = e => { e.stopPropagation(); const [id, k] = h.dataset.ls.split('|'), cur = lSort[id]; lSort[id] = cur && cur.k === k ? { k, asc: !cur.asc } : { k, asc: ['i', 'n', 'rank', 'sym', 'o', 'eng', 'sec', 'listed', 'de', 'ped', 'pe', 'peg', 'ps'].includes(k) }; LS.set('lSort', lSort); render(); });
+}
+
+
+// ───── 🧭 Stocks: every stock from every list once, with badges for where it appears (PARESH 6 Dec: "same stock in many tabs, optimise") ─────
+let sFilt = LS.get('sFilt', 'all');
+const TAGC = { held: 'var(--up)', next: 'var(--acc)', screen: '#8a6cff', setup: 'var(--warn)', list: 'var(--mute)', mine: '#e0a800' };
+function stockRows() {
+  const M = new Map(), add = (s, id, label, kind) => { if (!s || s === 'GOLDBEES') return; s = String(s).trim(); if (!M.has(s)) M.set(s, { sym: s, tags: [] }); const o = M.get(s); if (!o.tags.some(t => t[0] === id)) o.tags.push([id, label, kind]); };
+  const short = { mid10: 'MID 10', mid10b: 'MID 10', midsmall: 'MID+SMALL 20', main: 'MOMENTUM 20' };
+  for (const p of ports()) for (const r of p.rows) add(r.sym, 'h' + (short[p.id] || p.title), short[p.id] || p.title, 'held');
+  ((D && D.cands) || []).slice(0, 20).forEach(c => add(c.sym, 'next', 'next for MID 10', 'next'));
+  for (const x of new Set([...LS.get('watch', []), ...myHoldings(true).map(h => h.sym), ...myHoldings(true, 'paper').map(h => h.sym)])) add(x, 'mine', '★ mine', 'mine');
+  for (const r of listRows('fund_app.csv') || []) for (const k in SCREENS) if (SCREENS[k][2](r)) add(r.symbol, 's' + k, SCR_SHORT[k] || k, 'screen');
+  for (const r of listRows('patterns.csv') || []) add(r.symbol, 'p' + r.pattern, r.pattern, 'setup');
+  (listRows('watch150.csv') || []).forEach(r => add(r.symbol, 'top', 'Top 150', 'list'));
+  (listRows('quality_app.csv') || (listRows('quality_list.csv') || []).filter(r => r.list === 'STRICT' || r.list === 'BROAD')).forEach(r => add(r.symbol, 'q', 'Quality', 'list'));
+  (listRows('ipo_tracker.csv') || []).filter(r => r.exch !== 'BSE').forEach(r => add(r.symbol, 'ipo', 'IPO', 'list'));
+  const F = new Map((listRows('fund_app.csv') || []).map(r => [r.symbol, r]));
+  const out = [];
+  for (const o of M.values()) {
+    const b = boardOf(o.sym) || {}, f = F.get(o.sym) || {}, k = t => o.tags.some(x => x[2] === t);
+    const w = { held: 100, next: 40, screen: 12, setup: 10, list: 6, mine: 3 };
+    o.rating = num(f.rating); o.rs = num(b.rs); o.r5 = num(b.r5); o.r30 = num(b.r30);
+    o.score = o.tags.reduce((a, t) => a + (w[t[2]] || 0), 0) + (o.rating || 0) / 10;
+    o.held = k('held'); o.next = k('next'); o.scr = k('screen'); o.set = k('setup'); o.mine = k('mine'); o.n = o.tags.length;
+    o.tags.sort((a, b) => (w[b[2]] || 0) - (w[a[2]] || 0)); out.push(o);
+  }
+  return out;
+}
+function stocksHtml() {
+  const A = stockRows();
+  if (!A.length) return '<div class="card empty">Lists arrive with the evening run.</div>';
+  const F = { all: () => true, held: o => o.held, next: o => o.next, multi: o => o.n >= 3, scr: o => o.scr, set: o => o.set, mine: o => o.mine };
+  const L = { all: 'All', held: 'Held (paper)', next: 'Next for MID 10', multi: 'On 3+ lists', scr: 'In a screen', set: 'Chart setup', mine: '★ Mine' };
+  const R0 = A.filter(F[sFilt] || F.all);
+  const cols = { sc: o => o.score, sym: o => o.sym, ltp: o => live(o.sym).lv, c: o => live(o.sym).c, r5: o => o.r5, r30: o => o.r30, rt: o => o.rating, rs: o => o.rs, n: o => o.n };
+  const { so, rows } = sortRows('st', R0, cols, { k: 'sc', asc: false });
+  const pill = t => `<span style="display:inline-block;margin:2px 3px 0 0;padding:0 6px;border-radius:7px;font-size:10.5px;line-height:17px;border:1px solid ${TAGC[t[2]]};color:${TAGC[t[2]]}">${esc(t[1])}</span>`;
+  const ring = v => v == null ? '<span class="mute">–</span>' : `<b style="display:inline-block;min-width:30px;padding:1px 5px;border-radius:8px;background:color-mix(in srgb, var(${v >= 65 ? '--up' : v >= 45 ? '--warn' : '--dn'}) 18%, transparent)">${v.toFixed(0)}</b>`;
+  return `<div class="card"><h3>🧭 All my stocks, once <span class="r mute">${A.length} stocks from every list · most-backed first</span></h3>
+    <div class="chips">${Object.keys(F).map(k => `<button data-sf="${k}" class="${sFilt === k ? 'on' : ''}">${L[k]} ${A.filter(F[k]).length}</button>`).join('')}</div>
+    <p class="hint" style="margin:0 0 8px">Badges show every list a stock is on: <b style="color:${TAGC.held}">held</b> · <b style="color:${TAGC.next}">next for MID 10</b> · <b style="color:${TAGC.screen}">screen</b> · <b style="color:${TAGC.setup}">chart setup</b> · <b class="mute">list</b>. Tap a row for chart, news and numbers.</p>
+    <div class="wrap"><table><thead><tr>${sth('st', so, 'sym', 'Stock · where it appears')}${sth('st', so, 'ltp', 'Price')}${sth('st', so, 'r5', '5D')}${sth('st', so, 'r30', '30D', 'hide-s')}${sth('st', so, 'rt', 'Rating', 'hide-s')}${sth('st', so, 'rs', 'RS', 'hide-s')}</tr></thead><tbody>
+    ${rows.slice(0, 400).map(o => { const x = live(o.sym); return `<tr data-s="${o.sym}"><td style="text-align:left;min-width:150px;max-width:210px;white-space:normal"><span class="symb">${o.sym}</span>${lk(o.sym)}${o.rating == null ? '' : `<span class="show-s" style="margin-left:4px">${ring(o.rating)}</span>`}<div style="white-space:normal;line-height:1.2">${o.tags.slice(0, 6).map(pill).join('')}${o.tags.length > 6 ? `<span class="mute" style="font-size:10.5px">+${o.tags.length - 6}</span>` : ''}</div></td>
+      <td>${f2(x.lv)}<small>${pc(x.c)}</small></td>${heatTd(o.r5, 6)}${heatTd(o.r30, 20, 'hide-s')}<td class="hide-s">${ring(o.rating)}</td><td class="hide-s">${o.rs == null ? '–' : o.rs.toFixed(0)}</td></tr>`; }).join('') || '<tr><td colspan="6" class="mute">No stocks here.</td></tr>'}</tbody></table></div>
+    <p class="hint">Info only. MID 10 buys only its own list on its own dates. Rating = 📊 Ratings (fundamentals + technicals); RS 1–99 = strength vs all stocks.</p></div>`;
 }
 
 // ───── 🌐 All ~900: NIFTY Total Market + recent IPOs + engine lists (state/universe_board.csv, made each evening by patterns.py) ─────
@@ -1155,6 +1215,16 @@ function boardHtml() {
 
 // ───── 📊 Ratings: fundamentals (Screener) + technicals, state/fund_app.csv (fund_app.py, evening) ─────
 let rFilt = LS.get('rFilt', 'all');
+// Screener-style screens (PARESH's 5 Screener screens, loosened) on fund_app.csv rows; used by 📊 Ratings and 🧭 Stocks
+const g = (r, k) => num(r[k]), has = (r, k) => g(r, k) != null, gr = (r, a, b) => g(r, a) ?? g(r, b), SCREENS = {
+  em: ['1. Earnings Momentum', 'CANSLIM-style, a little looser: latest quarter profit +20% and sales +15% vs a year ago, profit growth speeding up (or +40%), RS 70+', r => g(r, 'qp_g') >= 20 && g(r, 'qs_g') >= 15 && (g(r, 'qp_g') >= (g(r, 'qp_prev') ?? 1e9) || g(r, 'qp_g') >= 40) && (g(r, 'rs') ?? 0) >= 70],
+  vcp: ['2. VCP Trend Template', 'Minervini, a little looser: above the 50/150/200-day averages, 200-day rising, within 30% of the 52w high, 25%+ above the low, RS 60+, volume drying up (last 10 days ≤ the 50 before)', r => g(r, 'vs50') > 0 && g(r, 'vs150') > 0 && g(r, 'vs200') > 0 && g(r, 'up200') > 0 && g(r, 'off_high') >= -30 && g(r, 'from_low') >= 25 && (g(r, 'rs') ?? 0) >= 60 && has(r, 'dry') && g(r, 'dry') <= 1.0],
+  darvas: ['3. Darvas Breakout', 'Within 10% of the 52w high, 80%+ above the 52w low, with quality: ROCE 12%+, debt/equity < 1', r => g(r, 'off_high') >= -10 && g(r, 'from_low') >= 80 && g(r, 'roce') >= 12 && (g(r, 'de') ?? 9) < 1],
+  qc: ['4. Quality Compounder', '5-yr profit growth 12%+ and sales 10%+ (3-yr if no 5-yr), ROE and ROCE 15%+, debt/equity ≤ 0.5', r => gr(r, 'pg5', 'pg3') >= 12 && gr(r, 'sg5', 'sg3') >= 10 && g(r, 'roe') >= 15 && g(r, 'roce') >= 15 && has(r, 'de') && g(r, 'de') <= 0.5],
+  gem: ['5. Hidden Gem', 'Small cap (≤ ₹10,000 Cr) with quality at a fair price: ROCE 15%+, ROE 12%+, P/E 0–35, debt/equity ≤ 0.5, 3-yr profit growth 12%+', r => g(r, 'mcap') <= 10000 && g(r, 'roce') >= 15 && g(r, 'roe') >= 12 && g(r, 'pe') > 0 && g(r, 'pe') <= 35 && has(r, 'de') && g(r, 'de') <= 0.5 && g(r, 'pg3') >= 12],
+  growth: ['Fast growers (our test)', 'EPS +30% vs a year ago, 3-yr sales growth 20%+ (the version that beat MID 10 also needs a top-50 momentum rank)', r => g(r, 'eps_g') >= 30 && g(r, 'sg3') >= 20],
+  strong: ['Strong business + bullish', 'Fundamentals ≥ 65 and technicals ≥ 65 in this list', r => g(r, 'fund') >= 65 && g(r, 'tech') >= 65] };
+const SCR_SHORT = { em: 'Earn mom', vcp: 'VCP template', darvas: 'Darvas', qc: 'Compounder', gem: 'Hidden gem', growth: 'Fast grower', strong: 'Strong+bullish' };
 function ratingsHtml() {
   const F0 = listRows('fund_app.csv');
   if (!F0) return '<div class="card empty">Ratings are being prepared from Screener; they appear here after the next run.</div>';
@@ -1162,14 +1232,7 @@ function ratingsHtml() {
   const R0 = F0.map(r => ({ ...r, x: live(r.symbol) }));
   const n = { all: R0.length, mine: R0.filter(r => S.has(r.symbol)).length, holding: R0.filter(r => r.why === 'holding').length, quality: R0.filter(r => r.why === 'quality').length, top150: R0.filter(r => r.why === 'top150').length };
   // Screener-style screens, rebuilt from the same Screener data (info only, not tested as buy rules)
-  const g = (r, k) => V(r, k), has = (r, k) => g(r, k) != null, gr = (r, a, b) => g(r, a) ?? g(r, b), SCR = {
-    em: ['1. Earnings Momentum', 'CANSLIM-style, a little looser: latest quarter profit +20% and sales +15% vs a year ago, profit growth speeding up (or +40%), RS 70+', r => g(r, 'qp_g') >= 20 && g(r, 'qs_g') >= 15 && (g(r, 'qp_g') >= (g(r, 'qp_prev') ?? 1e9) || g(r, 'qp_g') >= 40) && (g(r, 'rs') ?? 0) >= 70],
-    vcp: ['2. VCP Trend Template', 'Minervini, a little looser: above the 50/150/200-day averages, 200-day rising, within 30% of the 52w high, 25%+ above the low, RS 60+, volume drying up (last 10 days ≤ the 50 before)', r => g(r, 'vs50') > 0 && g(r, 'vs150') > 0 && g(r, 'vs200') > 0 && g(r, 'up200') > 0 && g(r, 'off_high') >= -30 && g(r, 'from_low') >= 25 && (g(r, 'rs') ?? 0) >= 60 && has(r, 'dry') && g(r, 'dry') <= 1.0],
-    darvas: ['3. Darvas Breakout', 'Within 10% of the 52w high, 80%+ above the 52w low, with quality: ROCE 12%+, debt/equity < 1', r => g(r, 'off_high') >= -10 && g(r, 'from_low') >= 80 && g(r, 'roce') >= 12 && (g(r, 'de') ?? 9) < 1],
-    qc: ['4. Quality Compounder', '5-yr profit growth 12%+ and sales 10%+ (3-yr if no 5-yr), ROE and ROCE 15%+, debt/equity ≤ 0.5', r => gr(r, 'pg5', 'pg3') >= 12 && gr(r, 'sg5', 'sg3') >= 10 && g(r, 'roe') >= 15 && g(r, 'roce') >= 15 && has(r, 'de') && g(r, 'de') <= 0.5],
-    gem: ['5. Hidden Gem', 'Small cap (≤ ₹10,000 Cr) with quality at a fair price: ROCE 15%+, ROE 12%+, P/E 0–35, debt/equity ≤ 0.5, 3-yr profit growth 12%+', r => g(r, 'mcap') <= 10000 && g(r, 'roce') >= 15 && g(r, 'roe') >= 12 && g(r, 'pe') > 0 && g(r, 'pe') <= 35 && has(r, 'de') && g(r, 'de') <= 0.5 && g(r, 'pg3') >= 12],
-    growth: ['Fast growers (our test)', 'EPS +30% vs a year ago, 3-yr sales growth 20%+ (the version that beat MID 10 also needs a top-50 momentum rank)', r => g(r, 'eps_g') >= 30 && g(r, 'sg3') >= 20],
-    strong: ['Strong business + bullish', 'Fundamentals ≥ 65 and technicals ≥ 65 in this list', r => g(r, 'fund') >= 65 && g(r, 'tech') >= 65] };
+  const SCR = SCREENS;
   for (const k in SCR) n['scr:' + k] = R0.filter(SCR[k][2]).length;
   const R = R0.filter(r => rFilt === 'all' || (rFilt.startsWith('scr:') ? (SCR[rFilt.slice(4)] || [0, 0, () => true])[2](r) : rFilt === 'mine' ? S.has(r.symbol) : r.why === rFilt));
   // each value is shaded by where it stands in this list (percentile), soft colours; middle values stay plain
@@ -1201,9 +1264,10 @@ function ratingsHtml() {
 
 // ───── 📐 Setups (patterns.csv) ─────
 let patSel = LS.get('patSel', 'all');
+const SE = () => document.querySelector('#v-lists #v-setups2') || $('v-setups');
 function renderSetups() {
   const P0 = listRows('patterns.csv');
-  if (!P0) { $('v-setups').innerHTML = '<div class="card empty">The pattern scanner runs with the evening engine; the first list arrives after Monday evening’s run.</div>'; return; }
+  if (!P0) { SE().innerHTML = '<div class="card empty">The pattern scanner runs with the evening engine; the first list arrives after Monday evening’s run.</div>'; return; }
   const pats = ['VCP setup', 'Volume breakout', 'Resistance breakout', 'RS high before price', 'Flag / pennant', 'Gap-up', 'Cup & handle', 'Flat base', '3 weeks tight', 'Weekly inside bar', 'NR7 / inside', 'Squeeze', 'Volume surge'].filter(p => P0.some(r => r.pattern === p) || ['VCP setup', 'Volume breakout'].includes(p));
   const cnt = p => P0.filter(r => r.pattern === p).length, multi = P0.filter(r => +r.hits >= 2);
   let R = patSel === 'all' ? P0 : patSel === 'multi' ? multi : P0.filter(r => r.pattern === patSel);
@@ -1218,7 +1282,7 @@ function renderSetups() {
     'Flag / pennant': 'a 20%+ run in about 3 weeks, then 5–12 quiet days within 12% holding the upper half of the run, on lighter volume',
     'Gap-up': 'opened above the previous day\'s high and closed 4%+ up on 2×+ volume in the last 10 days, gap not filled yet; "results" when it came within 3 days of a results filing',
     'Weekly inside bar': 'this week\'s high and low stayed inside last week\'s, in an uptrend', 'Volume surge': 'today 3×+ the normal volume and up 3%+' };
-  $('v-setups').innerHTML = `<div class="card"><h3>📐 Tightening setups <span class="r mute">${(P0[0] || {}).date || ''} · ${P0.length} hits</span></h3>
+  SE().innerHTML = `<div class="card"><h3>📐 Tightening setups <span class="r mute">${(P0[0] || {}).date || ''} · ${P0.length} hits</span></h3>
     <div class="chips"><button data-pat="all" class="${patSel === 'all' ? 'on' : ''}">All ${P0.length}</button><button data-pat="multi" class="${patSel === 'multi' ? 'on' : ''}">2+ patterns ${new Set(multi.map(r => r.symbol)).size}</button>${pats.map(p => `<button data-pat="${p}" class="${patSel === p ? 'on' : ''}">${p} ${cnt(p)}</button>`).join('')}</div>
     ${desc[patSel] ? `<p class="hint" style="margin-top:0">${patSel}: ${desc[patSel]}.</p>` : ''}
     <div class="wrap"><table><thead><tr>${sth('p', so, 'sym', 'Stock')}${sth('p', so, 'pat', 'Pattern', 'hide-s')}${sth('p', so, 'ltp', 'Price')}${sth('p', so, 'c', 'Today', 'hide-s x')}${sth('p', so, 'piv', 'To pivot')}${sth('p', so, 'tight', 'Tightness', 'hide-s x')}${sth('p', so, 'r6', '6M', 'hide-s x')}${sth('p', so, 'cr', '₹ Cr/day', 'hide-s x')}<th class="hide-s" style="text-align:left">Detail</th></tr></thead><tbody>
@@ -1228,8 +1292,8 @@ function renderSetups() {
         <td>${tp == null ? '–' : tp <= 0 ? '<span class="pill p-hold">above</span>' : `<span class="${tp <= 2 ? 'up' : ''}">${tp.toFixed(1)}%</span>`}<small>${num(r.pivot) ? f2(+r.pivot) : ''}</small></td>
         <td class="hide-s x">${num(r.tight) == null ? '–' : (+r.tight).toFixed(1) + '%'}</td><td class="hide-s x">${num(r.r6) == null ? '–' : pc(+r.r6)}</td><td class="hide-s x">${num(r.cr_day) == null ? '–' : (+r.cr_day).toFixed(0)}</td><td class="hide-s mute" style="text-align:left;font-size:12px">${esc(r.detail || '')}</td></tr>`; }).join('') || '<tr><td colspan="9" class="mute">None today.</td></tr>'}</tbody></table></div>
     <p class="hint">Pivot = the buy point (base high). "To pivot" uses the live price. Watch only: in the 2015–26 backtest VCP-style breakouts made about 8.6%/yr against 17–25% for the momentum system, and most breakouts fail, so always use a stop. Liquid stocks only (₹5 Cr+/day).</p></div>`;
-  $('v-setups').querySelectorAll('[data-pat]').forEach(b => b.onclick = () => { patSel = b.dataset.pat; LS.set('patSel', patSel); render(); });
-  $('v-setups').querySelectorAll('th[data-ls]').forEach(h => h.onclick = e => { e.stopPropagation(); const [id, k] = h.dataset.ls.split('|'), cur = lSort[id]; lSort[id] = cur && cur.k === k ? { k, asc: !cur.asc } : { k, asc: ['sym', 'pat', 'piv', 'tight'].includes(k) }; LS.set('lSort', lSort); render(); });
+  SE().querySelectorAll('[data-pat]').forEach(b => b.onclick = () => { patSel = b.dataset.pat; LS.set('patSel', patSel); render(); });
+  SE().querySelectorAll('th[data-ls]').forEach(h => h.onclick = e => { e.stopPropagation(); const [id, k] = h.dataset.ls.split('|'), cur = lSort[id]; lSort[id] = cur && cur.k === k ? { k, asc: !cur.asc } : { k, asc: ['sym', 'pat', 'piv', 'tight'].includes(k) }; LS.set('lSort', lSort); render(); });
 }
 
 // ───── 🚨 Risk (CRASH ENGINE: state/crash_auto.csv) ─────
@@ -1244,6 +1308,20 @@ function riskState(X) {
   return { flags, on, sc, lvl };
 }
 // market breadth from the evening market monitor + the all-stocks board (new highs / lows, monthly thrust, 60-session strip)
+function monitorHtml() {   // essentials of Stockbee Market Monitor + MBM + moving-average dashboards, from state/market_monitor.csv
+  const M = listRows('market_monitor.csv'); if (!M || M.length < 5) return '';
+  const n = v => num(v), T = M.slice(-10).reverse(), H = M.slice(-60);
+  const ser = (k, color) => ({ pts: H.map(r => [tms(r.date + 'T15:30:00+05:30'), n(r[k])]).filter(x => x[1] != null), color });
+  const cell = (v, good, bad, fmt = x => x) => { if (v == null) return '<td class="mute">–</td>'; const c = v >= good ? 'var(--up)' : v <= bad ? 'var(--dn)' : ''; return `<td style="${c ? `background:color-mix(in srgb, ${c} 22%, transparent)` : ''}">${fmt(v)}</td>`; };
+  const f1 = x => (+x).toFixed(1), f2_ = x => (+x).toFixed(2), i0 = x => (+x).toFixed(0);
+  return `<div class="card c12"><h3>Market monitor <span class="r mute">Stockbee · MBM · moving averages · last 10 days</span></h3>
+    ${lineChart([ser('above_10dma_%', '#f0a020'), ser('above_20dma_%', '#8bc34a'), ser('above_50dma_%', '#4aa3df'), ser('above_200dma_%', '#e05a8a')], { h: 120, refs: [{ y: 50, label: '50%', color: 'var(--mute)' }], xfmt: dmy, yfmt: v => v.toFixed(0) + '%' })}
+    <div class="mute" style="font-size:11.5px;margin:2px 0 8px">% of stocks above their <b style="color:#f0a020">10</b> · <b style="color:#8bc34a">20</b> · <b style="color:#4aa3df">50</b> · <b style="color:#e05a8a">200</b>-day average (top 500 by trading)</div>
+    <div class="wrap"><table style="font-size:12.5px"><thead><tr><th style="text-align:left">Day</th><th>Up 4%</th><th>Down 4%</th><th>5D ratio</th><th>10D ratio</th><th class="hide-s">Q25 up / down</th><th class="hide-s">M25 up / down</th><th>&gt;10D</th><th>&gt;20D</th><th class="hide-s">&gt;50D</th><th class="hide-s">&gt;200D</th><th class="hide-s">NH − NL</th></tr></thead><tbody>
+    ${T.map(r => `<tr><td style="text-align:left" class="mute">${dmy(tms(r.date + 'T15:30:00+05:30'))}</td>${cell(n(r.sb_4up ?? r['up_4%']), 100, -1, i0)}${cell(n(r.sb_4dn ?? r['down_4%']) == null ? null : -n(r.sb_4dn ?? r['down_4%']), 1e9, -100, x => i0(-x))}${cell(n(r.sb_ratio5 ?? r.ratio_5d), 1.5, 0.7, f2_)}${cell(n(r.sb_ratio10 ?? r.ratio_10d), 1.5, 0.7, f2_)}
+      <td class="hide-s">${r.sb_q25up || '–'} / ${r.sb_q25dn || '–'}</td><td class="hide-s">${r.sb_m25up || '–'} / ${r.sb_m25dn || '–'}</td>${cell(n(r['above_10dma_%']), 60, 25, f1)}${cell(n(r['above_20dma_%']), 60, 25, f1)}${cell(n(r['above_50dma_%']), 60, 25, f1, 'hide-s').replace('<td', '<td class="hide-s"')}${cell(n(r['above_200dma_%']), 60, 40, f1).replace('<td', '<td class="hide-s"')}${cell(n(r.nh_nl), 20, -20, i0).replace('<td', '<td class="hide-s"')}</tr>`).join('')}</tbody></table></div>
+    <p class="hint">Up/down 4% = stocks moving 4%+ in a day on volume (Stockbee). 5D/10D ratio = up-4% days ÷ down-4% days; above 1.5 = buyers in charge, below 0.7 = sellers. Q25/M25 = stocks up/down 25% in a quarter/month. Green = healthy, red = weak. Info only; MID 10 uses its own 200-day breadth rule.</p></div>`;
+}
 function breadthHtml() {
   const M = listRows('market_monitor.csv'), B = listRows('universe_board.csv'); if (!M || !M.length) return '';
   const n = v => num(v), L = M[M.length - 1], last60 = M.slice(-60);
@@ -1279,12 +1357,12 @@ function renderRisk() {
       <div class="stack" style="height:10px">${flags.map(f => `<i style="width:${100 / flags.length}%;background:${f[0] ? lvl[1] : 'var(--chip)'};margin-right:2px"></i>`).join('')}</div>
       <div style="margin-top:12px;font-size:13px">${on.length ? on.map(f => `<div class="warn">⚠ ${esc(f[1])}</div>`).join('') : '<div class="up">No warning lights on.</div>'}</div>
       <p class="hint">A quick read of the crash sheet: each light is one classic warning. More lights = be careful with new buys. MID 10 still follows only its breadth rule.</p></div>
-    <div class="card c8"><h3>🚨 Crash engine · market risk <span class="r mute">rebuilt every evening · ${last.date}</span></h3>
+    <div class="card c8"><h3>🚨 Your CRASH ENGINE sheet <span class="r mute">same readings, rebuilt every evening · ${last.date}</span></h3>
       <div class="kv">${card('NIFTY 500 vs 200-day avg', pc(n(last['200 DMA'])), 'vs 50-day ' + (n(last['50 DMA']) == null ? '–' : pc(n(last['50 DMA']))))}
         ${card('Short-term signal', sigs[0] ? `<span class="${sigs[0].SIGNAL === 'BUY' ? 'up' : 'dn'}">${sigs[0].SIGNAL}</span>` : '–', sigs[0] ? 'since ' + dmy(ts(sigs[0])) : '')}
         ${card('India VIX', (n(last.VIX) ?? 0).toFixed(2), pc(n(last['VIX change %'])))}${card('Distribution days (25d)', dd == null ? '–' : dd.toFixed(0), dd >= 5 ? '<span class="dn">heavy selling</span>' : dd >= 3 ? '<span class="warn">watch</span>' : '<span class="up">calm</span>', dd >= 5 ? 'var(--dn)' : '')}
-        ${xs(card('Gold / silver ratio', (n(last.GSR) ?? 0).toFixed(0), esc(fear)))}${xs(card('Dollar / INR vs 50D', pc(n(last['Dollar/INR']))))}${xs(card('US 10y yield vs 50D', pc(n(last['Bond yield']))))}${xs(card('Crude vs 50D', pc(n(last.Crude))))}</div></div>
-    ${breadthHtml()}
+        ${(card('Gold / silver ratio', (n(last.GSR) ?? 0).toFixed(0), esc(fear)))}${(card('Dollar / INR vs 50D', pc(n(last['Dollar/INR']))))}${(card('US 10y yield vs 50D', pc(n(last['Bond yield']))))}${(card('Crude vs 50D', pc(n(last.Crude))))}</div></div>
+    ${breadthHtml()}${monitorHtml()}
     ${ch('200 DMA', 'NIFTY 500: % above 200-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('VIX', 'India VIX', [{ y: 20, label: '20', color: 'var(--dn)' }])}
     <div class="c12 x grid" style="display:contents">${ch('TREND (dist. days 25d)', 'Distribution days (25 sessions)', [{ y: 5, label: 'heavy', color: 'var(--dn)' }], v => v.toFixed(0))}${ch('GSR', 'Gold / silver ratio', [], v => v.toFixed(0))}</div>
     <div class="card c5"><h3>Crash sheet's short-term signal</h3>${(() => { const g = sigs[0]; if (!g) return '<div class="mute">No signal yet.</div>';
@@ -1294,7 +1372,7 @@ function renderRisk() {
           <div style="font-size:13px;line-height:1.5">${buy ? '🟢 The market got a sharp push up. Fine for new buys if the Risk level is LOW.' : '🔴 The market got a sharp push down. Be slower with new buys for now.'}<br><span class="mute">It changed ${d60} times in the last 2 months, so it is a mood hint, not an order. MID 10 ignores it and follows its own breadth rule (Today tab).</span></div>
           <details style="margin-top:8px"><summary class="mute" style="cursor:pointer;font-size:12.5px">Past signals</summary><table><tbody>${sigs.map(r => `<tr><td style="text-align:left">${dmy(ts(r))}</td><td class="${r.SIGNAL === 'BUY' ? 'up' : 'dn'}"><b>${r.SIGNAL}</b></td><td>NIFTY 500 ${f0(n(r['NIFTY 500']))}</td></tr>`).join('')}</tbody></table>
           <p class="hint">How it works (your CRASH ENGINE sheet): it tracks how far NIFTY 500 is above its 500-day average. When that gap’s 4-day change jumps up by 1.7 points or more in one day it says BUY; when it drops by 1.7 or more it says SELL.</p></details>`; })()}</div>
-    <div class="card c7 x"><h3>Last 20 days <span class="r mute">% from each average</span></h3><div class="wrap"><table><thead><tr><th style="text-align:left">Date</th><th>5D</th><th>50D</th><th>200D</th><th>500D</th><th class="hide-s">Chg 4d</th><th>VIX</th><th class="hide-s">Dist.</th><th class="hide-s">$/INR</th><th class="hide-s">Crude</th></tr></thead><tbody>
+    <div class="card c7"><h3>CRASH ENGINE · last 20 days <span class="r mute">% from each average</span></h3><div class="wrap"><table><thead><tr><th style="text-align:left">Date</th><th>5D</th><th>50D</th><th>200D</th><th>500D</th><th class="hide-s">Chg 4d</th><th>VIX</th><th class="hide-s">Dist.</th><th class="hide-s">$/INR</th><th class="hide-s">Crude</th></tr></thead><tbody>
       ${X.slice(-20).reverse().map(r => `<tr><td style="text-align:left">${r.date.slice(5)}${r.SIGNAL ? ` <b class="${r.SIGNAL === 'BUY' ? 'up' : 'dn'}">${r.SIGNAL}</b>` : ''}</td>${cell(r['5 DMA'], -3, 3)}${cell(r['50 DMA'], -8, 8)}${cell(r['200 DMA'], -15, 15)}${cell(r['500 DMA'], -20, 20)}<td class="hide-s">${(n(r['DMA chg 4d']) ?? 0).toFixed(2)}</td><td>${(n(r.VIX) ?? 0).toFixed(1)}</td><td class="hide-s">${r['TREND (dist. days 25d)'] || ''}</td><td class="hide-s">${(n(r['Dollar/INR']) ?? 0).toFixed(1)}</td><td class="hide-s">${(n(r.Crude) ?? 0).toFixed(1)}</td></tr>`).join('')}</tbody></table></div></div>
     <div class="card c12"><p class="hint" style="margin:0">Info only, same logic as your CRASH ENGINE sheet's auto tab. MID 10's own market rule is the breadth gauge on the Today tab (stocks above their 200-day average); that is the tested one. <a href="https://docs.google.com/spreadsheets/d/1NXK31x8q3ARKWlzmGXljYPsQCxQr9mMts3IxyU33Dzc/edit" target="_blank" rel="noopener">Open the sheet ↗</a></p></div>
   </div>`;
@@ -1382,7 +1460,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v10.4 · 6 Dec';
+const APPV = 'v11.2 · 6 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
@@ -1480,7 +1558,7 @@ function render() {
   else if (view === 'more') renderMore(M);
   else if (view === 'my') { if (!document.activeElement.closest('#v-my input, #v-my select')) renderMy(PF); }
   else if (view === 'lists') { if (!document.activeElement.closest('#v-lists input, #v-lists select')) renderLists(); }
-  else if (view === 'setups') renderSetups();
+  else if (view === 'setups') { view = 'lists'; listSel = 'setups'; render(); }
   else if (view === 'risk') renderRisk();
   else if (view === 'paper') { const i = Math.max(0, ports().findIndex(p => p.id === paperSel)); if (ports()[i]) renderPort(ports()[i], PF[i]); }
   if (drawerSym && !document.activeElement.closest('#drawer input, #drawer select')) drawDrawer();
