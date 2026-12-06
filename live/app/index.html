@@ -1347,7 +1347,7 @@ function renderSetups() {
 function riskState(X) {
   const n = v => num(v), last = X[X.length - 1], fear = String(last['GSR risk'] || ''), dd = n(last['TREND (dist. days 25d)']), sigs = X.filter(r => r.SIGNAL).slice(-12).reverse();
   const recentSell = sigs[0] && sigs[0].SIGNAL === 'SELL' && X.indexOf(sigs[0]) >= X.length - 10;
-  const flags = [[n(last['200 DMA']) < 0, 'NIFTY 500 below its 200-day average'], [n(last['50 DMA']) < -3, 'NIFTY 500 more than 3% below its 50-day average'],
+  const flags = [[n(last['500 DMA']) < 0, 'NIFTY 500 below its 500-day average'], [n(last.Gold) >= 8, 'gold 8%+ above its 50-day (money running to safety)'],
     [n(last.VIX) >= 20, 'India VIX at 20 or more'], [n(last['VIX change %']) >= 10, 'VIX jumped 10%+ today'], [dd >= 5, dd + ' distribution days in 25 sessions'],
     [recentSell, 'crash-engine SELL signal in the last 10 days'], [/EXTREME|HIGH/i.test(fear), 'gold/silver ratio in the fear zone (' + fear.replace(/[^A-Za-z ]/g, '').trim().toLowerCase() + ')'],
     [n(last['Dollar/INR']) >= 2, 'rupee weakening fast (USD/INR 2%+ above its 50-day)'], [n(last.Crude) >= 8, 'crude 8%+ above its 50-day'], [n(last['Bond yield']) >= 5, 'US 10-year yield spiking']];
@@ -1404,24 +1404,24 @@ function renderRisk() {
       <div class="stack" style="height:10px">${flags.map(f => `<i style="width:${100 / flags.length}%;background:${f[0] ? lvl[1] : 'var(--chip)'};margin-right:2px"></i>`).join('')}</div>
       <div style="margin-top:12px;font-size:13px">${on.length ? on.map(f => `<div class="warn">⚠ ${esc(f[1])}</div>`).join('') : '<div class="up">No warning lights on.</div>'}</div>
       <p class="hint">A quick read of the crash sheet: each light is one classic warning. More lights = be careful with new buys. MID 10 still follows only its breadth rule.</p></div>
-    <div class="card c8"><h3>🚨 Your CRASH ENGINE sheet <span class="r mute">same readings, rebuilt every evening · ${last.date}</span></h3>
-      <div class="kv">${card('NIFTY 500 vs 200-day avg', pc(n(last['200 DMA'])), 'vs 50-day ' + (n(last['50 DMA']) == null ? '–' : pc(n(last['50 DMA']))))}
+    <div class="card c8"><h3>🚨 CRASH ENGINE <span class="r mute">automatic, every evening · ${last.date}</span></h3>
+      <div class="kv">${card('NIFTY 500 vs 500-day avg', pc(n(last['500 DMA'])), '4-day change ' + (n(last['DMA chg 4d']) == null ? '–' : (n(last['DMA chg 4d']) > 0 ? '+' : '') + n(last['DMA chg 4d']).toFixed(2)))}
         ${card('Short-term signal', sigs[0] ? `<span class="${sigs[0].SIGNAL === 'BUY' ? 'up' : 'dn'}">${sigs[0].SIGNAL}</span>` : '–', sigs[0] ? 'since ' + dmy(ts(sigs[0])) : '')}
         ${card('India VIX', (n(last.VIX) ?? 0).toFixed(2), pc(n(last['VIX change %'])))}${card('Distribution days (25d)', dd == null ? '–' : dd.toFixed(0), dd >= 5 ? '<span class="dn">heavy selling</span>' : dd >= 3 ? '<span class="warn">watch</span>' : '<span class="up">calm</span>', dd >= 5 ? 'var(--dn)' : '')}
-        ${(card('Gold / silver ratio', (n(last.GSR) ?? 0).toFixed(0), esc(fear)))}${(card('Dollar / INR vs 50D', pc(n(last['Dollar/INR']))))}${(card('US 10y yield vs 50D', pc(n(last['Bond yield']))))}${(card('Crude vs 50D', pc(n(last.Crude))))}</div></div>
+        ${(card('Gold / silver ratio', (n(last.GSR) ?? 0).toFixed(0), esc(fear)))}${(card('Gold vs 50D', pc(n(last.Gold))))}${(card('Silver vs 50D', pc(n(last.Silver))))}${(card('Dollar index vs 50D', pc(n(last['Dollar index']))))}${(card('Dollar / INR vs 50D', pc(n(last['Dollar/INR']))))}${(card('US 10y yield vs 50D', pc(n(last['Bond yield']))))}${(card('Crude vs 50D', pc(n(last.Crude))))}</div></div>
     ${breadthHtml()}${monitorHtml()}
-    ${ch('200 DMA', 'NIFTY 500: % above 200-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('VIX', 'India VIX', [{ y: 20, label: '20', color: 'var(--dn)' }])}
-    <div class="c12 x grid" style="display:contents">${ch('TREND (dist. days 25d)', 'Distribution days (25 sessions)', [{ y: 5, label: 'heavy', color: 'var(--dn)' }], v => v.toFixed(0))}${ch('GSR', 'Gold / silver ratio', [], v => v.toFixed(0))}</div>
-    <div class="card c5"><h3>Crash sheet's short-term signal</h3>${(() => { const g = sigs[0]; if (!g) return '<div class="mute">No signal yet.</div>';
+    ${ch('500 DMA', 'NIFTY 500: % above 500-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('VIX', 'India VIX', [{ y: 20, label: '20', color: 'var(--dn)' }])}
+    <div class="c12 x grid" style="display:contents">${ch('TREND (dist. days 25d)', 'Distribution days (25 sessions)', [{ y: 5, label: 'heavy', color: 'var(--dn)' }], v => v.toFixed(0))}${ch('GSR', 'Gold / silver ratio', [], v => v.toFixed(0))}${ch('Gold', 'Gold: % from its 50-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('Silver', 'Silver: % from its 50-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('Crude', 'Brent crude: % from its 50-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('Dollar index', 'Dollar index: % from its 50-day average', [{ y: 0, label: '' }], v => v.toFixed(1) + '%')}</div>
+    <div class="card c5"><h3>Crash engine's short-term signal</h3>${(() => { const g = sigs[0]; if (!g) return '<div class="mute">No signal yet.</div>';
         const buy = g.SIGNAL === 'BUY', since = 100 * (nlast / n(g['NIFTY 500']) - 1), d60 = X.slice(-42).filter(r => r.SIGNAL).length;
         return `<div style="display:flex;align-items:center;gap:12px;margin:4px 0 10px"><div style="font-size:30px;font-weight:800;color:${buy ? 'var(--up)' : 'var(--dn)'}">${buy ? 'BUY' : 'SELL'}</div>
           <div style="font-size:13px">since <b>${dmy(ts(g))}</b><br>NIFTY 500 ${pc(since)} since then</div></div>
           <div style="font-size:13px;line-height:1.5">${buy ? '🟢 The market got a sharp push up. Fine for new buys if the Risk level is LOW.' : '🔴 The market got a sharp push down. Be slower with new buys for now.'}<br><span class="mute">It changed ${d60} times in the last 2 months, so it is a mood hint, not an order. MID 10 ignores it and follows its own breadth rule (Today tab).</span></div>
           <details style="margin-top:8px"><summary class="mute" style="cursor:pointer;font-size:12.5px">Past signals</summary><table><tbody>${sigs.map(r => `<tr><td style="text-align:left">${dmy(ts(r))}</td><td class="${r.SIGNAL === 'BUY' ? 'up' : 'dn'}"><b>${r.SIGNAL}</b></td><td>NIFTY 500 ${f0(n(r['NIFTY 500']))}</td></tr>`).join('')}</tbody></table>
-          <p class="hint">How it works (your CRASH ENGINE sheet): it tracks how far NIFTY 500 is above its 500-day average. When that gap’s 4-day change jumps up by 1.7 points or more in one day it says BUY; when it drops by 1.7 or more it says SELL.</p></details>`; })()}</div>
-    <div class="card c7"><h3>CRASH ENGINE · last 20 days <span class="r mute">% from each average</span></h3><div class="wrap"><table><thead><tr><th style="text-align:left">Date</th><th>5D</th><th>50D</th><th>200D</th><th>500D</th><th class="hide-s">Chg 4d</th><th>VIX</th><th class="hide-s">Dist.</th><th class="hide-s">$/INR</th><th class="hide-s">Crude</th></tr></thead><tbody>
-      ${X.slice(-20).reverse().map(r => `<tr><td style="text-align:left">${r.date.slice(5)}${r.SIGNAL ? ` <b class="${r.SIGNAL === 'BUY' ? 'up' : 'dn'}">${r.SIGNAL}</b>` : ''}</td>${cell(r['5 DMA'], -3, 3)}${cell(r['50 DMA'], -8, 8)}${cell(r['200 DMA'], -15, 15)}${cell(r['500 DMA'], -20, 20)}<td class="hide-s">${(n(r['DMA chg 4d']) ?? 0).toFixed(2)}</td><td>${(n(r.VIX) ?? 0).toFixed(1)}</td><td class="hide-s">${r['TREND (dist. days 25d)'] || ''}</td><td class="hide-s">${(n(r['Dollar/INR']) ?? 0).toFixed(1)}</td><td class="hide-s">${(n(r.Crude) ?? 0).toFixed(1)}</td></tr>`).join('')}</tbody></table></div></div>
-    <div class="card c12"><p class="hint" style="margin:0">Info only, same logic as your CRASH ENGINE sheet's auto tab. MID 10's own market rule is the breadth gauge on the Today tab (stocks above their 200-day average); that is the tested one. <a href="https://docs.google.com/spreadsheets/d/1NXK31x8q3ARKWlzmGXljYPsQCxQr9mMts3IxyU33Dzc/edit" target="_blank" rel="noopener">Open the sheet ↗</a></p></div>
+          <p class="hint">How it works: it tracks how far NIFTY 500 is above its 500-day average. When that gap’s 4-day change jumps up by 1.7 points or more in one day it says BUY; when it drops by 1.7 or more it says SELL.</p></details>`; })()}</div>
+    <div class="card c7"><h3>CRASH ENGINE · last 20 days <span class="r mute">NIFTY 500 vs 500-day; others vs their 50-day</span></h3><div class="wrap"><table><thead><tr><th style="text-align:left">Date</th><th>500D</th><th class="hide-s">Chg 4d</th><th>VIX</th><th class="hide-s">Dist.</th><th>Gold</th><th>Silver</th><th class="hide-s">GSR</th><th class="hide-s">Crude</th><th class="hide-s">$ index</th><th class="hide-s">$/INR</th><th class="hide-s">US 10y</th></tr></thead><tbody>
+      ${X.slice(-20).reverse().map(r => `<tr><td style="text-align:left">${r.date.slice(5)}${r.SIGNAL ? ` <b class="${r.SIGNAL === 'BUY' ? 'up' : 'dn'}">${r.SIGNAL}</b>` : ''}</td>${cell(r['500 DMA'], -20, 20)}<td class="hide-s">${(n(r['DMA chg 4d']) ?? 0).toFixed(2)}</td><td>${(n(r.VIX) ?? 0).toFixed(1)}</td><td class="hide-s">${r['TREND (dist. days 25d)'] || ''}</td><td>${(n(r.Gold) ?? 0).toFixed(1)}</td><td>${(n(r.Silver) ?? 0).toFixed(1)}</td><td class="hide-s">${r.GSR ? (+r.GSR).toFixed(0) : ''}</td><td class="hide-s">${(n(r.Crude) ?? 0).toFixed(1)}</td><td class="hide-s">${(n(r['Dollar index']) ?? 0).toFixed(1)}</td><td class="hide-s">${(n(r['Dollar/INR']) ?? 0).toFixed(1)}</td><td class="hide-s">${(n(r['Bond yield']) ?? 0).toFixed(1)}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="card c12"><p class="hint" style="margin:0">Info only. Runs by itself every weekday evening from free market data (NSE, Yahoo, FRED); it no longer needs your sheet. MID 10's own market rule is the breadth gauge on the Today tab (stocks above their 200-day average); that is the tested one. <a href="https://docs.google.com/spreadsheets/d/1NXK31x8q3ARKWlzmGXljYPsQCxQr9mMts3IxyU33Dzc/edit" target="_blank" rel="noopener">Old sheet ↗</a></p></div>
   </div>`;
 }
 
@@ -1507,7 +1507,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v11.5 · 6 Dec';
+const APPV = 'v11.6 · 6 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
