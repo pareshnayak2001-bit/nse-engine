@@ -138,6 +138,7 @@ def mid10_section(c, P, st, px, day):
             tr[-1] += (f'<td>{r["lvl"]:,.1f}</td>' if r['lvl'] else '<td>—</td>') + (f'<td style="background:{dc}"><b>{d:.1f}%</b></td>' if d is not None else '<td>—</td>') + pct(r['pl'], 1, -15, 15) + '</tr>'
         out.append(f'<table><tr><th class="l">Stock</th><th>Close</th><th>{stop_lab}</th><th>Above exit</th><th>P/L</th></tr>{"".join(tr)}</table>')
         out.append('<p class="hint">' + ('Closest to the exit first. Exit = weekly SuperTrend line: a stock is sold when a week closes with SuperTrend turned down. Red = within 2–5% of it.'
+                   + (f' Also sold at the close if it falls {int(float(P["results_gap_exit"]) * 100)}% or more in a day right after its results.' if P.get('results_gap_exit') else '')
                    if P.get('exit') else 'Closest to the stop first. Red = within 2–5% of the stop; it sells at the close if a day ends at or below the stop.') + '</p>')
     pend = st.get('pending')
     if pend:
@@ -264,7 +265,7 @@ def build(c):
     br = num(n.get('above_200dma_%')); reg, rcol, rwhy = regime_text(br, p10)
     sig = S.get('signal', 'n/a')
     body = [f'<h1>📱 Stock dashboard</h1><small>After the {pd.Timestamp(day):%a %d %b %Y} close · updated {dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))):%d %b %H:%M} IST</small>',
-            '<nav><a href="#mood">Mood</a><a href="#breadth">Breadth</a><a href="#mid10">MID 10</a><a href="#alerts">Alerts</a><a href="#perf">Performance</a><a href="#sectors">Sectors</a></nav>']
+            '<nav><a href="#mood">Mood</a><a href="#breadth">Breadth</a><a href="#mid10">MID 10</a><a href="#growth10">GROWTH 10</a><a href="#growth20">GROWTH 20</a><a href="#alerts">Alerts</a><a href="#perf">Performance</a><a href="#sectors">Sectors</a></nav>']
     # mood + rule
     m = [f'<div class="card" id="mood"><h2>Market mood</h2><div class="sig">{esc(sig)}</div><p style="margin:4px 0">{esc(S.get("action", ""))}<br><small>{esc(S.get("mf", ""))}</small></p>',
          '<h3>MID 10 market rule (top-500 stocks above their 200-day average)</h3>', gauge(br),
@@ -303,7 +304,19 @@ def build(c):
     mid, held = (['<p>MID 10 is not set up.</p>'], [])
     try: mid, held = mid10_section(c, p10, st, px, day)
     except Exception as e: core.log.warning('dashboard MID 10 failed: %s', e)
-    body.append(f'<div class="card" id="mid10"><h2>🚀 MID 10 holdings</h2>{"".join(mid)}</div>')
+    body.append(f'<div class="card" id="mid10"><h2>🚀 MID 10 holdings <small>· 60% of stock money</small></h2>{"".join(mid)}</div>')
+    # 6 Dec 2026 (PARESH): real money also in GROWTH 10 and GROWTH 20 (20% each of the stock money)
+    for gid, share in (('growth10', 20), ('growth20', 20)):
+        if gid not in P: continue
+        gp = core.paper_path(core.paper_file(P[gid], 'holdings.json')); gst = json.load(open(gp)) if os.path.exists(gp) else {}
+        gpx = px
+        if gst.get('units') and gpx is None:
+            try: A, _ = core.build_panel(c); gpx = px = A.ffill(limit=5).iloc[-1]
+            except Exception: pass
+        try: gm, _ = mid10_section(c, P[gid], gst, gpx, day)
+        except Exception as e: core.log.warning('dashboard %s failed: %s', gid, e); gm = ['<p class="hint">Not available today.</p>']
+        if not gst: gm = ['<p class="hint">First buy list comes with the 7 Dec evening run.</p>']
+        body.append(f'<div class="card" id="{gid}"><h2>🌱 {"GROWTH " + gid[6:]} holdings <small>· {share}% of stock money</small></h2>{"".join(gm)}</div>')
     for sec_id, title, fn in [('alerts', '🔔 Alerts and promoter warnings', lambda: alerts_section(day)), ('perf', '📈 Paper portfolios vs NIFTY 500', lambda: performance_section(c)),
                               ('sectors', '🗺 Sector strength', lambda: sector_section(held))]:
         try: part = fn()
