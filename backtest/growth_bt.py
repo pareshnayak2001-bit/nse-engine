@@ -183,13 +183,13 @@ for n_, d in enumerate(need):
 
 src = inspect.getsource(sb.simulate)
 for a, b in [('if cash_rate and d > start and cash > 0: cash *= (1 + cash_rate) ** ((dates[d] - dates[d - 1]).days / 365.25)', 'if d > start and cash > 0: cash *= GROW[d]'),
-             ("if stop[0] == 'trail' and cl <= lvl:", "if STDOWN[d, j] or EX[d, j]:"),
+             ("if stop[0] == 'trail' and cl <= lvl:", "if (STON and STDOWN[d, j]) or EX[d, j] or (TRAIL and cl <= lvl):"),
              ('keep = 2 * N;', 'keep = KEEP;'),
              ('if cur > goal * 1.02 and j in pos:', 'if cur > goal * (1 + BAND) and j in pos:'),
              ('if goal > cur * 1.02 + 1:', 'if goal > cur * (1 + BAND) + 1:')]:
     assert a in src, a; src = src.replace(a, b)
-def make(keep=20, band=0.25, cost=0.003, ex=None):
-    ns = dict(sb.__dict__); ns.update(GROW=GROW, STDOWN=STDOWN, EX=(ex if ex is not None else NOEX), KEEP=keep, BAND=band, COST=cost); exec(src, ns)
+def make(keep=20, band=0.25, cost=0.003, ex=None, trail=False, ston=True):
+    ns = dict(sb.__dict__); ns.update(GROW=GROW, STDOWN=STDOWN, EX=(ex if ex is not None else NOEX), TRAIL=trail, STON=ston, KEEP=keep, BAND=band, COST=cost); exec(src, ns)
     return ns['simulate']
 
 Cx = A.to_numpy(); Ox = O.to_numpy(); Hx = H.to_numpy(); Lx = Lo.to_numpy()
@@ -247,11 +247,15 @@ if PROTECT:   # exits aimed at failing growers (checked daily, sell at the next 
     for key, nm in [('live', 'MID 10 live'), ('ms50_0.5_0.3', 'GROWTH 10 (top 50, EPS +50%, sales +30%)'), ('ms50_0.3_0.2', 'Growth top 50 (EPS +30%, sales +20%)')]:
         for ex in (['none', 'gap7', 'miss+gap7'] if key == 'live' else EXS):
             VAR[f'{nm} · {LAB[ex]}'] = (key, ex)
+        for tr in ([0.15] if key == 'live' else [0.10, 0.12, 0.15, 0.20]):
+            VAR[f'{nm} · SuperTrend + {tr:.0%} trailing stop'] = (key, 'none', tr, True)
+        if key != 'live':
+            for tr in (0.15, 0.20): VAR[f'{nm} · {tr:.0%} trailing stop INSTEAD of SuperTrend'] = (key, 'none', tr, False)
 rows = []; yearly = {}; held = {}
 for name, key in VAR.items():
-    key, exk = key if isinstance(key, tuple) else (key, 'none')
-    sim = make(keep=20, ex=EXS[exk])
-    run = lambda k: sim(dates, Cx, Ox, Hx, Lx, None, RKS[key], e, SIG[k], 10, ('trail', .20), False, True, cash_rate=0.06)
+    key, exk, trl, ston = (tuple(key) + (None, True))[:4] if isinstance(key, tuple) else (key, 'none', None, True)
+    sim = make(keep=20, ex=EXS[exk], trail=bool(trl), ston=ston)
+    run = lambda k: sim(dates, Cx, Ox, Hx, Lx, None, RKS[key], e, SIG[k], 10, ('trail', trl or .20), False, True, cash_rate=0.06)
     out = {k: run(k) for k in sb.OFFSETS}
     for a_, b_ in [(0, 10), (5, 15)]:
         nav = 0.5 * out[a_][0] + 0.5 * out[b_][0]; st, y = sb.stats(nav); tr = out[a_][1] + out[b_][1]
