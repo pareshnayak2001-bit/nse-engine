@@ -133,6 +133,12 @@ jobs:
         continue-on-error: true
         run: python fund_app.py
 
+      - name: Growth list for the app and sheet (all NSE stocks >= Rs 1 Cr/day, info only)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python growth_list.py
+
       - name: BSE-only watch tab (stocks on BSE but not NSE)
         id: bse
         if: github.event.schedule != '37 4 * * 6'

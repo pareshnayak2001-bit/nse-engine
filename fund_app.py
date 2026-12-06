@@ -56,6 +56,15 @@ def parse(html):
         elif n == 'roce': o['roce'] = v
         elif n == 'roe': o['roe'] = v
         elif n.startswith('dividend yield'): o['dy'] = v
+    m = re.search(r'class="[^"]*\babout\b[^"]*"[^>]*>([\s\S]{20,3000}?)</div>', html)
+    if m:   # what the company does (Screener's 'About' box), first sentence or two, for the app's 🌱 Growth list
+        t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(1))).replace('&amp;', '&').replace('&#39;', "'").strip()
+        t = re.sub(r'\[\d+\]', '', t).strip()
+        out_ = ''
+        for sent in re.split(r'(?<=[.!?])\s+', t):
+            if len(out_) + len(sent) > 220 and out_: break
+            out_ += (' ' if out_ else '') + sent
+        o['about'] = out_[:240]
     pl, _ = _table(html, 'profit-loss')
     sales = _row(pl, 'sales', 'revenue'); np_ = _row(pl, 'net profit'); eps = _row(pl, 'eps in rs')
     if sales: o['sales'] = sales[-1]
@@ -77,6 +86,11 @@ def parse(html):
         for yrs in (3, 5):
             m = re.search(lab + r'[\s\S]*?' + str(yrs) + r' Years:\s*</td>\s*<td>\s*(-?[\d.,]+)\s*%', html)
             if m: o[f'{key}{yrs}'] = _num(m.group(1))
+    cf, _ = _table(html, 'cash-flow')
+    cfo = _row(cf, 'cash from operating')
+    if cfo:
+        o['cfo'] = cfo[-1]
+        if np_ and len(np_) >= 4 and len(cfo) >= 3 and sum(np_[-4:-1]) > 0: o['cfo_np'] = sum(cfo[-3:]) / sum(np_[-4:-1])   # 3-yr operating cash flow vs profit
     bs, _ = _table(html, 'balance-sheet')
     eq, res, bor = _row(bs, 'equity capital'), _row(bs, 'reserves'), _row(bs, 'borrowings')
     if eq and res and bor and (eq[-1] + res[-1]) > 0: o['de'] = bor[-1] / (eq[-1] + res[-1])
