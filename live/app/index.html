@@ -821,6 +821,7 @@ function drawDrawer() {
       return `<div class="card" style="margin-top:14px"><h3>${pp.title} paper position <span class="r"><span class="pill p-${s2.k}">${s2.t}</span></span></h3><div class="kv">
         ${st('Units @ entry', f0(q.units) + ' @ ' + f2(q.entry), '<span class="mute">since ' + (q.since || '–') + '</span>')}${st('P&amp;L', rs(pv), q.entry && x.lv ? pc(100 * (x.lv / q.entry - 1)) : '')}
         ${q.exit ? st('Exit line', f2(q.exit), x.lv ? (100 * (x.lv / q.exit - 1)).toFixed(1) + '% away' : '') : ''}</div>${s2.why ? `<p class="hint">${esc(s2.why)}</p>` : ''}</div>`; }).join('')}
+    ${guidanceHtml(sym)}
     ${newsOf(sym, 60).length ? `<div class="card" style="margin-top:14px"><h3>Recent filings &amp; news <span class="r mute">60 days · 🤖 = AI summary</span></h3>${newsOf(sym, 60).slice(0, 6).map(newsRow).join('')}</div>` : ''}
     ${sizeHtml(sym, x, exit, daily)}
     <div class="card" style="margin-top:14px"><h3>Price alerts <span class="r mute">${pal.filter(a => !a.done).length} active</span></h3>
@@ -1536,6 +1537,16 @@ async function loadNews(force) {
     else if (x.lvl !== 'red') { x.lvl = ''; if (a.v === 'good' && a.s >= 2) x.good = a.s; } }
   for (const h of (await loadHeadlines(force)) || []) out.push({ s: h.symbol, d: new Date(Date.parse(h.pub) + 5.5 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), t: Date.parse(h.pub) || 0, sub: h.title + (h.source ? ' — ' + h.source : ''), link: h.link, lvl: h.lvl === 'red' ? 'red' : 'amber', src: 'news' });
   const seenL = new Set(); NEWS = out.filter(x => x.s && !(x.link && seenL.has(x.link)) && (seenL.add(x.link), true)).sort((a, b) => b.t - a.t); newsAt = Date.now(); notifyNews();
+}
+// 🎙 management guidance from the latest earnings call (guidance.py → state/guidance.csv; Gemini summary, info only)
+function guidanceHtml(sym) {
+  const g = (listRows('guidance.csv') || []).find(r => r.symbol === sym); if (!g || !g.outlook) return '';
+  const col = g.tone === 'positive' ? 'up' : g.tone === 'cautious' ? 'dn' : 'warn';
+  return `<div class="card" style="margin-top:14px"><h3>🎙 Management guidance <span class="r mute">${esc(g.call || '')}${g.kind === 'presentation' ? ' · from presentation' : ''}</span></h3>
+    <div style="font-size:13.5px;line-height:1.45"><b class="${col}" style="text-transform:capitalize">${esc(g.tone)}</b> · ${esc(g.outlook)}</div>
+    ${g.numbers ? `<div style="font-size:13px;margin-top:6px"><b>${esc(g.numbers)}</b></div>` : ''}
+    ${g.watch ? `<div class="mute" style="font-size:12.5px;margin-top:6px">⚠ ${esc(g.watch)}</div>` : ''}
+    <div class="mute" style="font-size:11.5px;margin-top:6px">🤖 AI summary of the ${g.kind === 'presentation' ? 'investor presentation' : 'call transcript'} · <a href="${esc(g.source)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">read ↗</a></div></div>`;
 }
 const mySyms = () => new Set([...LS.get('watch', []), ...myHoldings(true).map(h => h.sym), ...myHoldings(true, 'paper').map(h => h.sym), ...ports().flatMap(p => p.rows.map(r => r.sym))]);
 const newsOf = (sym, days = 30) => (NEWS || []).filter(x => x.s === sym && x.t >= Date.now() - days * 864e5);

@@ -104,6 +104,7 @@ portfolios:                      # each runs as its own paper portfolio with its
     regime_daily: true
     ipo_min_days: 126
     rebalance_band: 0.25
+    results_gap_exit: 0.05       # sell on a 5%+ one-day fall within 3 trading days of a results filing (protection test: 33.6%/yr vs 32.5%, both halves better, worst fall -28.0% vs -28.9%)
     seed_signal: '2026-12-04'    # paper start: the 4 Dec signal, filled at the 7 Dec close
     sheet_tab: "🌱 GROWTH 10"
   - id: growth20
@@ -125,6 +126,7 @@ portfolios:                      # each runs as its own paper portfolio with its
     regime_daily: true
     ipo_min_days: 126
     rebalance_band: 0.25
+    results_gap_exit: 0.05
     seed_signal: '2026-12-04'
     sheet_tab: "🌱 GROWTH 20"
 prices:                          # separate Google Sheet with 300 days of NSE closes for the Sheet's Apps Script
