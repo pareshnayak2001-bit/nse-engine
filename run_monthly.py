@@ -394,7 +394,11 @@ def make_signal(c, F, t, P, st, navp):
                  (info[s].get('eps_up4', '') + (f" ({info[s]['eps_streak']})" if 'eps_streak' in info[s] else '')), pe_txt(info[s]),
                  info[s].get('fii', ''), info[s].get('dii', '')]
             rows.append(r); lines.append('  '.join(str(x) for x in [r[0], r[1], r[3], r[4], r[5], r[6], r[7], r[8], 'EPS4:' + str(r[9]), 'PE:' + str(r[10])]))
-        if Q is not None:      # quality portfolio: show the fundamentals that went into the rank
+        if Q is not None and P.get('rank') == 'growth_first' and len(Q):   # GROWTH 10/20: show the growth that put a stock first
+            hdr += ['TTM EPS growth %', 'TTM sales growth %']
+            gv = lambda s_, k: (lambda v: '' if v is None or v != v else round(float(v) * 100, 0))(Q[k].get(s_) if s_ in Q.index else None)
+            for r in rows: r += [gv(r[1], 'eps_g'), gv(r[1], 'sales_g')]
+        elif Q is not None and len(Q):      # quality portfolio: show the fundamentals that went into the rank
             hdr += ['Momentum rank', 'ROCE % (ROE % if financial)', 'D/E', '3y profit CAGR %', '3y sales CAGR %']
             def qv(s_, k, mult=1, nd=1):
                 try:
