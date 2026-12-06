@@ -52,7 +52,7 @@ def pdate(s, fmt=None):
 
 HALVES = ('mid10', 'mid10b')   # 4 Dec 2026: MID 10 runs as two halves (day 1 and day 11); alerts cover both
 # 6 Dec 2026 (PARESH: real money in GROWTH 10 and GROWTH 20 too): alerts cover every real-money portfolio
-GROUPS = [('MID 10', HALVES), ('GROWTH 10', ('growth10',)), ('GROWTH 20', ('growth20',))]
+GROUPS = [('MID 10', HALVES), ('GROWTH 10', ('growth10',))]   # GROWTH 20 back to paper (6 Dec, 50/50 split)
 
 def watched(c, ids=HALVES):
     PP = {p['id']: p for p in c.get('portfolios', [])}; P = PP.get(ids[0], {})
@@ -243,7 +243,7 @@ def main():
     except Exception as e: core.log.warning('results dates failed: %s', e)
     nxt = (pd.Timestamp(today) + pd.offsets.BDay(1)).date()
     for s, (d, txt) in rd.items():
-        gx = ' GROWTH 10/20 sell at the close if it falls 5% or more after results.' if any(o.startswith('GROWTH') for o in owners.get(s, [])) else ''
+        gx = ' GROWTH 10 sells at the close if it falls 5% or more after results.' if any(o.startswith('GROWTH') for o in owners.get(s, [])) else ''
         alert(f'res|{s}|{d}', s, 'results', f"📅 {s}: board meeting for results on {d:%a %d %b}. Expect a big move that day; the weekly SuperTrend exit still decides.{gx}")
         if d <= nxt: alert(f'res-eve|{s}|{d}', s, 'results', f"📅 {s} results {'TODAY' if d == today else 'tomorrow'} ({d:%d %b}).")
     # 💰 bulk / block deals (last 3 days, so a late file is not missed)
