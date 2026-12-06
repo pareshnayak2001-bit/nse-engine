@@ -1,0 +1,165 @@
+{
+ "NEOGEN": {
+  "keep": true,
+  "step": "dilution",
+  "score": null,
+  "flag": "promoter holding 53.0% → 48.3% (Sep 2026)",
+  "date": "2026-12-06",
+  "shares_chg_%": 9.7,
+  "promoter_shares_chg_%": 0.0,
+  "noise_%": 0.8,
+  "why": "New shares issued (+9.7%), promoter's own shares +0.0%: dilution, not selling."
+ },
+ "RUBICON": {
+  "keep": true,
+  "step": "gemini",
+  "score": 8.4,
+  "scores": {
+   "reason": 8.0,
+   "institutions": 9.0,
+   "shareholders": 8.0,
+   "growth": 9.0,
+   "profitability": 9.0,
+   "balance_sheet": 8.0,
+   "cash_flow": 8.0,
+   "valuation": 8.0
+  },
+  "flag": "promoter holding 59.8% → 51.2% (Sep 2026)",
+  "date": "2026-12-06",
+  "why": "Promoter General Atlantic sold shares via others, but strong institutional buying, high ROCE (28.4%), and attractive PEG (0.65) make this a strong buy.",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "PTCIL": {
+  "keep": false,
+  "step": "gemini",
+  "score": 5.6,
+  "scores": {
+   "reason": 4.0,
+   "institutions": 8.0,
+   "shareholders": 5.0,
+   "growth": 8.0,
+   "profitability": 5.0,
+   "balance_sheet": 8.0,
+   "cash_flow": 2.0,
+   "valuation": 2.0
+  },
+  "flag": "promoter holding 59.7% → 56.5% (Oct 2026)",
+  "date": "2026-12-06",
+  "why": "Promoters sold slightly while institutional holdings rose, but high P/E (311) and negative operating cash flows suggest exercising caution.",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "SHREEJISPG": {
+  "keep": false,
+  "step": "gemini",
+  "score": 5.0,
+  "scores": {
+   "reason": 3.0,
+   "institutions": 4.0,
+   "shareholders": 6.0,
+   "growth": 5.0,
+   "profitability": 8.0,
+   "balance_sheet": 8.0,
+   "cash_flow": 9.0,
+   "valuation": 2.0
+  },
+  "flag": "promoter holding 90.0% → 88.0% (Sep 2026); promoters net sold 2.40% in 90 days",
+  "date": "2026-12-06",
+  "why": "Repeated open-market selling by promoters and a high PEG of 9.84 make this stock less appealing despite good ROCE.",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "WELCORP": {
+  "keep": true,
+  "step": "gemini",
+  "score": 8.0,
+  "scores": {
+   "reason": 8.0,
+   "institutions": 9.0,
+   "shareholders": 4.0,
+   "growth": 8.0,
+   "profitability": 8.0,
+   "balance_sheet": 9.0,
+   "cash_flow": 9.0,
+   "valuation": 9.0
+  },
+  "flag": "promoter holding 49.7% → 47.5% (Sep 2026)",
+  "date": "2026-12-06",
+  "why": "Promoter holding fell via other modes, but surging FII buying, low debt, and an exceptionally low PEG (0.22) signal a great buy.",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "WELSPUNLIV": {
+  "keep": false,
+  "step": "gemini",
+  "score": 5.4,
+  "scores": {
+   "reason": 4.0,
+   "institutions": 7.0,
+   "shareholders": 7.0,
+   "growth": 6.0,
+   "profitability": 4.0,
+   "balance_sheet": 6.0,
+   "cash_flow": 9.0,
+   "valuation": 2.0
+  },
+  "flag": "promoter holding 66.4% → 63.8% (Sep 2026); promoters net sold 2.59% in 90 days",
+  "date": "2026-12-06",
+  "why": "Promoters net sold over 2.5% in 90 days, and with a high PEG of 15.25 and low ROE, it is better to avoid.",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "GLAND": {
+  "keep": false,
+  "step": "gemini",
+  "score": 5.9,
+  "scores": {
+   "reason": 3.0,
+   "institutions": 8.0,
+   "shareholders": 7.0,
+   "growth": 7.0,
+   "profitability": 5.0,
+   "balance_sheet": 9.0,
+   "cash_flow": 9.0,
+   "valuation": 4.0
+  },
+  "flag": "promoter holding 51.8% → 45.8% (Sep 2026); promoters net sold 6.00% in 90 days",
+  "date": "2026-12-06",
+  "why": "Fosun Pharma sold a large 6% stake in the open market, indicating caution despite good institutional buying and solid cash flow.",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "AEGISLOG": {
+  "keep": false,
+  "step": "gemini",
+  "score": 6.4,
+  "scores": {
+   "reason": 5.0,
+   "institutions": 8.0,
+   "shareholders": 6.0,
+   "growth": 8.0,
+   "profitability": 6.0,
+   "balance_sheet": 5.0,
+   "cash_flow": 9.0,
+   "valuation": 7.0
+  },
+  "flag": "promoter holding 58.1% → 53.7% (Nov 2026)",
+  "date": "2026-12-06",
+  "why": "Promoter holding fell to 53.67%, but strong earnings growth, rising institutional support, and a reasonable PEG (1.60) support holding.",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "AARTIPHARM": {
+  "keep": false,
+  "step": "gemini",
+  "score": 5.6,
+  "scores": {
+   "reason": 4.0,
+   "institutions": 7.0,
+   "shareholders": 7.0,
+   "growth": 5.0,
+   "profitability": 5.0,
+   "balance_sheet": 7.0,
+   "cash_flow": 9.0,
+   "valuation": 5.0
+  },
+  "flag": "promoter holding 42.9% → 39.7% (Sep 2026)",
+  "date": "2026-12-06",
+  "why": "Promoters sold shares via open market while growth remains modest, making it a neutral hold until clearer momentum emerges.",
+  "model": "gemini-3.5-flash-lite"
+ }
+}
