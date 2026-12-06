@@ -89,6 +89,8 @@ jobs:
 
       - name: Paper run
         if: github.event.schedule != '37 4 * * 6'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # GROWTH promoter review (promoter_ai.py), only for flagged new buys
         run: |
           if [ "${{ inputs.force }}" = "true" ]; then python run_monthly.py --force; else python run_monthly.py; fi
 
