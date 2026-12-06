@@ -372,7 +372,7 @@ def telegram_digest(ed, now):
                     tags = ', '.join(it.get('tags', [])[:3])
                     L.append(f"• {('[' + tags + '] ') if tags else ''}{it['title']}" + (f"\n  {it['ai']}" if it.get('ai') else '') + f"\n  {it['link']}")
         L += ['', 'Full brief with FII/DII and filings is in your email.']
-        outputs.telegram(None, '\n'.join(L), bot='news', fallback=False); log('news Telegram digest sent')
+        outputs.telegram(None, '\n'.join(L), bot='news', fallback=False, wa=True); log('news Telegram digest sent')
     except Exception as e:
         log('news Telegram digest failed:', e)
 
