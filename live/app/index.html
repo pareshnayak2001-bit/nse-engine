@@ -1114,7 +1114,7 @@ let SMART = LS.get('smart', null);   // 🧠 superstar investors (smart_money.py
 async function loadSmart(force) { if (!gh() || (!force && SMART && Date.now() - SMART.at < 6 * 3600e3)) return;
   try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/state/smart_money/summary.json`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
     if (r.ok) { const j = await r.json(); SMART = { at: Date.now(), q: j.q_now, moves: (j.moves || []).map(m => [m.who, m.symbol, m.now, m.prev, m.status, m.foreign ? 1 : 0]), deals: (j.deals || []).filter(d => d.who !== 'Mutual fund').slice(0, 30) }; LS.set('smart', SMART); render(); } } catch (e) {} }
-async function loadLists(force) { loadRisk(force); loadSmart(force); await Promise.all(['fund_app.csv', 'universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv', 'alerts_log.csv', 'stock_checks.csv', 'bse_only_top.csv', 'growth_list.csv', 'guidance.csv'].map(n => loadCsv(n, force)).concat(
+async function loadLists(force) { loadRisk(force); loadSmart(force); await Promise.all(['fund_app.csv', 'universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv', 'alerts_log.csv', 'stock_checks.csv', 'bse_only_top.csv', 'growth_list.csv', 'guidance.csv', 'strong_list.csv'].map(n => loadCsv(n, force)).concat(
   [loadCsv('market_monitor.csv', force, 'state/', 70)], ['paper_nav_mid10.csv', 'paper_nav_mid10b.csv', 'paper_nav.csv', 'paper_nav_mid.csv', 'paper_nav_midsmall.csv', 'paper_nav_q10.csv'].map(n => loadCsv(n, force, '', 400)))); resolveKeys(); }
 const listRows = n => (LISTS[n] || {}).rows || null;
 let keysTried = false;
@@ -1137,12 +1137,13 @@ function sortRows(id, rows, cols, def) {
 const sth = (id, so, k, l, c = '') => `<th data-ls="${id}|${k}" class="${c} ${so.k === k ? 's' + (so.asc ? ' asc' : '') : ''}">${l}</th>`;
 const live = s => { const x = price(s, universe().get(s)); return { ...x, c: chg(x.ltp, x.cp) }; };
 function renderLists() {
-  const seg = [['stocks', '🧭 Stocks'], ['growth', '🌱 Growth'], ['rate', '📊 Ratings'], ['setups', '📐 Setups'], ['all', '🌐 All ~900'], ['watch', '★ Watch'], ['smart', '🧠 Superstars'], ['qual', '⭐ Quality', 'x'], ['top', '🎯 Top 150', 'x'], ['ipo', '🆕 IPOs', 'x']].map(([k, l, c]) => `<button data-lsel="${k}" class="${listSel === k ? 'on' : ''} ${c || ''}">${l}</button>`).join('');
+  const seg = [['stocks', '🧭 Stocks'], ['strong', '💎 Strong'], ['growth', '🌱 Growth'], ['rate', '📊 Ratings'], ['setups', '📐 Setups'], ['all', '🌐 All ~900'], ['watch', '★ Watch'], ['smart', '🧠 Superstars'], ['qual', '⭐ Quality', 'x'], ['top', '🎯 Top 150', 'x'], ['ipo', '🆕 IPOs', 'x']].map(([k, l, c]) => `<button data-lsel="${k}" class="${listSel === k ? 'on' : ''} ${c || ''}">${l}</button>`).join('');
   let body = '';
   if (listSel === 'watch') { $('v-lists').innerHTML = `<div class="seg" style="margin-bottom:12px">${seg}</div><div id="v-watch"></div>`; renderWatch(); bindLists(); return; }
   if (listSel === 'setups') { $('v-lists').innerHTML = `<div class="seg" style="margin-bottom:12px">${seg}</div><div id="v-setups2"></div>`; renderSetups(); bindLists(); return; }
   if (listSel === 'stocks') body = stocksHtml();
   else if (listSel === 'growth') body = growthHtml();
+  else if (listSel === 'strong') body = strongHtml();
   else if (listSel === 'all') body = boardHtml();
   else if (listSel === 'rate') body = ratingsHtml();
   else if (listSel === 'smart') body = smartHtml();
@@ -1196,6 +1197,7 @@ function renderLists() {
 function bindLists() {
   const el = $('v-lists');
   el.querySelectorAll('[data-lsel]').forEach(b => b.onclick = () => { listSel = b.dataset.lsel; LS.set('listSel2', listSel); render(); });
+  el.querySelectorAll('[data-stf]').forEach(b => b.onclick = () => { stFilt = b.dataset.stf; LS.set('stFilt', stFilt); render(); });
   el.querySelectorAll('[data-gf]').forEach(b => b.onclick = () => { gFilt = b.dataset.gf; LS.set('gFilt', gFilt); render(); });
   el.querySelectorAll('[data-smf]').forEach(b => b.onclick = () => { smFilt = b.dataset.smf; LS.set('smFilt', smFilt); render(); });
   const smw = el.querySelector('#smwho'); if (smw) smw.onchange = () => { smWho = smw.value; LS.set('smWho', smWho); render(); };
@@ -1220,6 +1222,7 @@ function stockRows() {
   for (const x of new Set([...LS.get('watch', []), ...myHoldings(true).map(h => h.sym), ...myHoldings(true, 'paper').map(h => h.sym)])) add(x, 'mine', '★ mine', 'mine');
   for (const r of listRows('fund_app.csv') || []) for (const k in SCREENS) if (SCREENS[k][2](r)) add(r.symbol, 's' + k, SCR_SHORT[k] || k, 'screen');
   for (const r of listRows('patterns.csv') || []) add(r.symbol, 'p' + r.pattern, r.pattern, 'setup');
+  (listRows('strong_list.csv') || []).filter(r => r.status === 'STRONG').forEach(r => add(r.symbol, 'strong', '💎 Strong', 'screen'));
   (listRows('growth_list.csv') || []).forEach(r => add(r.symbol, 'grow', '🌱 Growth', 'screen'));
   (listRows('watch150.csv') || []).forEach(r => add(r.symbol, 'top', 'Top 150', 'list'));
   (listRows('quality_app.csv') || (listRows('quality_list.csv') || []).filter(r => r.list === 'STRICT' || r.list === 'BROAD')).forEach(r => add(r.symbol, 'q', 'Quality', 'list'));
@@ -1255,6 +1258,30 @@ function stocksHtml() {
     <p class="hint">Info only. MID 10 buys only its own list on its own dates. Rating = 📊 Ratings (fundamentals + technicals); RS 1–99 = strength vs all stocks.</p></div>`;
 }
 
+// ───── 💎 Strong shares: pass all 8 strict business + trend tests (strong_list.py → state/strong_list.csv), Gemini why/risk notes for the top 15 ─────
+let stFilt = LS.get('stFilt', 'best');
+function strongHtml() {
+  const S0 = listRows('strong_list.csv');
+  if (!S0) return '<div class="card empty">The 💎 Strong list is built by the evening engine run; it appears after the next run.</div>';
+  const V = (r, k) => num(r[k]), F = { strong: r => r.status === 'STRONG', leader: r => r.status === 'LEADER', best: r => r.status !== 'NEAR', near: r => r.status === 'NEAR' };
+  const L = { strong: '💎 Pass all 8', leader: '🏛 Big leaders (L&T type)', best: 'Both, best first', near: 'Near miss (7 of 8)' };
+  const held = new Map(); for (const p of ports()) for (const r of p.rows) held.set(r.sym, [...(held.get(r.sym) || []), p.title]);
+  const R = S0.filter(F[stFilt] || F.strong).map((r, i) => ({ ...r, n: i + 1 }));
+  const cols = { n: r => r.n, sc: r => V(r, 'score'), m1: r => V(r, 'r30'), d100: r => V(r, 'r100'), sym: r => r.symbol, ltp: r => live(r.symbol).lv, roce: r => V(r, 'roce') ?? V(r, 'roe'), pg: r => V(r, 'pg3'), eps: r => V(r, 'eps_g'), de: r => V(r, 'de'), pe: r => V(r, 'pe'), rs: r => V(r, 'rs'), mc: r => V(r, 'mcap') };
+  const { so, rows } = sortRows('st', R, cols, { k: 'sc', asc: false });
+  const pc0 = v => v == null ? '–' : `<span class="${v >= 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${v.toFixed(0)}%</span>`;
+  return `<div class="card"><h3>💎 Strong shares <span class="r mute">${S0.filter(F.strong).length} pass all 8 · ${S0.filter(F.leader).length} big leaders · ${(S0[0] || {}).date || ''}</span></h3>
+    <div class="chips">${Object.keys(F).map(k => `<button data-stf="${k}" class="${stFilt === k ? 'on' : ''}">${L[k]} ${S0.filter(F[k]).length}</button>`).join('')}</div>
+    <div class="wrap"><table><thead><tr>${sth('st', so, 'sc', 'Score')}${sth('st', so, 'sym', 'Stock · why strong / risk')}${sth('st', so, 'ltp', 'Price', 'hide-s')}${sth('st', so, 'm1', '1M')}${sth('st', so, 'd100', '100D', 'hide-s')}${sth('st', so, 'roce', 'ROCE')}${sth('st', so, 'pg', 'Profit 3y', 'hide-s')}${sth('st', so, 'eps', 'EPS TTM')}${sth('st', so, 'de', 'D/E', 'hide-s')}${sth('st', so, 'pe', 'P/E')}${sth('st', so, 'rs', 'RS', 'hide-s')}${sth('st', so, 'mc', 'M.cap ₹Cr', 'hide-s x')}</tr></thead><tbody>
+    ${rows.slice(0, 200).map(r => { const x = live(r.symbol), h = held.get(r.symbol);
+      return `<tr data-s="${r.symbol}"><td><b>${V(r, 'score') == null ? '–' : V(r, 'score').toFixed(0)}</b></td><td style="text-align:left;min-width:200px;max-width:360px;white-space:normal">${stFilt === 'best' ? (r.status === 'STRONG' ? '💎 ' : '🏛 ') : ''}<span class="symb">${r.symbol}</span>${lk(r.symbol)}${h ? [...new Set(h)].map(t => ` <span class="pill p-hold" style="font-size:9.5px">${esc(t)}</span>`).join('') : ''} <span class="mute" style="font-size:11px">${esc(r.sector || '')}</span>
+        ${r.why ? `<div style="font-size:12px;line-height:1.35;margin-top:3px">✅ ${esc(r.why)}</div>` : `<div class="mute" style="font-size:11.5px;line-height:1.35;margin-top:2px">${esc((r.about || '').slice(0, 150))}</div>`}
+        ${r.risk ? `<div style="font-size:12px;line-height:1.35;margin-top:2px">⚠️ ${esc(r.risk)}</div>` : ''}
+        ${r.status === 'NEAR' ? `<div class="dn" style="font-size:11.5px;margin-top:2px">✗ ${esc(r.failed || '')}</div>` : ''}</td>
+        <td class="hide-s">${f2(x.lv || V(r, 'price'))}<small>${pc(x.c)}</small></td><td>${pc0(V(r, 'r30'))}</td><td class="hide-s">${pc0(V(r, 'r100'))}</td><td>${V(r, 'roce') == null ? '–' : V(r, 'roce').toFixed(0) + '%'}</td><td class="hide-s">${pc0(V(r, 'pg3'))}</td><td>${pc0(V(r, 'eps_g'))}</td>
+        <td class="hide-s">${V(r, 'de') == null ? '–' : V(r, 'de').toFixed(2)}</td><td>${V(r, 'pe') == null ? '–' : V(r, 'pe').toFixed(0)}</td><td class="hide-s">${V(r, 'rs') == null ? '–' : V(r, 'rs').toFixed(0)}</td><td class="hide-s x">${f0(V(r, 'mcap'))}</td></tr>`; }).join('') || '<tr><td colspan="12" class="mute">No stocks here.</td></tr>'}</tbody></table></div>
+    <p class="hint"><b>Score</b> (best first) = half business quality (ROCE, profit growth, EPS growth, cash flow, low debt, ranked against ~900 stocks) + half performance (RS = price strength). Tap 1M / 100D / RS to sort by recent performance. <b>💎 All 8 must pass</b>: 1 ROCE 20%+ (3-yr average 18%+; banks/finance ROE 15%+) · 2 debt/equity ≤ 0.5 · 3 profit growth 20%+/yr over 3 and 5 years · 4 TTM EPS +20% and latest quarter's profit not below a year ago · 5 operating cash flow ≥ 70% of profit (3 yrs) · 6 promoter holding not cut by 1+ pt last quarter · 7 price above the 200-day average · 8 P/E ≤ 2× its own 5-yr median (else PEG ≤ 2.5). Missing data counts as a fail. <b>🏛 Big leaders</b> (L&T, HAL, Trent type): market cap ₹50,000 Cr+, ROCE or ROE 15%+, profit growth 10%+/yr over 3 years, EPS not falling, cash flow ≥ 60% of profit, debt/equity ≤ 1.5, above the 200-day average. ✅/⚠️ notes are written by Gemini from these numbers for the top 15 💎 and top 10 🏛 (refreshed weekly). Data from Screener pages (~900 stocks, refreshed every 2 weeks). Strict filters alone did not beat MID 10 in our tests, so this is a list to study, not a buy signal. Info only.</p></div>`;
+}
 // ───── 🌱 Growth: all NSE stocks >= Rs 1 Cr/day with TTM EPS +30% and fast sales growth, with what each company does (state/growth_list.csv) ─────
 let gFilt = LS.get('gFilt', 'best');
 function growthHtml() {
@@ -1565,7 +1592,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v11.12 · 7 Dec';
+const APPV = 'v11.13 · 7 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;

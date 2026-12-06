@@ -91,6 +91,9 @@ def parse(html):
     if cfo:
         o['cfo'] = cfo[-1]
         if np_ and len(np_) >= 4 and len(cfo) >= 3 and sum(np_[-4:-1]) > 0: o['cfo_np'] = sum(cfo[-3:]) / sum(np_[-4:-1])   # 3-yr operating cash flow vs profit
+    ra, _ = _table(html, 'ratios')
+    rc = _row(ra, 'roce')
+    if len(rc) >= 3: o['roce3'] = sum(rc[-3:]) / 3                  # 3-year average ROCE (for the 💎 Strong list)
     bs, _ = _table(html, 'balance-sheet')
     eq, res, bor = _row(bs, 'equity capital'), _row(bs, 'reserves'), _row(bs, 'borrowings')
     if eq and res and bor and (eq[-1] + res[-1]) > 0: o['de'] = bor[-1] / (eq[-1] + res[-1])
