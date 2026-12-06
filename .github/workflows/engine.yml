@@ -143,6 +143,14 @@ jobs:
         timeout-minutes: 25
         run: python growth_list.py
 
+      - name: 💎 Strong shares list for the app (8 strict tests + L&T-type leaders, Gemini notes, info only)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python strong_list.py
+
       - name: BSE-only watch tab (stocks on BSE but not NSE)
         id: bse
         if: github.event.schedule != '37 4 * * 6'
