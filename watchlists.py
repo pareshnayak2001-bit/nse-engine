@@ -99,7 +99,7 @@ def nse_ltd(c):
     if span > 6: open(flag, 'w').write(str(dt.date.today()))
     if found:
         hist = hist.drop_duplicates(['date', 'scrip_code']).sort_values('date'); hist.to_csv(p, index=False)
-        try: outputs.telegram(c, f'🏛 National Stock Exchange of India is trading on BSE — {found} new day(s) saved. See tab {NSE_TAB}.')
+        try: outputs.telegram(c, f'🏛 National Stock Exchange of India is trading on BSE — {found} new day(s) saved. See tab {NSE_TAB}.', bot='news')
         except Exception: pass
     if len(hist):
         lines = [f'National Stock Exchange of India Ltd on BSE — {len(hist)} trading days saved (first {hist["date"].iloc[0]}).',

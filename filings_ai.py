@@ -211,7 +211,7 @@ def alert(c, done, U):
         lines.append(f"{'🔴' if r['sev'] == '3' else '🟠'} {r['symbol']}{' ★' if r['symbol'] in H else ''}: {r['line']}\n{r['link']}")
     lines.append('Info only. MID 10 rules unchanged. Read the filing before acting.')
     try:
-        import outputs; outputs.telegram(c, '\n'.join(lines))
+        import outputs; outputs.telegram(c, '\n'.join(lines), bot='news')
     except Exception as e:
         log('filings AI telegram failed: %s' % e)
 
