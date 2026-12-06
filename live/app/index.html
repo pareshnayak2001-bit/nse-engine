@@ -643,7 +643,7 @@ function renderPort(p, x) {
   const pal = ['#2f6bff', '#12b76a', '#f79009', '#ee46bc', '#7a5af8', '#06aed4', '#f04438', '#84cc16', '#a3a3a3', '#eab308', '#14b8a6', '#fb7185'];
   const win = x.rows.filter(r => (r.pnl || 0) > 0).length;
   el.innerHTML = `${paperSeg(p.id)}<div class="grid">
-    <div class="card c12"><h3>${p.title} · ${stx(p.id) ? 'real-money rule' : 'paper portfolio'} <span class="r mute hide-s">${esc(p.rule || '')}</span></h3>
+    <div class="card c12"><h3>${p.title} · ${/^(mid10|growth10)/.test(p.id) ? 'real-money rule' : 'paper portfolio'} <span class="r mute hide-s">${esc(p.rule || '')}</span></h3>
       <div class="kv"><div><div class="k">Value now</div><div class="hero">₹${f0(x.value)}</div><div class="s mute">from ₹${f0(p.capital)} on ${p.start || '–'}</div></div>
         <div><div class="k">Total P&amp;L</div><div class="v">${rs(x.totalRs)}</div><div class="s">${pc(x.total)} <span class="mute">· NIFTY 500 ${x.bench == null ? '–' : (x.bench >= 0 ? '+' : '') + x.bench.toFixed(2) + '%'}</span></div></div>
         <div><div class="k">Today</div><div class="v">${rs(x.dayRs)}</div><div class="s">${pc(x.day)}</div></div>
@@ -1530,7 +1530,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v11.8 · 6 Dec';
+const APPV = 'v11.9 · 6 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;

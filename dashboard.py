@@ -265,7 +265,7 @@ def build(c):
     br = num(n.get('above_200dma_%')); reg, rcol, rwhy = regime_text(br, p10)
     sig = S.get('signal', 'n/a')
     body = [f'<h1>📱 Stock dashboard</h1><small>After the {pd.Timestamp(day):%a %d %b %Y} close · updated {dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))):%d %b %H:%M} IST</small>',
-            '<nav><a href="#mood">Mood</a><a href="#breadth">Breadth</a><a href="#mid10">MID 10</a><a href="#growth10">GROWTH 10</a><a href="#growth20">GROWTH 20</a><a href="#alerts">Alerts</a><a href="#perf">Performance</a><a href="#sectors">Sectors</a></nav>']
+            '<nav><a href="#mood">Mood</a><a href="#breadth">Breadth</a><a href="#mid10">MID 10</a><a href="#growth10">GROWTH 10</a><a href="#alerts">Alerts</a><a href="#perf">Performance</a><a href="#sectors">Sectors</a></nav>']
     # mood + rule
     m = [f'<div class="card" id="mood"><h2>Market mood</h2><div class="sig">{esc(sig)}</div><p style="margin:4px 0">{esc(S.get("action", ""))}<br><small>{esc(S.get("mf", ""))}</small></p>',
          '<h3>MID 10 market rule (top-500 stocks above their 200-day average)</h3>', gauge(br),
@@ -304,9 +304,9 @@ def build(c):
     mid, held = (['<p>MID 10 is not set up.</p>'], [])
     try: mid, held = mid10_section(c, p10, st, px, day)
     except Exception as e: core.log.warning('dashboard MID 10 failed: %s', e)
-    body.append(f'<div class="card" id="mid10"><h2>🚀 MID 10 holdings <small>· 60% of stock money</small></h2>{"".join(mid)}</div>')
+    body.append(f'<div class="card" id="mid10"><h2>🚀 MID 10 holdings <small>· 50% of stock money</small></h2>{"".join(mid)}</div>')
     # 6 Dec 2026 (PARESH): real money also in GROWTH 10 and GROWTH 20 (20% each of the stock money)
-    for gid, share in (('growth10', 20), ('growth20', 20)):
+    for gid, share in (('growth10', 50),):
         if gid not in P: continue
         gp = core.paper_path(core.paper_file(P[gid], 'holdings.json')); gst = json.load(open(gp)) if os.path.exists(gp) else {}
         gpx = px
