@@ -669,6 +669,24 @@ function renderPort(p, x) {
   el.querySelectorAll('th[data-s]').forEach(h => h.onclick = e => { e.stopPropagation(); const k = h.dataset.s; sortBy[p.id] = k === key ? { k, asc: !asc } : { k, asc: ['status', 'sym', 'gap'].includes(k) }; LS.set('sort3', sortBy); render(); });
 }
 // sections of the evening email that fit the app: MID 10 alerts + checks, paper scoreboard, BSE-only top 10
+// 6 Dec 2026 (PARESH): the evening email's charts, read from state/*.png (GitHub token) and shown as data: URLs (CSP allows data: images)
+const ECH = [['market_chart.png', 'Market: NIFTY, breadth and the MID 10 rule'], ['chart_ma4.png', 'Stocks above their 10 / 20 / 50 / 200-day averages'],
+  ['chart_velocity.png', 'Breadth velocity'], ['chart_stockbee.png', 'Stockbee: 4% up vs down days'], ['chart_sma20.png', 'Stocks above their 20-day average'], ['chart_nseltd.png', 'NSE Ltd (on BSE)']];
+const IMG = {};
+async function loadImg(f) {
+  if (IMG[f] !== undefined) return; IMG[f] = null;
+  try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/state/${f}`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (!r.ok) { IMG[f] = ''; return; } const b = await r.blob();
+    IMG[f] = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(b.type ? b : new Blob([b], { type: 'image/png' })); });
+    if (view === 'more') render(); } catch (e) { IMG[f] = ''; }
+}
+function chartsHtml() {
+  if (!gh()) return '';
+  ECH.forEach(([f]) => loadImg(f));
+  return `<div class="card c12"><h3>📈 Charts from the evening email <span class="r mute">updated each evening</span></h3><div class="grid" style="gap:12px">${ECH.map(([f, t]) => IMG[f] === '' ? '' :
+    `<div class="c6"><div style="font-size:12.5px;margin-bottom:4px"><b>${t}</b></div>${IMG[f] ? `<img src="${IMG[f].replace(/^data:[^;]*;/, 'data:image/png;')}" alt="${t}" style="width:100%;height:auto;border-radius:8px;background:#fff">` : '<div class="mute" style="font-size:12px">Loading…</div>'}</div>`).join('')}</div>
+    <p class="hint">Under 20% of stocks above an average = washout (often near a bottom), over 80% = stretched.</p></div>`;
+}
 function eveningHtml() {
   const A = (listRows('alerts_log.csv') || []).filter(r => r.date >= new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10)).reverse();
   const C = listRows('stock_checks.csv') || [], n = v => num(v);
@@ -700,6 +718,7 @@ function renderMore(M) {
       <p class="hint">Shown while the app is open, by the same rules as Telegram.</p>
       <h3 style="margin-top:18px">FII / DII cash <span class="r mute">₹ Cr</span></h3><table><thead><tr><th>Date</th><th>FII</th><th>DII</th></tr></thead><tbody>${(D.fii || []).slice().reverse().map(r => `<tr><td>${r[0]}</td><td>${rs(r[1]).replace('₹', '')}</td><td>${rs(r[2]).replace('₹', '')}</td></tr>`).join('')}</tbody></table></div>
     ${eveningHtml()}
+    ${chartsHtml()}
     <div class="card c6"><h3>Indices</h3><table><tbody>${M.idx.map(i => `<tr><td>${i.name}</td><td>${i.name === 'INDIA VIX' ? f2(i.ltp) : f2(i.ltp)}</td><td>${pc(i.chg)}</td></tr>`).join('')}<tr><td>GOLD (GOLDBEES)</td><td>${f2(M.gold.ltp)}</td><td>${pc(M.gold.chg)}</td></tr></tbody></table></div>
     <div class="card c6"><h3>Sector trend <span class="r mute">median, last evening</span></h3><div class="wrap" style="max-height:330px;overflow-y:auto"><table><thead><tr><th>Sector</th><th>1M</th><th>3M</th></tr></thead><tbody>${(D.sectors || []).slice().sort((a, b) => b[3] - a[3]).map(r => `<tr><td>${esc(r[0])}</td><td>${pc(r[2])}</td><td>${pc(r[3])}</td></tr>`).join('')}</tbody></table></div></div>
     <div class="card c12"><h3>About</h3><div class="mute" style="font-size:13px">Prices stream straight from Upstox to this device; holdings, levels and rankings come from the evening run (${D.date}). Info only, not advice. The rules decide; this app only shows them live. <a href="#" id="openSet">Settings</a></div></div>
@@ -1507,7 +1526,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v11.6 · 6 Dec';
+const APPV = 'v11.7 · 6 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
