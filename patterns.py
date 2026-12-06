@@ -204,7 +204,13 @@ def board(C, V, Cf):
     B['bigvol'] = bd
     # RS rating 1-99 (IBD-style: 12-month return with the latest 3 months counted twice), new highs / lows today
     r_ = lambda k: px / c.iloc[-1 - k] - 1 if len(c) > k else pd.Series(np.nan, index=syms)
-    rsr = .4 * r_(63) + .2 * r_(126) + .2 * r_(189) + .2 * r_(min(252, len(c) - 2))
+    # 6 Dec 2026 (PARESH): recent IPOs had no RS (no price 3-12 months back) and fell out of every scan. A stock listed
+    # >= 40 trading days uses its return since listing for each period it has not lived through yet.
+    first = c.apply(lambda x: x.first_valid_index()); age = c.notna().sum()
+    p0 = pd.Series({s_: c.at[first[s_], s_] if pd.notna(first[s_]) else np.nan for s_ in syms})
+    since = px / p0 - 1
+    rk = lambda k: r_(k).where(r_(k).notna() | (age < 40), since)
+    rsr = .4 * rk(63) + .2 * rk(126) + .2 * rk(189) + .2 * rk(min(252, len(c) - 2))
     B['rs'] = (rsr.rank(pct=True) * 98 + 1).round(0)
     B['r20'] = (100 * r_(20)).round(1)
     for k, n_ in [('h1m', 21), ('h6m', 126), ('h52', 252)]:
