@@ -2,15 +2,24 @@ GROWTH 10 - mid + small caps (size rank 101-500), top 50 by momentum, strong gro
 Market filter: 61% of the 500 most-traded stocks above their 200-DMA (under 40% → 50% stocks, under 25% → 0%) → invest 100% in stocks
 Piotroski filter: off; 174 stocks pass the trend rules, 174 after the filter
 Each holding: 10.0% of capital
-Promoter filter (new buys): RUBICON skipped (promoter holding 59.8% → 51.2% (Sep 2026)); PTCIL skipped (promoter holding 59.7% → 56.5% (Oct 2026)); SHREEJISPG skipped (promoter holding 90.0% → 88.0% (Sep 2026); promoters net sold 2.40% in 90 days); WELCORP skipped (promoter holding 49.7% → 47.5% (Sep 2026)); WELSPUNLIV skipped (promoter holding 66.4% → 63.8% (Sep 2026); promoters net sold 2.59% in 90 days); GLAND skipped (promoter holding 51.8% → 45.8% (Sep 2026); promoters net sold 6.00% in 90 days); PVRINOX skipped (promoters net sold 1.02% in 90 days)
+Promoter filter (new buys): PTCIL skipped (promoter holding 59.7% → 56.5% (Oct 2026)); SHREEJISPG skipped (promoter holding 90.0% → 88.0% (Sep 2026); promoters net sold 2.40% in 90 days); WELSPUNLIV skipped (promoter holding 66.4% → 63.8% (Sep 2026); promoters net sold 2.59% in 90 days); GLAND skipped (promoter holding 51.8% → 45.8% (Sep 2026); promoters net sold 6.00% in 90 days)
+Promoter review (share count + Gemini score of all conditions):
+  RUBICON KEPT (Gemini 8.4/10, reason 8): Promoter General Atlantic sold shares via others, but strong institutional buying, high ROCE (28.4%), and attractive PEG (0.65) make this a strong buy.
+  PTCIL SKIPPED (Gemini 5.6/10, reason 4): Promoters sold slightly while institutional holdings rose, but high P/E (311) and negative operating cash flows suggest exercising caution.
+  SHREEJISPG SKIPPED (Gemini 5.0/10, reason 3): Repeated open-market selling by promoters and a high PEG of 9.84 make this stock less appealing despite good ROCE.
+  WELCORP KEPT (Gemini 8.0/10, reason 8): Promoter holding fell via other modes, but surging FII buying, low debt, and an exceptionally low PEG (0.22) signal a great buy.
+  WELSPUNLIV SKIPPED (Gemini 5.4/10, reason 4): Promoters net sold over 2.5% in 90 days, and with a high PEG of 15.25 and low ROE, it is better to avoid.
+  GLAND SKIPPED (Gemini 5.9/10, reason 3): Fosun Pharma sold a large 6% stake in the open market, indicating caution despite good institutional buying and solid cash flow.
+  PVRINOX KEPT (Gemini 7.1/10, reason 6): Promoters sold 1.02% in small transactions while retail count fell to 224k and TTM profit surged to ₹601 Cr; keep the stock.
 
 SELL (0): —
-BUY (10): SBC, DIACABS, SHILPAMED, SSWL, RPEL, SKYGOLD, CPPLUS, GREAVESCOT, ACUTAAS, SAMBHV
+BUY (10): SBC, DIACABS, RUBICON, SHILPAMED, SSWL, RPEL, SKYGOLD, CPPLUS, GREAVESCOT, ACUTAAS
 HOLD (0): —
 
 Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
 1  SBC  71.06  93.0  172.0  29.0  4  84.0  EPS4:No (2)  PE:89 vs 58 (+53%) ⚠ stretched
 2  DIACABS  381.95  102.0  173.0  49.0  7  66.0  EPS4:Yes (6)  PE:75 vs 127 (-41%)
+3  RUBICON  1980.2  56.0  202.0  44.0  5  32.0  EPS4:No (2)  PE:99 vs 78 (+28%)
 4  SHILPAMED  913.45  77.0  160.0  44.0  6  65.0  EPS4:Yes (14)  PE:55 vs 79 (-30%)
 5  SSWL  439.95  103.0  128.0  52.0  6  26.0  EPS4:No (2)  PE:24 vs 17 (+40%)
 6  RPEL  2058.8  107.0  104.0  51.0  7  21.0  EPS4:No (3)  PE:134 vs 68 (+96%) ⚠ stretched
@@ -18,6 +27,5 @@ Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5
 8  CPPLUS  4194.0  24.0  158.0  43.0  5  63.0  EPS4:No (2)  PE:85 vs 95 (-11%)
 9  GREAVESCOT  345.15  88.0  71.0  49.0  5  167.0  EPS4:No (0)  PE:89 vs 78 (+14%)
 10  ACUTAAS  4179.9  33.0  134.0  45.0  6  176.0  EPS4:Yes (10)  PE:77 vs 61 (+26%)
-11  SAMBHV  178.64  69.0  69.0  48.0  7  23.0  EPS4:Yes (6)  PE:27 vs 28 (-6%)
 
 Mechanical output of a backtested rule for paper trading — not investment advice.

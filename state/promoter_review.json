@@ -10,6 +10,44 @@
   "noise_%": 0.8,
   "why": "New shares issued (+9.7%), promoter's own shares +0.0%: dilution, not selling."
  },
+ "AEGISLOG": {
+  "keep": false,
+  "step": "gemini",
+  "score": 6.4,
+  "scores": {
+   "reason": 5.0,
+   "institutions": 8.0,
+   "shareholders": 6.0,
+   "growth": 8.0,
+   "profitability": 6.0,
+   "balance_sheet": 5.0,
+   "cash_flow": 9.0,
+   "valuation": 7.0
+  },
+  "flag": "promoter holding 58.1% → 53.7% (Nov 2026)",
+  "date": "2026-12-06",
+  "why": "Promoter holding fell to 53.67%, but strong earnings growth, rising institutional support, and a reasonable PEG (1.60) support holding.",
+  "model": "gemini-3.5-flash-lite"
+ },
+ "AARTIPHARM": {
+  "keep": false,
+  "step": "gemini",
+  "score": 5.6,
+  "scores": {
+   "reason": 4.0,
+   "institutions": 7.0,
+   "shareholders": 7.0,
+   "growth": 5.0,
+   "profitability": 5.0,
+   "balance_sheet": 7.0,
+   "cash_flow": 9.0,
+   "valuation": 5.0
+  },
+  "flag": "promoter holding 42.9% → 39.7% (Sep 2026)",
+  "date": "2026-12-06",
+  "why": "Promoters sold shares via open market while growth remains modest, making it a neutral hold until clearer momentum emerges.",
+  "model": "gemini-3.5-flash-lite"
+ },
  "RUBICON": {
   "keep": true,
   "step": "gemini",
@@ -124,42 +162,23 @@
   "why": "Fosun Pharma sold a large 6% stake in the open market, indicating caution despite good institutional buying and solid cash flow.",
   "model": "gemini-3.5-flash-lite"
  },
- "AEGISLOG": {
-  "keep": false,
+ "PVRINOX": {
+  "keep": true,
   "step": "gemini",
-  "score": 6.4,
+  "score": 7.1,
   "scores": {
-   "reason": 5.0,
-   "institutions": 8.0,
-   "shareholders": 6.0,
-   "growth": 8.0,
+   "reason": 6.0,
+   "institutions": 7.0,
+   "shareholders": 9.0,
+   "growth": 9.0,
    "profitability": 6.0,
    "balance_sheet": 5.0,
-   "cash_flow": 9.0,
-   "valuation": 7.0
+   "cash_flow": 10.0,
+   "valuation": 8.0
   },
-  "flag": "promoter holding 58.1% → 53.7% (Nov 2026)",
+  "flag": "promoters net sold 1.02% in 90 days",
   "date": "2026-12-06",
-  "why": "Promoter holding fell to 53.67%, but strong earnings growth, rising institutional support, and a reasonable PEG (1.60) support holding.",
-  "model": "gemini-3.5-flash-lite"
- },
- "AARTIPHARM": {
-  "keep": false,
-  "step": "gemini",
-  "score": 5.6,
-  "scores": {
-   "reason": 4.0,
-   "institutions": 7.0,
-   "shareholders": 7.0,
-   "growth": 5.0,
-   "profitability": 5.0,
-   "balance_sheet": 7.0,
-   "cash_flow": 9.0,
-   "valuation": 5.0
-  },
-  "flag": "promoter holding 42.9% → 39.7% (Sep 2026)",
-  "date": "2026-12-06",
-  "why": "Promoters sold shares via open market while growth remains modest, making it a neutral hold until clearer momentum emerges.",
-  "model": "gemini-3.5-flash-lite"
+  "why": "Promoters sold 1.02% in small transactions while retail count fell to 224k and TTM profit surged to ₹601 Cr; keep the stock.",
+  "model": "gemini-3.6-flash"
  }
 }

@@ -1,7 +1,58 @@
 {
  "cash": 1000000.0,
  "units": {},
- "pending": null,
+ "pending": {
+  "signal_date": "2026-12-04",
+  "target": [
+   "SBC",
+   "DIACABS",
+   "RUBICON",
+   "SHILPAMED",
+   "SSWL",
+   "RPEL",
+   "SKYGOLD",
+   "CPPLUS",
+   "GREAVESCOT",
+   "ACUTAAS"
+  ],
+  "exposure": 1.0,
+  "ranks": {
+   "SBC": 1,
+   "DIACABS": 2,
+   "RUBICON": 3,
+   "SHILPAMED": 4,
+   "SSWL": 5,
+   "RPEL": 6,
+   "SKYGOLD": 7,
+   "CPPLUS": 8,
+   "GREAVESCOT": 9,
+   "ACUTAAS": 10
+  },
+  "fscores": {
+   "SBC": 4,
+   "DIACABS": 7,
+   "RUBICON": 5,
+   "SHILPAMED": 6,
+   "SSWL": 6,
+   "RPEL": 7,
+   "SKYGOLD": 5,
+   "CPPLUS": 5,
+   "GREAVESCOT": 5,
+   "ACUTAAS": 6
+  },
+  "last": {
+   "SKYGOLD": 893.4500122070312,
+   "SSWL": 439.95001220703125,
+   "ACUTAAS": 4179.89990234375,
+   "RPEL": 2058.800048828125,
+   "GREAVESCOT": 345.1499938964844,
+   "SBC": 71.05999755859375,
+   "DIACABS": 381.95001220703125,
+   "SHILPAMED": 913.4500122070312,
+   "CPPLUS": 4194.0,
+   "RUBICON": 1980.199951171875
+  }
+ },
  "start": null,
  "bench0": null,
  "stopped": [],
