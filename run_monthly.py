@@ -107,12 +107,13 @@ def write_live_app(c=None):
         return {'id': pid, 'title': title, 'rule': rule, 'capital': cap, 'cash': float(st.get('cash') or 0),
                 'start': st.get('start'), 'bench0': st.get('bench0') or {}, 'exposure': float(st.get('exposure') or 1),
                 'gold_units': float(st.get('gold_units') or 0), 'pending': bool(st.get('pending')), 'rows': rows,
+                'targets': list((st.get('pending') or {}).get('target') or []), 'signal_date': (st.get('pending') or {}).get('signal_date'),
                 'nav': nav[['date', 'paper_value_rs', 'paper_return_%', 'nifty500_return_%']].astype({'date': str}).values.tolist() if len(nav) else []}
     ports = [port('mid10', 'MID 10', 'Mid caps, top 10 · exit: weekly SuperTrend at Friday close · breadth rule with gold'),
              *([port('mid10b', 'MID 10 B', 'Second half of MID 10 · same rule, rebalanced on trading day 11')] if 'mid10b' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['mid10b'], 'holdings.json'))) else []),
              *([port('midsmall', 'MID+SMALL 20', 'Mid + small caps (size rank 101-500, ≥ ₹5 Cr/day), top 20 · monthly rebalance · paper only')] if 'midsmall' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['midsmall'], 'holdings.json'))) else []),
-             *[port(g, t_, r_) for g, t_, r_ in [('growth10', 'GROWTH 10', 'Mid + small caps, top 50 by momentum, strong growers first (EPS +50%, sales +30%) · 10 stocks · paper only'),
-                                                  ('growth20', 'GROWTH 20', 'Same as GROWTH 10 with 20 stocks · paper only')]
+             *[port(g, t_, r_) for g, t_, r_ in [('growth10', 'GROWTH 10', 'Mid + small caps, top 50 by momentum, strong growers first (EPS +50%, sales +30%) · 10 stocks · exits: weekly SuperTrend + 5% results-day fall · 20% of stock money'),
+                                                  ('growth20', 'GROWTH 20', 'Same as GROWTH 10 with 20 stocks (keep while top 40) · 20% of stock money')]
                if g in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP[g], 'holdings.json')))],
              port('main', 'MOMENTUM 20', 'All stocks ≥ ₹10 Cr/day, top 20 · monthly rebalance · half when NIFTY < 200-DMA')]
     gk = keys.get('GOLDBEES')
