@@ -8,7 +8,7 @@ import pandas as pd
 import core
 
 MAIN = 'mid10'
-REAL = [('mid10', 60), ('growth10', 20), ('growth20', 20)]   # 6 Dec 2026 PARESH: real-money split of the stock money
+REAL = [('mid10', 50), ('growth10', 50)]   # 6 Dec 2026 PARESH: real-money split of the stock money (GROWTH 20 back to paper)
 SHEET1 = '1-6nFFNL4SI3A9lkqSQiO_U8I1ki5UjOcTtgMTYyqJPk'   # NIFTY ML PRO_12 (🏆 POWER TOP 100 PICKS)
 SHEET2 = '1DvvpEfkcD3eZ4auhIsdhRqiFcD2_wdgJXFnXk8K5ljw'   # NIFTY ML PRO_13 (🥇 TOP 100, back-up for sheet 3)
 SEND_AFTER = (20, 15)    # IST: wait until the sheets' own evening runs are done (sheet 3 finishes ~7:55 PM)
@@ -323,7 +323,7 @@ def main():
         try:
             import wealth; parts.append(wealth.email_section(esc))
         except Exception as e: core.log.error('wealth email section failed: %s', e)
-    # 6 Dec 2026 (PARESH): real money split 60% MID 10 / 20% GROWTH 10 / 20% GROWTH 20; one section each
+    # 6 Dec 2026 (PARESH): real money split 50% MID 10 / 50% GROWTH 10; one section each
     for pid_, share_ in REAL:
         if pid_ not in P: continue
         p10_ = P[pid_]; hp_ = core.paper_path(core.paper_file(p10_, 'holdings.json'))
