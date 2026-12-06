@@ -305,6 +305,57 @@ def blend_quality(c, ranked, asof, p):
     score = (1 - w) * ranked.rank(pct=True) + w * q.rank(pct=True)
     return score.sort_values(ascending=False), Q
 
+def growth_series(c, sym, max_age_days=6):
+    """TTM EPS and TTM sales history from Screener's chart data (public, no login), each point dated when the result was
+    published. Returns {'eps': [(date, v)], 'sales': [(date, v)]} (empty lists if unknown). Cached in data/screener."""
+    cp = os.path.join(c['data']['path'], 'screener', sym + '.growth.json')
+    if not os.path.exists(cp) or time.time() - os.path.getmtime(cp) > max_age_days * 86400:
+        out = {'eps': [], 'sales': []}
+        try:
+            html = _screener_page(c, sym)
+            m = re.search(r'data-company-id="(\d+)"', html)
+            if m:
+                for key, q, metric in [('eps', 'Price+to+Earning-Median+PE-EPS', 'EPS'), ('sales', 'Market+Cap+to+Sales-Median+Market+Cap+to+Sales-Sales', 'Sales')]:
+                    for cflag in ['true', 'false']:
+                        time.sleep(c['data'].get('screener_gap_seconds', 8))
+                        try: j = json.loads(http_get(f'https://www.screener.in/api/company/{m.group(1)}/chart/?q={q}&days=1825&consolidated={cflag}', tries=3, backoff=20) or b'{}')
+                        except Exception: j = {}
+                        for d in j.get('datasets', []):
+                            if d.get('metric') == metric or (key == 'sales' and d.get('metric') not in ('Market Cap to Sales',) and 'Median' not in str(d.get('label', ''))):
+                                v = [[x[0], float(x[1])] for x in d.get('values', []) if x[1] is not None]
+                                if v and not out[key]: out[key] = v
+                        if out[key]: break
+        except Exception as e: log.warning('growth data %s: %s', sym, e)
+        os.makedirs(os.path.dirname(cp), exist_ok=True); json.dump(out, open(cp, 'w'))
+    try: return json.load(open(cp))
+    except Exception: return {'eps': [], 'sales': []}
+
+def yoy_growth(series, asof, lag_days=7):
+    """Latest value known by asof (7-day lag) vs the value about a year earlier; None if unknown or the base is not positive."""
+    if not series: return None
+    t = pd.Timestamp(asof) - pd.Timedelta(days=lag_days)
+    pts = [(pd.Timestamp(d), v) for d, v in series if pd.Timestamp(d) <= t]
+    if not pts or (t - pts[-1][0]).days > 200: return None
+    d1, v1 = pts[-1]; prev = [(d, v) for d, v in pts if d <= d1 - pd.Timedelta(days=330)]
+    if not prev or (d1 - prev[-1][0]).days > 420 or prev[-1][1] <= 0: return None
+    return v1 / prev[-1][1] - 1
+
+def growth_first(c, ranked, asof, p):
+    """GROWTH 10 / 20 paper portfolios (6 Dec 2026, PARESH; backtest/growth_bt.py): among the top `growth_pool` (50) of the
+    momentum list, stocks with TTM EPS up >= growth_eps (50%) and TTM sales up >= growth_sales (30%) vs a year earlier go
+    first (in momentum order), then the rest of the list. 2018-now: 32.7%/yr vs MID 10 28.8%, but 2018-20 weaker on the
+    survivorship-safe test, so paper only."""
+    if ranked.empty: return ranked, pd.DataFrame()
+    pool = list(ranked.index[:int(p.get('growth_pool', 50))]); rows = {}
+    for s in pool:
+        g = growth_series(c, s); rows[s] = {'eps_g': yoy_growth(g.get('eps'), asof), 'sales_g': yoy_growth(g.get('sales'), asof)}
+    G = pd.DataFrame(rows).T
+    ok = lambda s: (rows[s]['eps_g'] or -9) >= float(p.get('growth_eps', 0.5)) and (rows[s]['sales_g'] or -9) >= float(p.get('growth_sales', 0.3))
+    first = [s for s in pool if ok(s)]
+    order = first + [s for s in ranked.index if s not in first]
+    log.info('[%s] growth first: %d of top %d are strong growers: %s', p.get('id'), len(first), len(pool), ', '.join(first[:15]))
+    return pd.Series(np.arange(len(order), 0, -1, dtype=float), index=order), G
+
 # ───────────────────────── Screener fundamentals (public pages, no login) ─────────────────────────
 MON = {m: i for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 1)}
 
