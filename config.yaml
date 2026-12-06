@@ -98,6 +98,9 @@ portfolios:                      # each runs as its own paper portfolio with its
     promoter_filter:             # same protections as live MID 10
       holding_drop: 1
       net_sold: 1
+      ai_review:                 # 6 Dec 2026 (PARESH): flagged stocks get a share-count check + Gemini score (0-10) of all conditions; keep if >= keep_at
+        keep_at: 6.5
+        reason_min: 5
     exit: supertrend_weekly
     regime: breadth200_twostep
     gold: GOLDBEES
@@ -120,6 +123,9 @@ portfolios:                      # each runs as its own paper portfolio with its
     promoter_filter:             # same protections as live MID 10
       holding_drop: 1
       net_sold: 1
+      ai_review:                 # 6 Dec 2026 (PARESH): flagged stocks get a share-count check + Gemini score (0-10) of all conditions; keep if >= keep_at
+        keep_at: 6.5
+        reason_min: 5
     exit: supertrend_weekly
     regime: breadth200_twostep
     gold: GOLDBEES

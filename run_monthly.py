@@ -344,7 +344,7 @@ def make_signal(c, F, t, P, st, navp):
         elif P.get('rank') == 'growth_first':
             ranked, Q = core.growth_first(c, ranked, t, P)
         fs = core.fscores(c, list(ranked.index[:max(80, 3 * c['rule']['keep_rank'])]), t)
-        blocked = {}
+        blocked, reviewed = {}, {}
         pf = P.get('promoter_filter')
         if pf:   # 29 Nov 2026 test: skip NEW buys with a promoter warning, next-ranked comes up (MID 10 22.8%/yr vs 21.1%)
             try:
@@ -352,6 +352,13 @@ def make_signal(c, F, t, P, st, navp):
                 cand = [s for s in ranked.index[:3 * int(P.get('top_n', 10))] if s not in st['units']]
                 blocked = alerts.promoter_flags(cand, float(pf.get('holding_drop', 1)), float(pf.get('net_sold', 1)))
             except Exception as e: core.log.error('promoter filter failed (no stock skipped): %s', e)
+            if blocked and pf.get('ai_review'):   # 6 Dec 2026 (PARESH): share-count check + Gemini scores each flagged stock; a KEEP lifts the skip
+                try:
+                    import promoter_ai
+                    reviewed = promoter_ai.review(c, blocked, pf.get('ai_review') if isinstance(pf.get('ai_review'), dict) else {})
+                    kept = {s: v for s, v in reviewed.items() if v.get('keep')}
+                    blocked = {s: w for s, w in blocked.items() if s not in kept}
+                except Exception as e: core.log.error('promoter AI review failed (plain rule stands): %s', e)
         target, ranked_f = core.pick(ranked, list(st['units']), c, fs, P, block=set(blocked))
         expo = core.exposure(F, t, c, P)
         st['stopped'] = []
@@ -372,6 +379,9 @@ def make_signal(c, F, t, P, st, navp):
                  f'{len(ranked)} stocks pass the trend rules, {len(ranked_f)} after the filter',
                  f'Each holding: {expo * 100 / max(1, len(target)):.1f}% of capital']
         if pf: lines.append('Promoter filter (new buys): ' + ('; '.join(f'{s} skipped ({w})' for s, w in blocked.items()) or 'no stock skipped'))
+        if reviewed:
+            import promoter_ai
+            lines += ['Promoter review (share count + Gemini score of all conditions):'] + ['  ' + promoter_ai.line(s, v) for s, v in reviewed.items()]
         if nav: lines.append(f"Paper since {st['start']}: {nav['paper_return_%']:+.1f}% vs NIFTY 500 {nav['nifty500_return_%']:+.1f}%, Momentum 30 {nav['mom30_return_%']:+.1f}%")
         lines += ['', f'SELL ({len(sells)}): ' + (', '.join(sells) or '—'), f'BUY ({len(buys)}): ' + (', '.join(buys) or '—'), f'HOLD ({len(holds)}): ' + (', '.join(holds) or '—'), '',
                   'Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median']

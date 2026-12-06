@@ -332,6 +332,29 @@ async function loadPend(id) {
   try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/state/holdings_${id}.json`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
     if (r.ok) { const j = await r.json(); PEND[id] = j.pending ? { sig: j.pending.signal_date, t: j.pending.target || [] } : null; if (PEND[id]) render(); } } catch (e) {}
 }
+let PROMO;   // state/promoter_review.json: share-count check + Gemini scores for promoter-flagged GROWTH buys (6 Dec 2026)
+async function loadPromo() {
+  if (PROMO !== undefined) return; PROMO = null;
+  try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/state/promoter_review.json`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (r.ok) { PROMO = await r.json(); render(); } } catch (e) {}
+}
+function promoHtml(p) {
+  if (!/^growth/.test(p.id)) return '';
+  if (PROMO === undefined) loadPromo();
+  const e = Object.entries(PROMO || {}).sort((a, b) => (b[1].date || '').localeCompare(a[1].date || ''));
+  if (!e.length) return '';
+  const L = { reason: 'Why sold', institutions: 'FII+DII', shareholders: 'Holders', growth: 'Growth', profitability: 'Profit', balance_sheet: 'Debt', cash_flow: 'Cash', valuation: 'Value' };
+  const col = v => v >= 7 ? 'var(--up)' : v >= 5 ? 'var(--warn, #e8a33d)' : 'var(--dn)';
+  return `<div class="card c12"><h3>Promoter selling check <span class="r mute">share count + Gemini score</span></h3>
+    ${e.map(([s, v]) => `<div style="padding:6px 0;border-top:1px solid var(--line)"><b data-s="${esc(s)}" style="cursor:pointer">${esc(s)}</b>
+      <span class="pill ${v.keep ? 'p-hold' : 'p-sell'}">${v.keep ? 'KEPT' : 'SKIPPED'}</span>
+      ${v.score != null ? `<b style="color:${col(v.score)}">${v.score}/10</b>` : '<span class="mute">dilution, not selling</span>'}
+      <span class="mute">· ${esc(v.date || '')}</span>
+      <div class="mute" style="font-size:12px">${esc(v.flag || '')}</div>
+      ${v.scores ? `<div style="font-size:12px">${Object.keys(L).map(k => `${L[k]} <b style="color:${col(v.scores[k])}">${Math.round(v.scores[k])}</b>`).join(' · ')}</div>` : ''}
+      <div style="font-size:13px">${esc(v.why || '')}</div></div>`).join('')}
+    <p class="hint">Plain rule flags a stock when promoter holding fell ≥1 pt or promoters sold ≥1%. If new shares were issued and the promoter sold nothing, it's kept. Otherwise Gemini scores each condition (0–10) and it's kept at 6.5+ with "why sold" 5+.</p></div>`;
+}
 function pendHtml(p) {
   const q = p.targets ? { sig: p.signal_date, t: p.targets } : PEND[p.id];
   if (!q && p.pending) loadPend(p.id);
@@ -653,6 +676,7 @@ function renderPort(p, x) {
         <div><div class="k">Winners</div><div class="v">${win}<span class="mute" style="font-size:15px"> / ${x.rows.length}</span></div><div class="s mute">${isMid ? 'In stocks ' + Math.round(100 * p.exposure) + '%' : 'Next review ' + nextRebalance()}</div></div>
         <div><div class="k">Status</div><div style="margin-top:6px;line-height:2">${statusPills(x.rows)}</div></div></div></div>
     ${pendHtml(p)}
+    ${promoHtml(p)}
     <div class="card c12"><h3>Holdings <span class="r mute">tap a row for charts · tap a header to sort</span></h3><div class="wrap"><table><thead><tr>
       ${th('sym', 'Stock')}${th('ltp', 'Price')}${th('today', 'Today', 'hide-s x')}${th('pnl', 'P&amp;L')}${th('val', 'Value', 'hide-s x')}${isMid ? th('gap', 'To exit') : ''}${th('status', 'Status', 'hide-s')}</tr></thead><tbody>
       ${rows.map(r => `<tr data-s="${r.sym}"><td><span class="symb">${r.sym}</span>${lk(r.sym)}<small><span class="show-s pill p-${r.st.k}" style="font-size:9.5px;padding:1px 6px">${r.st.t}</span><span class="hide-s x">${f0(r.units)} @ ${f2(r.entry)} · ${esc(sectorOf(r.sym))}</span></small></td>
@@ -1533,7 +1557,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v11.10 · 6 Dec';
+const APPV = 'v11.11 · 6 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
