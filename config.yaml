@@ -85,6 +85,48 @@ portfolios:                      # each runs as its own paper portfolio with its
     rebalance_day: 11            # k-th trading day of the month (first list 15 Dec 2026, filled at the 16 Dec close)
     rebalance_band: 0.25
     sheet_tab: "🚀 MID 10 B"
+  - id: growth10                 # 6 Dec 2026 (PARESH: "Growth version mid 10 and mid 20"; paper only, live MID 10 unchanged). backtest/growth_bt.py:
+    name: GROWTH 10 - mid + small caps (size rank 101-500), top 50 by momentum, strong growers first (EPS +50%, sales +30%), top 10
+    min_turnover_cr: 5           # 2018-now 32.7%/yr vs MID 10 28.8% (worst fall -28.7% vs -26.7%); weaker in 2018-20 on the survivorship-safe test
+    size_rank: [101, 500]
+    top_n: 10
+    keep_rank: 20
+    rank: growth_first
+    growth_pool: 50
+    growth_eps: 0.5
+    growth_sales: 0.3
+    promoter_filter:             # same protections as live MID 10
+      holding_drop: 1
+      net_sold: 1
+    exit: supertrend_weekly
+    regime: breadth200_twostep
+    gold: GOLDBEES
+    regime_daily: true
+    ipo_min_days: 126
+    rebalance_band: 0.25
+    seed_signal: '2026-12-04'    # paper start: the 4 Dec signal, filled at the 7 Dec close
+    sheet_tab: "🌱 GROWTH 10"
+  - id: growth20
+    name: GROWTH 20 - same as GROWTH 10 with 20 stocks (keep while in the top 40)
+    min_turnover_cr: 5
+    size_rank: [101, 500]
+    top_n: 20
+    keep_rank: 40
+    rank: growth_first
+    growth_pool: 50
+    growth_eps: 0.5
+    growth_sales: 0.3
+    promoter_filter:             # same protections as live MID 10
+      holding_drop: 1
+      net_sold: 1
+    exit: supertrend_weekly
+    regime: breadth200_twostep
+    gold: GOLDBEES
+    regime_daily: true
+    ipo_min_days: 126
+    rebalance_band: 0.25
+    seed_signal: '2026-12-04'
+    sheet_tab: "🌱 GROWTH 20"
 prices:                          # separate Google Sheet with 300 days of NSE closes for the Sheet's Apps Script
   sheet_id: 17anK7IWM34QHgNxDmHqE4Cec6VqxOu2_f5fAG4kggMY
   days: 300
