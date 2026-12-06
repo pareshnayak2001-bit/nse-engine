@@ -1,0 +1,129 @@
+# India VIX spike exit + VIX-calm re-entry (PARESH rule and neighbours)
+
+Switch one day after the signal. Costs 0.25% per switch. NIFTY: 2008-03 to 2026-12, after tax, out = cash 6.5%. MID 10: out = GOLDBEES. Whipsaw = bought back higher than sold.
+
+## NIFTY 2008-2026 (halves 2008-16 / 2017-26). Buy and hold 9.1%/yr, max fall -51.7%, halves 6.7 / 11.3
+Beat buy-and-hold in both halves: 6 of 56
+
+| exit                                                      | reentry                                 |   cagr |   maxdd |   h1 |   h2 |   per_yr |   whipsaw_pct |   avg_missed |   out_pct | beats_both_halves   |
+|:----------------------------------------------------------|:----------------------------------------|-------:|--------:|-----:|-----:|---------:|--------------:|-------------:|----------:|:--------------------|
+| VIX up 5+ pts in 2 days                                   | VIX 10 pts below peak                   |   11.9 |   -29.3 |  9.4 | 14   |      1.4 |            60 |          4.1 |        14 | True                |
+| VIX up 6+ pts in 3 days                                   | VIX 10 pts below peak                   |   11.2 |   -32.2 |  8.7 | 13.4 |      1.3 |            58 |          4.6 |        12 | True                |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX halves from peak                    |   10.4 |   -51.7 |  6.4 | 14   |      0.3 |            60 |          3.1 |        13 | False               |
+| VIX up 5+ pts in 2 days                                   | VIX halves OR 8 pts below peak (PARESH) |   10.2 |   -29.2 |  7.6 | 12.5 |      1.5 |            52 |          4.8 |         9 | True                |
+| VIX up 5+ pts in 2 days                                   | VIX 8 pts below peak                    |   10.2 |   -29.2 |  7.6 | 12.5 |      1.5 |            52 |          4.8 |         9 | True                |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX 10 pts below peak                   |   10.1 |   -51.7 |  5.9 | 13.9 |      0.3 |            80 |          2   |         7 | False               |
+| VIX up 6+ pts in 3 days                                   | VIX 8 pts below peak                    |   10   |   -30.7 |  8   | 11.9 |      1.5 |            52 |          4.7 |         8 | True                |
+| VIX up 6+ pts in 3 days                                   | VIX halves OR 8 pts below peak (PARESH) |   10   |   -30.7 |  8   | 11.9 |      1.5 |            52 |          4.7 |         8 | True                |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX 6 pts below peak                    |   10   |   -51.7 |  5.8 | 13.8 |      0.3 |            50 |          3.6 |         2 | False               |
+| VIX up 5+ pts in 2 days                                   | VIX 6 pts below peak                    |    9.6 |   -28.8 |  5   | 13.8 |      1.6 |            55 |          3.9 |         7 | False               |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX 30% below peak                      |    9.6 |   -51.7 |  5.9 | 13   |      0.3 |            67 |          3   |         3 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX 6 pts below peak                    |    9.6 |   -51.7 |  6   | 12.8 |      0.4 |            43 |          5.5 |         4 | False               |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX halves OR 8 pts below peak (PARESH) |    9.3 |   -51.7 |  5.9 | 12.4 |      0.3 |            67 |          4.9 |         4 | False               |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX 8 pts below peak                    |    9.3 |   -51.7 |  5.9 | 12.4 |      0.3 |            67 |          4.9 |         4 | False               |
+| VIX up 6+ pts in 3 days                                   | VIX 6 pts below peak                    |    9.3 |   -32.2 |  5   | 13.2 |      1.7 |            61 |          3.6 |         6 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX 30% below peak                      |    9.1 |   -51.7 |  6   | 11.9 |      0.4 |            57 |          5.2 |         5 | False               |
+| Buy and hold                                              |                                         |    9.1 |   -51.7 |  6.7 | 11.3 |      0   |             0 |          0   |         0 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX halves from peak                    |    9   |   -51.7 |  6   | 11.7 |      0.3 |            60 |         18.6 |        26 | False               |
+| VIX crosses 20 from below 15 within 3 days                | VIX halves from peak                    |    8.9 |   -51.7 |  6.7 | 10.9 |      0.2 |            67 |          7.3 |        14 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX 10 pts below peak                   |    8.9 |   -51.7 |  6   | 11.5 |      0.3 |            80 |         14   |        21 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX 10 pts below peak                   |    8.8 |   -24.5 |  7.6 |  9.8 |      1.8 |            66 |          7   |        37 | False               |
+| VIX crosses 20 from below 15 within 3 days                | VIX back under 16                       |    8.7 |   -51.7 |  6.7 | 10.5 |      0.2 |            25 |          7.7 |         2 | False               |
+| VIX up 40%+ in 3 days                                     | VIX 10 pts below peak                   |    8.7 |   -47.3 |  4.9 | 12.1 |      0.7 |            62 |          6.1 |        16 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX halves OR 8 pts below peak (PARESH) |    8.7 |   -51.7 |  6   | 11.1 |      0.4 |            71 |          6.7 |         7 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX 8 pts below peak                    |    8.7 |   -51.7 |  6   | 11.1 |      0.4 |            71 |          6.7 |         7 | False               |
+| VIX crosses 20 from below 15 within 3 days                | VIX 10 pts below peak                   |    8.6 |   -51.7 |  6.7 | 10.3 |      0.2 |           100 |          6.1 |        12 | False               |
+| VIX crosses 20 from below 15 within 3 days                | VIX 6 pts below peak                    |    8.5 |   -51.7 |  6.7 | 10.2 |      0.2 |            50 |          4.2 |         1 | False               |
+| VIX up 5+ pts in 2 days                                   | VIX 30% below peak                      |    8.4 |   -27.4 |  4   | 12.5 |      1.2 |            71 |          8   |        10 | False               |
+| VIX crosses 20 from below 15 within 3 days                | VIX 30% below peak                      |    8.4 |   -51.7 |  6.7 |  9.9 |      0.2 |            50 |          4.9 |         1 | False               |
+| VIX up 30%+ in 2 days                                     | VIX 10 pts below peak                   |    8.3 |   -47.3 |  4.4 | 11.8 |      0.7 |            62 |         11.3 |        23 | False               |
+| VIX up 6+ pts in 3 days                                   | VIX 30% below peak                      |    8.2 |   -28.8 |  4.2 | 11.9 |      1.2 |            71 |          8   |         9 | False               |
+| VIX crosses 20 from below 15 within 3 days                | VIX 8 pts below peak                    |    8   |   -51.7 |  6.7 |  9.1 |      0.2 |            75 |          6.2 |         3 | False               |
+| VIX crosses 20 from below 15 within 3 days                | VIX halves OR 8 pts below peak (PARESH) |    8   |   -51.7 |  6.7 |  9.1 |      0.2 |            75 |          6.2 |         3 | False               |
+| VIX up 5+ pts in 2 days                                   | VIX halves from peak                    |    7.9 |   -22.2 |  3.4 | 11.9 |      0.7 |            67 |         17.9 |        31 | False               |
+| VIX up 6+ pts in 3 days                                   | VIX halves from peak                    |    7.7 |   -23   |  3.6 | 11.3 |      0.7 |            67 |         17.9 |        27 | False               |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX back under 16                       |    7.3 |   -51.7 |  6.2 |  8.2 |      0.3 |            67 |         13.6 |        14 | False               |
+| VIX up 40%+ in 3 days                                     | VIX 30% below peak                      |    7.2 |   -47.3 |  2.3 | 11.7 |      0.8 |            57 |          9.7 |         6 | False               |
+| VIX up 30%+ in 2 days                                     | VIX 30% below peak                      |    7.1 |   -47.3 |  1.4 | 12.2 |      0.8 |            60 |         10   |         7 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX back under 16                       |    7   |   -51.7 |  5.8 |  8.2 |      0.4 |            43 |         16.1 |         9 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX halves OR 8 pts below peak (PARESH) |    7   |   -34.2 |  4   |  9.7 |      2.1 |            64 |          4.6 |        19 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX 8 pts below peak                    |    7   |   -34.2 |  4   |  9.7 |      2.1 |            64 |          4.6 |        19 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX 6 pts below peak                    |    6.9 |   -30   |  2.3 | 11.1 |      2.3 |            64 |          3.7 |        14 | False               |
+| VIX up 40%+ in 3 days                                     | VIX halves OR 8 pts below peak (PARESH) |    6.8 |   -56.7 |  2.2 | 11   |      0.8 |            60 |          5.3 |         6 | False               |
+| VIX up 40%+ in 3 days                                     | VIX 8 pts below peak                    |    6.8 |   -56.7 |  2.2 | 11   |      0.8 |            60 |          5.3 |         6 | False               |
+| VIX up 40%+ in 3 days                                     | VIX halves from peak                    |    6.8 |   -43.7 |  1   | 12.1 |      0.6 |            70 |         13.7 |        27 | False               |
+| VIX up 30%+ in 2 days                                     | VIX back under 16                       |    6.7 |   -23.5 |  4.9 |  8.3 |      0.6 |            70 |         12.1 |        30 | False               |
+| VIX up 30%+ in 2 days                                     | VIX 8 pts below peak                    |    6.6 |   -56.7 |  1.7 | 11.2 |      0.9 |            69 |          6.2 |         8 | False               |
+| VIX up 30%+ in 2 days                                     | VIX halves OR 8 pts below peak (PARESH) |    6.6 |   -56.7 |  1.7 | 11.2 |      0.9 |            69 |          6.2 |         8 | False               |
+| VIX up 5+ pts in 2 days                                   | VIX back under 16                       |    6.6 |   -23.5 |  4.8 |  8.2 |      0.5 |            78 |         13.8 |        34 | False               |
+| VIX up 40%+ in 3 days                                     | VIX 6 pts below peak                    |    6.3 |   -58.3 |  0.1 | 12.1 |      0.8 |            60 |          4.8 |         3 | False               |
+| VIX up 30%+ in 2 days                                     | VIX halves from peak                    |    6.3 |   -44   |  0.3 | 11.8 |      0.6 |            60 |         22.3 |        34 | False               |
+| VIX up 30%+ in 2 days                                     | VIX 6 pts below peak                    |    6.3 |   -59.5 | -0.5 | 12.6 |      0.9 |            62 |          5.5 |         4 | False               |
+| VIX up 6+ pts in 3 days                                   | VIX back under 16                       |    6.1 |   -22.1 |  4.2 |  7.7 |      0.6 |            80 |         12.7 |        34 | False               |
+| VIX up 40%+ in 3 days                                     | VIX back under 16                       |    6.1 |   -23.5 |  5   |  7   |      0.5 |            67 |         18.8 |        29 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX back under 16                       |    6   |   -26.4 |  3.6 |  8.1 |      0.8 |            60 |         12.6 |        41 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX 30% below peak                      |    5.2 |   -30.6 |  0   |  9.9 |      1.7 |            77 |          7.2 |        20 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX halves from peak                    |    5.1 |   -21.6 |  2   |  8   |      0.9 |            69 |         20.3 |        57 | False               |
+
+## MID 10 2015-2026 (halves 2015-20 / 2021-26). MID 10 now 27.0%/yr, max fall -26.4%, halves 20.8 / 33.4
+Beat MID 10 in both halves: 10 of 56
+
+| exit                                                      | reentry                                 |   cagr |   maxdd |   h1 |   h2 |   per_yr |   whipsaw_pct |   avg_missed |   out_pct | beats_both_halves   |
+|:----------------------------------------------------------|:----------------------------------------|-------:|--------:|-----:|-----:|---------:|--------------:|-------------:|----------:|:--------------------|
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX 10 pts below peak                   |   30.1 |   -28.8 | 21.4 | 39.4 |      0.4 |            80 |          2   |        11 | True                |
+| VIX up 5+ pts in 2 days                                   | VIX 10 pts below peak                   |   30   |   -28.8 | 21.3 | 39.4 |      0.5 |            67 |          2   |        12 | True                |
+| VIX crosses 20 from below 15 within 3 days                | VIX 10 pts below peak                   |   29.6 |   -26.4 | 22.6 | 36.9 |      0.3 |           100 |          6.1 |        19 | True                |
+| VIX up 40%+ in 3 days                                     | VIX 10 pts below peak                   |   29.1 |   -28.8 | 21.7 | 36.9 |      0.4 |            80 |          4.6 |        20 | True                |
+| VIX up 6+ pts in 3 days                                   | VIX 10 pts below peak                   |   28.7 |   -28.8 | 21   | 36.8 |      0.5 |            67 |          2.4 |        11 | True                |
+| VIX crosses 20 from below 15 within 3 days                | VIX halves from peak                    |   28.6 |   -26.4 | 23.1 | 34.3 |      0.3 |            67 |          7.3 |        22 | True                |
+| VIX up 5+ pts in 2 days                                   | VIX 6 pts below peak                    |   27.9 |   -29.7 | 21   | 35.1 |      0.7 |            50 |          3.2 |         4 | True                |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX 6 pts below peak                    |   27.8 |   -30.5 | 20.9 | 35.1 |      0.5 |            50 |          3.6 |         3 | True                |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX 30% below peak                      |   27.5 |   -28.8 | 21.4 | 33.8 |      0.5 |            67 |          3   |         4 | True                |
+| VIX up 5+ pts in 2 days                                   | VIX 30% below peak                      |   27.4 |   -28.8 | 21.3 | 33.8 |      0.6 |            71 |          3.6 |         5 | True                |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX halves from peak                    |   27.2 |   -35.9 | 19.3 | 35.7 |      0.4 |            60 |          3.1 |        20 | False               |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX 8 pts below peak                    |   27.1 |   -28.8 | 21.4 | 33.1 |      0.5 |            67 |          4.9 |         6 | False               |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX halves OR 8 pts below peak (PARESH) |   27.1 |   -28.8 | 21.4 | 33.1 |      0.5 |            67 |          4.9 |         6 | False               |
+| VIX up 5+ pts in 2 days                                   | VIX 8 pts below peak                    |   27.1 |   -28.8 | 21.3 | 33.1 |      0.6 |            57 |          4.9 |         6 | False               |
+| VIX up 5+ pts in 2 days                                   | VIX halves OR 8 pts below peak (PARESH) |   27.1 |   -28.8 | 21.3 | 33.1 |      0.6 |            57 |          4.9 |         6 | False               |
+| MID 10 as it is                                           |                                         |   27   |   -26.4 | 20.8 | 33.4 |      0   |             0 |          0   |         0 | False               |
+| VIX up 40%+ in 3 days                                     | VIX halves from peak                    |   27   |   -35.9 | 20   | 34.3 |      0.4 |            80 |          4   |        25 | False               |
+| VIX up 6+ pts in 3 days                                   | VIX 6 pts below peak                    |   26.6 |   -29.7 | 20.8 | 32.7 |      0.7 |            62 |          2.6 |         3 | False               |
+| VIX up 6+ pts in 3 days                                   | VIX 30% below peak                      |   26.2 |   -28.8 | 21.1 | 31.4 |      0.6 |            71 |          4   |         4 | False               |
+| VIX crosses 20 from below 15 within 3 days                | VIX 6 pts below peak                    |   26.1 |   -26.4 | 20.5 | 32   |      0.3 |            50 |          4.2 |         2 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX 6 pts below peak                    |   26   |   -29.5 | 19.5 | 32.8 |      0.6 |            43 |          5.5 |         7 | False               |
+| VIX up 6+ pts in 3 days                                   | VIX halves OR 8 pts below peak (PARESH) |   25.8 |   -28.8 | 21   | 30.7 |      0.6 |            57 |          5.4 |         6 | False               |
+| VIX up 6+ pts in 3 days                                   | VIX 8 pts below peak                    |   25.8 |   -28.8 | 21   | 30.7 |      0.6 |            57 |          5.4 |         6 | False               |
+| VIX crosses 20 from below 15 within 3 days                | VIX 30% below peak                      |   25.8 |   -26.4 | 20.5 | 31.4 |      0.3 |            50 |          4.9 |         2 | False               |
+| VIX crosses 20 from below 15 within 3 days                | VIX 8 pts below peak                    |   25.5 |   -27.1 | 20.7 | 30.5 |      0.3 |            75 |          6.2 |         5 | False               |
+| VIX crosses 20 from below 15 within 3 days                | VIX halves OR 8 pts below peak (PARESH) |   25.5 |   -27.1 | 20.7 | 30.5 |      0.3 |            75 |          6.2 |         5 | False               |
+| VIX up 40%+ in 3 days                                     | VIX 6 pts below peak                    |   25.4 |   -30.5 | 19   | 32   |      0.5 |            50 |          3.6 |         2 | False               |
+| VIX up 40%+ in 3 days                                     | VIX 30% below peak                      |   25.4 |   -28.8 | 19.6 | 31.4 |      0.5 |            50 |          3.4 |         3 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX 30% below peak                      |   25.4 |   -29.5 | 19.6 | 31.5 |      0.6 |            57 |          5.2 |         7 | False               |
+| VIX crosses 20 from below 15 within 3 days                | VIX back under 16                       |   25   |   -26.4 | 20.7 | 29.4 |      0.3 |            25 |          7.7 |         3 | False               |
+| VIX up 40%+ in 3 days                                     | VIX 8 pts below peak                    |   25   |   -28.8 | 19.7 | 30.5 |      0.5 |            67 |          4.7 |         6 | False               |
+| VIX up 40%+ in 3 days                                     | VIX halves OR 8 pts below peak (PARESH) |   25   |   -28.8 | 19.7 | 30.5 |      0.5 |            67 |          4.7 |         6 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX 10 pts below peak                   |   25   |   -29.5 | 14.1 | 37   |      0.4 |            80 |         14   |        33 | False               |
+| VIX up 5+ pts in 2 days                                   | VIX halves from peak                    |   24.9 |   -35.9 | 15   | 35.7 |      0.5 |            67 |          7.8 |        23 | False               |
+| VIX up 30%+ in 2 days                                     | VIX 6 pts below peak                    |   24.8 |   -33.9 | 18.5 | 31.4 |      0.6 |            57 |          4.7 |         4 | False               |
+| VIX up 30%+ in 2 days                                     | VIX 30% below peak                      |   24.8 |   -32.3 | 19   | 30.8 |      0.6 |            57 |          4.6 |         5 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX 8 pts below peak                    |   24.7 |   -29.9 | 18.8 | 30.8 |      0.6 |            71 |          6.7 |        11 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX halves OR 8 pts below peak (PARESH) |   24.7 |   -29.9 | 18.8 | 30.8 |      0.6 |            71 |          6.7 |        11 | False               |
+| VIX up 30%+ in 2 days                                     | VIX 10 pts below peak                   |   24.3 |   -32.3 | 13.5 | 36.2 |      0.4 |            60 |         17.6 |        31 | False               |
+| VIX up 30%+ in 2 days                                     | VIX halves OR 8 pts below peak (PARESH) |   23.9 |   -32.7 | 18.2 | 29.9 |      0.6 |            71 |          6.4 |         9 | False               |
+| VIX up 30%+ in 2 days                                     | VIX 8 pts below peak                    |   23.9 |   -32.7 | 18.2 | 29.9 |      0.6 |            71 |          6.4 |         9 | False               |
+| VIX up 6+ pts in 3 days                                   | VIX halves from peak                    |   23.7 |   -35.9 | 14.8 | 33.2 |      0.5 |            67 |          8.3 |        22 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX halves from peak                    |   23.6 |   -29.5 | 14.6 | 33.4 |      0.4 |            60 |         18.6 |        41 | False               |
+| VIX up 30%+ in 2 days                                     | VIX halves from peak                    |   22.4 |   -39.1 | 12   | 33.7 |      0.4 |            60 |         16.5 |        36 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX 6 pts below peak                    |   21.8 |   -29.8 | 19   | 24.7 |      1   |            58 |          3.8 |        11 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX halves OR 8 pts below peak (PARESH) |   21   |   -29   | 18.5 | 23.6 |      0.9 |            73 |          4.7 |        16 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX 8 pts below peak                    |   21   |   -29   | 18.5 | 23.6 |      0.9 |            73 |          4.7 |        16 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX 30% below peak                      |   20   |   -28.7 | 19.3 | 20.7 |      0.9 |            73 |          4.1 |        13 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX 10 pts below peak                   |   19.8 |   -29   | 14.5 | 25.3 |      0.8 |            67 |         12   |        41 | False               |
+| VIX up 5+ pts in 2 days                                   | VIX back under 16                       |   13.8 |   -32.6 |  8.9 | 18.9 |      0.5 |            67 |         13.6 |        21 | False               |
+| PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18) | VIX back under 16                       |   13.8 |   -32.6 |  8.9 | 18.9 |      0.5 |            67 |         13.6 |        21 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX halves from peak                    |   13.5 |   -37.6 |  6.8 | 20.7 |      0.8 |            78 |         15.2 |        56 | False               |
+| VIX up 6+ pts in 3 days                                   | VIX back under 16                       |   12.6 |   -32.6 |  8.6 | 16.8 |      0.5 |            67 |         14   |        20 | False               |
+| VIX up 40%+ in 3 days                                     | VIX back under 16                       |   12.4 |   -32.6 |  7.4 | 17.7 |      0.5 |            50 |         26.6 |        15 | False               |
+| VIX crosses 20 from below 16 within 5 days                | VIX back under 16                       |   12.3 |   -33   |  8.4 | 16.3 |      0.6 |            43 |         16.1 |        14 | False               |
+| VIX up 30%+ in 2 days                                     | VIX back under 16                       |   11.9 |   -39.1 |  6.8 | 17.2 |      0.6 |            57 |         12.4 |        16 | False               |
+| VIX up 4+ pts in 2 days                                   | VIX back under 16                       |   11.8 |   -40.5 |  6.2 | 17.8 |      0.9 |            55 |         11.5 |        25 | False               |

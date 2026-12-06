@@ -6,7 +6,7 @@
     holdings and the market filter, logs it to paper_log.csv and sends it to Telegram / the Google Sheet (if enabled).
   python run_monthly.py           # normal daily call (cron)
   python run_monthly.py --force   # compute a signal today regardless of the date (e.g. to start paper trading)"""
-import os, sys, json, argparse
+import os, sys, json, glob, argparse
 import numpy as np, pandas as pd
 import core, outputs
 
@@ -146,6 +146,21 @@ def write_live_app(c=None):
     miss = [r['sym'] for P in ports for r in P['rows'] if not r['key']] + [r['sym'] for r in out['cands'] if not r['key']]
     core.log.info('live_app.json: %d stocks with Upstox keys%s', len(out['ref']), f"; no key for {', '.join(miss)}" if miss else '')
 
+_RD = None
+def results_days():
+    """{symbol: set of dates} with a results filing, from the collector's NSE announcements (last ~2 months)."""
+    global _RD
+    if _RD is None:
+        _RD = {}
+        for f in sorted(glob.glob(os.path.join(core.HERE, 'collect', 'announcements', '*.csv')))[-3:]:
+            try: A = pd.read_csv(f, dtype=str)
+            except Exception: continue
+            m = A['category'].fillna('').str.contains('results') | (A['feed'] == 'Financial_Results') | A['subject'].fillna('').str.contains(r'financial results|outcome of board meeting', case=False)
+            for sym, pub in zip(A.loc[m, 'symbol'], A.loc[m, 'pub']):
+                d = pd.to_datetime(pub, format='%d-%b-%Y %H:%M:%S', errors='coerce')
+                if pd.notna(d) and isinstance(sym, str): _RD.setdefault(sym, set()).add(d.date())
+    return _RD
+
 def run_portfolio(c, a, F, I, t, P):
     cost = c['portfolio']['cost_per_side']; px = F['C'].loc[t]; st = load_state(c, P)
     logp, navp = (os.path.join(core.HERE, core.paper_file(P, f)) for f in ('paper_log.csv', 'paper_nav.csv'))
@@ -230,6 +245,28 @@ def run_portfolio(c, a, F, I, t, P):
                 try: outputs.telegram(c, msg)
                 except Exception as e: core.log.error('telegram failed: %s', e)
         except Exception as e: core.log.exception('[%s] weekly SuperTrend exit failed: %s', P.get('id'), e)
+    # 1c) results-day crash exit (6 Dec 2026, GROWTH 10/20; backtest/growth_bt.py PROTECT: 33.6%/yr vs 32.5%, better in both halves,
+    #     worst fall -28.0% vs -28.9%): sell at the close when a holding falls >= results_gap_exit in a day within 3 trading days of a results filing
+    rg = float(P.get('results_gap_exit') or 0)
+    if rg and st['units']:
+        try:
+            i = F['C'].index.get_loc(t); prev = F['C'].iloc[i - 1]; win = {d.date() for d in F['C'].index[max(0, i - 2):i + 1]}
+            RD = results_days(); stops = []
+            for s in list(st['units']):
+                cl, pc = px.get(s), prev.get(s)
+                if pd.isna(cl) or pd.isna(pc) or st.get('bought', {}).get(s) == str(t.date()) or not (RD.get(s, set()) & win): continue
+                if float(cl) / float(pc) - 1 <= -rg:
+                    u = st['units'].pop(s); st['cash'] += u * float(cl) * (1 - cost); st.get('peak', {}).pop(s, None); (st.get('exit_level') or {}).pop(s, None)
+                    st.setdefault('stopped', []).append(s)
+                    stops.append({'signal_date': '', 'exec_date': t.date(), 'symbol': s, 'action': f'EXIT-SELL (fell {100 * (1 - float(cl) / float(pc)):.1f}% after results)',
+                                  'exec_price': round(float(cl), 2), 'weight_%': 0, 'value_rs': round(u * float(cl), 0), 'rank': '', 'fscore': ''})
+            if stops:
+                append_csv(logp, pd.DataFrame(stops))
+                msg = f"{P.get('name')}: results-day fall of {int(rg * 100)}%+; sold at the {t.date()} close: " + ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Cash waits for the next rebalance.'
+                core.log.info(msg)
+                try: outputs.telegram(c, msg)
+                except Exception as e: core.log.error('telegram failed: %s', e)
+        except Exception as e: core.log.exception('[%s] results exit failed: %s', P.get('id'), e)
     if ts and st['units']:
         stops, peaks = [], st.setdefault('peak', {})
         for s in list(st['units']):
