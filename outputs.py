@@ -23,9 +23,32 @@ def tg_target(bot='portfolio', fallback=True):
         return tg_target('portfolio') if fallback else ('', '')
     return tok, chat
 
-def telegram(c, text, bot='portfolio', fallback=True):
+def whatsapp(c, text):
+    """Copy a message to PARESH's own WhatsApp through the free CallMeBot service (secrets WHATSAPP_PHONE + CALLMEBOT_KEY).
+    Text only, sends only to the owner's number, a few seconds apart. Off when the secrets are missing. Never raises."""
+    phone, key = os.environ.get('WHATSAPP_PHONE', '').strip().lstrip('+'), os.environ.get('CALLMEBOT_KEY', '').strip()
+    if not (phone and key): return False
+    import time
+    try:
+        for i in range(0, len(text), 1500):
+            q = urllib.parse.urlencode({'phone': phone, 'text': text[i:i + 1500], 'apikey': key})
+            urllib.request.urlopen(f'https://api.callmebot.com/whatsapp.php?{q}', timeout=45).read()
+            time.sleep(3)
+        return True
+    except Exception as e:
+        log.warning('whatsapp send failed: %s', type(e).__name__); return False
+
+def _wa_wanted(c, bot, wa):
+    """config outputs.whatsapp: 'key' (default: portfolio alerts + news digest), 'all' (every Telegram message), 'off'."""
+    mode = str(((c or {}).get('outputs') or {}).get('whatsapp', 'key')).lower()
+    if mode in ('off', 'false', 'none', '0'): return False
+    return mode == 'all' or wa or bot == 'portfolio'
+
+def telegram(c, text, bot='portfolio', fallback=True, wa=False):
     """Send a Telegram message. bot='news' for stock news (filings AI, smart money, guidance, news brief),
-    'portfolio' (default) for MID 10 / GROWTH buy lists, exits, emergency and risk alerts."""
+    'portfolio' (default) for MID 10 / GROWTH buy lists, exits, emergency and risk alerts.
+    Key messages are also copied to WhatsApp when its secrets exist (see whatsapp / _wa_wanted; wa=True forces it)."""
+    if _wa_wanted(c, bot, wa): whatsapp(c, text)
     tok, chat = tg_target(bot, fallback)
     v = ((c or {}).get('outputs') or {}).get('telegram', 'auto')
     if not v or not (tok and chat):
