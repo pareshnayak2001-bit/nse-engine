@@ -1,5 +1,5 @@
 """Optional outputs. Secrets come only from environment variables, never from files in this folder.
-  Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+  Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (portfolio bot); optional TELEGRAM_NEWS_BOT_TOKEN, TELEGRAM_NEWS_CHAT_ID (news bot)
   Google Sheet: GOOGLE_SA_JSON (path to a service-account key file), SHEET_ID (share the sheet with the service account)"""
 import os, json, urllib.request, urllib.parse, logging
 log = logging.getLogger('engine')
@@ -9,10 +9,27 @@ def _on(c, key, *env):
     if v == 'auto': return all(os.environ.get(e) for e in env)    # on when the secrets are present
     return bool(v)
 
-def telegram(c, text):
-    if not _on(c, 'telegram', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID'): log.info('telegram off; message was:\n%s', text); return False
-    tok, chat = os.environ.get('TELEGRAM_BOT_TOKEN'), os.environ.get('TELEGRAM_CHAT_ID')
-    if not tok or not chat: log.warning('telegram enabled but TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set'); return False
+BOTS = {'portfolio': ('TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID'),
+        'news': ('TELEGRAM_NEWS_BOT_TOKEN', 'TELEGRAM_NEWS_CHAT_ID')}
+
+def tg_target(bot='portfolio', fallback=True):
+    """(token, chat) for a bot. 'portfolio' = the original bot (MID 10 / GROWTH / risk alerts).
+    'news' = the news bot; until its token is set it falls back to the original bot (fallback=False: nothing)."""
+    t, ch = BOTS.get(bot, BOTS['portfolio'])
+    tok, chat = os.environ.get(t, '').strip(), os.environ.get(ch, '').strip()
+    if bot != 'portfolio' and tok and not chat:
+        chat = os.environ.get('TELEGRAM_CHAT_ID', '').strip()      # same person: the news bot can reuse the chat id
+    if (not tok or not chat) and bot != 'portfolio':
+        return tg_target('portfolio') if fallback else ('', '')
+    return tok, chat
+
+def telegram(c, text, bot='portfolio', fallback=True):
+    """Send a Telegram message. bot='news' for stock news (filings AI, smart money, guidance, news brief),
+    'portfolio' (default) for MID 10 / GROWTH buy lists, exits, emergency and risk alerts."""
+    tok, chat = tg_target(bot, fallback)
+    v = ((c or {}).get('outputs') or {}).get('telegram', 'auto')
+    if not v or not (tok and chat):
+        log.info('telegram (%s) off; message was:\n%s', bot, text); return False
     for i in range(0, len(text), 3800):          # Telegram limit is 4096 chars per message
         body = urllib.parse.urlencode({'chat_id': chat, 'text': text[i:i + 3800], 'disable_web_page_preview': 'true'}).encode()
         urllib.request.urlopen(urllib.request.Request(f'https://api.telegram.org/bot{tok}/sendMessage', data=body), timeout=30).read()
