@@ -324,9 +324,25 @@ function disconnect() { if (ws) { const w = ws; ws = null; w.onclose = null; w.c
 const chg = (l, c) => l && c ? 100 * (l / c - 1) : null;
 let refOf = {};
 function price(sym, key) { const p = P[key] || {}, r = refOf[sym]; const c = p.cp || (r ? r[2] : null); return { ltp: p.ltp, cp: c, lv: p.ltp || c, h: p.h, l: p.l }; }
+// 6 Dec 2026: GROWTH 10/20 (real money) use the same weekly SuperTrend exit as MID 10
+const stx = id => /^(mid10|growth)/.test(id);
+const PEND = {};   // pending buy list per portfolio, read from state/holdings_<id>.json before the first fill
+async function loadPend(id) {
+  if (PEND[id] !== undefined) return; PEND[id] = null;
+  try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/state/holdings_${id}.json`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (r.ok) { const j = await r.json(); PEND[id] = j.pending ? { sig: j.pending.signal_date, t: j.pending.target || [] } : null; if (PEND[id]) render(); } } catch (e) {}
+}
+function pendHtml(p) {
+  const q = p.targets ? { sig: p.signal_date, t: p.targets } : PEND[p.id];
+  if (!q && p.pending) loadPend(p.id);
+  if (!q || !q.t.length) return '';
+  return `<div class="card c12"><h3>Buy list for the next close <span class="r mute">signal ${esc(q.sig || '')}</span></h3>
+    <div style="line-height:2">${q.t.map(s => `<span class="pill p-hold" data-s="${s}" style="cursor:pointer">${s}</span>`).join(' ')}</div>
+    <p class="hint">${p.rows.length ? 'New list at the next close: buy the new names, sell holdings not on it.' : 'Not bought yet: these ' + q.t.length + ' are bought in equal amounts at the next trading day\'s close. Holdings and P&amp;L show here after that.'}</p></div>`;
+}
 function status(pid, row, x) {
   const t = ist(), fri = t.day === 5 && t.min >= 885;
-  if (!pid.startsWith('mid10') || !row.exit || !x.lv) return { k: 'hold', t: 'HOLD', why: pid.startsWith('mid10') ? '' : 'until the ' + nextRebalance() + ' review' };
+  if (!stx(pid) || !row.exit || !x.lv) return { k: 'hold', t: 'HOLD', why: stx(pid) ? '' : 'until the ' + nextRebalance() + ' review' };
   const g = 100 * (x.lv / row.exit - 1);
   if (g <= 0) return fri && inMarket() ? { k: 'sell', t: 'SELL at close', why: 'Friday, below the weekly SuperTrend line' }
                                        : { k: 'below', t: 'WATCH · below', why: 'below the line; the rule decides at Friday close' };
@@ -371,7 +387,7 @@ function alerts(M, PF) {
   const t = ist(), sent = LS.get('sent', {}), today = t.date, out = [];
   for (const k of Object.keys(sent)) if (sent[k] < today) delete sent[k];
   const once = (k, msg) => { if (!sent[k]) { sent[k] = today; out.push(msg); } };
-  for (const h of PF.filter(x => x.id.startsWith('mid10')).flatMap(x => x.rows)) {
+  for (const h of PF.filter(x => stx(x.id)).flatMap(x => x.rows)) {
     if (!h.ltp) continue; const L = h.exit;
     if (h.st.k === 'sell') once('fri|' + h.sym, `⏰ Friday ${t.txt.slice(0, 5)}: ${h.sym} ₹${f2(h.ltp)} is below its exit level ₹${f2(L)}. If it closes below it today, the weekly SuperTrend likely turns down and the rule sells it at today's close. The evening run confirms.`);
     else if (h.st.k === 'below') once('below|' + h.sym, `🛑 ${h.sym} ₹${f2(h.ltp)} is below its weekly SuperTrend exit level ₹${f2(L)}. Not a sell by itself: the rule only acts on a Friday close.`);
@@ -615,22 +631,25 @@ function renderHeat() {
   $('v-heat').querySelectorAll('[data-hf]').forEach(b2 => b2.onclick = () => { heatFilter = b2.dataset.hf; render(); });
   $('v-heat').querySelectorAll('[data-hm]').forEach(b2 => b2.onclick = () => { heatMetric = b2.dataset.hm; render(); });
 }
+// Paper tab segment: every rule portfolio + PARESH's own paper list (6 Dec 2026)
+const paperSeg = cur => `<div class="seg" style="margin-bottom:12px">${ports().map(q => `<button data-psel="${q.id}" class="${q.id === cur ? 'on' : ''}">${q.title}</button>`).join('')}<button data-psel="mylist" class="${cur === 'mylist' ? 'on' : ''}">⭐ My list</button></div>`;
 const COLS = { status: r => RANK[r.st.k] * 1000 + (r.gap ?? 999), sym: r => r.sym, ltp: r => r.lv, today: r => r.today ?? -1e9, pnl: r => r.pnl ?? -1e12, pnlp: r => r.pnlp ?? -1e9, val: r => r.val ?? 0, gap: r => r.gap ?? 1e9 };
 function renderPort(p, x) {
-  const el = $('v-paper'), so = sortBy[p.id] || { k: 'pnlp', asc: false }, key = so.k, asc = so.asc, f = COLS[key] || COLS.pnlp, isMid = p.id.startsWith('mid10');
+  const el = $('v-paper'), so = sortBy[p.id] || { k: 'pnlp', asc: false }, key = so.k, asc = so.asc, f = COLS[key] || COLS.pnlp, isMid = stx(p.id), isG = p.id.startsWith('growth');
   const rows = x.rows.slice().sort((a, b) => { const va = f(a), vb = f(b); const c = typeof va === 'string' ? va.localeCompare(vb) : va - vb; return (asc ? c : -c) || a.sym.localeCompare(b.sym); });
   const th = (k, l, c = '') => `<th data-s="${k}" class="${c} ${key === k ? 's' + (asc ? ' asc' : '') : ''}">${l}</th>`;
   const bySec = {}; for (const r of x.rows) if (r.val) bySec[sectorOf(r.sym)] = (bySec[sectorOf(r.sym)] || 0) + r.val;
   const secs = Object.entries(bySec).sort((a, b) => b[1] - a[1]), tot = secs.reduce((s, v) => s + v[1], 0) || 1;
   const pal = ['#2f6bff', '#12b76a', '#f79009', '#ee46bc', '#7a5af8', '#06aed4', '#f04438', '#84cc16', '#a3a3a3', '#eab308', '#14b8a6', '#fb7185'];
   const win = x.rows.filter(r => (r.pnl || 0) > 0).length;
-  el.innerHTML = `<div class="seg" style="margin-bottom:12px">${ports().map(q => `<button data-psel="${q.id}" class="${q.id === p.id ? 'on' : ''}">${q.title}</button>`).join('')}</div><div class="grid">
-    <div class="card c12"><h3>${p.title} · paper portfolio <span class="r mute hide-s">${esc(p.rule || '')}</span></h3>
+  el.innerHTML = `${paperSeg(p.id)}<div class="grid">
+    <div class="card c12"><h3>${p.title} · ${stx(p.id) ? 'real-money rule' : 'paper portfolio'} <span class="r mute hide-s">${esc(p.rule || '')}</span></h3>
       <div class="kv"><div><div class="k">Value now</div><div class="hero">₹${f0(x.value)}</div><div class="s mute">from ₹${f0(p.capital)} on ${p.start || '–'}</div></div>
         <div><div class="k">Total P&amp;L</div><div class="v">${rs(x.totalRs)}</div><div class="s">${pc(x.total)} <span class="mute">· NIFTY 500 ${x.bench == null ? '–' : (x.bench >= 0 ? '+' : '') + x.bench.toFixed(2) + '%'}</span></div></div>
         <div><div class="k">Today</div><div class="v">${rs(x.dayRs)}</div><div class="s">${pc(x.day)}</div></div>
         <div><div class="k">Winners</div><div class="v">${win}<span class="mute" style="font-size:15px"> / ${x.rows.length}</span></div><div class="s mute">${isMid ? 'In stocks ' + Math.round(100 * p.exposure) + '%' : 'Next review ' + nextRebalance()}</div></div>
         <div><div class="k">Status</div><div style="margin-top:6px;line-height:2">${statusPills(x.rows)}</div></div></div></div>
+    ${pendHtml(p)}
     <div class="card c12"><h3>Holdings <span class="r mute">tap a row for charts · tap a header to sort</span></h3><div class="wrap"><table><thead><tr>
       ${th('sym', 'Stock')}${th('ltp', 'Price')}${th('today', 'Today', 'hide-s x')}${th('pnl', 'P&amp;L')}${th('val', 'Value', 'hide-s x')}${isMid ? th('gap', 'To exit') : ''}${th('status', 'Status', 'hide-s')}</tr></thead><tbody>
       ${rows.map(r => `<tr data-s="${r.sym}"><td><span class="symb">${r.sym}</span>${lk(r.sym)}<small><span class="show-s pill p-${r.st.k}" style="font-size:9.5px;padding:1px 6px">${r.st.t}</span><span class="hide-s x">${f0(r.units)} @ ${f2(r.entry)} · ${esc(sectorOf(r.sym))}</span></small></td>
@@ -639,7 +658,7 @@ function renderPort(p, x) {
         <td class="hide-s x">₹${f0(r.val)}<small>${r.w == null ? '' : r.w.toFixed(1) + '%'}</small></td>
         ${isMid ? `<td>${r.gap == null ? '–' : `<span class="${r.gap <= NEAR_EXIT ? 'dn' : ''}">${r.gap.toFixed(1)}%</span>`}<small>${f2(r.exit)}</small></td>` : ''}
         <td class="hide-s"><span class="pill p-${r.st.k}" title="${esc(r.st.why)}">${r.st.t}</span></td></tr>`).join('')}</tbody></table></div>
-      <p class="hint">${isMid ? 'Exit = weekly SuperTrend(10,3) line. HOLD = above it; WATCH = within 2%, or below it before Friday; SELL at close = Friday after 2:45 PM and below it. The evening run makes the paper trade.' : 'No daily stop: every stock is held until the monthly review (' + nextRebalance() + '), when the list is re-ranked.'} P&amp;L is against the entry price.</p></div>
+      <p class="hint">${isMid ? 'Exit = weekly SuperTrend(10,3) line. HOLD = above it; WATCH = within 2%, or below it before Friday; SELL at close = Friday after 2:45 PM and below it. ' + (isG ? 'Also sold at the close if it falls 5% or more in a day right after its results. ' : '') + 'The evening run makes the paper trade.' : 'No daily stop: every stock is held until the monthly review (' + nextRebalance() + '), when the list is re-ranked.'} P&amp;L is against the entry price.</p></div>
     <div class="card c12"><h3>Paper vs NIFTY 500 <span class="r mute">% since start, evening closes</span></h3>${lineChart([{ pts: (p.nav || []).map(r => [tms(r[0]), r[2]]), color: 'var(--acc)', w: 2.5, area: true }, { pts: (p.nav || []).map(r => [tms(r[0]), r[3]]), color: 'var(--mute)' }], { W: window.innerWidth > 760 ? 700 : undefined, h: 190, refs: [{ y: 0, label: '' }], xfmt: dmy, yfmt: v => (v > 0 ? '+' : '') + v.toFixed(1) + '%', empty: 'Fills in as the paper portfolio runs.' })}
       <div class="mute" style="font-size:12px;margin-top:6px"><span style="color:var(--acc)">━</span> paper &nbsp; <span>━</span> NIFTY 500 · hover for values</div></div>
     <div class="card c5 x"><h3>Sector mix</h3><div class="stack" style="height:14px;margin-bottom:12px">${secs.map(([n, v], i) => `<i title="${esc(n)}" style="width:${100 * v / tot}%;background:${pal[i % pal.length]}"></i>`).join('')}</div>
@@ -653,7 +672,7 @@ function renderPort(p, x) {
 function eveningHtml() {
   const A = (listRows('alerts_log.csv') || []).filter(r => r.date >= new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10)).reverse();
   const C = listRows('stock_checks.csv') || [], n = v => num(v);
-  const NAV = [['MID 10 (A)', 'paper_nav_mid10.csv'], ['MID 10 (B)', 'paper_nav_mid10b.csv'], ['MOMENTUM 20', 'paper_nav.csv'], ['MID 20', 'paper_nav_mid.csv'], ['MID+SMALL 20', 'paper_nav_midsmall.csv'], ['QUALITY 10', 'paper_nav_q10.csv']]
+  const NAV = [['MID 10 (A)', 'paper_nav_mid10.csv'], ['MID 10 (B)', 'paper_nav_mid10b.csv'], ['MOMENTUM 20', 'paper_nav.csv'], ['MID 20', 'paper_nav_mid.csv'], ['MID+SMALL 20', 'paper_nav_midsmall.csv'], ['QUALITY 10', 'paper_nav_q10.csv'], ['GROWTH 10', 'paper_nav_growth10.csv'], ['GROWTH 20', 'paper_nav_growth20.csv']]
     .map(([l, f]) => { const R = listRows(f); if (!R || !R.length) return null; const z = R[R.length - 1]; return { l, since: R[0].date, p: n(z['paper_return_%']), b: n(z['nifty500_return_%']) }; }).filter(Boolean);
   const chk = C.map(r => { const w = []; const pd_ = n(r['promoter_%']) != null && n(r['promoter_prev_%']) != null ? n(r['promoter_%']) - n(r['promoter_prev_%']) : null;
       if (r.next_results) w.push('📅 results ' + esc(r.next_results)); if (pd_ != null && pd_ <= -0.5) w.push(`<span class="dn">promoter ${pd_.toFixed(1)} pt</span>`);
@@ -882,8 +901,9 @@ function myHoldings(raw, b = 'real') {
 function addTrade(t, b = 'real') { const a = TR(b); a.push({ id: Date.now(), ...t }); LS.set(BK(b), a); }
 const n5now = () => { const k = (D.indices.find(i => i.name === 'NIFTY 500') || {}).key, p = P[k] || {}; return p.ltp || p.cp; };
 let mySel = LS.get('mysel', 'mid10');
-function renderMy(PF) {
-  const pap = book === 'paper', all = myHoldings(false, book), H = all.filter(h => h.qty > 0), val = H.reduce((s, h) => s + h.val, 0), cost = H.reduce((s, h) => s + h.cost, 0),
+function renderMy(PF, bk = book, el = 'v-my') {
+  $(el === 'v-my' ? 'v-paper' : 'v-my').innerHTML = '';   // one copy of the form ids at a time
+  const pap = bk === 'paper', all = myHoldings(false, bk), H = all.filter(h => h.qty > 0), val = H.reduce((s, h) => s + h.val, 0), cost = H.reduce((s, h) => s + h.cost, 0),
         day = H.reduce((s, h) => s + h.todayRs, 0), real = all.reduce((s, h) => s + h.real, 0), u = universe();
   const paperSyms = new Map(); for (const p of ports()) for (const r of p.rows) paperSyms.set(r.sym, [...(paperSyms.get(r.sym) || []), p.title]);
   const pf = PF.find(p => p.id === mySel) || PF[0], port = ports().find(p => p.id === (pf && pf.id));
@@ -904,7 +924,7 @@ function renderMy(PF) {
   }
   const n5 = n5now(), bval = n5 ? H.reduce((a, h) => a + h.bcost * n5, 0) : 0, hasB = H.length && H.every(h => h.bcost > 0);
   if (pap) plan = '';
-  $('v-my').innerHTML = `<div class="seg" style="margin-bottom:12px"><button data-book="real" class="${pap ? '' : 'on'}">Real (Zerodha)</button><button data-book="paper" class="${pap ? 'on' : ''}">My paper list</button></div><div class="grid">
+  $(el).innerHTML = `${el === 'v-my' ? `<div class="seg" style="margin-bottom:12px"><button data-book="real" class="${pap ? '' : 'on'}">Real (Zerodha)</button><button data-book="paper" class="${pap ? 'on' : ''}">My paper list</button></div>` : paperSeg('mylist')}<div class="grid">
     <div class="card c12"><h3>${pap ? 'My own paper portfolio' : 'My real portfolio'} <span class="r mute">kept only on this device</span></h3>
       <div class="kv"><div><div class="k">Value now</div><div class="hero">₹${f0(val)}</div><div class="s mute">invested ₹${f0(cost)}</div></div>
         <div><div class="k">Open P&amp;L</div><div class="v">${rs(val - cost)}</div><div class="s">${cost ? pc(100 * (val / cost - 1)) : ''}</div></div>
@@ -923,9 +943,9 @@ function renderMy(PF) {
         <div><label>Quantity${pap ? ' (or ₹ amount →)' : ''}</label><input class="f" id="tqty" type="number" inputmode="numeric" min="1"></div>${pap ? '<div><label>₹ amount</label><input class="f" id="tamt" type="number" inputmode="numeric" placeholder="e.g. 50000"></div><div></div>' : ''}<div><label>Price ₹</label><input class="f" id="tprice" type="number" inputmode="decimal" step="any" placeholder="live price if empty"></div></div>
       <button class="btn pri" id="tadd">Add trade</button> <span class="mute" id="tmsg" style="font-size:12px"></span>
       <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="texp">Back up to a file</button><label class="btn" style="color:var(--ink);font-size:13px">Restore from a file<input type="file" id="timp" accept=".json,application/json" hidden></label></div></div>
-    <div class="card c7"><h3>Trades <span class="r mute">${TR(book).length}</span></h3><div class="wrap" style="max-height:340px;overflow-y:auto"><table><thead><tr><th style="text-align:left" class="hide-s">Date</th><th style="text-align:left">Stock</th><th>Side</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>
-      ${TR(book).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id - a.id).map(t => `<tr><td style="text-align:left" class="hide-s">${t.date || ''}</td><td style="text-align:left"><b>${esc(t.sym)}</b><small class="show-s">${t.date || ''}</small></td><td class="${t.side === 'S' ? 'dn' : 'up'}">${t.side === 'S' ? 'SELL' : 'BUY'}</td><td>${f0(t.qty)}</td><td>${f2(t.price)}</td><td><button class="iconbtn" data-deltr="${t.id}" style="width:26px;height:26px;font-size:12px">✕</button></td></tr>`).join('') || '<tr><td colspan="6" class="mute">No trades yet.</td></tr>'}</tbody></table></div></div>
-    ${H.length >= 2 ? (ANAH['my_' + book] = H.map(h => ({ sym: h.sym, w: val ? 100 * h.val / val : 0 })), anaHtml('my_' + book, null, val)) : ''}
+    <div class="card c7"><h3>Trades <span class="r mute">${TR(bk).length}</span></h3><div class="wrap" style="max-height:340px;overflow-y:auto"><table><thead><tr><th style="text-align:left" class="hide-s">Date</th><th style="text-align:left">Stock</th><th>Side</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>
+      ${TR(bk).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id - a.id).map(t => `<tr><td style="text-align:left" class="hide-s">${t.date || ''}</td><td style="text-align:left"><b>${esc(t.sym)}</b><small class="show-s">${t.date || ''}</small></td><td class="${t.side === 'S' ? 'dn' : 'up'}">${t.side === 'S' ? 'SELL' : 'BUY'}</td><td>${f0(t.qty)}</td><td>${f2(t.price)}</td><td><button class="iconbtn" data-deltr="${t.id}" style="width:26px;height:26px;font-size:12px">✕</button></td></tr>`).join('') || '<tr><td colspan="6" class="mute">No trades yet.</td></tr>'}</tbody></table></div></div>
+    ${H.length >= 2 ? (ANAH['my_' + bk] = H.map(h => ({ sym: h.sym, w: val ? 100 * h.val / val : 0 })), anaHtml('my_' + bk, null, val)) : ''}
     ${plan}
   </div>`;
   $('tadd').onclick = async () => {
@@ -935,11 +955,11 @@ function renderMy(PF) {
     const pv = parseFloat($('tprice').value), lp = (P[key] || {}).ltp || (P[key] || {}).cp || (refOf[sym] || [])[2];
     const price0 = pv > 0 ? pv : lp; if (!price0) { msg.textContent = 'Enter the price.'; return; }
     if (!(qty > 0)) qty = Math.floor(amt / price0); if (!(qty > 0)) { msg.textContent = 'Amount is less than one share.'; return; }
-    addTrade({ sym, key, side: $('tside').value, qty, price: price0, date: $('tdate').value || ist().date, n5: n5now() }, book); snapshotKeys([key]); subFull([key]); render();
+    addTrade({ sym, key, side: $('tside').value, qty, price: price0, date: $('tdate').value || ist().date, n5: n5now() }, bk); snapshotKeys([key]); subFull([key]); render();
   };
-  $('v-my').querySelectorAll('[data-deltr]').forEach(b => b.onclick = () => { if (confirm('Delete this trade?')) { LS.set(BK(book), TR(book).filter(t => t.id !== +b.dataset.deltr)); render(); } });
-  $('v-my').querySelectorAll('[data-book]').forEach(b => b.onclick = () => { book = b.dataset.book; LS.set('book', book); render(); });
-  $('v-my').querySelectorAll('[data-mysel]').forEach(b => b.onclick = () => { mySel = b.dataset.mysel; LS.set('mysel', mySel); render(); });
+  $(el).querySelectorAll('[data-deltr]').forEach(b => b.onclick = () => { if (confirm('Delete this trade?')) { LS.set(BK(bk), TR(bk).filter(t => t.id !== +b.dataset.deltr)); render(); } });
+  $(el).querySelectorAll('[data-book]').forEach(b => b.onclick = () => { book = b.dataset.book; LS.set('book', book); render(); });
+  $(el).querySelectorAll('[data-mysel]').forEach(b => b.onclick = () => { mySel = b.dataset.mysel; LS.set('mysel', mySel); render(); });
   const mc = $('mycap'); if (mc) mc.onchange = () => { LS.set('mycap', parseFloat(mc.value) || null); render(); };
   $('texp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ trades: TR(), paper: TR('paper'), watch: LS.get('watch', []), palerts: LS.get('palerts', []), keyx: LS.get('keyx', {}) }, null, 1)], { type: 'application/json' })); a.download = `live-app-backup-${ist().date}.json`; a.click(); };
   $('timp').onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.trades) LS.set('mytrades', j.trades); if (j.paper) LS.set('mypaper', j.paper); if (j.watch) LS.set('watch', j.watch); if (j.palerts) LS.set('palerts', j.palerts); if (j.keyx) LS.set('keyx', Object.assign(LS.get('keyx', {}), j.keyx)); render(); } catch (x) { alert('That file is not a backup from this app.'); } };
@@ -1408,7 +1428,7 @@ function renderRisk() {
 
 // ───── Today: one plain verdict + the ideas most lists agree on ─────
 function verdictHtml(M, PF, rule) {
-  const L = [], mid = PF.filter(p => p.id.startsWith('mid10')), rows = mid.flatMap(p => p.rows);
+  const L = [], mid = PF.filter(p => stx(p.id)), rows = mid.flatMap(p => p.rows);
   const sell = rows.filter(r => r.st.k === 'sell'), below = rows.filter(r => r.st.k === 'below'), watch = rows.filter(r => r.st.k === 'watch');
   if (sell.length) L.push(['dn', '🔴', `<b>SELL at today's close:</b> ${sell.map(r => r.sym).join(', ')} (Friday, below the weekly SuperTrend line). The evening run makes the paper trade.`]);
   if (below.length) L.push(['warn', '🟠', `${below.map(r => r.sym).join(', ')} ${below.length > 1 ? 'are' : 'is'} below the exit line. Nothing to do yet: the rule decides at Friday's close.`]);
@@ -1487,7 +1507,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v11.4 · 6 Dec';
+const APPV = 'v11.5 · 6 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
@@ -1597,6 +1617,7 @@ function render() {
   else if (view === 'lists') { if (!document.activeElement.closest('#v-lists input, #v-lists select')) renderLists(); }
   else if (view === 'setups') { view = 'lists'; listSel = 'setups'; render(); }
   else if (view === 'risk') renderRisk();
+  else if (view === 'paper' && paperSel === 'mylist') { if (!document.activeElement.closest('#v-paper input, #v-paper select')) { renderMy(PF, 'paper', 'v-paper'); $('v-paper').querySelectorAll('[data-psel]').forEach(b => b.onclick = () => { paperSel = b.dataset.psel; LS.set('paperSel', paperSel); render(); }); } }
   else if (view === 'paper') { const i = Math.max(0, ports().findIndex(p => p.id === paperSel)); if (ports()[i]) renderPort(ports()[i], PF[i]); }
   if (drawerSym && !document.activeElement.closest('#drawer input, #drawer select')) drawDrawer();
   savePrices();
