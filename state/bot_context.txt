@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 05 Dec 2026 23:30 IST from the nse-engine; prices are NSE closing prices of Fri 04 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 06 Dec 2026 09:16 IST from the nse-engine; prices are NSE closing prices of Fri 04 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -134,6 +134,8 @@ Paper portfolios (latest row: date, value Rs, return %, NIFTY 500 return % over 
   🚀 QUALITY 10: 2026-12-04, Rs 1025114, 2.51%, NIFTY 500 -0.08%, Momentum 30 1.45%, 10 holdings (since 2026-11-26)
   🚀 MID 10: 2026-12-04, Rs 998886, -0.11%, NIFTY 500 0.05%, Momentum 30 0.03%, 10 holdings (since 2026-12-02)
   🚀 MID 10 B: no paper value yet
+  🌱 GROWTH 10: no paper value yet
+  🌱 GROWTH 20: no paper value yet
 
 === STOCKS ===
 All figures after the 2026-12-04 close. Columns: symbol | sector | close Rs | 1-day % | 1-week % | 1-month % | 6-month % | 12-month % | 1-yr volatility % | Rs crore/day (20-day median) | size rank (by liquidity; MID 10 uses 101-250) | % vs 200-DMA | 50-DMA above 200-DMA | % of 52-week high | MID 10 status today (rank among the 61 mid caps that pass every rule, and score; or the rules it fails)
