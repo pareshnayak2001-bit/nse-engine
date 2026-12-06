@@ -1,0 +1,24 @@
+name: News bot test (temporary)
+on:
+  push:
+    branches: [claude/tg-news-test]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_NEWS_BOT_TOKEN: ${{ secrets.TELEGRAM_NEWS_BOT_TOKEN }}
+      TELEGRAM_NEWS_CHAT_ID: ${{ secrets.TELEGRAM_NEWS_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          python - <<'PY'
+          import os, outputs
+          print('news token set:', bool(os.environ.get('TELEGRAM_NEWS_BOT_TOKEN')), '| news chat set:', bool(os.environ.get('TELEGRAM_NEWS_CHAT_ID')))
+          ok = outputs.telegram(None, '✅ Test from your NSE engine: this is your NEWS bot. Filings, smart money, guidance and the news brief will come here.', bot='news', fallback=False)
+          print('sent via news bot:', ok)
+          assert ok
+          PY
