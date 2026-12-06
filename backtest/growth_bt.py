@@ -259,7 +259,8 @@ for name, key in VAR.items():
     out = {k: run(k) for k in sb.OFFSETS}
     for a_, b_ in [(0, 10), (5, 15)]:
         nav = 0.5 * out[a_][0] + 0.5 * out[b_][0]; st, y = sb.stats(nav); tr = out[a_][1] + out[b_][1]
-        rows.append({'v': name, 'offset': f'{a_}+{b_}', **st, 'win': np.mean(np.array(tr) > 0), 'trades': len(tr) / 2,
+        ta = np.array(tr, float)
+        rows.append({'v': name, 'offset': f'{a_}+{b_}', **st, 'win': np.mean(ta > 0), 'avg_loss': ta[ta < 0].mean() if (ta < 0).any() else np.nan, 'worst_trade': ta.min() if len(ta) else np.nan, 'trades': len(tr) / 2,
                      'exits': (out[a_][2] + out[b_][2]) / 2, 'tax': (out[a_][3] + out[b_][3]) / 2})
         if a_ == 0: yearly[name] = y
     ln = [len(v) for d, v in RKS[key].items() if d in SIG[0]]; held[name] = np.mean([min(10, x) for x in ln]) if ln else 0
@@ -268,15 +269,15 @@ for name, key in VAR.items():
 R = pd.DataFrame(rows); R.to_csv(os.path.join(sb.RES, 'growth_runs' + ('_protect' if PROTECT else '_bias' if BIAS else '_robust' if ROBUST else '') + '.csv'), index=False)
 pd.DataFrame(yearly).to_csv(os.path.join(sb.RES, 'growth_yearly.csv'))
 S = R.groupby('v', sort=False).agg(cagr=('cagr', 'mean'), cmin=('cagr', 'min'), dd=('maxdd', 'mean'), ddw=('maxdd', 'min'), wy=('worst_year', 'mean'),
-        sh=('sharpe', 'mean'), a=('cagr_2015_20', 'mean'), b=('cagr_2021_now', 'mean'), win=('win', 'mean'), trades=('trades', 'mean'),
+        sh=('sharpe', 'mean'), a=('cagr_2015_20', 'mean'), b=('cagr_2021_now', 'mean'), win=('win', 'mean'), al=('avg_loss', 'mean'), wt=('worst_trade', 'min'), trades=('trades', 'mean'),
         exits=('exits', 'mean'), tax=('tax', 'mean')).reset_index()
 bench = I['NIFTY500'].dropna(); bench = bench[bench.index >= sb.TRADE_FROM]; bst, _ = sb.stats(bench)
 p = lambda x: '' if pd.isna(x) else f'{100*x:.1f}'
 L = [f'# Fast growers + uptrend vs live MID 10 ({sb.TRADE_FROM.date()} to {dates[-1].date()}; two half-portfolios, 25% band, SuperTrend exit, two-step gold; after tax)', '',
      f"NIFTY 500 index: {p(bst['cagr'])}%/yr, worst fall {p(bst['maxdd'])}%. Growth data for {len(GS)} of {len(U)} stocks; on a typical day {np.nanmean(cover):.0%} of the mid+small uptrend list had growth data. Sales growth used: {SALES_OK}. Run took {time.time()-t0:.0f}s.", '',
-     '| Variant | %/yr | worst start | 2018-20 | 2021-now | worst fall avg / worst | worst year | Sharpe | win rate | trades | avg stocks held at signal | SuperTrend exits |',
-     '|---|---|---|---|---|---|---|---|---|---|---|---|']
-L += [f"| {r.v} | {p(r.cagr)} | {p(r.cmin)} | {p(r.a)} | {p(r.b)} | {p(r.dd)} / {p(r.ddw)} | {p(r.wy)} | {r.sh:.2f} | {p(r.win)} | {r.trades:.0f} | {held[r.v]:.1f} | {r.exits:.0f} |" for r in S.itertuples()]
+     '| Variant | %/yr | worst start | 2018-20 | 2021-now | worst fall avg / worst | worst year | Sharpe | win rate | avg losing trade | worst single trade | trades | avg stocks held at signal | exits |',
+     '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+L += [f"| {r.v} | {p(r.cagr)} | {p(r.cmin)} | {p(r.a)} | {p(r.b)} | {p(r.dd)} / {p(r.ddw)} | {p(r.wy)} | {r.sh:.2f} | {p(r.win)} | {p(r.al)} | {p(r.wt)} | {r.trades:.0f} | {held[r.v]:.1f} | {r.exits:.0f} |" for r in S.itertuples()]
 # ups and falls: each month-end, top 100 mid+small, strong growers vs the rest; next 3 / 6 months (close to close, before costs)
 def fwd(lst, d, h):
     out = []
