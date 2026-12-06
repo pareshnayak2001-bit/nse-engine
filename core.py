@@ -349,11 +349,20 @@ def growth_first(c, ranked, asof, p):
     pool = list(ranked.index[:int(p.get('growth_pool', 50))]); rows = {}
     for s in pool:
         g = growth_series(c, s); rows[s] = {'eps_g': yoy_growth(g.get('eps'), asof), 'sales_g': yoy_growth(g.get('sales'), asof)}
+    if p.get('growth_check_quarters'):   # 6 Dec 2026 (PARESH): the latest 4 quarters must agree (TTM EPS up vs the 4 quarters a year
+        import fund_app                    # earlier); GREAVESCOT showed +50% on the chart but -24% and a loss quarter in its results
+        for s in pool:
+            try: rows[s]['q_eps_g'] = fund_app.parse(_screener_page(c, s)).get('eps_g')
+            except Exception as e: log.warning('quarter EPS check %s: %s', s, e); rows[s]['q_eps_g'] = None
     G = pd.DataFrame(rows).T
-    ok = lambda s: (rows[s]['eps_g'] or -9) >= float(p.get('growth_eps', 0.5)) and (rows[s]['sales_g'] or -9) >= float(p.get('growth_sales', 0.3))
+    qok = lambda s: not p.get('growth_check_quarters') or rows[s].get('q_eps_g') is None or rows[s]['q_eps_g'] > 0
+    ok = lambda s: (rows[s]['eps_g'] or -9) >= float(p.get('growth_eps', 0.5)) and (rows[s]['sales_g'] or -9) >= float(p.get('growth_sales', 0.3)) and qok(s)
     first = [s for s in pool if ok(s)]
     order = first + [s for s in ranked.index if s not in first]
     log.info('[%s] growth first: %d of top %d are strong growers: %s', p.get('id'), len(first), len(pool), ', '.join(first[:15]))
+    if p.get('growth_check_quarters'):
+        out_ = [s for s in pool if s not in first and (rows[s]['eps_g'] or -9) >= float(p.get('growth_eps', 0.5)) and (rows[s]['sales_g'] or -9) >= float(p.get('growth_sales', 0.3))]
+        if out_: log.info('[%s] not counted as growers (latest 4 quarters disagree): %s', p.get('id'), ', '.join(f"{s} ({rows[s]['q_eps_g']:+.0f}%)" for s in out_))
     return pd.Series(np.arange(len(order), 0, -1, dtype=float), index=order), G
 
 # ───────────────────────── Screener fundamentals (public pages, no login) ─────────────────────────
