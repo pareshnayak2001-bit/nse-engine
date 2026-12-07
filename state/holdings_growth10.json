@@ -1,60 +1,61 @@
 {
- "cash": 1000000.0,
- "units": {},
- "pending": {
-  "signal_date": "2026-12-04",
-  "target": [
-   "SBC",
-   "DIACABS",
-   "RUBICON",
-   "SHILPAMED",
-   "SSWL",
-   "RPEL",
-   "SKYGOLD",
-   "CPPLUS",
-   "ACUTAAS",
-   "SAMBHV"
-  ],
-  "exposure": 1.0,
-  "ranks": {
-   "SBC": 1,
-   "DIACABS": 2,
-   "RUBICON": 3,
-   "SHILPAMED": 4,
-   "SSWL": 5,
-   "RPEL": 6,
-   "SKYGOLD": 7,
-   "CPPLUS": 8,
-   "ACUTAAS": 9,
-   "SAMBHV": 10
-  },
-  "fscores": {
-   "SBC": 4,
-   "DIACABS": 7,
-   "RUBICON": 5,
-   "SHILPAMED": 6,
-   "SSWL": 6,
-   "RPEL": 7,
-   "SKYGOLD": 5,
-   "CPPLUS": 5,
-   "ACUTAAS": 6,
-   "SAMBHV": 7
-  },
-  "last": {
-   "SKYGOLD": 893.4500122070312,
-   "SSWL": 439.95001220703125,
-   "ACUTAAS": 4179.89990234375,
-   "DIACABS": 381.95001220703125,
-   "RUBICON": 1980.199951171875,
-   "RPEL": 2058.800048828125,
-   "CPPLUS": 4194.0,
-   "SBC": 71.05999755859375,
-   "SHILPAMED": 913.4500122070312,
-   "SAMBHV": 178.63999938964844
-  }
+ "cash": 9.0,
+ "units": {
+  "SAMBHV": 541.3770526575696,
+  "SKYGOLD": 108.15795326566231,
+  "RPEL": 46.860309937863256,
+  "SBC": 1352.7816028271618,
+  "SHILPAMED": 111.23507905595234,
+  "ACUTAAS": 22.988240719391285,
+  "DIACABS": 266.8986835980205,
+  "SSWL": 230.78703703703704,
+  "RUBICON": 50.609137055837564,
+  "CPPLUS": 23.59428192348327
  },
- "start": null,
- "bench0": null,
+ "pending": null,
+ "start": "2026-12-07",
+ "bench0": {
+  "NIFTY500": 24236.9,
+  "MOM30": 30616.05
+ },
  "stopped": [],
- "exit_level": {}
+ "exit_level": {
+  "SAMBHV": 131.41,
+  "SKYGOLD": 789.54,
+  "RPEL": 1401.54,
+  "SBC": 58.41,
+  "SHILPAMED": 815.2,
+  "ACUTAAS": 3135.34,
+  "DIACABS": 279.37,
+  "SSWL": 412.23,
+  "RUBICON": 1489.49,
+  "CPPLUS": 3180.98
+ },
+ "gold_units": 0.0,
+ "gold_px": 106.0999984741211,
+ "exposure": 1.0,
+ "peak": {
+  "SAMBHV": 184.16000366210938,
+  "SKYGOLD": 921.7999877929688,
+  "RPEL": 2127.60009765625,
+  "SBC": 73.69999694824219,
+  "SHILPAMED": 896.2999877929688,
+  "ACUTAAS": 4337.0,
+  "DIACABS": 373.54998779296875,
+  "SSWL": 432.0,
+  "RUBICON": 1970.0,
+  "CPPLUS": 4225.60009765625
+ },
+ "bought": {
+  "SAMBHV": "2026-12-07",
+  "SKYGOLD": "2026-12-07",
+  "RPEL": "2026-12-07",
+  "SBC": "2026-12-07",
+  "SHILPAMED": "2026-12-07",
+  "ACUTAAS": "2026-12-07",
+  "DIACABS": "2026-12-07",
+  "SSWL": "2026-12-07",
+  "RUBICON": "2026-12-07",
+  "CPPLUS": "2026-12-07"
+ }
 }
