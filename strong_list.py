@@ -17,6 +17,9 @@ A stock is STRONG only if all 8 tests pass (a test with no data counts as a fail
 over 3 years, TTM EPS not falling, cash flow >= 60% of profit (finance skipped), debt/equity <= 1.5 (group finance arms carry debt),
 promoter not cut by 1+ pt, price above the 200-day average.
 7-of-8 stocks are kept as "near miss".
+💤 UNDER = "Strong business but underperformer" (PARESH 7 Dec, after AJAXENGG): not STRONG/LEADER/NEAR, but the business tests pass
+(ROCE 20%+ with 3-yr avg 18%+, or only 3-yr avg 20%+ known; finance ROE 15%+; debt/equity <= 0.5; cash flow >= 70% of profit; promoter
+not cut by 1+ pt). 'failed' shows what lags: growth, EPS, trend, valuation, or RS below 70. A watch list for a turn, info only.
 Order "best first" = score 0-100: 50% business (percentiles among ~900 stocks: ROCE/ROE 30, profit growth 3y 25, EPS growth 20,
 cash flow 10, low debt 15) + 50% performance (RS rating = price strength vs all stocks). Returns 1M / 100D shown for the app.
 """
@@ -39,6 +42,14 @@ def leader(r):
     de, cfo, prom, vs200 = num(r, 'de'), num(r, 'cfo_np'), num(r, 'prom_chg'), num(r, 'vs200')
     return (mc is not None and mc >= 50000 and max(roce or 0, roe or 0) >= 15 and pg3 is not None and pg3 >= 10 and eps_g is not None and eps_g >= 0
             and (fin or (cfo is not None and cfo >= .6)) and (fin or de is None or de <= 1.5) and (prom is None or prom >= -1) and vs200 is not None and vs200 > 0)
+
+def business_ok(r):
+    fin = bool(r.get('fin'))
+    roce, roce3, roe, de, cfo, prom = num(r, 'roce'), num(r, 'roce3'), num(r, 'roe'), num(r, 'de'), num(r, 'cfo_np'), num(r, 'prom_chg')
+    if prom is not None and prom < -1: return False
+    if fin: return roe is not None and roe >= 15
+    q = (roce is not None and roce >= 20 and (roce3 is None or roce3 >= 18)) or (roce is None and roce3 is not None and roce3 >= 20)
+    return q and de is not None and de <= .5 and cfo is not None and cfo >= .7
 
 def tests(r):
     fin = bool(r.get('fin'))
@@ -111,16 +122,19 @@ def build():
     rows = []
     for r in F.to_dict('records'):
         T = tests(r); n = sum(ok for _, ok, _ in T)
-        st = 'STRONG' if n == 8 else 'LEADER' if leader(r) else 'NEAR' if n == 7 else None
+        st = 'STRONG' if n == 8 else 'LEADER' if leader(r) else 'NEAR' if n == 7 else 'UNDER' if business_ok(r) else None
         if not st: continue
+        fl = [f'{k}: {d}' for k, ok, d in T if not ok and not (st == 'UNDER' and k in ('ROCE', 'ROE', 'Debt', 'Cash flow', 'Promoter'))]
+        rs_ = num(r, 'rs')
+        if st == 'UNDER' and (rs_ is None or rs_ < 70): fl.append(f"RS {'?' if rs_ is None else f'{rs_:.0f}'}")
         rows.append({'symbol': r['symbol'], 'status': st, 'passed': n, 'score': r['score'],
-                     'failed': '; '.join(f'{k}: {d}' for k, ok, d in T if not ok),
+                     'failed': '; '.join(fl),
                      'detail': ' | '.join(d for _, _, d in T), 'about': r.get('about') or '', 'sector': r.get('sector') or '',
                      **{k: r.get(k) for k in ['price', 'mcap', 'pe', 'roce', 'roce3', 'roe', 'de', 'pg3', 'pg5', 'eps_g', 'qp_g', 'cfo_np', 'prom', 'prom_chg',
                                               'vs200', 'rs', 'tech', 'r30', 'r100', 'off_high', 'rating']}})
     D = pd.DataFrame(rows)
     if D.empty: return D
-    D['order'] = D['status'].map({'STRONG': 2, 'LEADER': 1, 'NEAR': 0})
+    D['order'] = D['status'].map({'STRONG': 3, 'LEADER': 2, 'NEAR': 1, 'UNDER': 0})
     D = D.sort_values(['order', 'score', 'rs'], ascending=False, na_position='last').drop(columns='order').reset_index(drop=True)
     D['date'] = dt.date.today().isoformat()
     return D
@@ -146,7 +160,7 @@ def main():
     for k in D.columns:
         if D[k].dtype.kind == 'f': D[k] = D[k].round(2)
     D.to_csv(OUT, index=False)
-    core.log.info('strong_list: %d STRONG, %d LEADER, %d near miss; top: %s', (D['status'] == 'STRONG').sum(), (D['status'] == 'LEADER').sum(), (D['status'] == 'NEAR').sum(),
+    core.log.info('strong_list: %d STRONG, %d LEADER, %d near miss, %d strong-but-underperformer; top: %s', (D['status'] == 'STRONG').sum(), (D['status'] == 'LEADER').sum(), (D['status'] == 'NEAR').sum(), (D['status'] == 'UNDER').sum(),
                   ', '.join(D.loc[D['status'] == 'STRONG', 'symbol'][:10]))
 
 if __name__ == '__main__':
