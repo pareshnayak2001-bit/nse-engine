@@ -355,6 +355,27 @@ def section(title, color, rows_html, note=''):
             f'<table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px">{"".join(rows_html)}</table>')
 
 FOLLOWUP = False   # True: an 'AI summaries' follow-up of an edition that went out without AI
+TG = {}   # filled by build(): what the news Telegram bot gets after the email goes out
+
+def telegram_digest(ed, now):
+    """Short version of the edition for the NEWS bot only (never the portfolio bot): 5 things + your stocks/funds + macro."""
+    try:
+        import outputs
+        tok, chat = outputs.tg_target('news', fallback=False)
+        if not (tok and chat): log('news bot not set up: no Telegram digest'); return
+        L = [f"{EDITIONS[ed][1]} · {now:%d %b}"]
+        if TG.get('brief'): L += ['', '🧠 5 things to know'] + [f'{n}. {b}' for n, b in enumerate(TG['brief'], 1)]
+        for head, items in (('⭐ Your stocks & funds', TG.get('mine', [])[:8]), ('🏦 Macro', TG.get('macro', [])[:5])):
+            if items:
+                L += ['', head]
+                for it in items:
+                    tags = ', '.join(it.get('tags', [])[:3])
+                    L.append(f"• {('[' + tags + '] ') if tags else ''}{it['title']}" + (f"\n  {it['ai']}" if it.get('ai') else '') + f"\n  {it['link']}")
+        L += ['', 'Full brief with FII/DII and filings is in your email.']
+        outputs.telegram(None, '\n'.join(L), bot='news', fallback=False, wa=True); log('news Telegram digest sent')
+    except Exception as e:
+        log('news Telegram digest failed:', e)
+
 def build(now, preview=False):
     ed = edition(now); _, TITLE, H_MKT, H_GEN = EDITIONS[ed]
     since_mkt = now - dt.timedelta(hours=H_MKT)   # morning: since ~2:45 PM yesterday; evening: since ~8:45 AM
@@ -414,6 +435,7 @@ def build(now, preview=False):
             if DEV.search(it['sum']): it['sum'] = ''
     # English only: anything still in Hindi (AI off or failed) is left out
     mine, macro, top, mf_gen, india, world, other = [[i for i in g if not DEV.search(i['title'])] for g in (mine, macro, top, mf_gen, india, world, other)]
+    TG['brief'], TG['mine'], TG['macro'] = brief, mine, macro
 
     day = now.strftime('%a %d %b %Y')
     P = [f'<div style="font-family:Arial,sans-serif;max-width:720px;color:#1c1c1c">',
@@ -493,6 +515,7 @@ def main():
     with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context()) as s:
         s.login(user, pw); s.send_message(msg)
     os.makedirs(STATE, exist_ok=True); open(sent, 'w').write(today); log(ed + ' email sent to', to)
+    telegram_digest(ed, now)
     if counts.get('ai', 0) == 0 and os.environ.get('GEMINI_API_KEY', '').strip():
         open(pend, 'w').write(json.dumps({'edition': ed, 'at': now.isoformat()})); log('AI summaries missing: follow-up runs will retry Gemini')
     elif os.path.exists(pend): os.remove(pend)

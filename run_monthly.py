@@ -6,7 +6,7 @@
     holdings and the market filter, logs it to paper_log.csv and sends it to Telegram / the Google Sheet (if enabled).
   python run_monthly.py           # normal daily call (cron)
   python run_monthly.py --force   # compute a signal today regardless of the date (e.g. to start paper trading)"""
-import os, sys, json, argparse
+import os, sys, json, glob, argparse
 import numpy as np, pandas as pd
 import core, outputs
 
@@ -107,9 +107,14 @@ def write_live_app(c=None):
         return {'id': pid, 'title': title, 'rule': rule, 'capital': cap, 'cash': float(st.get('cash') or 0),
                 'start': st.get('start'), 'bench0': st.get('bench0') or {}, 'exposure': float(st.get('exposure') or 1),
                 'gold_units': float(st.get('gold_units') or 0), 'pending': bool(st.get('pending')), 'rows': rows,
+                'targets': list((st.get('pending') or {}).get('target') or []), 'signal_date': (st.get('pending') or {}).get('signal_date'),
                 'nav': nav[['date', 'paper_value_rs', 'paper_return_%', 'nifty500_return_%']].astype({'date': str}).values.tolist() if len(nav) else []}
     ports = [port('mid10', 'MID 10', 'Mid caps, top 10 · exit: weekly SuperTrend at Friday close · breadth rule with gold'),
              *([port('mid10b', 'MID 10 B', 'Second half of MID 10 · same rule, rebalanced on trading day 11')] if 'mid10b' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['mid10b'], 'holdings.json'))) else []),
+             *([port('midsmall', 'MID+SMALL 20', 'Mid + small caps (size rank 101-500, ≥ ₹5 Cr/day), top 20 · monthly rebalance · paper only')] if 'midsmall' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['midsmall'], 'holdings.json'))) else []),
+             *[port(g, t_, r_) for g, t_, r_ in [('growth10', 'GROWTH 10', 'Mid + small caps, top 50 by momentum, strong growers first (EPS +50%, sales +30%) · 10 stocks · exits: weekly SuperTrend + 5% results-day fall · 50% of stock money (real)'),
+                                                  ('growth20', 'GROWTH 20', 'Same as GROWTH 10 with 20 stocks (keep while top 40) · paper only')]
+               if g in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP[g], 'holdings.json')))],
              port('main', 'MOMENTUM 20', 'All stocks ≥ ₹10 Cr/day, top 20 · monthly rebalance · half when NIFTY < 200-DMA')]
     gk = keys.get('GOLDBEES')
     mood = {}
@@ -141,6 +146,21 @@ def write_live_app(c=None):
     json.dump(out, open(core.paper_path('live_app.json'), 'w'), separators=(',', ':'), default=str)
     miss = [r['sym'] for P in ports for r in P['rows'] if not r['key']] + [r['sym'] for r in out['cands'] if not r['key']]
     core.log.info('live_app.json: %d stocks with Upstox keys%s', len(out['ref']), f"; no key for {', '.join(miss)}" if miss else '')
+
+_RD = None
+def results_days():
+    """{symbol: set of dates} with a results filing, from the collector's NSE announcements (last ~2 months)."""
+    global _RD
+    if _RD is None:
+        _RD = {}
+        for f in sorted(glob.glob(os.path.join(core.HERE, 'collect', 'announcements', '*.csv')))[-3:]:
+            try: A = pd.read_csv(f, dtype=str)
+            except Exception: continue
+            m = A['category'].fillna('').str.contains('results') | (A['feed'] == 'Financial_Results') | A['subject'].fillna('').str.contains(r'financial results|outcome of board meeting', case=False)
+            for sym, pub in zip(A.loc[m, 'symbol'], A.loc[m, 'pub']):
+                d = pd.to_datetime(pub, format='%d-%b-%Y %H:%M:%S', errors='coerce')
+                if pd.notna(d) and isinstance(sym, str): _RD.setdefault(sym, set()).add(d.date())
+    return _RD
 
 def run_portfolio(c, a, F, I, t, P):
     cost = c['portfolio']['cost_per_side']; px = F['C'].loc[t]; st = load_state(c, P)
@@ -226,6 +246,28 @@ def run_portfolio(c, a, F, I, t, P):
                 try: outputs.telegram(c, msg)
                 except Exception as e: core.log.error('telegram failed: %s', e)
         except Exception as e: core.log.exception('[%s] weekly SuperTrend exit failed: %s', P.get('id'), e)
+    # 1c) results-day crash exit (6 Dec 2026, GROWTH 10/20; backtest/growth_bt.py PROTECT: 33.6%/yr vs 32.5%, better in both halves,
+    #     worst fall -28.0% vs -28.9%): sell at the close when a holding falls >= results_gap_exit in a day within 3 trading days of a results filing
+    rg = float(P.get('results_gap_exit') or 0)
+    if rg and st['units']:
+        try:
+            i = F['C'].index.get_loc(t); prev = F['C'].iloc[i - 1]; win = {d.date() for d in F['C'].index[max(0, i - 2):i + 1]}
+            RD = results_days(); stops = []
+            for s in list(st['units']):
+                cl, pc = px.get(s), prev.get(s)
+                if pd.isna(cl) or pd.isna(pc) or st.get('bought', {}).get(s) == str(t.date()) or not (RD.get(s, set()) & win): continue
+                if float(cl) / float(pc) - 1 <= -rg:
+                    u = st['units'].pop(s); st['cash'] += u * float(cl) * (1 - cost); st.get('peak', {}).pop(s, None); (st.get('exit_level') or {}).pop(s, None)
+                    st.setdefault('stopped', []).append(s)
+                    stops.append({'signal_date': '', 'exec_date': t.date(), 'symbol': s, 'action': f'EXIT-SELL (fell {100 * (1 - float(cl) / float(pc)):.1f}% after results)',
+                                  'exec_price': round(float(cl), 2), 'weight_%': 0, 'value_rs': round(u * float(cl), 0), 'rank': '', 'fscore': ''})
+            if stops:
+                append_csv(logp, pd.DataFrame(stops))
+                msg = f"{P.get('name')}: results-day fall of {int(rg * 100)}%+; sold at the {t.date()} close: " + ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Cash waits for the next rebalance.'
+                core.log.info(msg)
+                try: outputs.telegram(c, msg)
+                except Exception as e: core.log.error('telegram failed: %s', e)
+        except Exception as e: core.log.exception('[%s] results exit failed: %s', P.get('id'), e)
     if ts and st['units']:
         stops, peaks = [], st.setdefault('peak', {})
         for s in list(st['units']):
@@ -299,8 +341,10 @@ def make_signal(c, F, t, P, st, navp):
         Q = None
         if P.get('rank') == 'blend_quality':
             ranked, Q = core.blend_quality(c, ranked, t, P)
+        elif P.get('rank') == 'growth_first':
+            ranked, Q = core.growth_first(c, ranked, t, P)
         fs = core.fscores(c, list(ranked.index[:max(80, 3 * c['rule']['keep_rank'])]), t)
-        blocked = {}
+        blocked, reviewed = {}, {}
         pf = P.get('promoter_filter')
         if pf:   # 29 Nov 2026 test: skip NEW buys with a promoter warning, next-ranked comes up (MID 10 22.8%/yr vs 21.1%)
             try:
@@ -308,6 +352,13 @@ def make_signal(c, F, t, P, st, navp):
                 cand = [s for s in ranked.index[:3 * int(P.get('top_n', 10))] if s not in st['units']]
                 blocked = alerts.promoter_flags(cand, float(pf.get('holding_drop', 1)), float(pf.get('net_sold', 1)))
             except Exception as e: core.log.error('promoter filter failed (no stock skipped): %s', e)
+            if blocked and pf.get('ai_review'):   # 6 Dec 2026 (PARESH): share-count check + Gemini scores each flagged stock; a KEEP lifts the skip
+                try:
+                    import promoter_ai
+                    reviewed = promoter_ai.review(c, blocked, pf.get('ai_review') if isinstance(pf.get('ai_review'), dict) else {})
+                    kept = {s: v for s, v in reviewed.items() if v.get('keep')}
+                    blocked = {s: w for s, w in blocked.items() if s not in kept}
+                except Exception as e: core.log.error('promoter AI review failed (plain rule stands): %s', e)
         target, ranked_f = core.pick(ranked, list(st['units']), c, fs, P, block=set(blocked))
         expo = core.exposure(F, t, c, P)
         st['stopped'] = []
@@ -328,6 +379,9 @@ def make_signal(c, F, t, P, st, navp):
                  f'{len(ranked)} stocks pass the trend rules, {len(ranked_f)} after the filter',
                  f'Each holding: {expo * 100 / max(1, len(target)):.1f}% of capital']
         if pf: lines.append('Promoter filter (new buys): ' + ('; '.join(f'{s} skipped ({w})' for s, w in blocked.items()) or 'no stock skipped'))
+        if reviewed:
+            import promoter_ai
+            lines += ['Promoter review (share count + Gemini score of all conditions):'] + ['  ' + promoter_ai.line(s, v) for s, v in reviewed.items()]
         if nav: lines.append(f"Paper since {st['start']}: {nav['paper_return_%']:+.1f}% vs NIFTY 500 {nav['nifty500_return_%']:+.1f}%, Momentum 30 {nav['mom30_return_%']:+.1f}%")
         lines += ['', f'SELL ({len(sells)}): ' + (', '.join(sells) or '—'), f'BUY ({len(buys)}): ' + (', '.join(buys) or '—'), f'HOLD ({len(holds)}): ' + (', '.join(holds) or '—'), '',
                   'Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median']
@@ -350,7 +404,11 @@ def make_signal(c, F, t, P, st, navp):
                  (info[s].get('eps_up4', '') + (f" ({info[s]['eps_streak']})" if 'eps_streak' in info[s] else '')), pe_txt(info[s]),
                  info[s].get('fii', ''), info[s].get('dii', '')]
             rows.append(r); lines.append('  '.join(str(x) for x in [r[0], r[1], r[3], r[4], r[5], r[6], r[7], r[8], 'EPS4:' + str(r[9]), 'PE:' + str(r[10])]))
-        if Q is not None:      # quality portfolio: show the fundamentals that went into the rank
+        if Q is not None and P.get('rank') == 'growth_first' and len(Q):   # GROWTH 10/20: show the growth that put a stock first
+            hdr += ['TTM EPS growth %', 'TTM sales growth %']
+            gv = lambda s_, k: (lambda v: '' if v is None or v != v else round(float(v) * 100, 0))(Q[k].get(s_) if s_ in Q.index else None)
+            for r in rows: r += [gv(r[1], 'eps_g'), gv(r[1], 'sales_g')]
+        elif Q is not None and len(Q):      # quality portfolio: show the fundamentals that went into the rank
             hdr += ['Momentum rank', 'ROCE % (ROE % if financial)', 'D/E', '3y profit CAGR %', '3y sales CAGR %']
             def qv(s_, k, mult=1, nd=1):
                 try:

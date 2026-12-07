@@ -1,0 +1,58 @@
+exit,reentry,cagr,maxdd,h1,h2,exits,per_yr,whipsaw_pct,avg_missed,out_pct,beats_both_halves
+MID 10 as it is,,27.0,-26.4,20.8,33.4,0,0.0,0,0.0,0,False
+PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18),VIX halves from peak,27.2,-35.9,19.3,35.7,5,0.4,60,3.1,20,False
+PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18),VIX 8 pts below peak,27.1,-28.8,21.4,33.1,6,0.5,67,4.9,6,False
+PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18),VIX halves OR 8 pts below peak (PARESH),27.1,-28.8,21.4,33.1,6,0.5,67,4.9,6,False
+PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18),VIX 6 pts below peak,27.8,-30.5,20.9,35.1,6,0.5,50,3.6,3,True
+PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18),VIX 10 pts below peak,30.1,-28.8,21.4,39.4,5,0.4,80,2.0,11,True
+PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18),VIX 30% below peak,27.5,-28.8,21.4,33.8,6,0.5,67,3.0,4,True
+PARESH: VIX > 20 after a 2-day jump of 5+ pts (from < 18),VIX back under 16,13.8,-32.6,8.9,18.9,6,0.5,67,13.6,21,False
+VIX up 5+ pts in 2 days,VIX halves from peak,24.9,-35.9,15.0,35.7,6,0.5,67,7.8,23,False
+VIX up 5+ pts in 2 days,VIX 8 pts below peak,27.1,-28.8,21.3,33.1,7,0.6,57,4.9,6,False
+VIX up 5+ pts in 2 days,VIX halves OR 8 pts below peak (PARESH),27.1,-28.8,21.3,33.1,7,0.6,57,4.9,6,False
+VIX up 5+ pts in 2 days,VIX 6 pts below peak,27.9,-29.7,21.0,35.1,8,0.7,50,3.2,4,True
+VIX up 5+ pts in 2 days,VIX 10 pts below peak,30.0,-28.8,21.3,39.4,6,0.5,67,2.0,12,True
+VIX up 5+ pts in 2 days,VIX 30% below peak,27.4,-28.8,21.3,33.8,7,0.6,71,3.6,5,True
+VIX up 5+ pts in 2 days,VIX back under 16,13.8,-32.6,8.9,18.9,6,0.5,67,13.6,21,False
+VIX up 4+ pts in 2 days,VIX halves from peak,13.5,-37.6,6.8,20.7,9,0.8,78,15.2,56,False
+VIX up 4+ pts in 2 days,VIX 8 pts below peak,21.0,-29.0,18.5,23.6,11,0.9,73,4.7,16,False
+VIX up 4+ pts in 2 days,VIX halves OR 8 pts below peak (PARESH),21.0,-29.0,18.5,23.6,11,0.9,73,4.7,16,False
+VIX up 4+ pts in 2 days,VIX 6 pts below peak,21.8,-29.8,19.0,24.7,12,1.0,58,3.8,11,False
+VIX up 4+ pts in 2 days,VIX 10 pts below peak,19.8,-29.0,14.5,25.3,9,0.8,67,12.0,41,False
+VIX up 4+ pts in 2 days,VIX 30% below peak,20.0,-28.7,19.3,20.7,11,0.9,73,4.1,13,False
+VIX up 4+ pts in 2 days,VIX back under 16,11.8,-40.5,6.2,17.8,11,0.9,55,11.5,25,False
+VIX up 6+ pts in 3 days,VIX halves from peak,23.7,-35.9,14.8,33.2,6,0.5,67,8.3,22,False
+VIX up 6+ pts in 3 days,VIX 8 pts below peak,25.8,-28.8,21.0,30.7,7,0.6,57,5.4,6,False
+VIX up 6+ pts in 3 days,VIX halves OR 8 pts below peak (PARESH),25.8,-28.8,21.0,30.7,7,0.6,57,5.4,6,False
+VIX up 6+ pts in 3 days,VIX 6 pts below peak,26.6,-29.7,20.8,32.7,8,0.7,62,2.6,3,False
+VIX up 6+ pts in 3 days,VIX 10 pts below peak,28.7,-28.8,21.0,36.8,6,0.5,67,2.4,11,True
+VIX up 6+ pts in 3 days,VIX 30% below peak,26.2,-28.8,21.1,31.4,7,0.6,71,4.0,4,False
+VIX up 6+ pts in 3 days,VIX back under 16,12.6,-32.6,8.6,16.8,6,0.5,67,14.0,20,False
+VIX crosses 20 from below 15 within 3 days,VIX halves from peak,28.6,-26.4,23.1,34.3,3,0.3,67,7.3,22,True
+VIX crosses 20 from below 15 within 3 days,VIX 8 pts below peak,25.5,-27.1,20.7,30.5,4,0.3,75,6.2,5,False
+VIX crosses 20 from below 15 within 3 days,VIX halves OR 8 pts below peak (PARESH),25.5,-27.1,20.7,30.5,4,0.3,75,6.2,5,False
+VIX crosses 20 from below 15 within 3 days,VIX 6 pts below peak,26.1,-26.4,20.5,32.0,4,0.3,50,4.2,2,False
+VIX crosses 20 from below 15 within 3 days,VIX 10 pts below peak,29.6,-26.4,22.6,36.9,3,0.3,100,6.1,19,True
+VIX crosses 20 from below 15 within 3 days,VIX 30% below peak,25.8,-26.4,20.5,31.4,4,0.3,50,4.9,2,False
+VIX crosses 20 from below 15 within 3 days,VIX back under 16,25.0,-26.4,20.7,29.4,4,0.3,25,7.7,3,False
+VIX crosses 20 from below 16 within 5 days,VIX halves from peak,23.6,-29.5,14.6,33.4,5,0.4,60,18.6,41,False
+VIX crosses 20 from below 16 within 5 days,VIX 8 pts below peak,24.7,-29.9,18.8,30.8,7,0.6,71,6.7,11,False
+VIX crosses 20 from below 16 within 5 days,VIX halves OR 8 pts below peak (PARESH),24.7,-29.9,18.8,30.8,7,0.6,71,6.7,11,False
+VIX crosses 20 from below 16 within 5 days,VIX 6 pts below peak,26.0,-29.5,19.5,32.8,7,0.6,43,5.5,7,False
+VIX crosses 20 from below 16 within 5 days,VIX 10 pts below peak,25.0,-29.5,14.1,37.0,5,0.4,80,14.0,33,False
+VIX crosses 20 from below 16 within 5 days,VIX 30% below peak,25.4,-29.5,19.6,31.5,7,0.6,57,5.2,7,False
+VIX crosses 20 from below 16 within 5 days,VIX back under 16,12.3,-33.0,8.4,16.3,7,0.6,43,16.1,14,False
+VIX up 30%+ in 2 days,VIX halves from peak,22.4,-39.1,12.0,33.7,5,0.4,60,16.5,36,False
+VIX up 30%+ in 2 days,VIX 8 pts below peak,23.9,-32.7,18.2,29.9,7,0.6,71,6.4,9,False
+VIX up 30%+ in 2 days,VIX halves OR 8 pts below peak (PARESH),23.9,-32.7,18.2,29.9,7,0.6,71,6.4,9,False
+VIX up 30%+ in 2 days,VIX 6 pts below peak,24.8,-33.9,18.5,31.4,7,0.6,57,4.7,4,False
+VIX up 30%+ in 2 days,VIX 10 pts below peak,24.3,-32.3,13.5,36.2,5,0.4,60,17.6,31,False
+VIX up 30%+ in 2 days,VIX 30% below peak,24.8,-32.3,19.0,30.8,7,0.6,57,4.6,5,False
+VIX up 30%+ in 2 days,VIX back under 16,11.9,-39.1,6.8,17.2,7,0.6,57,12.4,16,False
+VIX up 40%+ in 3 days,VIX halves from peak,27.0,-35.9,20.0,34.3,5,0.4,80,4.0,25,False
+VIX up 40%+ in 3 days,VIX 8 pts below peak,25.0,-28.8,19.7,30.5,6,0.5,67,4.7,6,False
+VIX up 40%+ in 3 days,VIX halves OR 8 pts below peak (PARESH),25.0,-28.8,19.7,30.5,6,0.5,67,4.7,6,False
+VIX up 40%+ in 3 days,VIX 6 pts below peak,25.4,-30.5,19.0,32.0,6,0.5,50,3.6,2,False
+VIX up 40%+ in 3 days,VIX 10 pts below peak,29.1,-28.8,21.7,36.9,5,0.4,80,4.6,20,True
+VIX up 40%+ in 3 days,VIX 30% below peak,25.4,-28.8,19.6,31.4,6,0.5,50,3.4,3,False
+VIX up 40%+ in 3 days,VIX back under 16,12.4,-32.6,7.4,17.7,6,0.5,50,26.6,15,False

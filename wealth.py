@@ -17,7 +17,7 @@ import os, json, hashlib, datetime as dt
 import pandas as pd
 import core, outputs
 
-PARTS = [('mid10', 'MID 10 (both halves, real money)'), ('funds', 'Indian equity mutual funds (all 3 people)'),
+PARTS = [('mid10', 'Stock systems: MID 10 both halves + GROWTH 10 (real money, 50/50)'), ('funds', 'Indian equity mutual funds (all 3 people)'),
          ('us', 'US equity (S&P 500 fund / LRS)'), ('gold', 'Gold (GOLDBEES + gold funds)')]
 LABEL = dict(PARTS)
 SHORT = {'mid10': 'MID 10', 'funds': 'Equity funds', 'us': 'US', 'gold': 'Gold'}

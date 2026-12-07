@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-07",
+ "crash_on": false,
+ "nifty": {
+  "month": "Nov 2026",
+  "close": 26150.55,
+  "ath": 26202.95,
+  "dd": -0.0019997748345129684,
+  "live_close": 25698.9,
+  "live_dd": -0.023915103566280682
+ },
+ "total": 0.0,
+ "updated": "",
+ "source": "sheet",
+ "parts": [],
+ "actions": [],
+ "targets": {
+  "mid10": 40,
+  "funds": 35,
+  "us": 10,
+  "gold": 15
+ }
+}

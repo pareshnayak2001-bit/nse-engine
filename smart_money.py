@@ -378,7 +378,7 @@ def telegram(c, S):
     if not msgs: core.log.info('telegram: nothing new'); return
     text = '🧠 Smart money in your portfolio stocks (info only, MID 10 rule unchanged)\n' + '\n'.join(msgs[:25])
     if os.environ.get('SM_DRY_RUN') == 'true': core.log.info('dry run, not sent:\n%s', text); return
-    if outputs.telegram(c, text): open(p('sent.txt'), 'a').write('\n'.join(keys) + '\n')
+    if outputs.telegram(c, text, bot='news'): open(p('sent.txt'), 'a').write('\n'.join(keys) + '\n')
 
 # ───────────────────────── email section (called by daily_email.py on the first trading day of the month) ─────────────────────────
 def email_section(E, max_rows=12):

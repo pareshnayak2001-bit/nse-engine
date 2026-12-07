@@ -1,0 +1,62 @@
+exit,reentry,cagr,maxdd,h1,h2,exits,per_yr,whipsaw_pct,avg_missed,out_pct,beats_both_halves,beats_both_and_lower_dd
+MID 10 as it is (breadth -> gold switch),,27.0,-26.4,20.8,33.4,0,0.0,0,0.0,0,False,False
+1-day fall >= 3%,NIFTY above 20-DMA,22.9,-28.5,18.7,27.2,13,1.1,77,3.9,5,False,False
+1-day fall >= 3%,NIFTY above 50-DMA,21.7,-32.2,17.8,25.7,11,0.9,82,3.8,6,False,False
+1-day fall >= 3%,Breadth thrust (+15 pts in 10 days),14.2,-24.9,18.5,9.9,6,0.5,83,16.0,37,False,False
+1-day fall >= 3%,Stress score < 65,22.3,-31.6,16.5,28.5,10,0.9,80,4.5,7,False,False
+1-day fall >= 3%,After 20 days,19.5,-28.7,18.3,20.7,12,1.0,67,8.2,8,False,False
+1-day fall >= 3%,After 60 days,14.8,-34.5,17.4,12.1,9,0.8,67,9.9,18,False,False
+1-day fall >= 4%,NIFTY above 20-DMA,24.6,-29.5,19.8,29.6,5,0.4,60,1.5,2,False,False
+1-day fall >= 4%,NIFTY above 50-DMA,24.1,-32.3,18.8,29.5,5,0.4,80,2.7,3,False,False
+1-day fall >= 4%,Breadth thrust (+15 pts in 10 days),23.2,-24.9,19.5,26.9,3,0.3,67,24.2,28,False,False
+1-day fall >= 4%,Stress score < 65,24.1,-31.2,17.6,30.9,4,0.3,100,4.2,5,False,False
+1-day fall >= 4%,After 20 days,24.2,-29.5,19.9,28.7,5,0.4,60,6.9,3,False,False
+1-day fall >= 4%,After 60 days,23.5,-34.5,17.8,29.5,4,0.3,25,11.8,8,False,False
+1-day fall >= 5%,NIFTY above 20-DMA,24.9,-28.6,19.4,30.6,4,0.3,50,2.2,2,False,False
+1-day fall >= 5%,NIFTY above 50-DMA,24.3,-32.3,18.3,30.6,4,0.3,75,2.7,3,False,False
+1-day fall >= 5%,Breadth thrust (+15 pts in 10 days),24.6,-26.4,19.0,30.3,3,0.3,67,8.2,8,False,False
+1-day fall >= 5%,Stress score < 65,23.7,-31.2,17.1,30.6,3,0.3,100,4.5,4,False,False
+1-day fall >= 5%,After 20 days,24.4,-28.1,19.4,29.6,4,0.3,50,8.4,3,False,False
+1-day fall >= 5%,After 60 days,22.6,-34.5,17.4,27.9,3,0.3,33,11.8,6,False,False
+5-day fall >= 7%,NIFTY above 20-DMA,27.1,-28.6,21.1,33.4,2,0.2,50,1.3,1,False,False
+5-day fall >= 7%,NIFTY above 50-DMA,26.5,-32.3,20.0,33.4,2,0.2,50,3.8,2,False,False
+5-day fall >= 7%,Breadth thrust (+15 pts in 10 days),26.9,-26.4,20.6,33.4,2,0.2,50,0.4,8,False,False
+5-day fall >= 7%,Stress score < 65,25.8,-31.2,18.7,33.4,2,0.2,50,3.9,4,False,False
+5-day fall >= 7%,After 20 days,27.2,-28.1,21.2,33.4,2,0.2,0,0.0,1,False,False
+5-day fall >= 7%,After 60 days,26.1,-34.5,19.2,33.4,2,0.2,0,0.0,4,False,False
+5-day fall >= 10%,NIFTY above 20-DMA,26.7,-26.4,20.3,33.4,1,0.1,0,0.0,1,False,False
+5-day fall >= 10%,NIFTY above 50-DMA,26.7,-26.4,20.3,33.4,1,0.1,0,0.0,1,False,False
+5-day fall >= 10%,Breadth thrust (+15 pts in 10 days),24.5,-26.4,16.1,33.4,1,0.1,100,12.3,4,False,False
+5-day fall >= 10%,Stress score < 65,25.8,-26.4,18.6,33.4,1,0.1,100,6.6,3,False,False
+5-day fall >= 10%,After 20 days,26.7,-26.4,20.3,33.4,1,0.1,0,0.0,1,False,False
+5-day fall >= 10%,After 60 days,26.5,-26.4,19.9,33.4,1,0.1,0,0.0,2,False,False
+Stress score >= 80,NIFTY above 20-DMA,25.5,-32.8,19.9,31.4,12,1.0,67,4.3,3,False,False
+Stress score >= 80,NIFTY above 50-DMA,25.4,-31.2,19.3,31.6,8,0.7,75,3.2,5,False,False
+Stress score >= 80,Breadth thrust (+15 pts in 10 days),24.0,-24.9,21.1,26.8,4,0.3,75,21.0,30,False,False
+Stress score >= 80,Stress score < 65,24.5,-29.9,18.7,30.7,5,0.4,100,6.4,7,False,False
+Stress score >= 80,After 20 days,25.4,-33.0,20.2,30.7,8,0.7,62,6.3,5,False,False
+Stress score >= 80,After 60 days,24.5,-34.0,19.7,29.3,5,0.4,60,6.9,10,False,False
+India VIX 40% above its 50-day avg,NIFTY above 20-DMA,25.9,-28.5,20.2,31.8,13,1.1,62,2.9,5,False,False
+India VIX 40% above its 50-day avg,NIFTY above 50-DMA,25.1,-32.2,19.4,31.0,12,1.0,67,3.4,7,False,False
+India VIX 40% above its 50-day avg,Breadth thrust (+15 pts in 10 days),23.9,-27.7,21.2,26.6,7,0.6,71,10.9,33,False,False
+India VIX 40% above its 50-day avg,Stress score < 65,24.9,-31.6,18.0,32.2,15,1.3,60,4.5,9,False,False
+India VIX 40% above its 50-day avg,After 20 days,24.7,-28.7,21.0,28.4,11,0.9,73,5.5,7,False,False
+India VIX 40% above its 50-day avg,After 60 days,25.1,-34.5,22.7,27.5,9,0.8,44,9.7,18,False,False
+Breadth < 30%,NIFTY above 20-DMA,25.2,-28.9,17.9,33.0,32,2.7,69,2.4,9,False,False
+Breadth < 30%,NIFTY above 50-DMA,25.2,-27.6,18.8,31.9,22,1.9,77,2.6,10,False,False
+Breadth < 30%,Breadth thrust (+15 pts in 10 days),21.9,-29.1,18.1,25.7,8,0.7,88,12.3,31,False,False
+Breadth < 30%,Stress score < 65,23.7,-30.6,18.4,29.1,28,2.4,75,2.9,11,False,False
+Breadth < 30%,After 20 days,25.6,-31.0,19.4,32.1,19,1.6,68,4.7,13,False,False
+Breadth < 30%,After 60 days,24.9,-29.6,21.2,28.6,10,0.9,70,7.8,20,False,False
+Breadth down 20 pts in 10 days,NIFTY above 20-DMA,25.0,-33.7,18.5,31.9,10,0.9,80,2.1,5,False,False
+Breadth down 20 pts in 10 days,NIFTY above 50-DMA,26.9,-28.5,22.2,31.7,9,0.8,67,2.7,9,False,False
+Breadth down 20 pts in 10 days,Breadth thrust (+15 pts in 10 days),23.7,-28.5,20.2,27.2,6,0.5,67,14.0,40,False,False
+Breadth down 20 pts in 10 days,Stress score < 65,26.1,-27.0,19.7,32.9,9,0.8,89,3.3,9,False,False
+Breadth down 20 pts in 10 days,After 20 days,25.8,-32.4,21.8,29.8,10,0.9,60,2.4,7,False,False
+Breadth down 20 pts in 10 days,After 60 days,27.2,-28.5,20.4,34.4,8,0.7,50,5.4,16,False,False
+1-day >= 3% OR 5-day >= 7%,NIFTY above 20-DMA,22.9,-28.5,18.7,27.2,13,1.1,77,3.9,5,False,False
+1-day >= 3% OR 5-day >= 7%,NIFTY above 50-DMA,21.7,-32.2,17.8,25.7,11,0.9,82,3.8,6,False,False
+1-day >= 3% OR 5-day >= 7%,Breadth thrust (+15 pts in 10 days),14.2,-24.9,18.5,9.9,6,0.5,83,16.0,37,False,False
+1-day >= 3% OR 5-day >= 7%,Stress score < 65,22.3,-31.6,16.5,28.5,10,0.9,80,4.5,7,False,False
+1-day >= 3% OR 5-day >= 7%,After 20 days,19.5,-28.7,18.3,20.7,12,1.0,67,8.2,8,False,False
+1-day >= 3% OR 5-day >= 7%,After 60 days,14.8,-34.5,17.4,12.1,9,0.8,67,9.9,18,False,False
