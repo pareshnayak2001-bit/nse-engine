@@ -86,10 +86,30 @@ def write_live_app(c=None):
     import gzip, re
     c = c or core.cfg()
     raw = core.http_get('https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz', timeout=120)
-    txt = gzip.decompress(raw).decode('utf-8', 'replace'); keys = {}
+    txt = gzip.decompress(raw).decode('utf-8', 'replace'); keys = {}; names = {}
     for m in re.finditer(r'\{[^{}]*"segment"\s*:\s*"NSE_EQ"[^{}]*\}', txt):
         r = json.loads(m.group(0))
-        if r.get('instrument_type') in ('EQ', 'BE', 'BZ', 'SM', 'ST'): keys.setdefault(r.get('trading_symbol'), r.get('instrument_key'))
+        if r.get('instrument_type') in ('EQ', 'BE', 'BZ', 'SM', 'ST'):
+            keys.setdefault(r.get('trading_symbol'), r.get('instrument_key')); names.setdefault(r.get('trading_symbol'), r.get('name') or '')
+    # every NSE stock (symbol -> [Upstox key, company name]) so the live app can search and paper trade any of them:
+    # browsers can't read Upstox's own list (no CORS), but they can read this file from GitHub (Dec 2026)
+    try:
+        allsym = {s: [k, names.get(s, '')] for s, k in sorted(keys.items()) if s and k}
+        # plus BSE-only companies (equity shares whose ISIN isn't on NSE), marked 'BSE'; a symbol that clashes gets '-BSE'
+        try:
+            nse_isin = {k.split('|', 1)[1] for k in keys.values() if k and '|' in k}; nb = 0
+            btxt = gzip.decompress(core.http_get('https://assets.upstox.com/market-quote/instruments/exchange/BSE.json.gz', timeout=120)).decode('utf-8', 'replace')
+            for m in re.finditer(r'\{[^{}]*"segment"\s*:\s*"BSE_EQ"[^{}]*\}', btxt):
+                r = json.loads(m.group(0)); isin = r.get('isin') or (r.get('instrument_key') or '').split('|')[-1]; sym = r.get('trading_symbol')
+                if not sym or not r.get('instrument_key') or not isin.startswith('INE') or isin[7:9] != '01' or isin in nse_isin: continue
+                if r.get('instrument_type') in ('F', 'G', 'FI', 'GS', 'DB'): continue
+                if sym in allsym: sym = sym + '-BSE'
+                if sym not in allsym: allsym[sym] = [r['instrument_key'], r.get('name') or '', 'BSE']; nse_isin.add(isin); nb += 1
+            core.log.info('nse_symbols.json: + %d BSE-only stocks', nb)
+        except Exception as e: core.log.warning('BSE list not added: %s', e)
+        json.dump(allsym, open(core.paper_path('nse_symbols.json'), 'w'), separators=(',', ':'))
+        core.log.info('nse_symbols.json: %d stocks (NSE + BSE-only)', len(allsym))
+    except Exception as e: core.log.warning('nse_symbols.json not saved: %s', e)
     ref = pd.read_csv(core.paper_path('live_ref.csv'))
     cands = list(pd.read_csv(core.paper_path('candidates.csv'))['symbol'])[:20]
     num = lambda x: None if x is None or pd.isna(x) else float(x)
