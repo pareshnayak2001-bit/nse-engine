@@ -330,7 +330,7 @@ def main():
         st_ = st if pid_ == MAIN else (json.load(open(hp_)) if os.path.exists(hp_) else {})
         ts_ = float(p10_.get('trailing_stop') or 0)
         def _sec(p10, st, ts, share):
-            parts.append(f'<h2 style="margin:16px 0 4px">{"🌱" if "growth" in p10.get("id", "") else "🚀"} {esc(dict(mid10="MID 10", growth10="GROWTH 10", growth20="GROWTH 20").get(p10.get("id"), p10.get("name", "MID 10")))} <span style="font-size:13px;color:#555">· {share}% of stock money</span></h2>')
+            parts.append(f'<h2 style="margin:16px 0 4px">{"🌱" if "growth" in p10.get("id", "") else "🚀"} {esc(dict(mid10="MID 10", growth10="GROWTH 10", growth20="GROWTH 20").get(p10.get("id"), p10.get("name", "MID 10")))} <span style="font-size:13px;color:#555">· {share}% of stock money</span> <span style="font-size:12px;background:#e6f4ea;color:#137333;border-radius:8px;padding:1px 7px">✅ FINAL · real money</span></h2>')
             logp = os.path.join(core.HERE, core.paper_file(p10, 'paper_log.csv'))
             if os.path.exists(logp):
                 L = pd.read_csv(logp); L = L[L['exec_date'].astype(str) == day]
