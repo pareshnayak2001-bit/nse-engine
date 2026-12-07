@@ -8,7 +8,6 @@ mkdir -p data/logs; LOG="data/logs/local_${JOB}.log"; exec >>"$LOG" 2>&1
 echo; echo "===== $JOB start $(date '+%Y-%m-%d %H:%M:%S')"
 set -a; [ -f .env ] && . ./.env; set +a
 [ -f sa.json ] && export GOOGLE_SA_JSON="$ROOT/sa.json"
-if [ -z "$GMAIL_USER$TELEGRAM_BOT_TOKEN" ] && [ "$JOB" != "info" ]; then echo "no secrets in .env yet: skipped"; exit 0; fi
 PY="$ROOT/.venv/bin/python"
 
 # one job at a time (git + shared files); wait up to 90 min for a running one
@@ -22,11 +21,11 @@ commit() {  # commit + push given paths (pushes to main trigger no workflow)
   git add -A "$@" 2>/dev/null
   if git diff --cached --quiet; then echo "nothing to commit"; else
     git -c user.name="nse-engine bot (Mac)" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "$MSG $(date +%Y-%m-%d_%H%M) [mac]"
-    for t in 1 2 3 4; do git pull --rebase --quiet && git push --quiet && break; sleep $((t*15)); done
+    for t in 1 2 3 4; do git pull --rebase --autostash --quiet && git push --quiet && break; sleep $((t*15)); done
   fi
 }
 
-git stash -q 2>/dev/null; git pull --rebase --quiet || echo "git pull failed"; git stash pop -q 2>/dev/null
+git pull --rebase --autostash --quiet || echo "git pull failed"
 
 case "$JOB" in
 engine)
