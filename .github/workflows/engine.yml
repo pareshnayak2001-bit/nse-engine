@@ -153,6 +153,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python strong_list.py
 
+      - name: 🔥 Strong themes for the app (industry groups with improving momentum + their top stocks, info only)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python themes.py
+
       - name: BSE-only watch tab (stocks on BSE but not NSE)
         id: bse
         if: github.event.schedule != '37 4 * * 6'
