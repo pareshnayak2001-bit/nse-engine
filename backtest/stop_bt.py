@@ -50,7 +50,7 @@ def fy_rates(fy):  # fy = year in which the FY starts (FY2018-19 -> 2018)
     if fy >= 2018: return .15, .10, 100000
     return .15, 0.0, 0.0
 
-def simulate(dates, Cx, Ox, Hx, Lx, cols, ranks, expo, sig_days, N, stop, refill, regime, cash_rate=0.0):
+def simulate(dates, Cx, Ox, Hx, Lx, cols, ranks, expo, sig_days, N, stop, refill, regime, cash_rate=0.0, block=None, block_mode='next'):
     """Daily simulation with numpy arrays. ranks: dict day-index -> list of column indices (best first, up to 60)."""
     keep = 2 * N; cash = CAP; pos = {}  # col -> dict(u, cost, entry_px, entry_day, peak)
     nav = np.empty(len(dates)); trades = []; nstops = 0; pending = None; refill_q = []
@@ -144,7 +144,16 @@ def simulate(dates, Cx, Ox, Hx, Lx, cols, ranks, expo, sig_days, N, stop, refill
         if d in sig_days:
             r = ranks.get(d, []); held = [j for j in pos]
             zone = set(r[:keep]); kept = [j for j in held if j in zone]
-            target = (kept + [j for j in r if j not in kept])[:N]
+            if block is None: target = (kept + [j for j in r if j not in kept])[:N]
+            else:   # entry filter: new buys only (holdings are never sold by it); blocked -> next ranked, or slot left in cash
+                bad = block(d); target = list(kept); slots = N - len(kept)
+                for j in r:
+                    if slots <= 0: break
+                    if j in kept: continue
+                    if j in bad:
+                        if block_mode == 'cash': slots -= 1
+                        continue
+                    target.append(j); slots -= 1
             pending = (set(target), expo[d] if regime else 1.0)
     nav = pd.Series(nav[start:], index=dates[start:])
     return nav, trades, nstops, tax_paid
