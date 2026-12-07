@@ -109,6 +109,14 @@ def parse(html):
     if o.get('pe') and o.get('pg3') and o['pg3'] > 0: o['peg'] = o['pe'] / o['pg3']
     return o
 
+def excellent(o):
+    """1 if the company passes the strict RPEL-like bar (see main), else 0. o = parse() output or a fund_app row."""
+    v = lambda k: (lambda x: None if x is None or (isinstance(x, float) and math.isnan(x)) else x)(o.get(k))
+    ge = lambda k, lo: v(k) is not None and v(k) >= lo
+    pg5 = v('pg5') if v('pg5') is not None else v('pg3')
+    return int(ge('roce', 25) and ge('roce3', 20) and v('de') is not None and v('de') <= 0.3 and ge('pg3', 20)
+               and pg5 is not None and pg5 >= 20 and ge('eps_g', 25) and ge('profit', 1e-9))
+
 def pick():
     S = {}
     for p in glob.glob(os.path.join(core.HERE, 'state', 'holdings*.json')):
@@ -160,6 +168,9 @@ def main():
     num = sum(w * x.fillna(.5) for x, w in W); D['fund'] = (100 * num / sum(w for _, w in W)).round(0)
     D['tech'] = g('tech').fillna(50)
     D['rating'] = (.5 * D['fund'] + .5 * D['tech']).round(0)
+    # 🏆 Excellent business (PARESH 7 Dec, RPEL-like; backtest/excellent_bt.py): ROCE 25%+ (3-yr avg 20%+), debt/equity <= 0.3,
+    # profit growth 20%+/yr over 3 AND 5 years (3 if 5 not shown), TTM EPS +25%. Info only: as a portfolio rule it did not beat GROWTH 10.
+    D['excel'] = [excellent(r) for r in D.to_dict('records')]
     D = D.sort_values('rating', ascending=False); D['rank'] = range(1, len(D) + 1)
     for k in D.columns:
         if D[k].dtype.kind == 'f': D[k] = D[k].round(2)
