@@ -9,6 +9,7 @@ A stock is listed when TTM EPS is up 30%+ on a year ago, sales grow fast (3-yr s
 sales 25%+ above the same quarter last year) and TTM profit is positive. Each row carries what the company does
 (Screener's About box), its growth numbers, valuation, whether the chart is bullish (above its 200-day average) and
 good_biz = a sound business: ROCE 15%+, debt/equity 0.5 or less, 3-yr operating cash flow at least half of profit.
+excel = 🏆 excellent business (strict RPEL-like bar, fund_app.excellent). Info only.
 """
 import os, json, time
 import numpy as np, pandas as pd
@@ -54,7 +55,7 @@ def main():
                      'cr_day': round(adv[s] / 1e7, 1), 'vs200': None if vs200 is None else round(vs200, 1), 'rs': round(float(rs.get(s, np.nan)), 0) if pd.notna(rs.get(s)) else None,
                      'r6': round(100 * float(r_(126).get(s)), 1) if pd.notna(r_(126).get(s)) else None, 'bullish': int(vs200 is not None and vs200 > 0),
                      'cfo_np': g('cfo_np'), 'good_biz': int((g('roce') or 0) >= 15 and g('de') is not None and g('de') <= 0.5 and (g('cfo_np') or 0) >= 0.5),
-                     'held': ' + '.join(held.get(s, [])), 'date': str(t.date())})
+                     'excel': fund_app.excellent(o), 'held': ' + '.join(held.get(s, [])), 'date': str(t.date())})
     if not rows: core.log.warning('growth_list: no stocks (pages fetched %d)', fetched); return
     D = pd.DataFrame(rows)
     D = D.sort_values(['good_biz', 'bullish', 'rs'], ascending=[False, False, False])
