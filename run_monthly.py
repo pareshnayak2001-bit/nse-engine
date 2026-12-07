@@ -104,7 +104,7 @@ def write_live_app(c=None):
             d, px = ent.get(s, ((st.get('bought') or {}).get(s) or '', None))
             rows.append({'sym': s, 'key': keys.get(s), 'units': float(u), 'entry': px, 'since': d,
                          'exit': num((st.get('exit_level') or {}).get(s)), 'peak': num((st.get('peak') or {}).get(s))})
-        return {'id': pid, 'title': title, 'rule': rule, 'capital': cap, 'cash': float(st.get('cash') or 0),
+        return {'id': pid, 'title': title, 'rule': rule, 'final': bool(P.get('final')), 'capital': cap, 'cash': float(st.get('cash') or 0),
                 'start': st.get('start'), 'bench0': st.get('bench0') or {}, 'exposure': float(st.get('exposure') or 1),
                 'gold_units': float(st.get('gold_units') or 0), 'pending': bool(st.get('pending')), 'rows': rows,
                 'targets': list((st.get('pending') or {}).get('target') or []), 'signal_date': (st.get('pending') or {}).get('signal_date'),
@@ -432,8 +432,13 @@ def make_signal(c, F, t, P, st, navp):
         open(os.path.join(core.HERE, core.paper_file(P, 'latest_signal.txt')), 'w').write(text)
         try: outputs.telegram(c, text)
         except Exception as e: core.log.error('telegram failed: %s', e)
-        try: outputs.sheet(c, hdr, rows, lines[:5], tab=P.get('sheet_tab'))
+        status = (FINAL_LINE if P.get('final') else PAPER_LINE)
+        try: outputs.sheet(c, hdr, rows, [status] + lines[:5], tab=P.get('sheet_tab'))
         except Exception as e: core.log.error('sheet failed: %s', e)
+
+# 7 Dec 2026 (PARESH: "tag the list as final"): the decided system = config portfolios with final: true
+FINAL_LINE = '✅ FINAL SYSTEM · REAL MONEY: 50% MID 10 (two halves) + 50% GROWTH 10. Decided 7 Dec 2026.'
+PAPER_LINE = '📄 PAPER ONLY · not part of the final system (comparison / info).'
 
 if __name__ == '__main__':
     main()
