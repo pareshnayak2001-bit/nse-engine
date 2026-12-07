@@ -45,7 +45,11 @@ jobs:
     env:
       TZ: Asia/Kolkata
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
+      CALLMEBOT_KEY: ${{ secrets.CALLMEBOT_KEY }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_NEWS_BOT_TOKEN: ${{ secrets.TELEGRAM_NEWS_BOT_TOKEN }}
+      TELEGRAM_NEWS_CHAT_ID: ${{ secrets.TELEGRAM_NEWS_CHAT_ID }}
       SHEET_ID: ${{ secrets.SHEET_ID }}
       GMAIL_USER: ${{ secrets.GMAIL_USER }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -87,6 +91,8 @@ jobs:
 
       - name: Paper run
         if: github.event.schedule != '37 4 * * 6'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # GROWTH promoter review (promoter_ai.py), only for flagged new buys
         run: |
           if [ "${{ inputs.force }}" = "true" ]; then python run_monthly.py --force; else python run_monthly.py; fi
 
@@ -103,6 +109,12 @@ jobs:
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         run: python crash_sheet.py
+
+      - name: Market stress score for the live app Risk tab (info only)
+        id: crashrisk
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python crash_risk.py
 
       - name: Watchlists (IPO tracker, VCP breakouts info tab, NSE Ltd on BSE)
         id: watch
@@ -126,6 +138,20 @@ jobs:
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         run: python fund_app.py
+
+      - name: Growth list for the app and sheet (all NSE stocks >= Rs 1 Cr/day, info only)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python growth_list.py
+
+      - name: 💎 Strong shares list for the app (8 strict tests + L&T-type leaders, Gemini notes, info only)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python strong_list.py
 
       - name: BSE-only watch tab (stocks on BSE but not NSE)
         id: bse

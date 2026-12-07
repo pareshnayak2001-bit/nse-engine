@@ -6,8 +6,8 @@ Also saves state/crash_auto.csv; the daily email shows its last 30 rows.
 Same columns and logic as the sheet:
   NIFTY 500 % above its 5/10/50/100/200/300/400/500-day average; 'DMA chg 4d' = 500-DMA % minus 4 days ago;
   SIGNAL = BUY if that change rose by >= 1.7 vs yesterday, SELL if it fell by >= 1.7.
-  Dollar/INR, Dollar index, US 10-year yield, gold, silver, crude: % away from their own 50-day average.
-  FOREX = RBI reserves weekly change (read from the sheet's own 'M FOREX' tab), Mean Dev = reserves - $600 bn.
+  Dollar/INR, Dollar index, US 10-year yield, gold, silver, Brent crude (was the USO ETF): % away from their own 50-day average.
+  FOREX = India's reserves monthly change (FRED/IMF, no sheet needed; the sheet's 'M FOREX' tab only as a fallback), Mean Dev = reserves - $600 bn.
   VIX = India VIX, its % change and the change of that ('double diff').
   TREND = distribution days in the last 25 sessions (NIFTY 500 down >= 0.2% on higher NSE traded value than the day before).
   GSR = gold / silver ratio (gold futures / SLV, as in the sheet) with the sheet's fear bands.
@@ -44,6 +44,14 @@ def forex(gc):
     x = x[(x['date'] > '2000-01-01') & (x['date'] < pd.Timestamp.today() + pd.Timedelta(days=3))]
     return x.drop_duplicates('date', keep='last').set_index('date').sort_index()
 
+def forex_fred():
+    """6 Dec 2026 (PARESH: independent of the sheets): India's reserves from FRED (IMF data, monthly, $ millions, excluding gold;
+    usually 1-2 months behind). FOREX = month-on-month change in bps, Mean Dev = reserves ($ bn) - 600."""
+    r = fred('TRESEGINM052N') / 1000
+    # dated to the end of the month it describes (published later, so no look-ahead for an info reading)
+    r.index = r.index + pd.offsets.MonthEnd(0)
+    return pd.DataFrame({'fx': (10000 * r.pct_change()).round(1), 'mean_dev': (r - 600).round(2)})
+
 def build(c, gc=None):
     n5 = yf_close('^CRSLDX')                                   # NIFTY 500
     d = pd.DataFrame({'close': n5}); d = d[d.index >= START]
@@ -54,7 +62,7 @@ def build(c, gc=None):
     d['SIGNAL'] = np.where(k >= 1.7, 'BUY', np.where(k <= -1.7, 'SELL', ''))
     var50 = lambda s: (100 * (s / s.rolling(50, min_periods=40).mean() - 1)).reindex(d.index, method='ffill').round(2)
     macro = {}
-    for name, t in [('Dollar/INR', 'INR=X'), ('Dollar index', 'DX-Y.NYB'), ('Gold', 'GC=F'), ('Silver', 'SI=F'), ('Crude', 'USO'), ('SLV', 'SLV'), ('VIX', '^INDIAVIX')]:
+    for name, t in [('Dollar/INR', 'INR=X'), ('Dollar index', 'DX-Y.NYB'), ('Gold', 'GC=F'), ('Silver', 'SI=F'), ('Crude', 'BZ=F'), ('SLV', 'SLV'), ('VIX', '^INDIAVIX')]:
         try: macro[name] = yf_close(t)
         except Exception as e: core.log.warning('crash sheet: %s failed: %s', t, e)
     try: macro['Bond yield'] = yf_close('^TNX')            # US 10-year yield x10 (the sheet used FRED DGS10 x10)
@@ -63,11 +71,15 @@ def build(c, gc=None):
         try: macro['Bond yield'] = fred('DGS10')
         except Exception as e2: core.log.warning('crash sheet: FRED DGS10 failed: %s', e2)
     d['Dollar/INR'] = var50(macro['Dollar/INR']) if 'Dollar/INR' in macro else np.nan
-    if gc is not None:
-        try:
-            F = forex(gc).reindex(d.index, method='ffill')
-            d['FOREX'] = F['fx']; d['Mean Dev'] = F['mean_dev']; d['Forex diff'] = d['Mean Dev'].diff().round(2)
+    F = None
+    try: F = forex_fred()
+    except Exception as e: core.log.warning('crash sheet: FRED reserves failed (%s); trying the sheet M FOREX tab', e)
+    if F is None and gc is not None:
+        try: F = forex(gc)
         except Exception as e: core.log.warning('crash sheet: M FOREX not readable: %s', e)
+    if F is not None:
+        F = F.reindex(F.index.union(d.index)).ffill().reindex(d.index)
+        d['FOREX'] = F['fx']; d['Mean Dev'] = F['mean_dev']; d['Forex diff'] = d['Mean Dev'].diff().round(2)
     for k2 in ['Dollar index', 'Bond yield', 'Gold', 'Silver', 'Crude']:
         d[k2] = var50(macro[k2]) if k2 in macro else np.nan
     if 'VIX' in macro:

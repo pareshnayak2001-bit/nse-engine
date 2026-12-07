@@ -204,12 +204,25 @@ def board(C, V, Cf):
     B['bigvol'] = bd
     # RS rating 1-99 (IBD-style: 12-month return with the latest 3 months counted twice), new highs / lows today
     r_ = lambda k: px / c.iloc[-1 - k] - 1 if len(c) > k else pd.Series(np.nan, index=syms)
-    rsr = .4 * r_(63) + .2 * r_(126) + .2 * r_(189) + .2 * r_(min(252, len(c) - 2))
+    # 6 Dec 2026 (PARESH): recent IPOs had no RS (no price 3-12 months back) and fell out of every scan. A stock listed
+    # >= 40 trading days uses its return since listing for each period it has not lived through yet.
+    first = c.apply(lambda x: x.first_valid_index()); age = c.notna().sum()
+    p0 = pd.Series({s_: c.at[first[s_], s_] if pd.notna(first[s_]) else np.nan for s_ in syms})
+    since = px / p0 - 1
+    rk = lambda k: r_(k).where(r_(k).notna() | (age < 40), since)
+    rsr = .4 * rk(63) + .2 * rk(126) + .2 * rk(189) + .2 * rk(min(252, len(c) - 2))
     B['rs'] = (rsr.rank(pct=True) * 98 + 1).round(0)
     B['r20'] = (100 * r_(20)).round(1)
     for k, n_ in [('h1m', 21), ('h6m', 126), ('h52', 252)]:
         B[k] = (px >= c.rolling(n_, min_periods=min(n_, 60)).max().iloc[-1] * .9999).astype(int)
     B['l52'] = (px <= c.rolling(252, min_periods=60).min().iloc[-1] * 1.0001).astype(int)
+    # for the app's Minervini / Darvas screens: price vs 50/150/200-day averages, 200-day slope, distance from the 52w low, volume dry-up
+    ma = lambda n_: c.rolling(n_, min_periods=int(n_ * .6)).mean()
+    s200s = ma(200)
+    B['vs50'] = (100 * (px / ma(50).iloc[-1] - 1)).round(1); B['vs150'] = (100 * (px / ma(150).iloc[-1] - 1)).round(1)
+    B['up200'] = (100 * (s200s.iloc[-1] / s200s.iloc[-22] - 1)).round(2) if len(c) > 22 else np.nan
+    B['from_low'] = (100 * (px / c.rolling(252, min_periods=60).min().iloc[-1] - 1)).round(1)
+    B['dry'] = (v.iloc[-10:].mean() / v.iloc[-60:-10].mean()).round(2)
     B['cr_day'] = ((c * v).iloc[-20:].median() / 1e7).round(1)
     pr = lambda x: x.rank(pct=True).fillna(0)
     sc = .30 * pr(B.get('r100', B['r30'])) + .25 * pr(B['r30']) + .10 * pr(B['r10']) + .15 * pr(B['vs200']) + .10 * pr(B['off_high']) + .10 * pr(up_vol)

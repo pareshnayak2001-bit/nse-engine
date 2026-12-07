@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """📊 RATINGS for the live app (state/fund_app.csv). Info only: MID 10 rules are not touched.
 
-Stocks: paper holdings, the Top 150 watch list, the Quality list, recent IPOs on the strong side and the 100 best of the
-all-stocks board (state/universe_board.csv). Up to ~350 stocks.
+Stocks: paper holdings, the Top 150 watch list, the Quality list and the whole all-stocks board (state/universe_board.csv,
+~900 index stocks + IPOs; fills over ~2 weeks at FUND_FETCH pages per run). Also feeds the app's Screener-style screens.
 
 Fundamentals come from the public Screener company page (no login; cached in data/screener, refreshed when older than
 14 days, at most FUND_FETCH new pages per run, 8 s apart): price, market cap, P/E, book value, ROCE, ROE, TTM sales / profit /
@@ -56,6 +56,15 @@ def parse(html):
         elif n == 'roce': o['roce'] = v
         elif n == 'roe': o['roe'] = v
         elif n.startswith('dividend yield'): o['dy'] = v
+    m = re.search(r'class="[^"]*\babout\b[^"]*"[^>]*>([\s\S]{20,3000}?)</div>', html)
+    if m:   # what the company does (Screener's 'About' box), first sentence or two, for the app's 🌱 Growth list
+        t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(1))).replace('&amp;', '&').replace('&#39;', "'").strip()
+        t = re.sub(r'\[\d+\]', '', t).strip()
+        out_ = ''
+        for sent in re.split(r'(?<=[.!?])\s+', t):
+            if len(out_) + len(sent) > 220 and out_: break
+            out_ += (' ' if out_ else '') + sent
+        o['about'] = out_[:240]
     pl, _ = _table(html, 'profit-loss')
     sales = _row(pl, 'sales', 'revenue'); np_ = _row(pl, 'net profit'); eps = _row(pl, 'eps in rs')
     if sales: o['sales'] = sales[-1]
@@ -68,10 +77,23 @@ def parse(html):
     if len(qe) >= 8:
         a, b = sum(qe[-4:]), sum(qe[-8:-4])
         if b > 0: o['eps_g'] = 100 * (a / b - 1)          # TTM EPS vs the 4 quarters a year earlier (better than annual)
-    m = re.search(r'Compounded Profit Growth[\s\S]*?3 Years:\s*</td>\s*<td>\s*(-?[\d.,]+)\s*%', html)
-    if m: o['pg3'] = _num(m.group(1))
-    m = re.search(r'Compounded Sales Growth[\s\S]*?3 Years:\s*</td>\s*<td>\s*(-?[\d.,]+)\s*%', html)
-    if m: o['sg3'] = _num(m.group(1))
+    qs, qp = _row(q, 'sales', 'revenue'), _row(q, 'net profit')
+    yoy = lambda v, i: 100 * (v[i] / v[i - 4] - 1) if len(v) >= 4 - i and v[i - 4] and v[i - 4] > 0 and v[i] is not None else None
+    if len(qs) >= 5: o['qs_g'] = yoy(qs, -1)                       # latest quarter vs same quarter a year ago (CANSLIM 'C')
+    if len(qp) >= 5: o['qp_g'] = yoy(qp, -1)
+    if len(qp) >= 6: o['qp_prev'] = yoy(qp, -2)                     # the quarter before, to see acceleration
+    for key, lab in [('pg', 'Compounded Profit Growth'), ('sg', 'Compounded Sales Growth')]:
+        for yrs in (3, 5):
+            m = re.search(lab + r'[\s\S]*?' + str(yrs) + r' Years:\s*</td>\s*<td>\s*(-?[\d.,]+)\s*%', html)
+            if m: o[f'{key}{yrs}'] = _num(m.group(1))
+    cf, _ = _table(html, 'cash-flow')
+    cfo = _row(cf, 'cash from operating')
+    if cfo:
+        o['cfo'] = cfo[-1]
+        if np_ and len(np_) >= 4 and len(cfo) >= 3 and sum(np_[-4:-1]) > 0: o['cfo_np'] = sum(cfo[-3:]) / sum(np_[-4:-1])   # 3-yr operating cash flow vs profit
+    ra, _ = _table(html, 'ratios')
+    rc = _row(ra, 'roce')
+    if len(rc) >= 3: o['roce3'] = sum(rc[-3:]) / 3                  # 3-year average ROCE (for the 💎 Strong list)
     bs, _ = _table(html, 'balance-sheet')
     eq, res, bor = _row(bs, 'equity capital'), _row(bs, 'reserves'), _row(bs, 'borrowings')
     if eq and res and bor and (eq[-1] + res[-1]) > 0: o['de'] = bor[-1] / (eq[-1] + res[-1])
@@ -94,7 +116,7 @@ def pick():
             h = json.load(open(p))
             for s in list(h.get('units', {})) + list((h.get('pending') or {}).get('target', [])): S.setdefault(s, 'holding')
         except Exception: pass
-    for f, why, n in [('watch150.csv', 'top150', 150), ('quality_app.csv', 'quality', 250), ('quality_list.csv', 'quality', 250), ('universe_board.csv', 'board', 100)]:
+    for f, why, n in [('watch150.csv', 'top150', 150), ('quality_app.csv', 'quality', 250), ('quality_list.csv', 'quality', 250), ('universe_board.csv', 'board', 1000)]:
         p = core.paper_path(f)
         if os.path.exists(p):
             try:
@@ -111,7 +133,7 @@ def pct(x, good_high=True):
 
 def main():
     c = core.cfg(); core.setup_logging(c, 'fund_app')
-    S = pick(); budget = int(os.environ.get('FUND_FETCH', '60')); gap = c['data'].get('screener_gap_seconds', 8)
+    S = pick(); budget = int(os.environ.get('FUND_FETCH', '100')); gap = c['data'].get('screener_gap_seconds', 8)
     os.makedirs(os.path.join(c['data']['path'], 'screener'), exist_ok=True)
     rows, fetched = [], 0
     for s, why in S.items():
@@ -127,7 +149,7 @@ def main():
     if not rows: core.log.warning('fund_app: no pages'); return
     D = pd.DataFrame(rows).set_index('symbol')
     B = pd.read_csv(core.paper_path('universe_board.csv')).set_index('symbol') if os.path.exists(core.paper_path('universe_board.csv')) else pd.DataFrame()
-    for k in ['score', 'r5', 'r30', 'close', 'bigvol']:
+    for k in ['score', 'r5', 'r30', 'close', 'bigvol', 'rs', 'vs50', 'vs150', 'vs200', 'up200', 'off_high', 'from_low', 'dry']:
         if k in B: D['tech' if k == 'score' else k] = B[k].reindex(D.index)
     if 'close' in D: D['price'] = D['close'].fillna(D['price']); D = D.drop(columns='close')
     g = lambda k: D[k] if k in D else pd.Series(np.nan, index=D.index)

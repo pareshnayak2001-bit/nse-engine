@@ -1,5 +1,5 @@
 """Optional outputs. Secrets come only from environment variables, never from files in this folder.
-  Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+  Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (portfolio bot); optional TELEGRAM_NEWS_BOT_TOKEN, TELEGRAM_NEWS_CHAT_ID (news bot)
   Google Sheet: GOOGLE_SA_JSON (path to a service-account key file), SHEET_ID (share the sheet with the service account)"""
 import os, json, urllib.request, urllib.parse, logging
 log = logging.getLogger('engine')
@@ -9,10 +9,50 @@ def _on(c, key, *env):
     if v == 'auto': return all(os.environ.get(e) for e in env)    # on when the secrets are present
     return bool(v)
 
-def telegram(c, text):
-    if not _on(c, 'telegram', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID'): log.info('telegram off; message was:\n%s', text); return False
-    tok, chat = os.environ.get('TELEGRAM_BOT_TOKEN'), os.environ.get('TELEGRAM_CHAT_ID')
-    if not tok or not chat: log.warning('telegram enabled but TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set'); return False
+BOTS = {'portfolio': ('TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID'),
+        'news': ('TELEGRAM_NEWS_BOT_TOKEN', 'TELEGRAM_NEWS_CHAT_ID')}
+
+def tg_target(bot='portfolio', fallback=True):
+    """(token, chat) for a bot. 'portfolio' = the original bot (MID 10 / GROWTH / risk alerts).
+    'news' = the news bot; until its token is set it falls back to the original bot (fallback=False: nothing)."""
+    t, ch = BOTS.get(bot, BOTS['portfolio'])
+    tok, chat = os.environ.get(t, '').strip(), os.environ.get(ch, '').strip()
+    if bot != 'portfolio' and tok and not chat:
+        chat = os.environ.get('TELEGRAM_CHAT_ID', '').strip()      # same person: the news bot can reuse the chat id
+    if (not tok or not chat) and bot != 'portfolio':
+        return tg_target('portfolio') if fallback else ('', '')
+    return tok, chat
+
+def whatsapp(c, text):
+    """Copy a message to PARESH's own WhatsApp through the free CallMeBot service (secrets WHATSAPP_PHONE + CALLMEBOT_KEY).
+    Text only, sends only to the owner's number, a few seconds apart. Off when the secrets are missing. Never raises."""
+    phone, key = os.environ.get('WHATSAPP_PHONE', '').strip().lstrip('+'), os.environ.get('CALLMEBOT_KEY', '').strip()
+    if not (phone and key): return False
+    import time
+    try:
+        for i in range(0, len(text), 1500):
+            q = urllib.parse.urlencode({'phone': phone, 'text': text[i:i + 1500], 'apikey': key})
+            urllib.request.urlopen(f'https://api.callmebot.com/whatsapp.php?{q}', timeout=45).read()
+            time.sleep(3)
+        return True
+    except Exception as e:
+        log.warning('whatsapp send failed: %s', type(e).__name__); return False
+
+def _wa_wanted(c, bot, wa):
+    """config outputs.whatsapp: 'key' (default: portfolio alerts + news digest), 'all' (every Telegram message), 'off'."""
+    mode = str(((c or {}).get('outputs') or {}).get('whatsapp', 'key')).lower()
+    if mode in ('off', 'false', 'none', '0'): return False
+    return mode == 'all' or wa or bot == 'portfolio'
+
+def telegram(c, text, bot='portfolio', fallback=True, wa=False):
+    """Send a Telegram message. bot='news' for stock news (filings AI, smart money, guidance, news brief),
+    'portfolio' (default) for MID 10 / GROWTH buy lists, exits, emergency and risk alerts.
+    Key messages are also copied to WhatsApp when its secrets exist (see whatsapp / _wa_wanted; wa=True forces it)."""
+    if _wa_wanted(c, bot, wa): whatsapp(c, text)
+    tok, chat = tg_target(bot, fallback)
+    v = ((c or {}).get('outputs') or {}).get('telegram', 'auto')
+    if not v or not (tok and chat):
+        log.info('telegram (%s) off; message was:\n%s', bot, text); return False
     for i in range(0, len(text), 3800):          # Telegram limit is 4096 chars per message
         body = urllib.parse.urlencode({'chat_id': chat, 'text': text[i:i + 3800], 'disable_web_page_preview': 'true'}).encode()
         urllib.request.urlopen(urllib.request.Request(f'https://api.telegram.org/bot{tok}/sendMessage', data=body), timeout=30).read()
@@ -26,7 +66,8 @@ def sheet(c, header, rows, summary_lines, tab=None):
     sh = gspread.service_account(filename=path).open_by_key(sid)
     tab = tab or c['outputs'].get('sheet_tab', 'ENGINE')
     try: ws = sh.worksheet(tab)
-    except gspread.WorksheetNotFound: ws = sh.add_worksheet(tab, rows=200, cols=12)
+    except gspread.WorksheetNotFound: ws = sh.add_worksheet(tab, rows=max(200, len(rows) + 20), cols=max(12, len(header)))
+    if ws.row_count < len(rows) + 20 or ws.col_count < len(header): ws.resize(rows=max(ws.row_count, len(rows) + 20), cols=max(ws.col_count, len(header)))
     ws.clear()
     ws.update([[l] for l in summary_lines] + [[]] + [header] + rows, value_input_option='USER_ENTERED')
     return True

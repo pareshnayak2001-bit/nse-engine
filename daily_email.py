@@ -8,6 +8,7 @@ import pandas as pd
 import core
 
 MAIN = 'mid10'
+REAL = [('mid10', 50), ('growth10', 50)]   # 6 Dec 2026 PARESH: real-money split of the stock money (GROWTH 20 back to paper)
 SHEET1 = '1-6nFFNL4SI3A9lkqSQiO_U8I1ki5UjOcTtgMTYyqJPk'   # NIFTY ML PRO_12 (🏆 POWER TOP 100 PICKS)
 SHEET2 = '1DvvpEfkcD3eZ4auhIsdhRqiFcD2_wdgJXFnXk8K5ljw'   # NIFTY ML PRO_13 (🥇 TOP 100, back-up for sheet 3)
 SEND_AFTER = (20, 15)    # IST: wait until the sheets' own evening runs are done (sheet 3 finishes ~7:55 PM)
@@ -322,31 +323,39 @@ def main():
         try:
             import wealth; parts.append(wealth.email_section(esc))
         except Exception as e: core.log.error('wealth email section failed: %s', e)
-    parts.append(f'<h2 style="margin:16px 0 4px">🚀 {esc(p10.get("name", "MID 10"))}</h2>')
-    logp = os.path.join(core.HERE, core.paper_file(p10, 'paper_log.csv'))
-    if os.path.exists(logp):
-        L = pd.read_csv(logp); L = L[L['exec_date'].astype(str) == day]
-        if len(L): parts.append('<p><b>Done at today\'s close:</b><br>' + '<br>'.join(f"{esc(r.action)} {tv(r.symbol)} @ {r.exec_price}" for r in L.itertuples()) + '</p>')
-    sp = os.path.join(core.HERE, core.paper_file(p10, 'latest_signal.txt'))
-    if st.get('pending'):
-        pend = st['pending']
-        parts.append(f"<p><b>Orders for the next trading day's close (signal {esc(pend['signal_date'])}):</b><br>" +
-                     'BUY / HOLD: ' + ', '.join(tv(s) for s in pend['target']) + '<br>SELL: ' + (', '.join(tv(s) for s in sorted(set(st.get('units', {})) - set(pend['target']))) or '—') + '</p>')
-    rows = []
-    for s, u in sorted(st.get('units', {}).items()):
-        cl = px.get(s); pk = st.get('peak', {}).get(s)
-        if pd.isna(cl): continue
-        lvl = pk * (1 - ts) if (pk and ts) else (st.get('exit_level') or {}).get(s)
-        rows.append([tv(s), st.get('bought', {}).get(s, ''), f'{cl:,.2f}', f'{pk:,.2f}' if pk else '', f'{lvl:,.2f}' if lvl else '',
-                     (cl / lvl - 1) * 100 if lvl else None, f'₹{u * cl:,.0f}'])
-    rows.sort(key=lambda r: r[5] if r[5] is not None else 99)
-    for r in rows: r[5] = cpct(r[5], 1, 2, 20) if r[5] is not None else ''
-    if rows:
-        gv = float(st.get('gold_units', 0) or 0) * float(st.get('gold_px') or 0)
-        val = st.get('cash', 0) + gv + sum(u * float(px.get(s)) for s, u in st['units'].items() if pd.notna(px.get(s)))
-        parts.append(f"<p>Paper value ₹{val:,.0f} (cash ₹{st.get('cash', 0):,.0f}" + (f", gold {esc(p10.get('gold', ''))} ₹{gv:,.0f}" if gv else '') + "). Closest to the stop first.</p>")
-        parts.append(table(['Stock', 'Bought', 'Close', 'Highest close', f'Stop ({int(ts * 100)}% below high)' if ts else 'Exit: weekly SuperTrend (Friday close)', 'Above it', 'Value'], rows))
-    elif not st.get('pending'): parts.append('<p>No holdings yet.</p>')
+    # 6 Dec 2026 (PARESH): real money split 50% MID 10 / 50% GROWTH 10; one section each
+    for pid_, share_ in REAL:
+        if pid_ not in P: continue
+        p10_ = P[pid_]; hp_ = core.paper_path(core.paper_file(p10_, 'holdings.json'))
+        st_ = st if pid_ == MAIN else (json.load(open(hp_)) if os.path.exists(hp_) else {})
+        ts_ = float(p10_.get('trailing_stop') or 0)
+        def _sec(p10, st, ts, share):
+            parts.append(f'<h2 style="margin:16px 0 4px">{"🌱" if "growth" in p10.get("id", "") else "🚀"} {esc(dict(mid10="MID 10", growth10="GROWTH 10", growth20="GROWTH 20").get(p10.get("id"), p10.get("name", "MID 10")))} <span style="font-size:13px;color:#555">· {share}% of stock money</span></h2>')
+            logp = os.path.join(core.HERE, core.paper_file(p10, 'paper_log.csv'))
+            if os.path.exists(logp):
+                L = pd.read_csv(logp); L = L[L['exec_date'].astype(str) == day]
+                if len(L): parts.append('<p><b>Done at today\'s close:</b><br>' + '<br>'.join(f"{esc(r.action)} {tv(r.symbol)} @ {r.exec_price}" for r in L.itertuples()) + '</p>')
+            sp = os.path.join(core.HERE, core.paper_file(p10, 'latest_signal.txt'))
+            if st.get('pending'):
+                pend = st['pending']
+                parts.append(f"<p><b>Orders for the next trading day's close (signal {esc(pend['signal_date'])}):</b><br>" +
+                             'BUY / HOLD: ' + ', '.join(tv(s) for s in pend['target']) + '<br>SELL: ' + (', '.join(tv(s) for s in sorted(set(st.get('units', {})) - set(pend['target']))) or '—') + '</p>')
+            rows = []
+            for s, u in sorted(st.get('units', {}).items()):
+                cl = px.get(s); pk = st.get('peak', {}).get(s)
+                if pd.isna(cl): continue
+                lvl = pk * (1 - ts) if (pk and ts) else (st.get('exit_level') or {}).get(s)
+                rows.append([tv(s), st.get('bought', {}).get(s, ''), f'{cl:,.2f}', f'{pk:,.2f}' if pk else '', f'{lvl:,.2f}' if lvl else '',
+                             (cl / lvl - 1) * 100 if lvl else None, f'₹{u * cl:,.0f}'])
+            rows.sort(key=lambda r: r[5] if r[5] is not None else 99)
+            for r in rows: r[5] = cpct(r[5], 1, 2, 20) if r[5] is not None else ''
+            if rows:
+                gv = float(st.get('gold_units', 0) or 0) * float(st.get('gold_px') or 0)
+                val = st.get('cash', 0) + gv + sum(u * float(px.get(s)) for s, u in st['units'].items() if pd.notna(px.get(s)))
+                parts.append(f"<p>Paper value ₹{val:,.0f} (cash ₹{st.get('cash', 0):,.0f}" + (f", gold {esc(p10.get('gold', ''))} ₹{gv:,.0f}" if gv else '') + "). Closest to the stop first.</p>")
+                parts.append(table(['Stock', 'Bought', 'Close', 'Highest close', f'Stop ({int(ts * 100)}% below high)' if ts else 'Exit: weekly SuperTrend (Friday close)', 'Above it', 'Value'], rows))
+            elif not st.get('pending'): parts.append('<p>No holdings yet.</p>')
+        _sec(p10_, st_, ts_, share_)
     held_syms = sorted(st.get('units', {})) or list((st.get('pending') or {}).get('target', []))
     try: parts += alerts_section(day)
     except Exception as e: core.log.warning('alerts section failed: %s', e)

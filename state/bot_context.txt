@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 05 Dec 2026 04:45 IST from the nse-engine; prices are NSE closing prices of Fri 04 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 07 Dec 2026 01:10 IST from the nse-engine; prices are NSE closing prices of Fri 04 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -35,8 +35,8 @@ Breadth trend, last 10 trading days (date, above_20dma_%, above_50dma_%, above_2
   2026-12-02, 55.0, 61.0, 61.4, 14, 7, 29, 2, 25670.0
   2026-12-03, 54.8, 62.2, 61.8, 26, 10, 35, 4, 25648.5
   2026-12-04, 54.4, 61.2, 61.4, 19, 7, 36, 5, 25698.9
-Crash engine (latest): date = 2026-12-03; NIFTY 500 = 24049.25; 200 DMA = 5.36; 500 DMA = 5.81; DMA chg 4d = 0.35; SIGNAL = -; VIX = 15.31; VIX change % = -4.90; TREND (dist. days 25d) = 1.00; Dollar/INR = -1.72; Dollar index = 2.44; Bond yield = 0.07; Gold = -5.59; Crude = -6.19; GSR risk = 🔴 EXTREME FEAR
-Last crash-engine BUY/SELL signal (500-DMA 4-day change beyond ±1.7): SELL on 2026-12-01
+Crash engine (latest): date = 2026-12-04; NIFTY 500 = 24066.25; 200 DMA = 5.43; 500 DMA = 5.87; DMA chg 4d = -1.50; SIGNAL = SELL; VIX = 15.06; VIX change % = -1.60; TREND (dist. days 25d) = 1.00; Dollar/INR = -2.42; Dollar index = 2.23; Bond yield = -0.94; Gold = -5.03; Crude = -9.64; GSR risk = 🔴 EXTREME FEAR
+Last crash-engine BUY/SELL signal (500-DMA 4-day change beyond ±1.7): SELL on 2026-12-04
 Sector strength (n stocks, average return % over 1 month = r1, 3 months = r3), strongest first:
   Realty, 17, 14.31, 4.2
   Textiles, 12, 8.6, 2.11
@@ -110,12 +110,19 @@ MID 10 stock checks (from NSE filings; promoter_% = latest quarter, *_net_90d_% 
   ACUTAAS, , 32.66, 32.66, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 33.3
   BOSCHLTD, , 70.54, 70.54, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 24.0
   CPPLUS, , 71.8, 71.8, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 31.8
+  DIACABS, , 74.03, 74.03, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
   GREAVESCOT, , 55.77, 55.77, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 4, 4, 40.7
+  RPEL, , 62.89, 62.89, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
+  RUBICON, , 51.25, 59.76, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
   SAILIFE, , 34.5, 34.53, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 29.1
+  SAMBHV, , 56.11, 56.11, Oct 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
   SANSERA, , 29.04, 29.21, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 34.3
   SBC, , 50.97, 50.28, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 21.7
   SHADOWFAX, , 16.46, 16.51, Sep 2026, 0.0, 0, -2.56, 1, 0, 0, 1, 0, 34.4
+  SHILPAMED, , 40.13, 40.13, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
+  SKYGOLD, , 51.74, 51.74, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 
   SONACOMS, , 27.91, 28.01, Sep 2026, 0.0, 0, -2.01, 1, 0, 0, 0, 0, 26.5
+  SSWL, , 61.21, 61.14, Sep 2026, 0.1, 3, 0.0, 0, 0, 0, 0, 0, 
   TFCILTD, , 3.85, 3.85, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 22.1
 
 MID 10 alerts sent in the last 30 days (date, symbol, kind, text):
@@ -125,6 +132,7 @@ MID 10 alerts sent in the last 30 days (date, symbol, kind, text):
   2026-11-27, GREAVESCOT, deal, 💰 GREAVESCOT: bulk deal 26 Nov, HRTI PRIVATE LIMITED SELL 1,497,474 sh @ ₹321.79 (₹48.2 Cr)
   2026-11-27, SYRMA, promoter, ⚠ SYRMA: promoter holding down 42.28% → 41.63% (Sep 2026 shareholding; promoter selling or new shares issued, check which).
   2026-12-01, SHADOWFAX, deal, 💰 SHADOWFAX: bulk deal 30 Nov, ISHARES CORE MSCI EMERGING MARKETS ETF BUY 3,959,848 sh @ ₹311.58 (₹123.4 Cr)
+  2026-12-04, RUBICON, promoter, ⚠ RUBICON: promoter holding down 59.76% → 51.25% (Sep 2026 shareholding; promoter selling or new shares issued, check which).
 
 === PAPER ===
 Paper portfolios (latest row: date, value Rs, return %, NIFTY 500 return % over the same time, Momentum 30 return %, holdings):
@@ -134,6 +142,8 @@ Paper portfolios (latest row: date, value Rs, return %, NIFTY 500 return % over 
   🚀 QUALITY 10: 2026-12-04, Rs 1025114, 2.51%, NIFTY 500 -0.08%, Momentum 30 1.45%, 10 holdings (since 2026-11-26)
   🚀 MID 10: 2026-12-04, Rs 998886, -0.11%, NIFTY 500 0.05%, Momentum 30 0.03%, 10 holdings (since 2026-12-02)
   🚀 MID 10 B: no paper value yet
+  🌱 GROWTH 10: no paper value yet
+  🌱 GROWTH 20: no paper value yet
 
 === STOCKS ===
 All figures after the 2026-12-04 close. Columns: symbol | sector | close Rs | 1-day % | 1-week % | 1-month % | 6-month % | 12-month % | 1-yr volatility % | Rs crore/day (20-day median) | size rank (by liquidity; MID 10 uses 101-250) | % vs 200-DMA | 50-DMA above 200-DMA | % of 52-week high | MID 10 status today (rank among the 61 mid caps that pass every rule, and score; or the rules it fails)
