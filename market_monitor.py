@@ -66,7 +66,55 @@ def compute(c):
     M['all_nhnl_%'] = pw(Cf >= hiW) - pw(Cf <= loW)
     e10 = Cf.ewm(span=10, adjust=False).mean()
     M['all_10pct_above_10ema_%'] = pw(Cf >= 1.1 * e10); M['all_10pct_below_10ema_%'] = pw(Cf <= 0.9 * e10)
+    ledger(M, Cf, F)
     return M.dropna(subset=['above_200dma_%'])
+
+LEDGER = ['Broad weakness', 'Soft', 'Mixed', 'Healthy', 'Broad strength']
+
+def ledger(M, Cf, F):
+    """📒 Breadth Ledger-style read (8 Dec 2026, PARESH sent Manas Arora's 'The Breadth Ledger'). Liquid NSE stocks
+    (>= Rs 1 Cr/day, >= 130 days of prices, price >= 20; ~1,000 stocks like the Ledger's ~990): new closing highs minus new
+    closing lows over 1, 3 and 6 months and 52 weeks, monthly thrust (up 25%+ in 20 sessions minus down 25%+), % above the
+    50-day average, and a five-step label. Points: % above 50-day (>=60 +2, >=50 +1, <40 -1, <25 -2), net 1-month and
+    net 6-month highs as a share of stocks (>=+5% +2, >0 +1, <0 -1, <=-5% -2), thrust (>0 +1, <0 -1).
+    Total >=5 Broad strength, 2..4 Healthy, -1..1 Mixed, -4..-2 Soft, <=-5 Broad weakness. Info only: breadth judges risk,
+    not direction, and MID 10 keeps its own tested 200-day rule."""
+    LU = (F['n'] >= 130) & (Cf >= 20) & (F['adv'] >= 1e7); nL = LU.sum(axis=1).replace(0, np.nan)
+    cnt = lambda m: (m & LU).sum(axis=1)
+    for k, n in [('1m', 21), ('3m', 63), ('6m', 126), ('52w', 252)]:
+        hi = Cf.rolling(n, min_periods=int(n * .8)).max(); lo = Cf.rolling(n, min_periods=int(n * .8)).min()
+        M[f'led_nh{k}'] = cnt(Cf >= hi); M[f'led_nl{k}'] = cnt(Cf <= lo); M[f'led_net{k}'] = M[f'led_nh{k}'] - M[f'led_nl{k}']
+    m20 = Cf / Cf.shift(20) - 1
+    M['led_thrust'] = cnt(m20 >= .25) - cnt(m20 <= -.25)
+    M['led_above50_%'] = 100 * cnt(Cf > Cf.rolling(50, min_periods=45).mean()) / nL
+    M['led_n'] = nL
+    M['led_score'] = ledger_score(M['led_above50_%'], 100 * M['led_net1m'] / nL, 100 * M['led_net6m'] / nL, M['led_thrust'])
+    M['led_label'] = M['led_score'].map(ledger_label)
+
+def write_ledger(M):
+    """state/breadth_ledger.json for the app's 📒 Breadth Ledger card: the label for every session we have (strip + counts),
+    and the last 60 sessions' numbers (session log + chart)."""
+    L = M[[k for k in M.columns if k.startswith('led_')]].dropna(subset=['led_score'])
+    if L.empty: return
+    keep = ['led_nh1m', 'led_nl1m', 'led_net1m', 'led_nh3m', 'led_nl3m', 'led_net3m', 'led_nh6m', 'led_nl6m', 'led_net6m',
+            'led_nh52w', 'led_nl52w', 'led_net52w', 'led_thrust', 'led_above50_%', 'led_n', 'led_score']
+    J = {'date': str(L.index[-1].date()), 'label': L['led_label'].iloc[-1], 'score': int(L['led_score'].iloc[-1]),
+         'score5': int(L['led_score'].iloc[-6]) if len(L) > 5 else None,
+         'strip': [[str(d.date()), lab, int(sc)] for d, lab, sc in zip(L.index[-375:], L['led_label'].iloc[-375:], L['led_score'].iloc[-375:])],
+         'log': [{'date': str(d.date()), **{k.replace('led_', ''): (None if pd.isna(r[k]) else round(float(r[k]), 1)) for k in keep}} for d, r in L.iloc[-250:].iterrows()],
+         'nifty_vs50': round(float(100 * (M['nifty50'].iloc[-1] / M['nifty50'].iloc[-50:].mean() - 1)), 1),
+         'nifty_off_high': round(float(M['nifty_from_high_%'].iloc[-1]), 1)}
+    json.dump(J, open(core.paper_path('breadth_ledger.json'), 'w'), separators=(',', ':'))
+    core.log.info('breadth ledger %s: %s (score %s)', J['date'], J['label'], J['score'])
+
+def ledger_score(a50, n1, n6, th):
+    p = lambda s, hi2, hi1, lo1, lo2: np.select([s >= hi2, s >= hi1, s <= lo2, s < lo1], [2, 1, -2, -1], 0)
+    sc = p(a50, 60, 50, 40, 25) + p(n1, 5, 1e-9, 0, -5) + p(n6, 5, 1e-9, 0, -5) + np.sign(th.fillna(0))
+    return pd.Series(sc, index=a50.index).where(a50.notna())
+
+def ledger_label(s):
+    if pd.isna(s): return ''
+    return LEDGER[4] if s >= 5 else LEDGER[3] if s >= 2 else LEDGER[2] if s >= -1 else LEDGER[1] if s >= -4 else LEDGER[0]
 
 def verdict(row):
     warn = []
@@ -219,9 +267,11 @@ def main():
     sig, act, mf, warn = verdict(last)
     hist = M.iloc[-400:].copy(); hist.index.name = 'date'
     hist.round(2).to_csv(core.paper_path('market_monitor.csv'))
+    try: write_ledger(M)
+    except Exception as e: core.log.warning('breadth ledger failed: %s', e)
     prev = core.paper_path('market_signal.json'); old = json.load(open(prev)) if os.path.exists(prev) else {}
     now = {'date': str(t.date()), 'signal': sig, 'action': act, 'mf': mf, 'warnings': warn,
-           'numbers': {k: (None if pd.isna(v) else (bool(v) if isinstance(v, (bool, np.bool_)) else round(float(v), 2))) for k, v in last.items()}}
+           'numbers': {k: (None if pd.isna(v) else v if isinstance(v, str) else (bool(v) if isinstance(v, (bool, np.bool_)) else round(float(v), 2))) for k, v in last.items()}}
     json.dump(now, open(prev, 'w'), indent=1)
     try: chart(M, core.paper_path('market_chart.png'))
     except Exception as e: core.log.warning('chart failed: %s', e)
