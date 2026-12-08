@@ -15,7 +15,8 @@ Backtest of the technical part (backtest/tight_bt.py, part 2): see backtest/resu
 
 EPS up, P/E down (state/eps_pe.csv): from Screener's quarterly EPS (fund_app 'qeps'): TTM EPS now vs 1, 2, 4 quarters ago,
 P/E now (price / TTM EPS) vs a year ago (price a year ago / TTM EPS four quarters ago). Passes when TTM EPS rose in each of the
-last 2 quarters, is up 15%+ on a year, and P/E is 10%+ lower than a year ago. 'near' = EPS rising but P/E flat/up, or one test short.
+last 2 quarters, is up 15%+ on a year, and P/E is 10%+ lower than a year ago. 'near' = 2 of the 3 tests. Skipped: any TTM EPS
+of the last 5 quarters <= 0, P/E now > 100 or a year ago > 150 (turnarounds from ~zero profit give meaningless P/E moves).
 """
 import os, json, numpy as np, pandas as pd
 import core
@@ -75,7 +76,7 @@ def eps_pe(F, B):
         pe1 = p1 / e4 if e4 and e4 > 0 and pd.notna(p1) else np.nan
         pchg = pe / pe1 - 1 if pd.notna(pe) and pd.notna(pe1) else np.nan
         tests = [streak >= 2, pd.notna(yoy) and yoy >= .15, pd.notna(pchg) and pchg <= -.10]
-        if e0 <= 0: continue
+        if min(t) <= 0 or not (pd.notna(pe) and pe <= 100) or (pd.notna(pe1) and pe1 > 150): continue   # turnarounds from ~zero EPS give silly P/Es
         status = 'PASS' if all(tests) else 'NEAR' if sum(tests) == 2 else ''
         if not status: continue
         g = lambda k: f.get(k) if pd.notna(f.get(k)) else ''
@@ -87,7 +88,7 @@ def eps_pe(F, B):
     E = pd.DataFrame(rows)
     if E.empty: return E
     E['o'] = E['status'].map({'PASS': 0, 'NEAR': 1})
-    E['rank_key'] = pd.to_numeric(E['eps_yoy'], errors='coerce').fillna(0) - pd.to_numeric(E['pe_chg'], errors='coerce').fillna(0)
+    E['rank_key'] = pd.to_numeric(E['eps_yoy'], errors='coerce').fillna(0).clip(upper=150) - pd.to_numeric(E['pe_chg'], errors='coerce').fillna(0)
     return E.sort_values(['o', 'rank_key'], ascending=[True, False]).drop(columns=['o', 'rank_key'])
 
 
