@@ -1,0 +1,16 @@
+name: xprobe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-auxv9p]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for m in nitter.netbub.com nitter.mie.foundation nitter.kareem.one nitter.pp.ua nitter.tiekoetter.com nitter.privacyredirect.com xcancel.com nitter.poast.org nitter.space lightbrd.com nitter.catsarch.com nitter.net; do
+            for h in finallynitin iManasArora REDBOXINDIA; do
+              c=$(curl -s -o r.xml -w '%{http_code}' -m 20 -A 'Mozilla/5.0' https://$m/$h/rss)
+              echo "$m $h $c $(grep -o '<title>[^<]*' r.xml 2>/dev/null | sed -n 2,3p | tr '\n' ' ' | cut -c1-160) $(grep -o '<pubDate>[^<]*' r.xml 2>/dev/null | sed -n 2p)"
+              rm -f r.xml; sleep 2
+            done
+          done
