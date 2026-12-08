@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "score": 54.1,
+ "score": 54.0,
  "level": "NORMAL",
  "raw_level": "NORMAL",
  "meaning": "Usual ups and downs. 2007-2026: a 10% fall within a month followed ~6% of such days. No action.",
@@ -12,8 +12,8 @@
   },
   {
    "name": "US VIX (global fear)",
-   "risk_pct": 79.0,
-   "value": "US VIX 23.3"
+   "risk_pct": 76.0,
+   "value": "US VIX 22.2"
   },
   {
    "name": "NIFTY daily swings (20-day)",
@@ -22,17 +22,17 @@
   },
   {
    "name": "NIFTY vs its 200-day average",
-   "risk_pct": 33.0,
-   "value": "NIFTY +8.2% vs 200-day average"
+   "risk_pct": 34.0,
+   "value": "NIFTY +8.0% vs 200-day average"
   },
   {
    "name": "Rupee move vs dollar (3 months)",
-   "risk_pct": 17.0,
-   "value": "Rupee stronger by 2.0% in 3 months"
+   "risk_pct": 16.0,
+   "value": "Rupee stronger by 2.1% in 3 months"
   }
  ],
  "early_warning": false,
- "breadth200": 61.8,
+ "breadth200": 62.2,
  "early_warning_text": "Off: rally is broad (or NIFTY is not near its high).",
  "levels": {
   "LOW": "<50",
@@ -1079,16 +1079,16 @@
   ],
   [
    "2026-12-08",
-   54.1
+   54.0
   ]
  ],
  "note": "Info only. Backtest 2007-2026: this score describes stress now; no free input reliably predicts a 10% fall in advance. MID 10 keeps its breadth/gold rule.",
  "vix_rule": {
   "state": "IN",
-  "vix": 14.32,
+  "vix": 14.43,
   "peak": null,
   "since": null,
-  "text": "IN: no sudden VIX jump. Exit signal if India VIX rises 5+ points in 2 days (now 14.3). Info only.",
+  "text": "IN: no sudden VIX jump. Exit signal if India VIX rises 5+ points in 2 days (now 14.4). Info only.",
   "last_events": [
    [
     "2022-01-24",
