@@ -1,0 +1,22 @@
+name: xprobe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-auxv9p]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA='Mozilla/5.0 (Macintosh) RSS reader'
+          curl -s -m 20 https://raw.githubusercontent.com/wiki/zedeus/nitter/Instances.md -o wiki.md || true
+          echo "wiki bytes: $(wc -c < wiki.md)"
+          hosts=$(grep -oE 'https?://[a-z0-9.-]+\.[a-z]{2,}' wiki.md | sed -E 's#https?://##' | grep -vE 'github|status|wikipedia|zedeus' | sort -u)
+          echo "hosts: $(echo $hosts | wc -w)"; echo $hosts
+          for m in $hosts; do
+            c=$(curl -s -o r.xml -w '%{http_code}' -m 12 -A "$UA" "https://$m/iManasArora/rss") || true
+            n=$(grep -c '<item>' r.xml 2>/dev/null || echo 0); echo "NITTER $m $c items=$n"; rm -f r.xml
+          done
+          for u in https://finallynitin.substack.com/feed "https://rss-bridge.org/bridge01/?action=display&bridge=TwitterBridge&context=By+username&u=finallynitin&format=Atom" https://t.me/s/finallynitin https://t.me/s/iManasArora https://t.me/s/manasarora https://rsshub.app/twitter/user/finallynitin "https://twiiit.com/finallynitin/rss" https://rss.xcancel.com/finallynitin/rss; do
+            c=$(curl -sL -o r.out -w '%{http_code}' -m 20 -A "$UA" "$u") || true
+            echo "OTHER $u $c bytes=$(wc -c < r.out 2>/dev/null) $(grep -o '<title>[^<]*' r.out 2>/dev/null | sed -n 1,3p | tr '\n' ' ' | cut -c1-200)"; rm -f r.out
+          done
