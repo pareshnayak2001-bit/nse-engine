@@ -7,4 +7,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python mf_nav.py && ls -la state/mf_nav.json && head -c 600 state/mf_nav.json && python -c "import json;j=json.load(open('state/mf_nav.json'));print(len(j['f']), j['asof']);print([r for r in j['f'] if r[0] in (122639,120403,118955,147946,145137,148990,118989,148381)])"
+      - run: |
+          curl -s -A "Mozilla/5.0" https://portal.amfiindia.com/spages/NAVAll.txt -o n.txt; wc -l n.txt; head -12 n.txt | cat -A | cut -c1-200; grep -n "122639\|120403" n.txt | head
+          python mf_nav.py; python -c "import json;j=json.load(open('state/mf_nav.json'));print(len(j['f']), j['asof']);print([r for r in j['f'] if r[0] in (122639,120403,118955,147946,145137,148990,118989,148381)])" || true
