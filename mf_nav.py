@@ -43,7 +43,9 @@ def parse(t, keep_days=45):
             if 'Schemes' in ln and '(' in ln:
                 cat = short_cat(ln)
             continue
-        code, i1, i2, name, nav, d = (x.strip() for x in p[:6])
+        p = [x.strip() for x in p]          # 2026 layout: code;isin1;isin2;name;plan;option;nav;date (older: no plan/option)
+        code, i1, i2, nav, d = p[0], p[1], p[2], p[-2], p[-1]
+        name = ' - '.join(x for x in p[3:-2] if x and x != '-')
         if not code.isdigit():
             continue
         try:
