@@ -172,6 +172,7 @@
     <div class="status"><span id="dot" class="dot"></span><span class="txt" id="stxt">…</span></div>
     <button class="iconbtn mbtn" id="qbtn" title="Search">⌕</button>
     <button class="iconbtn" id="detail" title="Show more detail">⋯</button>
+    <button class="iconbtn" id="reload" title="Refresh: fresh prices, fresh evening data and the newest app version">⟳</button>
     <button class="iconbtn" id="theme" title="Light / dark">◐</button>
     <button class="iconbtn" id="gear" title="Settings">⚙︎</button>
   </div>
@@ -1932,7 +1933,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v12.2 · 8 Dec';
+const APPV = 'v12.3 · 8 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
@@ -2446,6 +2447,12 @@ $('q').onblur = () => setTimeout(() => doSearch(''), 200);
 $('qbtn').onclick = () => { const b = document.querySelector('.search.top'); b.classList.toggle('open'); if (b.classList.contains('open')) $('q').focus(); };
 $('q').addEventListener('blur', () => setTimeout(() => document.querySelector('.search.top').classList.remove('open'), 250));
 applyDetail(); $('detail').onclick = () => { LS.set('full', !LS.get('full', false)); applyDetail(); toast(LS.get('full', false) ? 'Full detail on: every column shown' : 'Simple view: key numbers only (⋯ shows everything)'); };
+// 8 Dec 2026 (PARESH): one tap = forget saved prices/closes and cached lists, fetch the newest app version, reload
+$('reload').onclick = async () => { toast('Refreshing…');
+  for (const c of ['lastP', 'appdata', 'lists', 'master', 'themes', 'smart', 'crisk']) try { localStorage.removeItem(c); } catch (e) {}
+  try { if ('serviceWorker' in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) await r.update(); } catch (e) {}
+  try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
+  location.reload(); };
 $('theme').onclick = () => { const cur = LS.get('theme', 'auto'), dark = cur === 'dark' || (cur === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); LS.set('theme', dark ? 'light' : 'dark'); applyTheme(); };
 document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== $('q') && !e.target.closest('input')) { e.preventDefault(); $('q').focus(); } if (e.key === 'Escape') closeDrawer();
   if (/^[1-8]$/.test(e.key) && !e.target.closest('input, select, textarea') && !e.metaKey && !e.ctrlKey) { view = TABS[+e.key - 1][0]; LS.set('view3', view); render(); } });
