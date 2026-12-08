@@ -1,0 +1,10 @@
+name: mf nav probe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-iqt9br]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python mf_nav.py && ls -la state/mf_nav.json && head -c 600 state/mf_nav.json && python -c "import json;j=json.load(open('state/mf_nav.json'));print(len(j['f']), j['asof']);print([r for r in j['f'] if r[0] in (122639,120403,118955,147946,145137,148990,118989,148381)])"
