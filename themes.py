@@ -114,6 +114,8 @@ def main():
             return r['industry'] if cnt.get(r['industry'], 0) >= MIN_N else (r.get('sector') or r['industry'])
         return old.get(s, '')
     grp = pd.Series({s: label(s) for s in syms}); grp = grp[grp != '']
+    try: grp.rename('grp').rename_axis('symbol').to_csv(core.paper_path('stock_groups.csv'))   # for the app's 📒 Breadth Ledger industry views
+    except Exception as e: core.log.warning('stock_groups: %s', e)
     c_ = c_[grp.index]
     ma50 = c_.rolling(50, min_periods=40).mean(); hi52 = c_.rolling(252, min_periods=60).max()
 

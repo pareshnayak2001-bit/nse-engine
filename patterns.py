@@ -216,6 +216,14 @@ def board(C, V, Cf):
     for k, n_ in [('h1m', 21), ('h6m', 126), ('h52', 252)]:
         B[k] = (px >= c.rolling(n_, min_periods=min(n_, 60)).max().iloc[-1] * .9999).astype(int)
     B['l52'] = (px <= c.rolling(252, min_periods=60).min().iloc[-1] * 1.0001).astype(int)
+    # 📒 Breadth Ledger lists (8 Dec 2026): 3-month highs, 1/3/6-month lows, and 60/90-day gains for the "broad momentum" tool
+    B['h3m'] = (px >= c.rolling(63, min_periods=50).max().iloc[-1] * .9999).astype(int)
+    for k, n_ in [('l1m', 21), ('l3m', 63), ('l6m', 126)]:
+        B[k] = (px <= c.rolling(n_, min_periods=min(n_, 60)).min().iloc[-1] * 1.0001).astype(int)
+    for k in (60, 90):
+        B[f'r{k}'] = (100 * r_(k)).round(1)
+    B['p3m'] = c.iloc[-64].round(2) if len(c) > 64 else np.nan          # price 3 months / 1 year ago, for P/E then vs now
+    B['p1y'] = c.iloc[-253].round(2) if len(c) > 253 else np.nan
     # for the app's Minervini / Darvas screens: price vs 50/150/200-day averages, 200-day slope, distance from the 52w low, volume dry-up
     ma = lambda n_: c.rolling(n_, min_periods=int(n_ * .6)).mean()
     s200s = ma(200)

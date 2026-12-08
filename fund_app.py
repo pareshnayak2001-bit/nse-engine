@@ -77,6 +77,7 @@ def parse(html):
     if len(qe) >= 8:
         a, b = sum(qe[-4:]), sum(qe[-8:-4])
         if b > 0: o['eps_g'] = 100 * (a / b - 1)          # TTM EPS vs the 4 quarters a year earlier (better than annual)
+    if qe: o['qeps'] = ';'.join(f'{x:g}' for x in qe[-13:])   # quarterly EPS, oldest first (for the 📈 EPS up, P/E down list)
     qs, qp = _row(q, 'sales', 'revenue'), _row(q, 'net profit')
     yoy = lambda v, i: 100 * (v[i] / v[i - 4] - 1) if len(v) >= 4 - i and v[i - 4] and v[i - 4] > 0 and v[i] is not None else None
     if len(qs) >= 5: o['qs_g'] = yoy(qs, -1)                       # latest quarter vs same quarter a year ago (CANSLIM 'C')

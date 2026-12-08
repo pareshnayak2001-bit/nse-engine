@@ -530,11 +530,12 @@ def build_ohlv(c, cal_days=230):
         m = (L['SYMBOL'] == r['old']) & (L['date'] < r['eff'])
         if m.any(): L.loc[m, 'SYMBOL'] = r['new']
     L = L.sort_values('date').drop_duplicates(['date', 'SYMBOL'], keep='last')
-    P = {k: L.pivot(index='date', columns='SYMBOL', values=k).sort_index() for k in ['CLOSE', 'HIGH', 'LOW', 'TOTTRDQTY'] if k in L}
+    P = {k: L.pivot(index='date', columns='SYMBOL', values=k).sort_index() for k in ['CLOSE', 'HIGH', 'LOW', 'TOTTRDQTY', 'OPEN'] if k in L}
     f = corporate_factors(c, P['CLOSE'])
     adj = f.iloc[::-1].cumprod().iloc[::-1].shift(-1).fillna(1.0)
     out = {'Close': P['CLOSE'] * adj}
     if 'HIGH' in P: out['High'] = P['HIGH'] * adj.reindex_like(P['HIGH'])
     if 'LOW' in P: out['Low'] = P['LOW'] * adj.reindex_like(P['LOW'])
     if 'TOTTRDQTY' in P: out['Volume'] = P['TOTTRDQTY'] / adj.reindex_like(P['TOTTRDQTY'])
+    if 'OPEN' in P: out['Open'] = P['OPEN'] * adj.reindex_like(P['OPEN'])
     return out
