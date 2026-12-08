@@ -213,16 +213,30 @@ def main():
     if len(C) < 260: core.log.warning('nitin: only %d days', len(C)); return
     t = C.index[-1]
     X = signals(C, H, L, TV, groups())
-    A = arrays(C, Op, H, L, X, P); cols = list(C.columns)
+    cols = list(C.columns)
     pth = core.paper_path('nitin_paper.json')
     B = json.load(open(pth)) if os.path.exists(pth) else new_book()
     B.setdefault('params', P)
+    A = arrays(C, Op, H, L, X, B['params'])      # the book keeps the numbers it started with
+    replay(B, C, A, cols)
+    D = summarise(B, C, A, X, cols)
+    D.to_csv(core.paper_path('nitin_setups.csv'), index=False)
+    B['events'] = B['events'][-400:]
+    json.dump(B, open(pth, 'w'), indent=1, default=float)
+    core.log.info('nitin: equity %s, %d open, %d closed, %d set-ups', B['equity'], len(B['pos']), len(B['closed']), len(D))
+    alert(c, B, D, t, pth)
+
+
+def replay(B, C, A, cols):
     for d in C.index:
         if d <= pd.Timestamp(B['start']) or (B['done'] and d <= pd.Timestamp(B['done'])): continue
-        i = C.index.get_loc(d)
-        step(B, i, d, cols, A, B['params'])
+        step(B, C.index.get_loc(d), d, cols, A, B['params'])
         B['done'] = str(d.date())
-    i = len(C) - 1
+
+
+def summarise(B, C, A, X, cols):
+    """Adds equity / open_view to B; returns tonight's set-ups table."""
+    i = len(C) - 1; t = C.index[-1]
     Cf = C.ffill(limit=5)
     B['equity'] = round(float(equity(B, i, A))); B['as_of'] = str(t.date())
     B['open_view'] = [{'symbol': s, 'type': ps['type'], 'in': ps['date'], 'entry': round(ps['entry'], 2), 'stop': round(ps['stop'], 2),
@@ -239,17 +253,18 @@ def main():
                          rs=int(A['rs'][i, j]) if np.isfinite(A['rs'][i, j]) else '', sector_rank=round(100 * float(sec)) if pd.notna(sec) else '',
                          held='yes' if s in B['pos'] else '', date=str(t.date())))
     D = pd.DataFrame(rows, columns=['symbol', 'type', 'close', 'pivot', 'stop', 'risk', 'rs', 'sector_rank', 'held', 'date'])
-    D.sort_values('rs', ascending=False).to_csv(core.paper_path('nitin_setups.csv'), index=False)
-    B['events'] = B['events'][-400:]
-    json.dump(B, open(pth, 'w'), indent=1, default=float)
-    core.log.info('nitin: equity %s, %d open, %d closed, %d set-ups', B['equity'], len(B['pos']), len(B['closed']), len(D))
+    return D.sort_values('rs', ascending=False)
+
+
+def alert(c, B, D, t, pth):
+    import core, outputs
     # Telegram (portfolio bot): today's trades + tomorrow's set-ups, once per day
     new = [e for e in B['events'] if e[0] == str(t.date())]
     if B.get('alerted') == str(t.date()): return
     icon = {'BUY': '🟢 BUY', 'EXIT': '🔴 SELL', 'ADD': '➕ ADD', 'STOP→BE': '🛡 stop to breakeven'}
-    lines = [f"🏹 NITIN 9 paper book · {t:%d %b}", f"Equity ₹{B['equity']:,} ({100 * (B['equity'] / CAPITAL - 1):+.1f}%), {len(B['pos'])} open of 9"]
+    lines = [f"🏹 NITIN 9 paper book · {t:%d %b}", f"Equity ₹{B['equity']:,} ({100 * (B['equity'] / CAPITAL - 1):+.1f}%), {len(B['pos'])} open of {B['params']['maxpos']}"]
     if new: lines += [''] + [f"{icon.get(a, a)} {s} ₹{px:,.2f} · {note}" for _, s, a, px, note in new]
-    free = P['maxpos'] - len(B['pos'])
+    free = B['params']['maxpos'] - len(B['pos'])
     rd = D[D['held'] == ''].sort_values('rs', ascending=False).head(max(free, 0) + 2)
     if len(rd) and free > 0:
         lines += ['', f"Tomorrow's buy-stops ({free} free slots):"] + [f"• {r.symbol} {r.type}: above ₹{r.pivot:,.2f}, stop ₹{r.stop:,.2f} ({r.risk}% risk)" for r in rd.itertuples()]

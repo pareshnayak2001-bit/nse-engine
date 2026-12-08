@@ -147,4 +147,11 @@ if __name__ == '__main__':
              plain=plain[1], best=pick[1], nifty500=bm, top5=[dict(params=r[0], **r[1]) for r in top],
              yearly={str(d.year): [x, plain[2].get(d), by.get(d)] for d, x in pick[2].items()})
     json.dump(clean(J), open(os.path.join(RES, 'nitin_bt.json'), 'w'), indent=1)
+    # preview of the live book: the picked numbers replayed from 1 Dec 2026 on the same data (what the app will show)
+    try:
+        Bk = N.new_book(); Bk['params'] = pick[0]
+        Ap = N.arrays(A_, O, H, Lo, X, pick[0]); N.replay(Bk, A_, Ap, cols); Dp = N.summarise(Bk, A_, Ap, X, cols)
+        json.dump(Bk, open(os.path.join(RES, 'nitin_paper_preview.json'), 'w'), indent=1, default=float); Dp.to_csv(os.path.join(RES, 'nitin_setups_preview.csv'), index=False)
+        log('preview', Bk['equity'], len(Bk['pos']), 'open', len(Dp), 'set-ups')
+    except Exception as e: log('preview failed', e)
     log('done', f'{time.time() - t0:.0f}s')
