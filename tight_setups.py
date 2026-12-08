@@ -27,7 +27,7 @@ TIGHT_N, TIGHT_MAX, ATR_RATIO = 5, 0.07, 0.80
 RISK = (0.015, 0.07)
 CAPITAL, RISK_PER_TRADE, MAX_POS, MAX_W = 1_000_000, 0.01, 10, 0.20
 COST = 0.002          # per side, brokerage + STT + charges + a little slippage
-EXIT = os.environ.get('TIGHT_EXIT', 'ma20')   # the backtest's pick; see manage()
+EXIT = os.environ.get('TIGHT_EXIT', 'ma50')   # the backtest's pick (8 Dec 2026: ma50 19.5%/yr after tax vs ma20 14.9%); see manage()
 
 
 def rs_rating(Cf, liq):
