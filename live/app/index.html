@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Live market">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f1216">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.upstox.com https://assets.upstox.com wss://*.upstox.com https://api.github.com; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.upstox.com https://assets.upstox.com wss://*.upstox.com https://api.github.com https://raw.githubusercontent.com; manifest-src 'self'">
 <style>
   :root { --bg:#f4f5f7; --card:#fff; --card2:#fafbfc; --ink:#0f1419; --mute:#667085; --line:#e5e7eb; --up:#0a8f4f; --dn:#d92d20; --warn:#c4700a; --chip:#eef0f3; --acc:#2f6bff; --nav:#ffffffe8; --shadow:0 1px 2px #1018280d, 0 1px 3px #1018281a; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --bg:#0a0d11; --card:#12161c; --card2:#161b22; --ink:#e6e9ee; --mute:#8b95a3; --line:#222933; --up:#2fbf71; --dn:#ff5c5c; --warn:#f5a524; --chip:#1a2029; --acc:#5b8cff; --nav:#12161ce8; --shadow:0 0 0 1px #ffffff08; } }
@@ -74,6 +74,10 @@
   .p-blue { background:color-mix(in srgb, var(--acc) 16%, transparent); color:var(--acc); }
   .lks { margin-left:6px; white-space:nowrap; } .lks a { font-size:9.5px; font-weight:700; color:var(--mute); border:1px solid var(--line); border-radius:4px; padding:0 4px; margin-right:3px; text-decoration:none; vertical-align:2px; } .lks a:hover { color:var(--acc); border-color:var(--acc); }
   body:not(.full) .x { display:none !important; }
+  details.rk > summary { list-style:none; cursor:pointer; display:flex; gap:8px; align-items:center; } details.rk > summary::-webkit-details-marker, .rkrow > summary::-webkit-details-marker { display:none; }
+  details.rk .rkc { margin-left:auto; color:var(--mute); font-size:18px; transition:transform .15s; } details.rk[open] .rkc { transform:rotate(90deg); }
+  .rkrow { border-top:1px solid var(--line); } .rkrow > summary { list-style:none; cursor:pointer; display:flex; gap:10px; align-items:flex-start; padding:9px 0; }
+  .rkdot { width:12px; height:12px; border-radius:50%; flex:none; margin-top:4px; }
   .fresh { display:flex; gap:14px; align-items:center; justify-content:center; flex-wrap:wrap; font-size:11.5px; padding:3px 10px 5px; color:var(--mute); cursor:pointer; }
   .fresh b { font-weight:700; } .fresh .g { color:var(--up); } .fresh .a { color:var(--warn); } .fresh .r { color:var(--dn); }
   .fresh i { display:inline-block; width:7px; height:7px; border-radius:50%; background:currentColor; margin-right:5px; vertical-align:1px; } .fresh .g i { animation:pulse 1.6s infinite; }
@@ -97,6 +101,10 @@
   .list .row .grow { min-width:0; overflow:hidden; text-overflow:ellipsis; }
   .movers { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .mv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--line); cursor:pointer; font-variant-numeric:tabular-nums; }
+  .thg { border-top:1px solid var(--line); padding:8px 0; } .thg summary { list-style:none; cursor:pointer; } .thg summary::-webkit-details-marker { display:none; }
+  .thh { display:flex; align-items:center; gap:6px; flex-wrap:wrap; } .thh .r { margin-left:auto; } .thr { font:700 12px inherit; color:var(--mute); min-width:28px; }
+  .thm { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; margin-top:4px; padding-left:34px; } .thlist { padding:6px 0 2px 34px; }
+  .thst { padding:4px 0; border-top:1px dashed var(--line); font-size:13px; cursor:pointer; }
   .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
   .chips button { border:1px solid var(--line); background:var(--card); color:var(--mute); border-radius:999px; padding:6px 11px; font:600 12px inherit; cursor:pointer; }
   .chips button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
@@ -130,6 +138,9 @@
   .dhead h2 { margin:0; font-size:22px; letter-spacing:-.02em; }
   /* search results */
   .sres { position:absolute; top:40px; right:0; width:300px; max-height:360px; overflow-y:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 30px #0003; z-index:30; display:none; }
+  .aform .spick { flex:1 1 100%; order:9; margin:6px 0 0; } .aform { flex-wrap:wrap; }
+  .spick { display:none; margin:-8px 0 12px; max-height:300px; overflow-y:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  .spick div { padding:9px 11px; cursor:pointer; display:flex; justify-content:space-between; gap:8px; border-bottom:1px solid var(--line); } .spick div:last-child { border-bottom:0; } .spick div:active, .spick div:hover { background:var(--chip); } .spick .ok { cursor:default; color:var(--ink); font-size:13px; display:block; }
   .sres div { padding:8px 11px; cursor:pointer; display:flex; justify-content:space-between; } .sres div:hover, .sres div.on { background:var(--chip); }
   /* mobile */
   .mnav { display:none; }
@@ -192,14 +203,17 @@ const REPO = 'pareshnayak2001-bit/nse-engine';
 const CRASH_1D = 12, NEAR_EXIT = 2, NIFTY_MOVE = 2, VIX_JUMP = 15, LINES = [40, 25];
 const $ = id => document.getElementById(id);
 const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-             set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+             set: (k, v) => { const j = JSON.stringify(v); try { localStorage.setItem(k, j); return true; } catch (e) {}
+               // storage full: drop the caches that reload from GitHub (never your trades, watchlist or tokens) and try once more
+               for (const c of ['lists', 'master', 'lastP', 'themes', 'smart', 'crisk', 'adl']) if (c !== k) try { localStorage.removeItem(c); } catch (e) {}
+               try { localStorage.setItem(k, j); return true; } catch (e) { return false; } } };
 let D = LS.get('appdata', null), SECT = LS.get('sectors', null);
 const P = {};
 let ws = null, wsState = 'idle', lastTick = null, segStatus = '', errMsg = '', reconnectDelay = 3000;
 let view = LS.get('view3', 'today'), sortBy = LS.get('sort3', { mid10: { k: 'status', asc: true }, main: { k: 'pnlp', asc: false } });
 let heatFilter = 'all', heatMetric = 'today', idxChartKey = null, drawerSym = null;
-const TABS = [['today', 'Today', '◉'], ['heat', 'Heatmap', '▦'], ['paper', 'Paper', '◆'], ['lists', 'Lists', '⭐'], ['risk', 'Risk', '🚨'], ['my', 'My portfolio', '₹'], ['more', 'More', '☰']], MTABS = ['today', 'paper', 'lists', 'my', 'more'];
-let paperSel = LS.get('paperSel', 'mid10');
+const TABS = [['today', 'Today', '◉'], ['heat', 'Heatmap', '▦'], ['paper', 'Paper', '◆'], ['lists', 'Lists', '⭐'], ['risk', 'Risk', '🚨'], ['my', 'My money', '₹'], ['more', 'More', '☰']], MTABS = ['today', 'paper', 'lists', 'my', 'more'];
+let paperSel = LS.get('paperSel2', 'real');
 const applyTheme = () => { const t = LS.get('theme', 'auto'); if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; };
 applyTheme();
 const applyDetail = () => { document.body.classList.toggle('full', !!LS.get('full', false)); const b = document.getElementById('detail'); if (b) { b.style.color = LS.get('full', false) ? 'var(--acc)' : ''; b.title = LS.get('full', false) ? 'Show less' : 'Show more detail'; } };
@@ -284,7 +298,7 @@ async function snapshot() {
       if (!r.ok) { errMsg = 'Upstox said ' + r.status + (r.status === 401 ? ' (token wrong or expired: make a new Analytics Token)' : ''); return; }
       for (const v of Object.values(j.data || {})) {
         const key = v.instrument_token; if (!key) continue; const p = P[key] || (P[key] = {});
-        if (v.last_price != null) p.ltp = v.last_price; if (v.cp != null && p.cp == null) p.cp = v.cp;
+        if (v.last_price != null) p.ltp = v.last_price; if (v.cp != null) p.cp = v.cp;   // 8 Dec 2026: always take the fresh previous close (it used to stick from the first load, so an app left open over a weekend compared today with Friday)
       }
     } catch (e) { errMsg = 'Upstox not reachable: ' + (e.message || e); }
   }
@@ -323,7 +337,8 @@ function disconnect() { if (ws) { const w = ws; ws = null; w.onclose = null; w.c
 // ───── numbers ─────
 const chg = (l, c) => l && c ? 100 * (l / c - 1) : null;
 let refOf = {};
-function price(sym, key) { const p = P[key] || {}, r = refOf[sym]; const c = p.cp || (r ? r[2] : null); return { ltp: p.ltp, cp: c, lv: p.ltp || c, h: p.h, l: p.l }; }
+// Previous close: once tonight's evening run is in, NSE's own previous close (ref[8]) is exact; otherwise Upstox cp, else last evening's close
+function price(sym, key) { const p = P[key] || {}, r = refOf[sym]; const c = (r && r[8] && D && D.date === ist().date) ? r[8] : p.cp || (r ? r[2] : null); return { ltp: p.ltp, cp: c, lv: p.ltp || c, h: p.h, l: p.l }; }
 // 6 Dec 2026: GROWTH 10/20 (real money) use the same weekly SuperTrend exit as MID 10
 const stx = id => /^(mid10|growth)/.test(id);
 const PEND = {};   // pending buy list per portfolio, read from state/holdings_<id>.json before the first fill
@@ -526,6 +541,7 @@ function universe() {     // every stock the app knows: [sym, key]
   for (const c of D.cands) if (c.key) m.set(c.sym, c.key);
   for (const [s2, k] of Object.entries(LS.get('keyx', {}))) if (!m.has(s2)) m.set(s2, k);
   for (const t of [...LS.get('mytrades', []), ...LS.get('mypaper', [])]) if (t.key && !m.has(t.sym)) m.set(t.sym, t.key);
+  if (D.gold && D.gold.key) m.set(D.gold.sym || 'GOLDBEES', D.gold.key);
   return m;
 }
 const heldIn = sym => ports().filter(p => p.rows.some(r => r.sym === sym)).map(p => p.title);
@@ -648,7 +664,7 @@ function renderHeat() {
   const secs = Object.entries(groups).map(([n, a]) => ({ n, a: a.sort((p, q) => (q.v ?? -99) - (p.v ?? -99)), m: med(a) })).sort((p, q) => (q.m ?? -99) - (p.m ?? -99));
   const scale = heatMetric === 'today' ? 1 : 3;
   const chip = (k, l, cur, fn) => `<button data-${fn}="${k}" class="${cur === k ? 'on' : ''}">${l}</button>`;
-  $('v-heat').innerHTML = `${rotationHtml()}<div class="card"><h3>Heatmap <span class="r legendbar">${heatMetric === 'today' ? '−4%' : '−12%'} <i></i> ${heatMetric === 'today' ? '+4%' : '+12%'}</span></h3>
+  $('v-heat').innerHTML = `${themesMini()}${rotationHtml()}<div class="card"><h3>Heatmap <span class="r legendbar">${heatMetric === 'today' ? '−4%' : '−12%'} <i></i> ${heatMetric === 'today' ? '+4%' : '+12%'}</span></h3>
     <div class="chips">${chip('all', 'All 500', heatFilter, 'hf')}${chip('mid10', 'MID 10', heatFilter, 'hf')}${ports().filter(p => !['mid10', 'main'].includes(p.id)).map(p => chip('p:' + p.id, p.title, heatFilter, 'hf')).join('')}${chip('main', 'MOMENTUM 20', heatFilter, 'hf')}${chip('cand', 'Candidates', heatFilter, 'hf')}${chip('watch', '★ Watchlist', heatFilter, 'hf')}${chip('mine', 'My stocks', heatFilter, 'hf')}
       <span style="width:12px"></span>${chip('today', 'Today %', heatMetric, 'hm')}${chip('d50', 'vs 50-day avg', heatMetric, 'hm')}${chip('d200', 'vs 200-day avg', heatMetric, 'hm')}</div>
     ${secs.map(g => `<div class="sector"><h4>${esc(g.n)} <span class="${cls(g.m)}">${g.m == null ? '' : (g.m > 0 ? '+' : '') + g.m.toFixed(2) + '%'}</span> <span class="mute">· ${g.a.length}</span></h4>
@@ -658,7 +674,46 @@ function renderHeat() {
   $('v-heat').querySelectorAll('[data-hm]').forEach(b2 => b2.onclick = () => { heatMetric = b2.dataset.hm; render(); });
 }
 // Paper tab segment: every rule portfolio + PARESH's own paper list (6 Dec 2026)
-const paperSeg = cur => `<div class="seg" style="margin-bottom:12px">${ports().map(q => `<button data-psel="${q.id}" class="${q.id === cur ? 'on' : ''}">${q.title}</button>`).join('')}<button data-psel="mylist" class="${cur === 'mylist' ? 'on' : ''}">⭐ My list</button></div>`;
+// 7 Dec 2026 (PARESH: "tag the list as final"): the decided real-money system = MID 10 (both halves) + GROWTH 10; engine sends final: true
+const isFinal = q => q.final != null ? !!q.final : ['mid10', 'mid10b', 'growth10'].includes(q.id);
+const paperSeg = cur => `<div class="seg" style="margin-bottom:12px">${ports().slice().sort((a, b) => isFinal(b) - isFinal(a)).map(q => `<button data-psel="${q.id}" class="${q.id === cur ? 'on' : ''}">${isFinal(q) ? '✅ ' : ''}${q.title}</button>`).join('')}<button data-psel="mylist" class="${cur === 'mylist' ? 'on' : ''}">⭐ My list</button></div>`.replace('<div class="seg" style="margin-bottom:12px">', `<div class="seg" style="margin-bottom:12px"><button data-psel="real" class="${cur === 'real' ? 'on' : ''}">✅ My real portfolio</button>`);
+// ───── ✅ My real portfolio (PARESH 7 Dec: "where is mid 10 + growth 10. Give me a single list. flagging") ─────
+// One list of the final system: 50% MID 10 (half A; 25% + 25% once half B holds or has a list) + 50% GROWTH 10. Inside a portfolio:
+// held stocks by current value; a portfolio still waiting for its first buy uses its target list, equal weight.
+function realRows(PF) {
+  const P_ = ports(), byId = id => { const i = P_.findIndex(p => p.id === id); return i < 0 ? null : { p: P_[i], x: PF[i] }; };
+  const A = byId('mid10'), Bh = byId('mid10b'), G = byId('growth10');
+  const bLive = Bh && (Bh.p.rows.length || (Bh.p.targets || []).length);
+  const parts = [[A, bLive ? 25 : 50, 'MID 10'], [bLive ? Bh : null, 25, 'MID 10'], [G, 50, 'GROWTH 10']].filter(z => z[0]);
+  const M = new Map(), get = s => { if (!M.has(s)) M.set(s, { sym: s, mid: 0, gr: 0, act: [] }); return M.get(s); };
+  for (const [z, share, tag] of parts) {
+    const { p, x } = z, tg = p.targets || [], held = x.rows.filter(r => r.val), tv = held.reduce((a, r) => a + r.val, 0);
+    const add = (s, w) => { const o = get(s); if (tag === 'MID 10') o.mid += w; else o.gr += w; };
+    if (held.length && tv) for (const r of held) { add(r.sym, share * r.val / x.value); if (p.pending && tg.length && !tg.includes(r.sym)) get(r.sym).act.push(`➖ sell (${tag} new list)`); }
+    if (tg.length && (!held.length || p.pending)) {
+      if (!held.length) for (const s of tg) { add(s, share / tg.length); get(s).act.push(`➕ buy at next close (${tag})`); }
+      else for (const s of tg) if (!held.some(r => r.sym === s)) { add(s, 0); get(s).act.push(`➕ buy (${tag} new list)`); }
+    }
+  }
+  return [...M.values()].map(o => ({ ...o, tot: o.mid + o.gr, flag: o.mid && o.gr ? 'BOTH' : o.mid ? 'MID 10' : 'GROWTH 10', ...price(o.sym, (D.ref.find(r => r[0] === o.sym) || [])[1] || (P_.flatMap(p => p.rows).find(r => r.sym === o.sym) || {}).key) }));
+}
+function renderReal(PF) {
+  const el = $('v-paper'), R0 = realRows(PF), cap = num(LS.get('realCap', '')) || 0;
+  const cols = { sym: r => r.sym, flag: r => r.flag, mid: r => r.mid, gr: r => r.gr, tot: r => r.tot, ltp: r => r.lv, today: r => chg(r.ltp, r.cp) ?? -1e9 };
+  const { so, rows } = sortRows('real', R0, cols, { k: 'tot', asc: false });
+  const FC = { 'BOTH': 'var(--acc)', 'MID 10': 'var(--up)', 'GROWTH 10': '#8a6cff' };
+  const w = v => v ? v.toFixed(1) + '%' : '<span class="mute">–</span>';
+  el.innerHTML = `${paperSeg('real')}<div class="card"><h3>✅ My real portfolio · MID 10 + GROWTH 10 <span class="r mute">${R0.length} stocks · ${R0.filter(r => r.flag === 'BOTH').length} in both</span></h3>
+    <div class="chips" style="align-items:center">Stock money ₹ <input id="realcap" inputmode="numeric" value="${cap || ''}" placeholder="e.g. 1000000" style="width:130px;margin-left:6px"> <span class="mute" style="margin-left:8px;font-size:12px">to see ₹ and shares per stock</span></div>
+    <div class="wrap"><table><thead><tr>${sth('real', so, 'sym', 'Stock')}${sth('real', so, 'flag', 'Flag')}${sth('real', so, 'mid', 'MID 10', 'hide-s')}${sth('real', so, 'gr', 'GROWTH 10', 'hide-s')}${sth('real', so, 'tot', 'Weight')}${cap ? '<th>₹</th><th class="hide-s">Shares</th>' : ''}${sth('real', so, 'ltp', 'Price', 'hide-s')}${sth('real', so, 'today', 'Today')}</tr></thead><tbody>
+    ${rows.map(r => `<tr data-s="${r.sym}"><td style="text-align:left"><span class="symb">${r.sym}</span>${lk(r.sym)}${r.act.length ? `<div style="font-size:11.5px">${r.act.map(esc).join(' · ')}</div>` : ''}</td>
+      <td><span style="display:inline-block;padding:0 7px;border-radius:7px;font-size:11px;line-height:18px;border:1px solid ${FC[r.flag]};color:${FC[r.flag]}">${r.flag}</span></td><td class="hide-s">${w(r.mid)}</td><td class="hide-s">${w(r.gr)}</td><td><b>${w(r.tot)}</b></td>
+      ${cap ? `<td>${f0(cap * r.tot / 100)}</td><td class="hide-s">${r.lv ? Math.floor(cap * r.tot / 100 / r.lv) : '–'}</td>` : ''}<td class="hide-s">${f2(r.lv)}</td><td>${pc(chg(r.ltp, r.cp))}</td></tr>`).join('') || '<tr><td colspan="9" class="mute">Loading…</td></tr>'}</tbody></table></div>
+    <p class="hint">The final system, one list: 50% of stock money in MID 10 and 50% in GROWTH 10. MID 10 is held as two halves (A rebalanced on trading day 1, B on day 11; 25% each once half B starts, until then half A carries the MID 10 share). Weights follow the paper portfolios' current values; a portfolio waiting for its first buy shows its list at equal weight. <b>BOTH</b> = in both portfolios, weights added. Sell rules stay per portfolio (weekly SuperTrend; GROWTH also a 5%+ fall within 3 days of results). Stock money ₹ is kept on this device only.</p></div>`;
+  const ci = el.querySelector('#realcap'); if (ci) ci.onchange = () => { LS.set('realCap', ci.value.replace(/[^0-9.]/g, '')); renderReal(PF); };
+  el.querySelectorAll('[data-psel]').forEach(b => b.onclick = () => { paperSel = b.dataset.psel; LS.set('paperSel2', paperSel); render(); });
+  el.querySelectorAll('th[data-ls]').forEach(h => h.onclick = e => { e.stopPropagation(); const [id, k] = h.dataset.ls.split('|'), cur = lSort[id]; lSort[id] = cur && cur.k === k ? { k, asc: !cur.asc } : { k, asc: ['sym', 'flag'].includes(k) }; LS.set('lSort', lSort); renderReal(PF); });
+}
 const COLS = { status: r => RANK[r.st.k] * 1000 + (r.gap ?? 999), sym: r => r.sym, ltp: r => r.lv, today: r => r.today ?? -1e9, pnl: r => r.pnl ?? -1e12, pnlp: r => r.pnlp ?? -1e9, val: r => r.val ?? 0, gap: r => r.gap ?? 1e9 };
 function renderPort(p, x) {
   const el = $('v-paper'), so = sortBy[p.id] || { k: 'pnlp', asc: false }, key = so.k, asc = so.asc, f = COLS[key] || COLS.pnlp, isMid = stx(p.id), isG = p.id.startsWith('growth');
@@ -669,7 +724,7 @@ function renderPort(p, x) {
   const pal = ['#2f6bff', '#12b76a', '#f79009', '#ee46bc', '#7a5af8', '#06aed4', '#f04438', '#84cc16', '#a3a3a3', '#eab308', '#14b8a6', '#fb7185'];
   const win = x.rows.filter(r => (r.pnl || 0) > 0).length;
   el.innerHTML = `${paperSeg(p.id)}<div class="grid">
-    <div class="card c12"><h3>${p.title} · ${/^(mid10|growth10)/.test(p.id) ? 'real-money rule' : 'paper portfolio'} <span class="r mute hide-s">${esc(p.rule || '')}</span></h3>
+    <div class="card c12"><h3>${p.title} · ${isFinal(p) ? '<span class="pill p-hold">✅ FINAL · real money (50% MID 10 + 50% GROWTH 10)</span>' : '<span class="mute">📄 paper only · not part of the final system</span>'} <span class="r mute hide-s">${esc(p.rule || '')}</span></h3>
       <div class="kv"><div><div class="k">Value now</div><div class="hero">₹${f0(x.value)}</div><div class="s mute">from ₹${f0(p.capital)} on ${p.start || '–'}</div></div>
         <div><div class="k">Total P&amp;L</div><div class="v">${rs(x.totalRs)}</div><div class="s">${pc(x.total)} <span class="mute">· NIFTY 500 ${x.bench == null ? '–' : (x.bench >= 0 ? '+' : '') + x.bench.toFixed(2) + '%'}</span></div></div>
         <div><div class="k">Today</div><div class="v">${rs(x.dayRs)}</div><div class="s">${pc(x.day)}</div></div>
@@ -692,7 +747,7 @@ function renderPort(p, x) {
       ${secs.map(([n, v], i) => `<div style="display:flex;gap:8px;align-items:center;padding:3px 0;font-size:13px"><i style="width:9px;height:9px;border-radius:2px;background:${pal[i % pal.length]}"></i><span class="grow">${esc(n)}</span><span class="num mute">${(100 * v / tot).toFixed(1)}%</span></div>`).join('')}</div>
     ${(ANAH[p.id] = x.rows.filter(r => r.val).map(r => ({ sym: r.sym, w: r.w })), anaHtml(p.id, null, x.value))}
   </div>`;
-  el.querySelectorAll('[data-psel]').forEach(b => b.onclick = () => { paperSel = b.dataset.psel; LS.set('paperSel', paperSel); render(); });
+  el.querySelectorAll('[data-psel]').forEach(b => b.onclick = () => { paperSel = b.dataset.psel; LS.set('paperSel2', paperSel); render(); });
   el.querySelectorAll('th[data-s]').forEach(h => h.onclick = e => { e.stopPropagation(); const k = h.dataset.s; sortBy[p.id] = k === key ? { k, asc: !asc } : { k, asc: ['status', 'sym', 'gap'].includes(k) }; LS.set('sort3', sortBy); render(); });
 }
 // sections of the evening email that fit the app: MID 10 alerts + checks, paper scoreboard, BSE-only top 10
@@ -886,6 +941,7 @@ function drawDrawer() {
       return `<div class="card" style="margin-top:14px"><h3>${pp.title} paper position <span class="r"><span class="pill p-${s2.k}">${s2.t}</span></span></h3><div class="kv">
         ${st('Units @ entry', f0(q.units) + ' @ ' + f2(q.entry), '<span class="mute">since ' + (q.since || '–') + '</span>')}${st('P&amp;L', rs(pv), q.entry && x.lv ? pc(100 * (x.lv / q.entry - 1)) : '')}
         ${q.exit ? st('Exit line', f2(q.exit), x.lv ? (100 * (x.lv / q.exit - 1)).toFixed(1) + '% away' : '') : ''}</div>${s2.why ? `<p class="hint">${esc(s2.why)}</p>` : ''}</div>`; }).join('')}
+    ${verdictCard(sym)}
     ${guidanceHtml(sym)}
     ${smartCard(sym)}
     ${newsOf(sym, 60).length ? `<div class="card" style="margin-top:14px"><h3>Recent filings &amp; news <span class="r mute">60 days · 🤖 = AI summary</span></h3>${newsOf(sym, 60).slice(0, 6).map(newsRow).join('')}</div>` : ''}
@@ -908,19 +964,52 @@ function drawDrawer() {
 // ───── any NSE stock (Upstox instrument list, loaded on demand and kept a week) ─────
 let MASTER = null, masterLoading = null;
 async function loadMaster() {
-  if (MASTER) return MASTER; const c = LS.get('master', null); if (c && Date.now() - c.at < 7 * 864e5) return (MASTER = c.m);
+  if (MASTER) return MASTER; const c = LS.get('master', null); if (c && c.m && Object.keys(c.m).length > 500 && Date.now() - c.at < 7 * 864e5) return (MASTER = c.m);
   if (masterLoading) return masterLoading;
   masterLoading = (async () => {
+    // 1) state/nse_symbols.json, written by the evening engine run (every NSE stock: symbol -> [Upstox key, name]).
+    //    Upstox's own instrument file can't be read from a browser (no CORS), so this is the main source.
+    const srcs = [() => fetch(`https://raw.githubusercontent.com/${REPO}/main/state/nse_symbols.json`, { cache: 'no-store' }),
+      () => gh() ? fetch(`https://api.github.com/repos/${REPO}/contents/state/nse_symbols.json`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }) : null];
+    for (const f of srcs) { try { const r = await f(); if (r && r.ok) { const m = await r.json(); if (Object.keys(m).length > 500) { MASTER = m; LS.set('master', { at: Date.now(), m }); masterLoading = null; return m; } } } catch (e) {} }
+    // 2) Upstox's file (works only where the browser allows it)
     try {
       const r = await fetch('https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz'); const buf = new Uint8Array(await r.arrayBuffer());
       const txt = buf[0] === 0x1f && buf[1] === 0x8b ? await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : TD.decode(buf);
       const m = {}; for (const x of JSON.parse(txt)) if (x.segment === 'NSE_EQ' && ['EQ', 'BE', 'BZ', 'SM', 'ST'].includes(x.instrument_type) && !m[x.trading_symbol]) m[x.trading_symbol] = [x.instrument_key, x.name || ''];
       MASTER = m; LS.set('master', { at: Date.now(), m }); return m;
-    } catch (e) { errMsg = 'Could not load the NSE stock list: ' + (e.message || e); return {}; } finally { masterLoading = null; }
+    } catch (e) { return {}; } finally { masterLoading = null; }      // 3) else upstoxFind() asks Upstox's search, one name at a time
   })();
   return masterLoading;
 }
-async function masterKey(sym) { const m = await loadMaster(); const k = m[sym] && m[sym][0]; if (k) { const x = LS.get('keyx', {}); x[sym] = k; LS.set('keyx', x); } return k; }
+// Upstox instrument search (needs the Upstox token): used when the full NSE list isn't loaded yet. Results are kept in SEEN.
+const SEEN = {}, ASKED = new Set();   // ASKED: queries already looked up (stops repeat lookups)
+async function upstoxFind(q) {
+  if (!up() || !q || q.length < 2) return [];
+  try { const r = await fetch('https://api.upstox.com/v2/instruments/search?exchanges=NSE,BSE&segments=EQ&records=20&query=' + encodeURIComponent(q.slice(0, 50)), { headers: { Authorization: 'Bearer ' + up(), Accept: 'application/json' } });
+    if (!r.ok) return []; const j = await r.json();
+    const d = (j.data || []).filter(x => /^(NSE|BSE)_EQ$/.test(x.segment) && x.trading_symbol && x.instrument_key), nseIsin = new Set(d.filter(x => x.segment === 'NSE_EQ').map(x => x.isin)), out = [];
+    for (const x of d.sort((a, b) => (a.segment === 'NSE_EQ' ? 0 : 1) - (b.segment === 'NSE_EQ' ? 0 : 1))) { if (x.segment === 'BSE_EQ' && nseIsin.has(x.isin)) continue;
+      let s = x.trading_symbol; if (x.segment === 'BSE_EQ' && (SEEN[s] || (MASTER && MASTER[s])) && (SEEN[s] || MASTER[s])[0] !== x.instrument_key) s += '-BSE';
+      if (!SEEN[s]) SEEN[s] = x.segment === 'BSE_EQ' ? [x.instrument_key, x.name || '', 'BSE'] : [x.instrument_key, x.name || '']; out.push(s); }
+    return out;
+  } catch (e) { return []; }
+}
+const nrm = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), nrmN = t => nrm(t).replace(/(LIMITED|LTD)$/, '');
+// best matches for what was typed, across every stock the app knows plus all NSE + BSE-only: [{s, name, all}] (all = outside the app's lists)
+function symMatches(qv, n = 10) {
+  const q = String(qv || '').trim().toUpperCase(), qn = nrm(q); if (!qn) return [];
+  const u = universe(), out = new Map(), ent = s => (MASTER && MASTER[s]) || SEEN[s] || [], nm = s => ent(s)[1] || '';
+  const add = (s, rank) => { const o = out.get(s); if (!o || rank < o.rank) out.set(s, { s, rank, name: nm(s), all: !u.has(s), ex: ent(s)[2] === 'BSE' ? 'BSE' : 'NSE' }); };
+  const look = (s, bonus) => { const sn = nrm(s), name = nrmN(nm(s));
+    if (s === q || sn === qn) add(s, 0 + bonus); else if (sn.startsWith(qn)) add(s, 1 + bonus); else if (name.startsWith(qn)) add(s, 2 + bonus);
+    else if (sn.includes(qn)) add(s, 3 + bonus); else if (qn.length >= 3 && name.includes(qn)) add(s, 4 + bonus); };
+  for (const s of u.keys()) look(s, 0);
+  for (const s of Object.keys(MASTER || {})) if (!u.has(s)) look(s, 0.5);
+  for (const s of Object.keys(SEEN)) if (!u.has(s)) look(s, 0.5);
+  return [...out.values()].sort((a, b) => a.rank - b.rank || a.s.length - b.s.length || a.s.localeCompare(b.s)).slice(0, n);
+}
+async function masterKey(sym) { const m = await loadMaster(); let k = (m[sym] && m[sym][0]) || (SEEN[sym] && SEEN[sym][0]); if (!k && (await upstoxFind(sym)).includes(sym)) k = SEEN[sym][0]; if (k) { const x = LS.get('keyx', {}); x[sym] = k; LS.set('keyx', x); } return k; }
 function subFull(list) { try { if (ws && ws.readyState === 1) ws.send(new TextEncoder().encode(JSON.stringify({ guid: Math.random().toString(36).slice(2, 14), method: 'sub', data: { mode: 'full', instrumentKeys: list } }))); } catch (e) {} }
 async function snapshotKeys(list) {
   if (!up() || !list.length) return;
@@ -945,7 +1034,7 @@ function myHoldings(raw, b = 'real') {
     return { ...h, ...x, avg, val, pnl: h.qty && x.lv ? val - h.cost : 0, pnlp: avg && x.lv ? 100 * (x.lv / avg - 1) : null,
              today: chg(x.ltp, x.cp), todayRs: h.qty && x.ltp && x.cp ? h.qty * (x.ltp - x.cp) : 0 }; });
 }
-function addTrade(t, b = 'real') { const a = TR(b); a.push({ id: Date.now(), ...t }); LS.set(BK(b), a); }
+function addTrade(t, b = 'real') { const a = TR(b); a.push({ id: Date.now(), ...t }); if (!LS.set(BK(b), a)) alert('This device has no room left to save the trade. Use "Back up to a file", then clear some browser data.'); }
 const n5now = () => { const k = (D.indices.find(i => i.name === 'NIFTY 500') || {}).key, p = P[k] || {}; return p.ltp || p.cp; };
 let mySel = LS.get('mysel', 'mid10');
 function renderMy(PF, bk = book, el = 'v-my') {
@@ -971,7 +1060,7 @@ function renderMy(PF, bk = book, el = 'v-my') {
   }
   const n5 = n5now(), bval = n5 ? H.reduce((a, h) => a + h.bcost * n5, 0) : 0, hasB = H.length && H.every(h => h.bcost > 0);
   if (pap) plan = '';
-  $(el).innerHTML = `${el === 'v-my' ? `<div class="seg" style="margin-bottom:12px"><button data-book="real" class="${pap ? '' : 'on'}">Real (Zerodha)</button><button data-book="paper" class="${pap ? 'on' : ''}">My paper list</button></div>` : paperSeg('mylist')}<div class="grid">
+  $(el).innerHTML = `${el === 'v-my' ? mySeg(bk) : paperSeg('mylist')}<div class="grid">
     <div class="card c12"><h3>${pap ? 'My own paper portfolio' : 'My real portfolio'} <span class="r mute">kept only on this device</span></h3>
       <div class="kv"><div><div class="k">Value now</div><div class="hero">₹${f0(val)}</div><div class="s mute">invested ₹${f0(cost)}</div></div>
         <div><div class="k">Open P&amp;L</div><div class="v">${rs(val - cost)}</div><div class="s">${cost ? pc(100 * (val / cost - 1)) : ''}</div></div>
@@ -988,6 +1077,7 @@ function renderMy(PF, bk = book, el = 'v-my') {
       <label>Stock symbol</label><input class="f" id="tsym" list="symlist" autocomplete="off" autocapitalize="characters" placeholder="e.g. SBC"><datalist id="symlist">${[...u.keys()].sort().map(s => `<option value="${s}">`).join('')}</datalist>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Buy or sell</label><select class="f" id="tside"><option value="B">Buy</option><option value="S">Sell</option></select></div><div><label>Date</label><input class="f" id="tdate" type="date" value="${ist().date}"></div>
         <div><label>Quantity${pap ? ' (or ₹ amount →)' : ''}</label><input class="f" id="tqty" type="number" inputmode="numeric" min="1"></div>${pap ? '<div><label>₹ amount</label><input class="f" id="tamt" type="number" inputmode="numeric" placeholder="e.g. 50000"></div><div></div>' : ''}<div><label>Price ₹</label><input class="f" id="tprice" type="number" inputmode="decimal" step="any" placeholder="live price if empty"></div></div>
+      ${pap ? '' : '<label>Why? (optional, saved to 📓 Diary)</label><input class="f" id="twhy" placeholder="e.g. MID 10 rebalance / results beat, breakout">'}
       <button class="btn pri" id="tadd">Add trade</button> <span class="mute" id="tmsg" style="font-size:12px"></span>
       <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="texp">Back up to a file</button><label class="btn" style="color:var(--ink);font-size:13px">Restore from a file<input type="file" id="timp" accept=".json,application/json" hidden></label></div></div>
     <div class="card c7"><h3>Trades <span class="r mute">${TR(bk).length}</span></h3><div class="wrap" style="max-height:340px;overflow-y:auto"><table><thead><tr><th style="text-align:left" class="hide-s">Date</th><th style="text-align:left">Stock</th><th>Side</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>
@@ -998,18 +1088,20 @@ function renderMy(PF, bk = book, el = 'v-my') {
   $('tadd').onclick = async () => {
     const sym = $('tsym').value.trim().toUpperCase(), msg = $('tmsg'), amt = pap ? parseFloat($('tamt').value) : NaN; let qty = parseFloat($('tqty').value); if (!sym || !(qty > 0 || amt > 0)) { msg.textContent = 'Enter a symbol and a quantity' + (pap ? ' or ₹ amount.' : '.'); return; }
     let key = u.get(sym); if (!key) { msg.textContent = 'Looking up ' + sym + '…'; key = await masterKey(sym); }
-    if (!key) { msg.textContent = sym + ' is not an NSE stock symbol.'; return; }
+    if (!key) { msg.textContent = sym + ' is not an NSE or BSE stock symbol.'; return; }
+    if (!((P[key] || {}).ltp || (P[key] || {}).cp || (refOf[sym] || [])[2]) && !(parseFloat($('tprice').value) > 0)) { msg.textContent = 'Getting the price of ' + sym + '…'; await snapshotKeys([key]); }
     const pv = parseFloat($('tprice').value), lp = (P[key] || {}).ltp || (P[key] || {}).cp || (refOf[sym] || [])[2];
-    const price0 = pv > 0 ? pv : lp; if (!price0) { msg.textContent = 'Enter the price.'; return; }
+    const price0 = pv > 0 ? pv : lp; if (!price0) { msg.innerHTML = '<b class="dn">No price for ' + esc(sym) + ' yet: type the price ₹ and tap Add again.</b>'; return; }
     if (!(qty > 0)) qty = Math.floor(amt / price0); if (!(qty > 0)) { msg.textContent = 'Amount is less than one share.'; return; }
-    addTrade({ sym, key, side: $('tside').value, qty, price: price0, date: $('tdate').value || ist().date, n5: n5now() }, bk); snapshotKeys([key]); subFull([key]); render();
+    addTrade({ sym, key, side: $('tside').value, qty, price: price0, date: $('tdate').value || ist().date, n5: n5now() }, bk);
+    const why = !pap && $('twhy') ? $('twhy').value.trim() : ''; if (why) { const dt = $('tdate').value || ist().date; addDiary({ sym, key, kind: $('tside').value === 'S' ? 'sell' : 'buy', why, src: /mid ?10|growth|rebal|rule|system/i.test(why) ? 'system' : 'own', conv: 3, price: price0, date: dt, review: addDays(dt, 90), n5: dt === ist().date ? n5now() : null }); if (dt !== ist().date) fillPast(DY()[DY().length - 1]); } snapshotKeys([key]); subFull([key]); render();
   };
   $(el).querySelectorAll('[data-deltr]').forEach(b => b.onclick = () => { if (confirm('Delete this trade?')) { LS.set(BK(bk), TR(bk).filter(t => t.id !== +b.dataset.deltr)); render(); } });
   $(el).querySelectorAll('[data-book]').forEach(b => b.onclick = () => { book = b.dataset.book; LS.set('book', book); render(); });
   $(el).querySelectorAll('[data-mysel]').forEach(b => b.onclick = () => { mySel = b.dataset.mysel; LS.set('mysel', mySel); render(); });
   const mc = $('mycap'); if (mc) mc.onchange = () => { LS.set('mycap', parseFloat(mc.value) || null); render(); };
-  $('texp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ trades: TR(), paper: TR('paper'), watch: LS.get('watch', []), palerts: LS.get('palerts', []), keyx: LS.get('keyx', {}) }, null, 1)], { type: 'application/json' })); a.download = `live-app-backup-${ist().date}.json`; a.click(); };
-  $('timp').onchange = async e => { try { const j = JSON.parse(await e.target.files[0].text()); if (j.trades) LS.set('mytrades', j.trades); if (j.paper) LS.set('mypaper', j.paper); if (j.watch) LS.set('watch', j.watch); if (j.palerts) LS.set('palerts', j.palerts); if (j.keyx) LS.set('keyx', Object.assign(LS.get('keyx', {}), j.keyx)); render(); } catch (x) { alert('That file is not a backup from this app.'); } };
+  $('texp').onclick = backupAll;
+  $('timp').onchange = restoreAll;
 }
 
 // ───── watchlist + price alerts ─────
@@ -1036,7 +1128,7 @@ function renderWatch() {
   $('v-watch').innerHTML = `<div class="grid">${newsCard()}
     <div class="card c7"><h3>Watchlist <span class="r mute">${w.length} stocks · tap ☆ in any stock panel to add</span></h3>
       <div class="row" style="justify-content:space-between;padding:0 0 10px;border:0"><span class="mute" style="font-size:12.5px">All ~900 index stocks + IPOs, ranked best to worst, are in 🌐 All.</span><button class="btn" data-lsel="all" style="padding:4px 10px;font-size:12px">Open 🌐 All →</button></div>
-      <div class="aform" style="margin-bottom:10px"><input class="f" id="wsym" list="symlist2" placeholder="Add any NSE stock, e.g. ZAGGLE" autocapitalize="characters" style="margin:0"><datalist id="symlist2">${[...u.keys()].sort().map(s => `<option value="${s}">`).join('')}</datalist><button class="btn pri" id="wadd">Add</button></div>
+      <div class="aform" style="margin-bottom:10px"><input class="f" id="wsym" list="symlist2" placeholder="Add any NSE or BSE stock, e.g. ZAGGLE" autocapitalize="characters" style="margin:0"><datalist id="symlist2">${[...u.keys()].sort().map(s => `<option value="${s}">`).join('')}</datalist><button class="btn pri" id="wadd">Add</button></div>
       ${w.length ? `<div class="wrap"><table><thead><tr><th style="text-align:left">Stock</th><th>Price</th><th>Today</th><th class="sx">5D</th><th>30D</th><th class="hide-s">vs 200D</th><th>Score</th><th class="hide-s x">Day range</th><th></th></tr></thead><tbody>
       ${w.map(s => { const x = price(s, u.get(s)), r = refOf[s] || [], d50 = r[4] && x.lv ? 100 * (x.lv / (r[4] / 49) - 1) : null, d200 = r[3] && x.lv ? 100 * (x.lv / (r[3] / 199) - 1) : null;
         const rng = x.h && x.l && x.h > x.l && x.lv ? 100 * (x.lv - x.l) / (x.h - x.l) : null;
@@ -1047,7 +1139,7 @@ function renderWatch() {
       <div class="list" style="margin-top:10px">${A.slice().reverse().map(a => `<div class="row" data-s="${a.sym}"><span class="grow" style="font-size:13px">${alertText(a)}</span>${a.done ? `<span class="pill p-hold">hit ${a.at || ''}</span><button class="iconbtn" data-rearm="${a.id}" title="Arm again" style="width:28px;height:28px">↻</button>` : '<span class="pill p-watch">waiting</span>'}<button class="iconbtn" data-delal="${a.id}" style="width:28px;height:28px">✕</button></div>`).join('') || '<div class="mute">No price alerts. Alerts ring on this device while the app is open.</div>'}</div>
       <p class="hint">Alerts check every live tick while the app is open (keep it open on the Mac during market hours). Rule alerts for MID 10 run on their own.</p></div>
   </div>`;
-  const add = async (inp, fn) => { const s = $(inp).value.trim().toUpperCase(); if (!s) return; if (!u.get(s) && !(await masterKey(s))) { toast(s + ' is not an NSE stock symbol.'); return; } fn(s); render(); };
+  const add = async (inp, fn) => { const s = $(inp).value.trim().toUpperCase(); if (!s) return; if (!u.get(s) && !(await masterKey(s))) { toast(s + ' is not an NSE or BSE stock symbol.'); return; } fn(s); render(); };
   $('wadd').onclick = () => add('wsym', s => { if (!LS.get('watch', []).includes(s)) toggleWatch(s); });
   $('aadd').onclick = () => { const v = parseFloat($('aval').value); if (isNaN(v)) return; add('asym', s => { addAlert(s, $('akind').value, v); const k = keyOf(s); if (k) { subFull([k]); snapshotKeys([k]); } }); };
   $('v-watch').querySelectorAll('[data-unw]').forEach(b => b.onclick = e => { e.stopPropagation(); toggleWatch(b.dataset.unw); render(); });
@@ -1114,7 +1206,42 @@ let SMART = LS.get('smart', null);   // 🧠 superstar investors (smart_money.py
 async function loadSmart(force) { if (!gh() || (!force && SMART && Date.now() - SMART.at < 6 * 3600e3)) return;
   try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/state/smart_money/summary.json`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
     if (r.ok) { const j = await r.json(); SMART = { at: Date.now(), q: j.q_now, moves: (j.moves || []).map(m => [m.who, m.symbol, m.now, m.prev, m.status, m.foreign ? 1 : 0]), deals: (j.deals || []).filter(d => d.who !== 'Mutual fund').slice(0, 30) }; LS.set('smart', SMART); render(); } } catch (e) {} }
-async function loadLists(force) { loadRisk(force); loadSmart(force); await Promise.all(['fund_app.csv', 'universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv', 'alerts_log.csv', 'stock_checks.csv', 'bse_only_top.csv', 'growth_list.csv', 'guidance.csv', 'strong_list.csv'].map(n => loadCsv(n, force)).concat(
+// ───── 🔥 Strong themes: NSE industry groups ranked by momentum, improving first (themes.py → state/themes.json), info only ─────
+let THEMES = LS.get('themes', null), thFilt = LS.get('thFilt', 'imp');
+async function loadThemes(force) { if (!gh() || (!force && THEMES && Date.now() - THEMES.at < 3 * 3600e3)) return;
+  try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/state/themes.json`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (r.ok) { THEMES = { at: Date.now(), d: await r.json() }; LS.set('themes', THEMES); render(); } } catch (e) {} }
+const thTag = t => `<span class="pill ${t === 'MID 10' || t === 'GROWTH 10' ? 'p-hold' : 'p-watch'}" style="font-size:9.5px;padding:1px 5px">${esc(t)}</span>`;
+const thChg = (a, b, u = '') => a == null ? '–' : `${a.toFixed(0)}${u}${b == null ? '' : ` <small class="${a - b > 0 ? 'up' : a - b < 0 ? 'dn' : 'mute'}">${a - b > 0 ? '+' : ''}${(a - b).toFixed(0)}</small>`}`;
+function themeRow(g, open) {
+  const vc = g.verdict === 'Improving' ? 'p-hold' : g.verdict === 'Weakening' ? 'p-below' : 'p-watch';
+  const mv = g.chg == null ? '' : g.chg > 0 ? `<span class="up">▲${g.chg}</span>` : g.chg < 0 ? `<span class="dn">▼${-g.chg}</span>` : '<span class="mute">=</span>';
+  const st = g.stocks.map(x => `<div class="thst" data-s="${esc(x.s)}"><span class="symb">${esc(x.s)}</span> <b>RS ${x.rs}</b>${x.rsc ? ` <small class="${x.rsc > 0 ? 'up' : 'dn'}">${x.rsc > 0 ? '+' : ''}${x.rsc}</small>` : ''}
+      <small class="mute"> · 1M ${x.r21 > 0 ? '+' : ''}${x.r21.toFixed(0)}% · ${x.off >= -0.5 ? 'at 52w high' : x.off.toFixed(0) + '% from high'}${x.a50 ? '' : ' · below 50D'}</small> ${x.t.map(thTag).join(' ')}</div>`).join('');
+  return `<details class="thg" ${open ? 'open' : ''}><summary><div class="thh"><span class="thr">#${g.rank}</span><b>${esc(g.g)}</b> <span class="mute" style="font-size:11px">${g.n} stocks</span>
+      <span class="r"><span class="pill ${vc}">${g.verdict}</span> <span class="pill ${g.steam === 'Holding' ? 'p-hold' : 'p-below'}" style="opacity:.8">${g.steam === 'Holding' ? 'Holding' : 'Fading'}</span></span></div>
+    <div class="thm"><span>Rank <b>${g.rank5 ?? '–'}→${g.rank}</b> ${mv}<small class="mute"> (1M ago ${g.rank20 ?? '–'})</small></span><span>&gt; 50D <b>${thChg(g.p50, g.p50_5, '%')}</b></span><span>Near high <b>${thChg(g.hi, g.hi5, '%')}</b></span><span>Median RS <b>${thChg(g.rs, g.rs5)}</b></span><span class="x">1M ${g.r21 > 0 ? '+' : ''}${(g.r21 ?? 0).toFixed(1)}% · 1W ${g.r5 > 0 ? '+' : ''}${(g.r5 ?? 0).toFixed(1)}%</span></div></summary>
+    <div class="thlist">${st || '<span class="mute">No liquid stocks.</span>'}${g.n > g.stocks.length ? `<div class="mute" style="font-size:11px;padding-top:4px">Top ${g.stocks.length} of ${g.n} by RS shown.</div>` : ''}</div></details>`;
+}
+function themesHtml() {
+  const T = THEMES && THEMES.d;
+  if (!T) return '<div class="card empty">🔥 Strong themes are built by the evening engine run; they appear after the next run.</div>';
+  const G = T.groups || [], F = { imp: g => g.verdict === 'Improving', top: g => g.rank <= 10, all: () => true, weak: g => g.verdict === 'Weakening' };
+  const L = { imp: '🔥 Improving', top: '🏁 Top 10 now', all: 'All groups', weak: '❄️ Weakening' };
+  let R = G.filter(F[thFilt] || F.imp); if (thFilt === 'top') R = R.slice().sort((a, b) => a.rank - b.rank);
+  return `<div class="card"><h3>🔥 Strong themes <span class="r mute">${G.length} groups · ${T.stocks_n} stocks · ${T.date}</span></h3>
+    <div class="chips">${Object.keys(F).map(k => `<button data-thf="${k}" class="${thFilt === k ? 'on' : ''}">${L[k]} ${G.filter(F[k]).length}</button>`).join('')}</div>
+    ${R.map((g, i) => themeRow(g, i < 3)).join('') || '<div class="mute">No group here today.</div>'}
+    <p class="hint">Industry groups (NSE's own classification${T.level && T.level.includes('partly') ? ', partly sector level while the lookup fills in' : ''}) ranked by <b>score</b> = 40% median RS rating + 30% share of stocks above their 50-day average + 30% share within 10% of their 52-week high. <b>Rank 8→1</b> = 5 sessions ago → today (▲ climbed). Small numbers next to each figure = change in 5 sessions. <b>Improving</b> = up 3+ places or score +4 in 5 sessions; <b>Weakening</b> = the reverse. <b>Holding / Fading</b> = steam check: Fading when the group's median stock fell more than 1% in the last 2 sessions or its share above the 50-day average dropped 5+ points. Under each group: its strongest stocks by RS (₹1 Cr+/day), with the RS change in 5 sessions and tags: MID 10 / GROWTH 10 (your real-money lists), 💎 strong, 🏛 leader, 💤 strong but lagging, 🏆 excellent business, 🌱 fast grower. Sector leadership was tested on MID 10 and did not improve it, so this is a map of where strength is moving, not a buy signal. Info only.</p></div>`;
+}
+function themesMini() {   // Heatmap: the top improving groups at a glance
+  const T = THEMES && THEMES.d; if (!T) return '';
+  const R = (T.groups || []).filter(g => g.verdict === 'Improving').slice(0, 5); if (!R.length) return '';
+  return `<div class="card"><h3>🔥 Improving themes <span class="r"><button class="btn" data-gothemes="1" style="padding:3px 10px;font-size:12px">All themes ›</button></span></h3>
+    ${R.map(g => `<div style="padding:7px 0;border-top:1px solid var(--line)"><b>${esc(g.g)}</b> <span class="mute">#${g.rank5 ?? '–'}→#${g.rank}</span> <span class="up">▲${g.chg ?? 0}</span> <span class="pill ${g.steam === 'Holding' ? 'p-hold' : 'p-below'}" style="font-size:9.5px">${g.steam}</span>
+      <div style="font-size:12px;margin-top:3px">${g.stocks.slice(0, 5).map(x => `<span class="symb" data-s="${esc(x.s)}" style="cursor:pointer">${esc(x.s)}</span><small class="mute"> ${x.rs}</small>`).join(' · ')}</div></div>`).join('')}</div>`;
+}
+async function loadLists(force) { loadRisk(force); loadSmart(force); loadThemes(force); await Promise.all(['fund_app.csv', 'universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv', 'alerts_log.csv', 'stock_checks.csv', 'bse_only_top.csv', 'growth_list.csv', 'guidance.csv', 'strong_list.csv', 'verdicts.csv', 'tight_setups.csv', 'eps_pe.csv', 'stock_groups.csv'].map(n => loadCsv(n, force)).concat([loadNew(force)],
   [loadCsv('market_monitor.csv', force, 'state/', 70)], ['paper_nav_mid10.csv', 'paper_nav_mid10b.csv', 'paper_nav.csv', 'paper_nav_mid.csv', 'paper_nav_midsmall.csv', 'paper_nav_q10.csv'].map(n => loadCsv(n, force, '', 400)))); resolveKeys(); }
 const listRows = n => (LISTS[n] || {}).rows || null;
 let keysTried = false;
@@ -1137,16 +1264,20 @@ function sortRows(id, rows, cols, def) {
 const sth = (id, so, k, l, c = '') => `<th data-ls="${id}|${k}" class="${c} ${so.k === k ? 's' + (so.asc ? ' asc' : '') : ''}">${l}</th>`;
 const live = s => { const x = price(s, universe().get(s)); return { ...x, c: chg(x.ltp, x.cp) }; };
 function renderLists() {
-  const seg = [['stocks', '🧭 Stocks'], ['strong', '💎 Strong'], ['growth', '🌱 Growth'], ['rate', '📊 Ratings'], ['setups', '📐 Setups'], ['all', '🌐 All ~900'], ['watch', '★ Watch'], ['smart', '🧠 Superstars'], ['qual', '⭐ Quality', 'x'], ['top', '🎯 Top 150', 'x'], ['ipo', '🆕 IPOs', 'x']].map(([k, l, c]) => `<button data-lsel="${k}" class="${listSel === k ? 'on' : ''} ${c || ''}">${l}</button>`).join('');
+  const seg = [['stocks', '🧭 Stocks'], ['themes', '🔥 Themes'], ['strong', '💎 Strong'], ['growth', '🌱 Growth'], ['rate', '📊 Ratings'], ['tight', '🎯 Tight'], ['verdict', '⚖️ Verdicts'], ['epspe', '📈 EPS↑ P/E↓'], ['setups', '📐 Setups'], ['all', '🌐 All ~900'], ['watch', '★ Watch'], ['smart', '🧠 Superstars'], ['qual', '⭐ Quality', 'x'], ['top', '🎯 Top 150', 'x'], ['ipo', '🆕 IPOs', 'x']].map(([k, l, c]) => `<button data-lsel="${k}" class="${listSel === k ? 'on' : ''} ${c || ''}">${l}</button>`).join('');
   let body = '';
   if (listSel === 'watch') { $('v-lists').innerHTML = `<div class="seg" style="margin-bottom:12px">${seg}</div><div id="v-watch"></div>`; renderWatch(); bindLists(); return; }
   if (listSel === 'setups') { $('v-lists').innerHTML = `<div class="seg" style="margin-bottom:12px">${seg}</div><div id="v-setups2"></div>`; renderSetups(); bindLists(); return; }
   if (listSel === 'stocks') body = stocksHtml();
   else if (listSel === 'growth') body = growthHtml();
   else if (listSel === 'strong') body = strongHtml();
+  else if (listSel === 'themes') body = themesHtml();
   else if (listSel === 'all') body = boardHtml();
   else if (listSel === 'rate') body = ratingsHtml();
   else if (listSel === 'smart') body = smartHtml();
+  else if (listSel === 'tight') body = tightHtml();
+  else if (listSel === 'verdict') body = verdictsHtml();
+  else if (listSel === 'epspe') body = epsPeHtml();
   else if (listSel === 'qual') {
     const qa = listRows('quality_app.csv'), ql = listRows('quality_list.csv'), rich = !!qa;
     let R = (qa || (ql || []).filter(r => r.list === 'STRICT' || r.list === 'BROAD')).map((r, i) => {
@@ -1196,8 +1327,10 @@ function renderLists() {
 }
 function bindLists() {
   const el = $('v-lists');
+  bindNew(el);
   el.querySelectorAll('[data-lsel]').forEach(b => b.onclick = () => { listSel = b.dataset.lsel; LS.set('listSel2', listSel); render(); });
   el.querySelectorAll('[data-stf]').forEach(b => b.onclick = () => { stFilt = b.dataset.stf; LS.set('stFilt', stFilt); render(); });
+  el.querySelectorAll('[data-thf]').forEach(b => b.onclick = () => { thFilt = b.dataset.thf; LS.set('thFilt', thFilt); render(); });
   el.querySelectorAll('[data-gf]').forEach(b => b.onclick = () => { gFilt = b.dataset.gf; LS.set('gFilt', gFilt); render(); });
   el.querySelectorAll('[data-smf]').forEach(b => b.onclick = () => { smFilt = b.dataset.smf; LS.set('smFilt', smFilt); render(); });
   const smw = el.querySelector('#smwho'); if (smw) smw.onchange = () => { smWho = smw.value; LS.set('smWho', smWho); render(); };
@@ -1223,6 +1356,8 @@ function stockRows() {
   for (const r of listRows('fund_app.csv') || []) for (const k in SCREENS) if (SCREENS[k][2](r)) add(r.symbol, 's' + k, SCR_SHORT[k] || k, 'screen');
   for (const r of listRows('patterns.csv') || []) add(r.symbol, 'p' + r.pattern, r.pattern, 'setup');
   (listRows('strong_list.csv') || []).filter(r => r.status === 'STRONG').forEach(r => add(r.symbol, 'strong', '💎 Strong', 'screen'));
+  // 🏆 Excellent business (PARESH 7 Dec, RPEL-like): ROCE 25%+, debt/equity ≤ 0.3, profit +20%/yr over 3 and 5 yrs, TTM EPS +25%. Info only.
+  [...(listRows('fund_app.csv') || []), ...(listRows('growth_list.csv') || [])].filter(r => r.excel === '1').forEach(r => add(r.symbol, 'excel', '🏆 Excellent', 'screen'));
   (listRows('growth_list.csv') || []).forEach(r => add(r.symbol, 'grow', '🌱 Growth', 'screen'));
   (listRows('watch150.csv') || []).forEach(r => add(r.symbol, 'top', 'Top 150', 'list'));
   (listRows('quality_app.csv') || (listRows('quality_list.csv') || []).filter(r => r.list === 'STRICT' || r.list === 'BROAD')).forEach(r => add(r.symbol, 'q', 'Quality', 'list'));
@@ -1242,8 +1377,8 @@ function stockRows() {
 function stocksHtml() {
   const A = stockRows();
   if (!A.length) return '<div class="card empty">Lists arrive with the evening run.</div>';
-  const F = { all: () => true, held: o => o.held, next: o => o.next, multi: o => o.n >= 3, scr: o => o.scr, set: o => o.set, mine: o => o.mine };
-  const L = { all: 'All', held: 'Held (paper)', next: 'Next for MID 10', multi: 'On 3+ lists', scr: 'In a screen', set: 'Chart setup', mine: '★ Mine' };
+  const F = { all: () => true, held: o => o.held, next: o => o.next, exc: o => o.tags.some(t => t[0] === 'excel'), multi: o => o.n >= 3, scr: o => o.scr, set: o => o.set, mine: o => o.mine };
+  const L = { all: 'All', held: 'Held (paper)', next: 'Next for MID 10', exc: '🏆 Excellent business', multi: 'On 3+ lists', scr: 'In a screen', set: 'Chart setup', mine: '★ Mine' };
   const R0 = A.filter(F[sFilt] || F.all);
   const cols = { sc: o => o.score, sym: o => o.sym, ltp: o => live(o.sym).lv, c: o => live(o.sym).c, r5: o => o.r5, r30: o => o.r30, rt: o => o.rating, rs: o => o.rs, n: o => o.n };
   const { so, rows } = sortRows('st', R0, cols, { k: 'sc', asc: false });
@@ -1255,7 +1390,7 @@ function stocksHtml() {
     <div class="wrap"><table><thead><tr>${sth('st', so, 'sym', 'Stock · where it appears')}${sth('st', so, 'ltp', 'Price')}${sth('st', so, 'r5', '5D')}${sth('st', so, 'r30', '30D', 'hide-s')}${sth('st', so, 'rt', 'Rating', 'hide-s')}${sth('st', so, 'rs', 'RS', 'hide-s')}</tr></thead><tbody>
     ${rows.slice(0, 400).map(o => { const x = live(o.sym); return `<tr data-s="${o.sym}"><td style="text-align:left;min-width:150px;max-width:210px;white-space:normal"><span class="symb">${o.sym}</span>${lk(o.sym)}${o.rating == null ? '' : `<span class="show-s" style="margin-left:4px">${ring(o.rating)}</span>`}<div style="white-space:normal;line-height:1.2">${o.tags.slice(0, 6).map(pill).join('')}${o.tags.length > 6 ? `<span class="mute" style="font-size:10.5px">+${o.tags.length - 6}</span>` : ''}</div></td>
       <td>${f2(x.lv)}<small>${pc(x.c)}</small></td>${heatTd(o.r5, 6)}${heatTd(o.r30, 20, 'hide-s')}<td class="hide-s">${ring(o.rating)}</td><td class="hide-s">${o.rs == null ? '–' : o.rs.toFixed(0)}</td></tr>`; }).join('') || '<tr><td colspan="6" class="mute">No stocks here.</td></tr>'}</tbody></table></div>
-    <p class="hint">Info only. MID 10 buys only its own list on its own dates. Rating = 📊 Ratings (fundamentals + technicals); RS 1–99 = strength vs all stocks.</p></div>`;
+    <p class="hint">Info only. MID 10 buys only its own list on its own dates. <b>🏆 Excellent business</b> (RPEL type) = ROCE 25%+ (3-yr average 20%+), debt/equity ≤ 0.3, profit growth 20%+/yr over both 3 and 5 years, and TTM EPS up 25%+. Our 7 Dec test: these stocks did better one by one, but a portfolio of only them did not beat GROWTH 10, so it is a tag to study, not a buy signal. Rating = 📊 Ratings (fundamentals + technicals); RS 1–99 = strength vs all stocks.</p></div>`;
 }
 
 // ───── 💎 Strong shares: pass all 8 strict business + trend tests (strong_list.py → state/strong_list.csv), Gemini why/risk notes for the top 15 ─────
@@ -1263,8 +1398,8 @@ let stFilt = LS.get('stFilt', 'best');
 function strongHtml() {
   const S0 = listRows('strong_list.csv');
   if (!S0) return '<div class="card empty">The 💎 Strong list is built by the evening engine run; it appears after the next run.</div>';
-  const V = (r, k) => num(r[k]), F = { strong: r => r.status === 'STRONG', leader: r => r.status === 'LEADER', best: r => r.status !== 'NEAR', near: r => r.status === 'NEAR' };
-  const L = { strong: '💎 Pass all 8', leader: '🏛 Big leaders (L&T type)', best: 'Both, best first', near: 'Near miss (7 of 8)' };
+  const V = (r, k) => num(r[k]), F = { strong: r => r.status === 'STRONG', leader: r => r.status === 'LEADER', best: r => r.status === 'STRONG' || r.status === 'LEADER', near: r => r.status === 'NEAR', under: r => r.status === 'UNDER' };
+  const L = { strong: '💎 Pass all 8', leader: '🏛 Big leaders (L&T type)', best: 'Both, best first', near: 'Near miss (7 of 8)', under: '💤 Strong but underperformer' };
   const held = new Map(); for (const p of ports()) for (const r of p.rows) held.set(r.sym, [...(held.get(r.sym) || []), p.title]);
   const R = S0.filter(F[stFilt] || F.strong).map((r, i) => ({ ...r, n: i + 1 }));
   const cols = { n: r => r.n, sc: r => V(r, 'score'), m1: r => V(r, 'r30'), d100: r => V(r, 'r100'), sym: r => r.symbol, ltp: r => live(r.symbol).lv, roce: r => V(r, 'roce') ?? V(r, 'roe'), pg: r => V(r, 'pg3'), eps: r => V(r, 'eps_g'), de: r => V(r, 'de'), pe: r => V(r, 'pe'), rs: r => V(r, 'rs'), mc: r => V(r, 'mcap') };
@@ -1277,10 +1412,10 @@ function strongHtml() {
       return `<tr data-s="${r.symbol}"><td><b>${V(r, 'score') == null ? '–' : V(r, 'score').toFixed(0)}</b></td><td style="text-align:left;min-width:200px;max-width:360px;white-space:normal">${stFilt === 'best' ? (r.status === 'STRONG' ? '💎 ' : '🏛 ') : ''}<span class="symb">${r.symbol}</span>${lk(r.symbol)}${h ? [...new Set(h)].map(t => ` <span class="pill p-hold" style="font-size:9.5px">${esc(t)}</span>`).join('') : ''} <span class="mute" style="font-size:11px">${esc(r.sector || '')}</span>
         ${r.why ? `<div style="font-size:12px;line-height:1.35;margin-top:3px">✅ ${esc(r.why)}</div>` : `<div class="mute" style="font-size:11.5px;line-height:1.35;margin-top:2px">${esc((r.about || '').slice(0, 150))}</div>`}
         ${r.risk ? `<div style="font-size:12px;line-height:1.35;margin-top:2px">⚠️ ${esc(r.risk)}</div>` : ''}
-        ${r.status === 'NEAR' ? `<div class="dn" style="font-size:11.5px;margin-top:2px">✗ ${esc(r.failed || '')}</div>` : ''}</td>
+        ${r.status === 'NEAR' ? `<div class="dn" style="font-size:11.5px;margin-top:2px">✗ ${esc(r.failed || '')}</div>` : r.status === 'UNDER' ? `<div class="dn" style="font-size:11.5px;margin-top:2px">💤 lagging: ${esc(r.failed || '')}</div>` : ''}</td>
         <td class="hide-s">${f2(x.lv || V(r, 'price'))}<small>${pc(x.c)}</small></td><td>${pc0(V(r, 'r30'))}</td><td class="hide-s">${pc0(V(r, 'r100'))}</td><td>${V(r, 'roce') == null ? '–' : V(r, 'roce').toFixed(0) + '%'}</td><td class="hide-s">${pc0(V(r, 'pg3'))}</td><td>${pc0(V(r, 'eps_g'))}</td>
         <td class="hide-s">${V(r, 'de') == null ? '–' : V(r, 'de').toFixed(2)}</td><td>${V(r, 'pe') == null ? '–' : V(r, 'pe').toFixed(0)}</td><td class="hide-s">${V(r, 'rs') == null ? '–' : V(r, 'rs').toFixed(0)}</td><td class="hide-s x">${f0(V(r, 'mcap'))}</td></tr>`; }).join('') || '<tr><td colspan="12" class="mute">No stocks here.</td></tr>'}</tbody></table></div>
-    <p class="hint"><b>Score</b> (best first) = half business quality (ROCE, profit growth, EPS growth, cash flow, low debt, ranked against ~900 stocks) + half performance (RS = price strength). Tap 1M / 100D / RS to sort by recent performance. <b>💎 All 8 must pass</b>: 1 ROCE 20%+ (3-yr average 18%+; banks/finance ROE 15%+) · 2 debt/equity ≤ 0.5 · 3 profit growth 20%+/yr over 3 and 5 years · 4 TTM EPS +20% and latest quarter's profit not below a year ago · 5 operating cash flow ≥ 70% of profit (3 yrs) · 6 promoter holding not cut by 1+ pt last quarter · 7 price above the 200-day average · 8 P/E ≤ 2× its own 5-yr median (else PEG ≤ 2.5). Missing data counts as a fail. <b>🏛 Big leaders</b> (L&T, HAL, Trent type): market cap ₹50,000 Cr+, ROCE or ROE 15%+, profit growth 10%+/yr over 3 years, EPS not falling, cash flow ≥ 60% of profit, debt/equity ≤ 1.5, above the 200-day average. ✅/⚠️ notes are written by Gemini from these numbers for the top 15 💎 and top 10 🏛 (refreshed weekly). Data from Screener pages (~900 stocks, refreshed every 2 weeks). Strict filters alone did not beat MID 10 in our tests, so this is a list to study, not a buy signal. Info only.</p></div>`;
+    <p class="hint"><b>Score</b> (best first) = half business quality (ROCE, profit growth, EPS growth, cash flow, low debt, ranked against ~900 stocks) + half performance (RS = price strength). Tap 1M / 100D / RS to sort by recent performance. <b>💎 All 8 must pass</b>: 1 ROCE 20%+ (3-yr average 18%+; banks/finance ROE 15%+) · 2 debt/equity ≤ 0.5 · 3 profit growth 20%+/yr over 3 and 5 years · 4 TTM EPS +20% and latest quarter's profit not below a year ago · 5 operating cash flow ≥ 70% of profit (3 yrs) · 6 promoter holding not cut by 1+ pt last quarter · 7 price above the 200-day average · 8 P/E ≤ 2× its own 5-yr median (else PEG ≤ 2.5). Missing data counts as a fail. <b>💤 Strong but underperformer</b>: the business passes (ROCE 20%+, debt/equity ≤ 0.5, cash flow ≥ 70% of profit, promoter steady) but growth, EPS, trend or RS (below 70) lags; a watch list for when they turn up. <b>🏛 Big leaders</b> (L&T, HAL, Trent type): market cap ₹50,000 Cr+, ROCE or ROE 15%+, profit growth 10%+/yr over 3 years, EPS not falling, cash flow ≥ 60% of profit, debt/equity ≤ 1.5, above the 200-day average. ✅/⚠️ notes are written by Gemini from these numbers for the top 15 💎 and top 10 🏛 (refreshed weekly). Data from Screener pages (~900 stocks, refreshed every 2 weeks). Strict filters alone did not beat MID 10 in our tests, so this is a list to study, not a buy signal. Info only.</p></div>`;
 }
 // ───── 🌱 Growth: all NSE stocks >= Rs 1 Cr/day with TTM EPS +30% and fast sales growth, with what each company does (state/growth_list.csv) ─────
 let gFilt = LS.get('gFilt', 'best');
@@ -1299,7 +1434,7 @@ function growthHtml() {
     <div class="chips">${Object.keys(F).map(k => `<button data-gf="${k}" class="${gFilt === k ? 'on' : ''}">${L[k]} ${G0.filter(F[k]).length}</button>`).join('')}</div>
     <div class="wrap"><table><thead><tr>${sth('g', so, 'sym', 'Stock · what it does')}${sth('g', so, 'ltp', 'Price', 'hide-s')}${sth('g', so, 'eps', 'EPS growth')}${sth('g', so, 'qs', 'Qtr sales', 'hide-s')}${sth('g', so, 'sg', 'Sales 3y', 'hide-s')}${sth('g', so, 'roce', 'ROCE', 'hide-s')}${sth('g', so, 'pe', 'P/E')}${sth('g', so, 'rs', 'RS', 'hide-s')}${sth('g', so, 'mc', 'M.cap ₹Cr', 'hide-s x')}</tr></thead><tbody>
     ${rows.slice(0, 300).map(r => { const x = live(r.symbol), h = held.get(r.symbol);
-      return `<tr data-s="${r.symbol}"><td style="text-align:left;min-width:190px;max-width:340px;white-space:normal"><span class="symb">${r.symbol}</span>${lk(r.symbol)}${h ? h.map(t => ` <span class="pill p-hold" style="font-size:9.5px">${esc(t)}</span>`).join('') : ''}${r.good_biz === '1' ? ' <span class="pill p-hold" style="font-size:9.5px" title="ROCE 15%+, debt/equity ≤ 0.5, cash flow ≥ half of profit">good business</span>' : ''}${r.bullish === '1' ? '' : ' <span class="mute" style="font-size:11px">below 200-day</span>'}
+      return `<tr data-s="${r.symbol}"><td style="text-align:left;min-width:190px;max-width:340px;white-space:normal"><span class="symb">${r.symbol}</span>${lk(r.symbol)}${h ? h.map(t => ` <span class="pill p-hold" style="font-size:9.5px">${esc(t)}</span>`).join('') : ''}${r.excel === '1' ? ' <span class="pill p-hold" style="font-size:9.5px" title="ROCE 25%+, debt/equity ≤ 0.3, profit +20%/yr over 3 and 5 years, TTM EPS +25%">🏆 excellent</span>' : r.good_biz === '1' ? ' <span class="pill p-hold" style="font-size:9.5px" title="ROCE 15%+, debt/equity ≤ 0.5, cash flow ≥ half of profit">good business</span>' : ''}${r.bullish === '1' ? '' : ' <span class="mute" style="font-size:11px">below 200-day</span>'}
         <div class="mute" style="font-size:11.5px;line-height:1.35;margin-top:2px">${esc(r.about || '')}</div>${GU.get(r.symbol) ? `<div style="font-size:11.5px;line-height:1.35;margin-top:3px">🎙 <b class="${tone(r) === 'positive' ? 'up' : tone(r) === 'cautious' ? 'dn' : 'warn'}">${esc(tone(r))}</b> · ${esc((GU.get(r.symbol).outlook || '').slice(0, 160))}</div>` : ''}</td>
         <td class="hide-s">${f2(x.lv || V(r, 'price'))}<small>${pc(x.c)}</small></td><td>${pc0(V(r, 'eps_g'))}${V(r, 'qp_g') == null ? '' : `<small>qtr profit ${pc0(V(r, 'qp_g'))}</small>`}</td><td class="hide-s">${pc0(V(r, 'qs_g'))}</td><td class="hide-s">${pc0(V(r, 'sg3'))}</td>
         <td class="hide-s">${V(r, 'roce') == null ? '–' : V(r, 'roce').toFixed(0) + '%'}</td><td>${V(r, 'pe') == null ? '–' : V(r, 'pe').toFixed(0)}</td><td class="hide-s">${V(r, 'rs') == null ? '–' : V(r, 'rs').toFixed(0)}</td><td class="hide-s x">${f0(V(r, 'mcap'))}</td></tr>`; }).join('') || '<tr><td colspan="9" class="mute">No stocks here.</td></tr>'}</tbody></table></div>
@@ -1384,7 +1519,7 @@ function ratingsHtml() {
       ${sth('r', so, 'roce', 'ROCE')}${sth('r', so, 'eps', 'EPS growth', 'sx')}${sth('r', so, 'pe', 'P/E')}${sth('r', so, 'peg', 'PEG', 'sx')}${sth('r', so, 'de', 'Debt/Eq', 'hide-s')}
       ${sth('r', so, 'ltp', 'Price', 'hide-s x')}${sth('r', so, 'iv', 'Value / price', 'hide-s x')}${sth('r', so, 'w1', '1 week', 'hide-s x')}${sth('r', so, 'pg3', 'Profit 3y', 'hide-s x')}${sth('r', so, 'mcap', 'M.cap ₹Cr', 'hide-s x')}${sth('r', so, 'prom', 'Promoter', 'hide-s x')}${sth('r', so, 'fii', 'FII (chg)', 'hide-s x')}${sth('r', so, 'dii', 'DII (chg)', 'hide-s x')}${sth('r', so, 'ps', 'Price/Sales', 'hide-s x')}</tr></thead><tbody>
     ${rows.map(r => { const [col, word] = verdict(r), lv = r.x.lv || V(r, 'price');
-      return `<tr data-s="${r.symbol}"><td class="mute hide-s">${r.rank}</td><td style="text-align:left"><span class="symb" style="color:${col}" title="${word}">${r.symbol}</span>${lk(r.symbol)}${S.has(r.symbol) ? ' ★' : ''}<small>${word}${r.why === 'holding' ? ' · paper holding' : ''}</small></td>
+      return `<tr data-s="${r.symbol}"><td class="mute hide-s">${r.rank}</td><td style="text-align:left"><span class="symb" style="color:${col}" title="${word}">${r.symbol}</span>${lk(r.symbol)}${S.has(r.symbol) ? ' ★' : ''}${r.excel === '1' ? ' <span title="Excellent business: ROCE 25%+, debt/equity ≤ 0.3, profit +20%/yr over 3 and 5 years, TTM EPS +25%">🏆</span>' : ''}<small>${word}${r.why === 'holding' ? ' · paper holding' : ''}</small></td>
         <td>${ring(V(r, 'rating') || 0)}</td>${td(r, 'fund', v => v.toFixed(0), 'sx')}${td(r, 'tech', v => v.toFixed(0), 'sx')}${td(r, 'roce', pct0)}${td(r, 'eps_g', pct1, 'sx')}${td(r, 'pe', x1)}${td(r, 'peg', x2, 'sx')}${td(r, 'de', x2, 'hide-s')}
         <td class="hide-s x">${f2(lv)}</td>${td(r, 'val_iv', v => `${f0(V(r, 'iv'))}<small>${(100 * v).toFixed(0)}% of price</small>`, 'hide-s x')}${td(r, 'r5', pct1, 'hide-s x')}${td(r, 'pg3', pct0, 'hide-s x')}<td class="hide-s x">${V(r, 'mcap') == null ? '–' : f0(V(r, 'mcap'))}</td>${td(r, 'prom', pct0, 'hide-s x')}${hold(r, 'fii')}${hold(r, 'dii')}${td(r, 'ps', x1, 'hide-s x')}</tr>`; }).join('') || '<tr><td colspan="19" class="mute">No stocks match.</td></tr>'}</tbody></table></div>
     <p class="hint">Rating 0–100 = half fundamentals, half technicals, each ranked within this list. Fundamentals: ROCE, 3-year profit growth, EPS growth (last 4 quarters vs the 4 before), PEG and P/E (lower is better), debt/equity, promoter holding, FII + DII buying last quarter, Graham value vs price. Technicals = the 🌐 All score. Data from the public Screener pages, refreshed every 2 weeks. <span class="show-s">Tap ⋯ for more columns.</span> Info only: MID 10 buys only its own tested picks.</p></div>`;
@@ -1422,6 +1557,169 @@ function renderSetups() {
     <p class="hint">Pivot = the buy point (base high). "To pivot" uses the live price. Watch only: in the 2015–26 backtest VCP-style breakouts made about 8.6%/yr against 17–25% for the momentum system, and most breakouts fail, so always use a stop. Liquid stocks only (₹5 Cr+/day).</p></div>`;
   SE().querySelectorAll('[data-pat]').forEach(b => b.onclick = () => { patSel = b.dataset.pat; LS.set('patSel', patSel); render(); });
   SE().querySelectorAll('th[data-ls]').forEach(h => h.onclick = e => { e.stopPropagation(); const [id, k] = h.dataset.ls.split('|'), cur = lSort[id]; lSort[id] = cur && cur.k === k ? { k, asc: !cur.asc } : { k, asc: ['sym', 'pat', 'piv', 'tight'].includes(k) }; LS.set('lSort', lSort); render(); });
+}
+
+// ───── 🎯 Tight setups (Manas style), ⚖️ Verdicts, 📈 EPS↑ P/E↓, 📒 Breadth Ledger (8 Dec 2026; engine: tight_setups.py, verdict.py, market_monitor.ledger) ─────
+const JX = LS.get('jx', {});
+async function loadJson(path, force) { const c = JX[path]; if (!gh() || (!force && c && Date.now() - c.at < 3 * 3600e3)) return c && c.d;
+  try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    JX[path] = { at: Date.now(), d: r.ok ? await r.json() : null }; try { LS.set('jx', JX); } catch (e) {} render(); return JX[path].d; } catch (e) { return c && c.d; } }
+const jx = p => (JX[p] || {}).d || null;
+const loadNew = force => Promise.all(['state/breadth_ledger.json', 'state/tight_paper.json', 'backtest/results/tight_bt.json'].map(p => loadJson(p, force)));
+const byS = (() => { const m = new Map(); return n => { const R = listRows(n); if (!R) return null; let x = m.get(n); if (!x || x.R !== R) { x = { R, M: new Map(R.map(r => [r.symbol, r])) }; m.set(n, x); } return x.M; }; })();
+const vOf = s => (byS('verdicts.csv') || new Map()).get(s), tOf = s => (byS('tight_setups.csv') || new Map()).get(s), eOf = s => (byS('eps_pe.csv') || new Map()).get(s);
+const vcls = v => v === 'BUY' ? 'p-hold' : v === 'AVOID' ? 'p-below' : 'p-watch';
+const vPill = (v, sm) => v ? `<span class="pill ${vcls(v)}" style="${sm ? 'font-size:9.5px;padding:1px 6px' : ''}">${v}</span>` : '';
+const pp1 = x => x == null || isNaN(x) ? '–' : (x > 0 ? '+' : '') + (+x).toFixed(1) + '%';
+const btRow = (J, g) => ((J && J[g === 'eps' ? 'eps_pe' : 'verdict']) || []);
+
+function verdictCard(sym) {
+  const v = vOf(sym), t = tOf(sym), e = eOf(sym); if (!v && !t && !e) return '';
+  const good = v ? (v.verdict === 'AVOID' ? [] : String(v.why || '').split(' · ').filter(Boolean)) : [], red = v && v.verdict === 'AVOID' ? String(v.why || '').split(' · ').filter(Boolean) : [];
+  const miss = v ? String(v.missing || '').split(' · ').filter(Boolean) : [];
+  const cap = num(LS.get('realCap', '')), qty = t && cap ? Math.floor(cap * 0.01 / (t.pivot - t.stop)) : null;
+  return `<div class="card" style="margin-top:14px"><h3>⚖️ Verdict <span class="r">${v ? vPill(v.verdict) : ''}</span></h3>
+    ${v && v.timing ? `<div style="font-weight:650;margin-bottom:6px">${esc(v.timing)}</div>` : ''}
+    <div style="font-size:13px;line-height:1.55">${red.map(x => `<div class="dn">⛔ ${esc(x)}</div>`).join('')}${good.map(x => `<div>✓ ${esc(x)}</div>`).join('')}${miss.map(x => `<div class="mute">✗ ${esc(x)}</div>`).join('')}</div>
+    ${t ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px">🎯 <b>Tight setup ${esc(t.status.toLowerCase())}</b>${t.status === 'FORMING' ? ' (not tight yet)' : ''}: buy-stop ₹${f2(+t.pivot)}, stop ₹${f2(+t.stop)} (risk ${(+t.risk).toFixed(1)}%)${qty ? ` · ${f0(qty)} shares = 1% risk of your ₹${f0(cap)}` : ''}. Base ${t.base_days} days, ${(+t.depth).toFixed(0)}% deep, last 5 days within ${(+t.tight).toFixed(1)}%.</div>` : ''}
+    ${e ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px">📈 <b>EPS up, P/E down${e.status === 'NEAR' ? ' (near)' : ''}</b>: TTM EPS ₹${e.eps_1y} → ₹${e.eps_2q} → ₹${e.eps_1q} → ₹${e.eps_ttm} (${pp1(num(e.eps_yoy))} on a year), P/E ${e.pe} from ${e.pe_1y || '–'} a year ago.</div>` : ''}
+    <p class="hint">Info only. BUY = strong chart + growing business today; it is not a tested buy signal on its own (see Lists → 🎯 Tight → Backtest). Real money follows MID 10 / GROWTH 10.</p></div>`;
+}
+
+let vFilt = LS.get('vFilt', 'buybp');
+function verdictsHtml() {
+  const V = listRows('verdicts.csv');
+  if (!V) return '<div class="card empty">Verdicts arrive with the evening engine run (verdicts.csv).</div>';
+  const F = { buybp: ['BUY at a buy point', r => r.verdict === 'BUY' && /buy point/.test(r.timing)], buy: ['All BUY', r => r.verdict === 'BUY'], watch: ['WATCH', r => r.verdict === 'WATCH'],
+    avoid: ['AVOID', r => r.verdict === 'AVOID'], held: ['My lists', r => !!r.held] };
+  if (!F[vFilt]) vFilt = 'buybp';
+  const R0 = V.filter(F[vFilt][1]);
+  const cols = { sym: r => r.symbol, v: r => r.verdict, ltp: r => live(r.symbol).lv, c: r => live(r.symbol).c, rsr: r => num(r.rs), sc: r => num(r.score) };
+  const { so, rows } = sortRows('vd', R0, cols, { k: 'sc', asc: false });
+  const J = jx('backtest/results/tight_bt.json'), vb = btRow(J, 'v'), g = n => vb.find(x => x.group === n);
+  const bt = g('BUY (tech)') && g('AVOID (tech)') ? `Backtest 2015–now, monthly: BUY-type charts made ${pp1(100 * g('BUY (tech)').avg63)} on average over the next 3 months (beat NIFTY 500 ${(100 * g('BUY (tech)').beat63).toFixed(0)}% of the time), WATCH ${pp1(100 * (g('WATCH') || {}).avg63)}, AVOID ${pp1(100 * g('AVOID (tech)').avg63)}. ` : '';
+  return `<div class="card"><h3>⚖️ Verdicts <span class="r mute">${V.length} stocks · ${esc((V[0] || {}).date || '')}</span></h3>
+    <div class="chips">${Object.entries(F).map(([k, [l, f]]) => `<button data-vf="${k}" class="${vFilt === k ? 'on' : ''}">${l} ${V.filter(f).length}</button>`).join('')}</div>
+    <div class="wrap"><table><thead><tr>${sth('vd', so, 'sym', 'Stock')}${sth('vd', so, 'v', 'Verdict')}${sth('vd', so, 'ltp', 'Price')}${sth('vd', so, 'c', 'Today', 'hide-s x')}${sth('vd', so, 'rsr', 'RS', 'hide-s')}${sth('vd', so, 'sc', 'Score', 'hide-s x')}<th class="hide-s" style="text-align:left">Why</th></tr></thead><tbody>
+    ${rows.slice(0, 200).map(r => { const x = live(r.symbol); return `<tr data-s="${r.symbol}"><td style="text-align:left"><span class="symb">${r.symbol}</span>${lk(r.symbol)}<small>${r.held ? `<span class="pill p-hold" style="font-size:9.5px;padding:1px 6px">${esc(r.held)}</span> ` : ''}${r.tight ? '🎯 ' : ''}<span class="show-s">${esc(r.timing || '')}</span></small></td>
+      <td>${vPill(r.verdict)}<small class="hide-s">${esc(r.timing || '')}</small></td><td>${f2(x.lv)}<small>${pc(x.c)}</small></td><td class="hide-s x">${pc(x.c)}</td><td class="hide-s">${num(r.rs) == null ? '–' : (+r.rs).toFixed(0)}</td><td class="hide-s x">${r.score}</td>
+      <td class="hide-s" style="text-align:left;font-size:12px;white-space:normal;min-width:300px">${esc(r.why || '')}${r.missing ? `<div class="mute">✗ ${esc(r.missing)}</div>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="7" class="mute">None today.</td></tr>'}</tbody></table></div>
+    ${rows.length > 200 ? `<p class="hint">Showing the first 200 of ${rows.length}.</p>` : ''}
+    <p class="hint"><b>BUY</b> = uptrend (price above rising 50/150/200-day averages), RS 80+, within 15% of the 52-week high, not stretched (under 25% above the 50-day), earnings not shrinking, promoters not cutting, no red flag; "at a buy point" when a 🎯 tight setup or a base pivot is within reach. <b>AVOID</b> = below a falling 200-day average, RS under 30, a serious bad filing in 30 days, or EPS down 25%+ while below the 50-day average. <b>WATCH</b> = the rest (✗ shows what is missing). Tap a stock for the full reasons. ${bt}Info only: real money follows MID 10 / GROWTH 10.</p></div>`;
+}
+
+let tFilt = LS.get('tFilt', 'now');
+function tightHtml() {
+  const T = listRows('tight_setups.csv'), Pp = jx('state/tight_paper.json'), J = jx('backtest/results/tight_bt.json');
+  const F = { now: ['Ready + triggered', r => r.status !== 'FORMING'], forming: ['Forming', r => r.status === 'FORMING'], paper: ['📄 Paper book'], bt: ['📊 Backtest'] };
+  if (!F[tFilt]) tFilt = 'now';
+  const chips = `<div class="chips">${Object.entries(F).map(([k, [l, f]]) => `<button data-tf="${k}" class="${tFilt === k ? 'on' : ''}">${l}${f && T ? ' ' + T.filter(f).length : ''}</button>`).join('')}</div>`;
+  const head = `<h3>🎯 Tight setups <span class="r mute">Manas Arora style · ${esc(((T || [])[0] || {}).date || '')}</span></h3>`;
+  let body = '';
+  if (tFilt === 'paper') {
+    if (!Pp) body = '<div class="mute">The paper book starts with the first evening run after this update (₹10 lakh, 1% risk per trade, max 10 open).</div>';
+    else { const C = Pp.closed || [], w = C.filter(t => t.pnl > 0).length, ret = 100 * (Pp.equity / 1e6 - 1);
+      body = `<div class="kv">${[['Paper equity', '₹' + f0(Pp.equity), pp1(ret) + ' since ' + esc(Pp.start)], ['Open', (Pp.open_view || []).length, 'max 10'], ['Closed trades', C.length, C.length ? `${w} wins (${(100 * w / C.length).toFixed(0)}%)` : ''], ['Exit rule', esc(Pp.exit || ''), 'from the backtest']].map(([k, v, s]) => `<div><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('')}</div>
+      <div class="wrap" style="margin-top:10px"><table><thead><tr><th style="text-align:left">Open</th><th>Bought</th><th>Entry</th><th>Stop</th><th>Now</th><th>P&amp;L</th></tr></thead><tbody>
+      ${(Pp.open_view || []).map(o => { const x = live(o.symbol), lv = x.lv || o.last; return `<tr data-s="${o.symbol}"><td style="text-align:left"><span class="symb">${o.symbol}</span>${lk(o.symbol)}</td><td class="mute">${esc(o.in)}</td><td>${f2(o.entry)}</td><td>${f2(o.stop)}</td><td>${f2(lv)}</td><td>${pc(100 * (lv / o.entry - 1))}</td></tr>`; }).join('') || '<tr><td colspan="6" class="mute">No open trades.</td></tr>'}</tbody></table></div>
+      ${C.length ? `<div class="wrap" style="margin-top:10px"><table style="font-size:12.5px"><thead><tr><th style="text-align:left">Closed</th><th>In → out</th><th>Entry → exit</th><th>R</th><th>₹</th><th class="hide-s" style="text-align:left">Why</th></tr></thead><tbody>
+      ${C.slice(-25).reverse().map(t => `<tr data-s="${t.symbol}"><td style="text-align:left"><span class="symb">${t.symbol}</span></td><td class="mute">${esc(t.in)} → ${esc(t.out)}</td><td>${f2(t.entry)} → ${f2(t.exit)}</td><td class="${t.r > 0 ? 'up' : 'dn'}">${(+t.r).toFixed(1)}</td><td>${rs(t.pnl)}</td><td class="hide-s mute" style="text-align:left">${esc(t.why)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      <p class="hint">Rules as in the backtest: buy when the price crosses the pivot the day after a READY setup, stop at the 5-day low, size so a stop-out costs 1% of equity (max 20% in one stock, max 10 open, best RS first). Updated each evening from NSE closing data; paper only.</p>`; }
+  } else if (tFilt === 'bt') {
+    if (!J) body = '<div class="mute">The backtest is running on GitHub; results appear here when it finishes.</div>';
+    else { const R = J.runs || [];
+      body = `<div class="wrap"><table style="font-size:12.5px"><thead><tr><th style="text-align:left">Version (exit · market filter · risk)</th><th>%/yr</th><th>2015–20</th><th>2021–now</th><th>Worst fall</th><th>Win rate</th><th>Trades/yr</th><th class="hide-s">Avg win / loss (R)</th></tr></thead><tbody>
+        ${R.map(r => `<tr style="${r.name === J.best ? 'font-weight:700' : ''}"><td style="text-align:left">${esc(r.name)}${r.name === J.best ? ' ⭐' : ''}</td><td>${pp1(100 * r.cagr)}</td><td>${pp1(100 * r.a)}</td><td>${pp1(100 * r.b)}</td><td class="dn">${pp1(100 * r.maxdd)}</td><td>${r.win == null ? '–' : (100 * r.win).toFixed(0) + '%'}</td><td>${r.per_year == null ? '–' : (+r.per_year).toFixed(0)}</td><td class="hide-s">${r.avg_win_r == null ? '–' : (+r.avg_win_r).toFixed(1) + ' / ' + (+r.avg_loss_r).toFixed(1)}</td></tr>`).join('')}</tbody></table></div>
+        <p class="hint">Jan 2015 to ${esc(J.date)}, NSE data incl. delisted stocks, after 0.2% costs per side and short-term capital-gains tax. For comparison, the live MID 10 tested 26.6%/yr and GROWTH 10 32.4%/yr. Exits: ma20 = close below the 20-day average; e10 = breakeven at +2R then close below the 10-day EMA; half3r = sell half at +3R, rest on the 20-day average; ma50 = close below the 50-day average; time20 = sell after 20 sessions. Filters: healthy = Breadth Ledger Healthy or better; notweak = not Soft / Broad weakness.</p>`; }
+  } else if (!T) body = '<div class="mute">The scanner runs with the evening engine; the first list arrives after tonight\'s run.</div>';
+  else {
+    const R0 = T.filter(F[tFilt][1]), cap = num(LS.get('realCap', ''));
+    const cols = { sym: r => r.symbol, st: r => r.status, ltp: r => live(r.symbol).lv, piv: r => { const x = live(r.symbol); return x.lv ? 100 * (r.pivot / x.lv - 1) : null; }, risk: r => num(r.risk), rsr: r => num(r.rs), base: r => num(r.base_days), tight: r => num(r.tight) };
+    const { so, rows } = sortRows('tg', R0, cols, { k: 'st', asc: false });
+    body = `<div class="wrap"><table><thead><tr>${sth('tg', so, 'sym', 'Stock')}${sth('tg', so, 'st', 'Status', 'hide-s')}${sth('tg', so, 'ltp', 'Price')}${sth('tg', so, 'piv', 'To pivot')}<th>Stop</th>${sth('tg', so, 'risk', 'Risk')}${sth('tg', so, 'rsr', 'RS', 'hide-s')}${sth('tg', so, 'base', 'Base', 'hide-s x')}${sth('tg', so, 'tight', '5-day range', 'hide-s x')}<th class="hide-s">Verdict</th></tr></thead><tbody>
+      ${rows.map(r => { const x = live(r.symbol), tp = x.lv ? 100 * (r.pivot / x.lv - 1) : null, v = vOf(r.symbol), q = cap ? Math.floor(cap * 0.01 / (r.pivot - r.stop)) : null;
+        const stc = r.status === 'TRIGGERED' ? 'p-hold' : r.status === 'READY' ? 'p-blue' : 'p-watch';
+        return `<tr data-s="${r.symbol}"><td style="text-align:left"><span class="symb">${r.symbol}</span>${lk(r.symbol)}<small><span class="show-s"><span class="pill ${stc}" style="font-size:9.5px;padding:1px 6px">${r.status}</span></span>${q ? ` ${f0(q)} sh = 1% risk` : ''}</small></td>
+        <td class="hide-s"><span class="pill ${stc}">${r.status}</span></td><td>${f2(x.lv)}<small>${pc(x.c)}</small></td>
+        <td>${tp == null ? '–' : tp <= 0 ? '<span class="pill p-hold">above</span>' : `<span class="${tp <= 1.5 ? 'up' : ''}">${tp.toFixed(1)}%</span>`}<small>${f2(+r.pivot)}</small></td><td>${f2(+r.stop)}</td><td>${(+r.risk).toFixed(1)}%</td>
+        <td class="hide-s">${r.rs}</td><td class="hide-s x">${r.base_days}d · ${(+r.depth).toFixed(0)}%</td><td class="hide-s x">${(+r.tight).toFixed(1)}%</td><td class="hide-s">${v ? vPill(v.verdict, 1) : ''}</td></tr>`; }).join('') || '<tr><td colspan="10" class="mute">None today. Tight setups are rare in weak markets.</td></tr>'}</tbody></table></div>
+      <p class="hint"><b>What it looks for</b> (like Manas Arora's MARINE buy at 450–457, stop 438): a leader (RS 80+, price above rising 50/200-day averages, within 15% of its 52-week high) resting 8+ sessions after its 60-day high in a 6–30% pullback, then going quiet: last 5 days within 7%, daily ranges shrinking, volume below normal. <b>READY</b> = buy-stop at the pivot (5-day high) tomorrow, stop at the 5-day low (risk 1.5–7%). <b>TRIGGERED</b> = crossed the pivot today. <b>FORMING</b> = leader in a base, not tight yet. ${cap ? 'Share counts use 1% risk of your ₹' + f0(cap) + ' (set in Paper → My real portfolio).' : ''} Info + paper only; earlier VCP-style breakout tests lost to MID 10, so check 📊 Backtest before using real money.</p>`;
+  }
+  return `<div class="card">${head}${chips}${body}</div>`;
+}
+
+let eFilt = LS.get('eFilt', 'up');
+function epsPeHtml() {
+  const E = listRows('eps_pe.csv');
+  if (!E) return '<div class="card empty">This list fills after the evening run reads quarterly EPS from the ratings pages (eps_pe.csv).</div>';
+  const F = { pass: ['EPS ↑ P/E ↓', r => r.status === 'PASS'], up: ['… and above 200-day avg', r => r.status === 'PASS' && num(r.vs200) > 0], buy: ['… and verdict BUY', r => r.status === 'PASS' && r.verdict === 'BUY'], near: ['Near (2 of 3)', r => r.status === 'NEAR'] };
+  if (!F[eFilt]) eFilt = 'up';
+  const R0 = E.filter(F[eFilt][1]);
+  const cols = { sym: r => r.symbol, ltp: r => live(r.symbol).lv, ey: r => num(r.eps_yoy), st: r => num(r.streak), pe: r => num(r.pe), pc_: r => num(r.pe_chg), r12: r => num(r.r12), rsr: r => num(r.rs), roce: r => num(r.roce) };
+  const { so, rows } = sortRows('ep', R0, cols, { k: 'rsr', asc: false });
+  const J = jx('backtest/results/tight_bt.json'), eb = btRow(J, 'eps'), g = n => eb.find(x => x.group === n);
+  const bt = g('EPS rising + P/E falling') && g('All with EPS data') ? `Backtest (${J.eps_n} stocks, monthly, 2015–now): EPS ↑ P/E ↓ stocks made ${pp1(100 * g('EPS rising + P/E falling').avg63)} on average over the next 3 months (beat NIFTY 500 ${(100 * g('EPS rising + P/E falling').beat63).toFixed(0)}% of the time) vs ${pp1(100 * g('All with EPS data').avg63)} for all stocks${g('EPS rising + P/E falling + above 200-day avg') ? `; with price above the 200-day average ${pp1(100 * g('EPS rising + P/E falling + above 200-day avg').avg63)}` : ''}. ` : '';
+  return `<div class="card"><h3>📈 EPS rising, P/E falling <span class="r mute">${E.filter(r => r.status === 'PASS').length} stocks</span></h3>
+    <div class="chips">${Object.entries(F).map(([k, [l, f]]) => `<button data-ef="${k}" class="${eFilt === k ? 'on' : ''}">${l} ${E.filter(f).length}</button>`).join('')}</div>
+    <div class="wrap"><table><thead><tr>${sth('ep', so, 'sym', 'Stock')}${sth('ep', so, 'ltp', 'Price')}${sth('ep', so, 'ey', 'EPS 1Y')}${sth('ep', so, 'st', 'Qtrs up', 'hide-s')}${sth('ep', so, 'pe', 'P/E')}${sth('ep', so, 'pc_', 'P/E change')}${sth('ep', so, 'r12', 'Price 1Y', 'hide-s x')}${sth('ep', so, 'rsr', 'RS', 'hide-s')}${sth('ep', so, 'roce', 'ROCE', 'hide-s x')}<th class="hide-s">Verdict</th></tr></thead><tbody>
+    ${rows.map(r => { const x = live(r.symbol); return `<tr data-s="${r.symbol}"><td style="text-align:left"><span class="symb">${r.symbol}</span>${lk(r.symbol)}<small class="mute">TTM EPS ${r.eps_1y} → ${r.eps_ttm}${num(r.eps_yoy) > 150 ? ' <span class="warn" title="Very large jump: often a one-off gain, a merger or a low base. Check the results on Screener.">⚠ check</span>' : ''}</small></td><td>${f2(x.lv)}<small>${pc(x.c)}</small></td>
+      <td class="up">${pp1(num(r.eps_yoy))}</td><td class="hide-s">${r.streak}</td><td>${r.pe}<small class="mute">from ${r.pe_1y || '–'}</small></td><td class="${num(r.pe_chg) < 0 ? 'up' : 'dn'}">${pp1(num(r.pe_chg))}</td>
+      <td class="hide-s x">${pp1(num(r.r12))}</td><td class="hide-s">${r.rs === '' ? '–' : (+r.rs).toFixed(0)}</td><td class="hide-s x">${num(r.roce) == null ? '–' : (+r.roce).toFixed(0) + '%'}</td><td class="hide-s">${vPill(r.verdict, 1)}</td></tr>`; }).join('') || '<tr><td colspan="10" class="mute">None.</td></tr>'}</tbody></table></div>
+    <p class="hint">Profit per share (TTM, from Screener's quarterly results) rose in each of the last 2 quarters and is up 15%+ on a year, while the P/E (price ÷ TTM EPS) is 10%+ lower than a year ago: the business grew faster than the price, so the stock got cheaper on its own earnings. "Near" = 2 of the 3 tests. ⚠ check = EPS jumped 150%+ (often a one-off gain, a merger or a low base: open Screener). Stocks below a falling 200-day average are usually cheap for a reason, so the default view keeps only those above their 200-day average. ${bt}Earlier tests found cheap-P/E filters hurt the momentum system, so this is a research list, not a buy rule.</p></div>`;
+}
+
+// 📒 Breadth Ledger (Manas Arora's page, rebuilt from our NSE data): five-step label, net new highs, thrust, industries, lists
+const LED_COL = { 'Broad strength': 'var(--up)', 'Healthy': 'color-mix(in srgb, var(--up) 55%, var(--chip))', 'Mixed': 'color-mix(in srgb, var(--warn) 45%, var(--chip))', 'Soft': 'color-mix(in srgb, var(--dn) 50%, var(--chip))', 'Broad weakness': 'var(--dn)' };
+let LED = LS.get('led', { span: 125, ind: '', gain: 30, days: 90, within: 0, ind2: '' });
+function ledgerHtml() {
+  const J = jx('state/breadth_ledger.json'); if (!J || !J.log || !J.log.length) return '';
+  const B = listRows('universe_board.csv') || [], G = byS('stock_groups.csv') || new Map(), grp = s => (G.get(s) || {}).grp || '';
+  const L = J.log[J.log.length - 1], col = LED_COL[J.label] || 'var(--ink)', impr = J.score5 != null && J.score > J.score5 ? ', improving' : J.score5 != null && J.score < J.score5 ? ', slipping' : '';
+  const strip = J.strip.slice(-LED.span), cnt = l => strip.filter(x => x[1] === l).length;
+  const ser = (k, color) => ({ pts: J.log.map(r => [tms(r.date + 'T15:30:00+05:30'), r[k]]).filter(x => x[1] != null), color });
+  const n1 = x => x == null ? '–' : (x > 0 ? '+' : '') + x.toFixed(0);
+  const tbl = [['1 month', 'nl1m', 'net1m', 'nh1m'], ['3 months', 'nl3m', 'net3m', 'nh3m'], ['6 months', 'nl6m', 'net6m', 'nh6m'], ['52 weeks', 'nl52w', 'net52w', 'nh52w']];
+  // industries: share at a 3-month high
+  const groups = new Map(); for (const r of B) { const g = grp(r.symbol); if (!g) continue; const x = groups.get(g) || { n: 0, h3: [], h1: 0 }; x.n++; if (r.h3m === '1') x.h3.push(r.symbol); if (r.h1m === '1') x.h1++; groups.set(g, x); }
+  const inds = [...groups.entries()].filter(([, x]) => x.n >= 3).sort((a, b) => b[1].h3.length / b[1].n - a[1].h3.length / a[1].n || b[1].h1 - a[1].h1);
+  const gl = [...groups.keys()].sort();
+  const rk = { 5: 'r5', 10: 'r10', 20: 'r20', 30: 'r30', 60: 'r60', 90: 'r90', 100: 'r100' }[LED.days] || 'r90';
+  const mom = B.filter(r => (!LED.ind || grp(r.symbol) === LED.ind) && num(r[rk]) != null && num(r[rk]) >= LED.gain);
+  const momBase = B.filter(r => (!LED.ind || grp(r.symbol) === LED.ind) && num(r[rk]) != null).length;
+  const momInd = [...groups.entries()].filter(([, x]) => x.n >= 3).map(([g, x]) => [g, B.filter(r => grp(r.symbol) === g && num(r[rk]) >= LED.gain).length, x.n]).sort((a, b) => b[1] / b[2] - a[1] / a[2]).slice(0, 10);
+  const hiList = B.filter(r => (!LED.ind2 || grp(r.symbol) === LED.ind2) && (LED.within ? num(r.off_high) != null && num(r.off_high) >= -LED.within : r.h52 === '1'));
+  const names = a => a.map(s => `<span class="symb" data-s="${esc(s)}" style="cursor:pointer">${esc(s)}</span>`).join(' · ');
+  const sel = (id, opts, v) => `<select data-led="${id}" style="padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)">${opts.map(([k, l]) => `<option value="${esc(k)}" ${String(v) === String(k) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  return `<div class="card c12"><h3>📒 Breadth Ledger <span class="r mute">${esc(J.date)} · ${L.n == null ? '' : L.n.toFixed(0) + ' liquid stocks'}</span></h3>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><div style="min-width:150px"><div style="font-size:26px;font-weight:800;color:${col}">${esc(J.label)}${impr}</div><div class="mute" style="font-size:11.5px">score ${J.score} (−7 to +7)</div></div>
+      <div style="flex:1;min-width:240px;font-size:13.5px">${L['above50_%'] == null ? '' : L['above50_%'].toFixed(0)}% of stocks sit above their 50-day average. ${L.nh1m} stocks hit a one-month high against ${L.nl1m} one-month lows, and ${L.nh6m} reached six-month highs against ${L.nl6m} lows. Monthly thrust ${n1(L.thrust)}. NIFTY is ${Math.abs(J.nifty_vs50)}% ${J.nifty_vs50 >= 0 ? 'above' : 'below'} its 50-day average and ${Math.abs(J.nifty_off_high)}% under its one-year high.</div></div>
+    <div style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="mute" style="font-size:12px">Last ${strip.length} sessions, oldest left</span>${sel('span', [[63, '3 months'], [125, '6 months'], [250, '1 year'], [375, '1½ years']], LED.span)}</div>
+      <div style="display:flex;gap:1px;margin-top:4px">${strip.map(x => `<i title="${esc(x[0])}: ${esc(x[1])}" style="flex:1;height:20px;border-radius:2px;background:${LED_COL[x[1]] || 'var(--chip)'}"></i>`).join('')}</div>
+      <div class="chips" style="margin-top:6px">${Object.keys(LED_COL).map(l => `<span class="pill" style="background:${LED_COL[l]};color:#fff;font-size:11px">${l} ${cnt(l)}</span>`).join('')}</div></div>
+    <div class="wrap" style="margin-top:10px"><table style="font-size:13px"><thead><tr><th style="text-align:left">Fresh highs vs lows</th><th>New lows</th><th>Net</th><th>New highs</th></tr></thead><tbody>
+      ${tbl.map(([l, a, b, c]) => `<tr><td style="text-align:left">${l}</td><td class="dn">${L[a] ?? '–'}</td><td class="${L[b] > 0 ? 'up' : L[b] < 0 ? 'dn' : ''}"><b>${n1(L[b])}</b></td><td class="up">${L[c] ?? '–'}</td></tr>`).join('')}</tbody></table></div>
+    ${lineChart([ser('net1m', '#4aa3df'), ser('net3m', '#8bc34a'), ser('net6m', '#f0a020'), ser('thrust', '#e05a8a')], { h: 130, refs: [{ y: 0, label: '0', color: 'var(--mute)' }], xfmt: dmy, yfmt: v => v.toFixed(0) })}
+    <div class="mute" style="font-size:11.5px;margin:2px 0 8px">Net new highs: <b style="color:#4aa3df">1 month</b> · <b style="color:#8bc34a">3 months</b> · <b style="color:#f0a020">6 months</b> · <b style="color:#e05a8a">monthly thrust</b> (up 25%+ in 20 sessions minus down 25%+)</div>
+    <div class="wrap"><table style="font-size:12.5px"><thead><tr><th style="text-align:left">Session</th><th>1M net</th><th>3M net</th><th>6M net</th><th>Thrust</th><th>&gt;50D</th><th class="hide-s" style="text-align:left">Read</th></tr></thead><tbody>
+      ${J.log.slice(-10).reverse().map(r => { const lab = (J.strip.find(x => x[0] === r.date) || [])[1] || ''; return `<tr><td style="text-align:left" class="mute">${dmy(tms(r.date + 'T15:30:00+05:30'))}</td>${['net1m', 'net3m', 'net6m', 'thrust'].map(k => `<td class="${r[k] > 0 ? 'up' : r[k] < 0 ? 'dn' : ''}">${n1(r[k])}</td>`).join('')}<td>${r['above50_%'] == null ? '–' : r['above50_%'].toFixed(0) + '%'}</td><td class="hide-s" style="text-align:left"><span class="pill" style="background:${LED_COL[lab] || 'var(--chip)'};color:#fff;font-size:10.5px">${esc(lab)}</span></td></tr>`; }).join('')}</tbody></table></div>
+    ${inds.length ? `<h3 style="margin-top:14px">Where fresh highs cluster <span class="r mute">share of each industry at a 3-month high</span></h3>
+      ${inds.slice(0, 12).map(([g, x]) => `<div style="padding:6px 0;border-top:1px solid var(--line);font-size:13px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(g)}</b><span class="mute">${x.h3.length} of ${x.n} at 3M · ${x.h1} at 1M</span></div>
+        <div style="height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin:3px 0;position:relative"><i style="position:absolute;inset:0 auto 0 0;width:${100 * x.h1 / x.n}%;background:color-mix(in srgb, var(--up) 35%, transparent)"></i><i style="position:absolute;inset:0 auto 0 0;width:${100 * x.h3.length / x.n}%;background:var(--up)"></i></div>
+        <div style="font-size:12px">${x.h3.length ? names(x.h3) : '<span class="mute">none at 3M yet</span>'}</div></div>`).join('')}` : ''}
+    <h3 style="margin-top:14px">Broad momentum</h3>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px">${sel('ind', [['', 'All tracked stocks'], ...gl.map(g => [g, g])], LED.ind)} gained at least ${sel('gain', [[10, '10%'], [20, '20%'], [30, '30%'], [50, '50%'], [100, '100%']], LED.gain)} over the last ${sel('days', [[5, '5'], [10, '10'], [20, '20'], [30, '30'], [60, '60'], [90, '90'], [100, '100']], LED.days)} trading days</div>
+    <div style="margin:6px 0;font-size:13px"><b>${mom.length}</b> of ${momBase} (${momBase ? (100 * mom.length / momBase).toFixed(0) : 0}%): ${names(mom.sort((a, b) => num(b[rk]) - num(a[rk])).map(r => r.symbol))}</div>
+    ${!LED.ind && momInd.length ? `<div class="mute" style="font-size:12px">By industry: ${momInd.map(([g, k, n]) => `${esc(g)} ${k}/${n}`).join(' · ')}</div>` : ''}
+    <h3 style="margin-top:14px">52-week highs</h3>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px">${sel('within', [[0, 'New 52-week high today'], [2, 'Within 2%'], [5, 'Within 5%'], [10, 'Within 10%']], LED.within)}${sel('ind2', [['', 'All industries'], ...gl.map(g => [g, g])], LED.ind2)}</div>
+    <div style="margin:6px 0;font-size:13px"><b>${hiList.length}</b> stocks: ${names(hiList.map(r => r.symbol))}</div>
+    <p class="hint">Rebuilt from NSE closing prices for liquid stocks (₹1 Cr+/day), like Manas Arora's Breadth Ledger (which uses intraday highs, so its counts differ a little). Label points: % above 50-day avg (60%+ = +2, 50%+ = +1, under 40% = −1, under 25% = −2), net 1-month and 6-month highs as a share of stocks (5%+ = +2, above 0 = +1, below 0 = −1, −5% or worse = −2), thrust above/below 0 = ±1. Total 5+ Broad strength, 2–4 Healthy, −1 to 1 Mixed, −4 to −2 Soft, −5 or less Broad weakness. Breadth helps judge risk, not direction. MID 10 keeps its own tested 200-day rule.</p></div>`;
+}
+function bindNew(root) {
+  root.querySelectorAll('[data-vf]').forEach(b => b.onclick = () => { vFilt = b.dataset.vf; LS.set('vFilt', vFilt); render(); });
+  root.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { tFilt = b.dataset.tf; LS.set('tFilt', tFilt); render(); });
+  root.querySelectorAll('[data-ef]').forEach(b => b.onclick = () => { eFilt = b.dataset.ef; LS.set('eFilt', eFilt); render(); });
+  root.querySelectorAll('select[data-led]').forEach(s => s.onchange = () => { const k = s.dataset.led; LED[k] = ['ind', 'ind2'].includes(k) ? s.value : +s.value; LS.set('led', LED); render(); });
 }
 
 // ───── 🚨 Risk (CRASH ENGINE: state/crash_auto.csv) ─────
@@ -1468,46 +1766,88 @@ function breadthHtml() {
     <div style="margin-top:10px"><div class="mute" style="font-size:12px;margin-bottom:4px">Last ${last60.length} sessions, oldest left: green = most stocks above their 50-day average, red = most below</div>
       <div style="display:flex;gap:2px">${last60.map(r => `<i title="${esc(r.date)}: ${n(r['above_50dma_%']) ?? '–'}% above 50-day" style="flex:1;height:18px;border-radius:2px;background:${dayCol(r)}"></i>`).join('')}</div></div></div>`;
 }
+// ───── 🚨 Risk: one plain answer first, every number behind a tap (PARESH 7 Dec: "not able to access the crash engine properly") ─────
+// Each check carries how far its backtest lets us trust it, so the reliable ones lead and the old sheet signal is clearly marked as unreliable.
+function crashCheck() {
+  const X = listRows('crash_auto.csv'), M = listRows('market_monitor.csv'), j = CRISK && CRISK.j, n = v => num(v);
+  const lm = M && M.length ? M[M.length - 1] : null;
+  const br = j && j.breadth200 != null ? +j.breadth200 : lm ? n(lm['above_200dma_%']) : null;
+  const C = [];   // [light 'g'|'a'|'r'|'n', name, reading, trust key, explain]
+  if (br != null) C.push([br >= 40 ? 'g' : br >= 25 ? 'a' : 'r', 'Market breadth (MID 10 rule)', `${br.toFixed(0)}% of stocks are above their 200-day average. ${br >= 40 ? 'Healthy: MID 10 stays fully in shares.' : br >= 25 ? 'Weak: on rebalance day MID 10 goes half to gold.' : 'Very weak: on rebalance day MID 10 goes all to gold.'}`, 'act',
+    'The share of NSE stocks trading above their 200-day average. 40% or more = normal. Below 40% MID 10 puts half in GOLDBEES, below 25% all of it. This is the only market check the system acts on.']);
+  if (j && j.score != null) C.push([j.level === 'HIGH' ? 'r' : j.level === 'ELEVATED' ? 'a' : 'g', 'Stress score', `${(+j.score).toFixed(0)} of 100: ${j.level}. ${({ LOW: 'Markets are calm.', NORMAL: 'Usual ups and downs.', ELEVATED: 'More nervous than usual.', HIGH: 'Very nervous. In past years this often came near the bottom, not the top.' })[j.level] || ''}`, 'info',
+    'One number from 5 inputs: NIFTY vs its 200-day average, how much NIFTY swings, US VIX, the rupee, and emerging markets. It describes stress today well, but it cannot tell a fall in advance.']);
+  if (j && j.early_warning != null) C.push([j.early_warning ? 'a' : 'g', 'Early warning (narrow rally)', j.early_warning ? 'ON: NIFTY is near its high but fewer than half the stocks are in an uptrend.' : 'Off: the rally is broad.', 'weak',
+    'Turns on when NIFTY is within 5% of its 52-week high while under half of stocks are above their 200-day average. It came about 3 months before 4 of 10 falls since 2014, but 3 out of 4 times it was a false alarm.']);
+  if (j && j.vix_rule && j.vix_rule.state) { const o = j.vix_rule.state === 'OUT'; C.push([o ? 'r' : 'g', 'India VIX jump', o ? `Jumped: fear spiked${j.vix_rule.since ? ' on ' + dmy(tms(j.vix_rule.since + 'T15:30:00+05:30')) : ''}. VIX ${j.vix_rule.vix ?? ''}.` : `No sudden jump. VIX ${j.vix_rule.vix != null ? (+j.vix_rule.vix).toFixed(1) : ''}.`, 'info',
+    'Fires when India VIX rises 5+ points in 2 days, and clears once VIX falls 10 points from its peak. It helped in 2008 and 2020 only, so it sends an alert and nothing more.']); }
+  if (j && j.risk_off_flow && j.risk_off_flow.on != null) { const f = j.risk_off_flow; C.push([f.on ? 'a' : 'g', 'Money running to safety', f.on ? `Yes: ${(f.which || []).join(', ') || f.count + ' signals'} jumped this week.` : 'No: gold, dollar and bond yields are quiet.', 'info',
+    'ON when 2 or more of gold, the gold/silver ratio, the dollar index, US 10-year yield and junk bonds make an unusual jump in a week. Raised the chance of a fall a little in past years; not a sell signal.']); }
+  let old = null;
+  if (X && X.length) { const sigs = X.filter(r => r.SIGNAL), g = sigs[sigs.length - 1];
+    if (g) { const flips = X.slice(-42).filter(r => r.SIGNAL).length, since = 100 * (n(X[X.length - 1]['NIFTY 500']) / n(g['NIFTY 500']) - 1);
+      old = { sig: g.SIGNAL, date: g.date, flips, since };
+      C.push(['n', 'Old crash sheet BUY/SELL', `${g.SIGNAL} since ${dmy(tms(g.date + 'T15:30:00+05:30'))} (flipped ${flips} times in 2 months).`, 'bad',
+        'The BUY/SELL from your old CRASH ENGINE sheet. Tested 2017-2026 it was wrong more often than a coin toss: 83% of its signals were false alarms. Shown only for reference. Ignore it.']); } }
+  const red = C.filter(c => c[0] === 'r' && c[3] !== 'bad'), amb = C.filter(c => c[0] === 'a' && c[3] !== 'bad');
+  let tone, head, todo;
+  if (br != null && br < 40) { tone = br < 25 ? 'r' : 'a'; head = br < 25 ? 'Market very weak' : 'Market weak';
+    todo = `MID 10's rule moves ${br < 25 ? 'all' : 'half'} of it into gold (GOLDBEES) on the next rebalance day (${nextRebalance()}) if breadth is still below ${br < 25 ? 25 : 40}%. Nothing to do before that day.`; }
+  else if (red.length || amb.length) { tone = 'a'; head = 'Some nerves, no crash signal';
+    todo = `Nothing to sell. MID 10 and GROWTH 10 follow their own rules. Go a little slower with extra buys outside the system. Watching: ${[...red, ...amb].map(c => c[1].toLowerCase()).join(', ')}.`; }
+  else { tone = 'g'; head = 'Calm. No crash warning'; todo = 'Nothing to do. Hold MID 10 and GROWTH 10 as usual. New buys are fine.'; }
+  return { C, tone, head, todo, old, br, date: (j && j.date) || (X && X.length && X[X.length - 1].date) || '' };
+}
+const RK_COL = { g: 'var(--up)', a: 'var(--warn)', r: 'var(--dn)', n: 'var(--mute)' };
+const RK_TRUST = { act: ['p-hold', '✅ System acts on this'], info: ['p-watch', 'ℹ️ Info only'], weak: ['p-watch', 'ℹ️ Early, often wrong'], bad: ['p-below', '❌ Unreliable: ignore'] };
+let rkOpen = new Set(LS.get('rkOpen', []));
 function renderRisk() {
   const X = listRows('crash_auto.csv');
-  if (!X) { $('v-risk').innerHTML = '<div class="card empty">Loading the crash engine…</div>'; return; }
-  const n = v => num(v), last = X[X.length - 1], yr = X.slice(-250), ts = r => tms(r.date + 'T15:30:00+05:30');
-  const sigs = X.filter(r => r.SIGNAL).slice(-12).reverse(), nlast = n(last['NIFTY 500']);
-  const card = (k, v, s, col) => `<div><div class="k">${k}</div><div class="v" style="${col ? 'color:' + col : ''}">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
-  const fear = String(last['GSR risk'] || ''), dd = n(last['TREND (dist. days 25d)']);
-  const fp = x => x == null ? '–' : (x > 0 ? '+' : '') + x.toFixed(2) + '%', tone = (x, sp, way) => x == null ? '' : way * x >= sp / 2 ? 'var(--up)' : way * x <= -sp / 2 ? 'var(--dn)' : '';
-  const ch = (key, label, refs, fmt) => `<div class="card c6"><h3>${label} <span class="r mute">1 year</span></h3>${lineChart([{ pts: yr.filter(r => n(r[key]) != null).map(r => [ts(r), n(r[key])]), color: 'var(--acc)', area: true }], { h: 160, refs: refs || [], xfmt: dmy, yfmt: fmt || (v => v.toFixed(1)) })}</div>`;
-  const cell = (v, lo, hi) => { const x = n(v); if (x == null) return '<td class="mute">–</td>'; const t = Math.max(-1, Math.min(1, x / (x >= 0 ? hi : -lo)));
-    return `<td style="background:${t >= 0 ? `color-mix(in srgb, var(--up) ${Math.round(t * 28)}%, transparent)` : `color-mix(in srgb, var(--dn) ${Math.round(-t * 28)}%, transparent)`}">${x.toFixed(2)}</td>`; };
-  // colour any reading: c = neutral point, sp = how far from it is full colour, way = +1 when higher is better, -1 when higher is worse
-  const cc = (v, c, sp, way, d = 1, cls = '') => { const x = n(v); if (x == null) return `<td class="mute ${cls}">–</td>`; const t = Math.max(-1, Math.min(1, way * (x - c) / sp));
+  if (!X && !(CRISK && CRISK.j)) { $('v-risk').innerHTML = '<div class="card empty">Loading the crash check…</div>'; return; }
+  const K = crashCheck(), sec = (id, title, sub, body) => `<details class="card c12 rk" data-rk="${id}" ${rkOpen.has(id) ? 'open' : ''}><summary><span style="flex:1;min-width:0"><b>${title}</b><br><span class="mute" style="font-size:12px">${sub}</span></span><span class="rkc">›</span></summary><div style="margin-top:12px">${body}</div></details>`;
+  const top = `<div class="card c12" style="border-left:5px solid ${RK_COL[K.tone]}">
+    <div class="mute" style="font-size:12px">Crash check · ${K.date ? dmy(tms(K.date + 'T15:30:00+05:30')) : ''} · updated every weekday evening</div>
+    <div style="font-size:24px;font-weight:800;color:${RK_COL[K.tone]};margin:4px 0 6px">${K.tone === 'g' ? '🟢' : K.tone === 'a' ? '🟠' : '🔴'} ${K.head}</div>
+    <div style="font-size:14.5px;line-height:1.5"><b>What to do:</b> ${esc(K.todo)}</div>
+    <div style="margin-top:12px">${K.C.map(c => `<details class="rkrow"><summary><span class="rkdot" style="background:${RK_COL[c[0]]}"></span><span style="flex:1;min-width:0"><b style="${c[3] === 'bad' ? 'color:var(--mute)' : ''}">${esc(c[1])}</b><br><span style="font-size:13px;${c[3] === 'bad' ? 'color:var(--mute)' : ''}">${esc(c[2])}</span></span><span class="pill ${RK_TRUST[c[3]][0]}" style="font-size:10px;align-self:flex-start">${RK_TRUST[c[3]][1]}</span></summary><div class="hint" style="margin:6px 0 2px 22px">${esc(c[4])}</div></details>`).join('')}</div>
+    <p class="hint">Tap any line to see what it means. Backtests from 2007: no free data warns of a 10% fall reliably in advance, so only the breadth rule changes what MID 10 holds.</p></div>`;
+  let more = '';
+  if (CRISK && CRISK.j && CRISK.j.score != null) more += sec('stress', '📈 Stress score in detail', 'the 5 inputs and its 1-year line', stressHtml().replace(/^<div class="card c12">/, '<div>'));
+  more += sec('breadth', '📊 Market breadth', 'Breadth Ledger, stocks above averages, new highs and lows, Stockbee monitor', `<div class="grid">${ledgerHtml()}${breadthHtml()}${monitorHtml()}</div>`);
+  if (X && X.length) more += sec('table', '🗂 Old crash sheet: last 20 days', 'gold, silver, crude, dollar, VIX… (reference only)', oldCrashTable(X, K));
+  if (X && X.length) more += sec('charts', '📉 Charts, 1 year', 'NIFTY 500 vs 500-day, VIX, gold, crude…', oldCrashCharts(X));
+  $('v-risk').innerHTML = `<div class="grid">${top}${more}
+    <div class="card c12"><p class="hint" style="margin:0">Info only, built by itself every weekday evening from free data (NSE, Yahoo, FRED). <a href="https://docs.google.com/spreadsheets/d/1NXK31x8q3ARKWlzmGXljYPsQCxQr9mMts3IxyU33Dzc/edit" target="_blank" rel="noopener">Old sheet ↗</a></p></div></div>`;
+  bindNew($('v-risk'));
+  $('v-risk').querySelectorAll('details[data-rk]').forEach(d => d.ontoggle = () => { d.open ? rkOpen.add(d.dataset.rk) : rkOpen.delete(d.dataset.rk); LS.set('rkOpen', [...rkOpen]); });
+}
+const RK_COLS = [   // [csv key, short name, long name, what it means, neutral, full-colour distance, +1 higher is calmer / -1 higher is worse, decimals, phone]
+  ['500 DMA', 'NIFTY 500 vs 500-day', 'NIFTY 500: % above its 500-day average', 'Above 0 = long-term uptrend. Falling fast or below 0 = trouble.', 0, 20, 1, 1, 1],
+  ['DMA chg 4d', '4-day change', 'Change in that gap over 4 days', 'Big drop = sharp push down. This is what made the old BUY/SELL.', 0, 3, 1, 2, 0],
+  ['VIX', 'India VIX', 'India VIX (fear gauge)', 'Under 16 = calm. 20+ = fear.', 16, 6, -1, 1, 1],
+  ['TREND (dist. days 25d)', 'Selling days', 'Heavy-selling days in the last 25', '5 or more = big investors are selling.', 3, 3, -1, 0, 0],
+  ['Gold', 'Gold', 'Gold: % vs its 50-day average', 'Gold racing up = money running to safety.', 0, 8, -1, 1, 1],
+  ['Silver', 'Silver', 'Silver: % vs its 50-day average', 'Silver up = risk appetite (opposite of gold).', 0, 10, 1, 1, 0],
+  ['GSR', 'Gold ÷ silver', 'Gold/silver price ratio', 'Above 85 is the old sheet’s "fear" zone; it has been there most of 2026.', 80, 15, -1, 0, 0],
+  ['Crude', 'Crude oil', 'Brent crude: % vs its 50-day average', 'Oil spiking hurts India. Falling oil helps.', 0, 10, -1, 1, 0],
+  ['Dollar index', 'Dollar', 'US dollar index: % vs its 50-day average', 'Strong dollar = money leaving emerging markets.', 0, 3, -1, 1, 0],
+  ['Dollar/INR', '$ vs ₹', 'Dollar vs rupee: % vs its 50-day average', 'Minus = rupee getting stronger (good).', 0, 2, -1, 1, 0],
+  ['Bond yield', 'US 10-yr yield', 'US 10-year bond yield: % vs its 50-day average', 'Yields jumping = tighter money worldwide.', 0, 5, -1, 1, 0]];
+function oldCrashTable(X, K) {
+  const n = v => num(v);
+  const cc = (v, c, sp, way, d, cls) => { const x = n(v); if (x == null) return `<td class="mute ${cls}">–</td>`; const t = Math.max(-1, Math.min(1, way * (x - c) / sp));
     return `<td class="${cls}" style="background:color-mix(in srgb, var(${t >= 0 ? '--up' : '--dn'}) ${Math.round(Math.abs(t) * 30)}%, transparent)">${x.toFixed(d)}</td>`; };
-  const { flags, on, sc, lvl } = riskState(X);
-  const hasStress = !!(CRISK && CRISK.j && CRISK.j.score != null);
-  $('v-risk').innerHTML = `<div class="grid">${stressHtml()}
-    <div class="card c4 ${hasStress ? 'x' : ''}"><h3>Risk level <span class="r mute">${sc} of ${flags.length} warnings on</span></h3><div style="text-align:center;font-size:34px;font-weight:800;color:${lvl[1]};margin:6px 0">${lvl[0]}</div>
-      <div class="stack" style="height:10px">${flags.map(f => `<i style="width:${100 / flags.length}%;background:${f[0] ? lvl[1] : 'var(--chip)'};margin-right:2px"></i>`).join('')}</div>
-      <div style="margin-top:12px;font-size:13px">${on.length ? on.map(f => `<div class="warn">⚠ ${esc(f[1])}</div>`).join('') : '<div class="up">No warning lights on.</div>'}</div>
-      <p class="hint">A quick read of the crash sheet: each light is one classic warning. More lights = be careful with new buys. MID 10 still follows only its breadth rule.</p></div>
-    <div class="card c8"><h3>🚨 CRASH ENGINE <span class="r mute">automatic, every evening · ${last.date}</span></h3>
-      <div class="kv">${card('NIFTY 500 vs 500-day avg', pc(n(last['500 DMA'])), '4-day change ' + (n(last['DMA chg 4d']) == null ? '–' : (n(last['DMA chg 4d']) > 0 ? '+' : '') + n(last['DMA chg 4d']).toFixed(2)))}
-        ${card('Short-term signal', sigs[0] ? `<span class="${sigs[0].SIGNAL === 'BUY' ? 'up' : 'dn'}">${sigs[0].SIGNAL}</span>` : '–', sigs[0] ? 'since ' + dmy(ts(sigs[0])) : '')}
-        ${card('India VIX', (n(last.VIX) ?? 0).toFixed(2), pc(n(last['VIX change %'])))}${card('Distribution days (25d)', dd == null ? '–' : dd.toFixed(0), dd >= 5 ? '<span class="dn">heavy selling</span>' : dd >= 3 ? '<span class="warn">watch</span>' : '<span class="up">calm</span>', dd >= 5 ? 'var(--dn)' : '')}
-        ${(card('Gold / silver ratio', (n(last.GSR) ?? 0).toFixed(0), esc(fear)))}${card('Gold vs 50D', fp(n(last.Gold)), '', tone(n(last.Gold), 8, -1))}${card('Silver vs 50D', fp(n(last.Silver)), '', tone(n(last.Silver), 10, 1))}${card('Dollar index vs 50D', fp(n(last['Dollar index'])), '', tone(n(last['Dollar index']), 3, -1))}${card('Dollar / INR vs 50D', fp(n(last['Dollar/INR'])), '', tone(n(last['Dollar/INR']), 2, -1))}${card('US 10y yield vs 50D', fp(n(last['Bond yield'])), '', tone(n(last['Bond yield']), 5, -1))}${card('Crude vs 50D', fp(n(last.Crude)), '', tone(n(last.Crude), 10, -1))}</div></div>
-    ${breadthHtml()}${monitorHtml()}
-    ${ch('500 DMA', 'NIFTY 500: % above 500-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('VIX', 'India VIX', [{ y: 20, label: '20', color: 'var(--dn)' }])}
-    <div class="c12 x grid" style="display:contents">${ch('TREND (dist. days 25d)', 'Distribution days (25 sessions)', [{ y: 5, label: 'heavy', color: 'var(--dn)' }], v => v.toFixed(0))}${ch('GSR', 'Gold / silver ratio', [], v => v.toFixed(0))}${ch('Gold', 'Gold: % from its 50-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('Silver', 'Silver: % from its 50-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('Crude', 'Brent crude: % from its 50-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('Dollar index', 'Dollar index: % from its 50-day average', [{ y: 0, label: '' }], v => v.toFixed(1) + '%')}</div>
-    <div class="card c5"><h3>Crash engine's short-term signal</h3>${(() => { const g = sigs[0]; if (!g) return '<div class="mute">No signal yet.</div>';
-        const buy = g.SIGNAL === 'BUY', since = 100 * (nlast / n(g['NIFTY 500']) - 1), d60 = X.slice(-42).filter(r => r.SIGNAL).length;
-        return `<div style="display:flex;align-items:center;gap:12px;margin:4px 0 10px"><div style="font-size:30px;font-weight:800;color:${buy ? 'var(--up)' : 'var(--dn)'}">${buy ? 'BUY' : 'SELL'}</div>
-          <div style="font-size:13px">since <b>${dmy(ts(g))}</b><br>NIFTY 500 ${pc(since)} since then</div></div>
-          <div style="font-size:13px;line-height:1.5">${buy ? '🟢 The market got a sharp push up. Fine for new buys if the Risk level is LOW.' : '🔴 The market got a sharp push down. Be slower with new buys for now.'}<br><span class="mute">It changed ${d60} times in the last 2 months, so it is a mood hint, not an order. MID 10 ignores it and follows its own breadth rule (Today tab).</span></div>
-          <details style="margin-top:8px"><summary class="mute" style="cursor:pointer;font-size:12.5px">Past signals</summary><table><tbody>${sigs.map(r => `<tr><td style="text-align:left">${dmy(ts(r))}</td><td class="${r.SIGNAL === 'BUY' ? 'up' : 'dn'}"><b>${r.SIGNAL}</b></td><td>NIFTY 500 ${f0(n(r['NIFTY 500']))}</td></tr>`).join('')}</tbody></table>
-          <p class="hint">How it works: it tracks how far NIFTY 500 is above its 500-day average. When that gap’s 4-day change jumps up by 1.7 points or more in one day it says BUY; when it drops by 1.7 or more it says SELL.</p></details>`; })()}</div>
-    <div class="card c7"><h3>CRASH ENGINE · last 20 days <span class="r mute">NIFTY 500 vs 500-day; others vs their 50-day · green = calm, red = stress</span></h3><div class="wrap"><table><thead><tr><th style="text-align:left">Date</th><th>500D</th><th class="hide-s">Chg 4d</th><th>VIX</th><th class="hide-s">Dist.</th><th>Gold</th><th>Silver</th><th class="hide-s">GSR</th><th class="hide-s">Crude</th><th class="hide-s">$ index</th><th class="hide-s">$/INR</th><th class="hide-s">US 10y</th></tr></thead><tbody>
-      ${X.slice(-20).reverse().map(r => `<tr><td style="text-align:left">${r.date.slice(5)}${r.SIGNAL ? ` <b class="${r.SIGNAL === 'BUY' ? 'up' : 'dn'}">${r.SIGNAL}</b>` : ''}</td>${cell(r['500 DMA'], -20, 20)}${cc(r['DMA chg 4d'], 0, 3, 1, 2, 'hide-s')}${cc(r.VIX, 16, 6, -1)}${cc(r['TREND (dist. days 25d)'], 3, 3, -1, 0, 'hide-s')}${cc(r.Gold, 0, 8, -1)}${cc(r.Silver, 0, 10, 1)}${cc(r.GSR, 80, 15, -1, 0, 'hide-s')}${cc(r.Crude, 0, 10, -1, 1, 'hide-s')}${cc(r['Dollar index'], 0, 3, -1, 1, 'hide-s')}${cc(r['Dollar/INR'], 0, 2, -1, 1, 'hide-s')}${cc(r['Bond yield'], 0, 5, -1, 1, 'hide-s')}</tr>`).join('')}</tbody></table></div></div>
-    <div class="card c12"><p class="hint" style="margin:0">Info only. Runs by itself every weekday evening from free market data (NSE, Yahoo, FRED); it no longer needs your sheet. MID 10's own market rule is the breadth gauge on the Today tab (stocks above their 200-day average); that is the tested one. <a href="https://docs.google.com/spreadsheets/d/1NXK31x8q3ARKWlzmGXljYPsQCxQr9mMts3IxyU33Dzc/edit" target="_blank" rel="noopener">Old sheet ↗</a></p></div>
-  </div>`;
+  const hs = c => c[8] ? '' : 'hide-s';
+  return `<div class="hint" style="margin:0 0 8px">Each cell is coloured by what it means for shares: <b class="up">green = calm</b>, <b class="dn">red = stress</b>. The BUY/SELL tags are the old sheet's signal, which tested as unreliable.${K.old ? ` NIFTY 500 is ${K.old.since >= 0 ? '+' : ''}${K.old.since.toFixed(1)}% since its last ${K.old.sig}.` : ''}</div>
+    <div class="wrap"><table style="font-size:12.5px"><thead><tr><th style="text-align:left">Date</th>${RK_COLS.map(c => `<th class="${hs(c)}" title="${esc(c[2] + '. ' + c[3])}" style="white-space:normal;min-width:54px;line-height:1.2">${esc(c[1])}</th>`).join('')}</tr></thead><tbody>
+    ${X.slice(-20).reverse().map(r => `<tr><td style="text-align:left;white-space:nowrap">${dmy(tms(r.date + 'T15:30:00+05:30'))}${r.SIGNAL ? ` <small class="mute">${r.SIGNAL}</small>` : ''}</td>${RK_COLS.map(c => cc(r[c[0]], c[4], c[5], c[6], c[7], hs(c))).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="show-s hint">On a phone the 4 main columns show; a computer shows all 11.</div>
+    <div style="margin-top:10px;font-size:12.5px;line-height:1.45">${RK_COLS.map(c => `<div style="padding:3px 0;border-top:1px dashed var(--line)"><b>${esc(c[1])}</b>: ${esc(c[2])}. <span class="mute">${esc(c[3])}</span></div>`).join('')}</div>`;
+}
+function oldCrashCharts(X) {
+  const n = v => num(v), yr = X.slice(-250), ts = r => tms(r.date + 'T15:30:00+05:30');
+  const ch = (key, label, refs, fmt) => `<div class="c6"><div style="font-weight:600;font-size:13px;margin-bottom:4px">${label}</div>${lineChart([{ pts: yr.filter(r => n(r[key]) != null).map(r => [ts(r), n(r[key])]), color: 'var(--acc)', area: true }], { h: 150, refs: refs || [], xfmt: dmy, yfmt: fmt || (v => v.toFixed(1)) })}</div>`;
+  return `<div class="grid">${ch('500 DMA', 'NIFTY 500: % above its 500-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('VIX', 'India VIX (20+ = fear)', [{ y: 20, label: '20', color: 'var(--dn)' }])}${ch('TREND (dist. days 25d)', 'Heavy-selling days (last 25)', [{ y: 5, label: 'heavy', color: 'var(--dn)' }], v => v.toFixed(0))}${ch('GSR', 'Gold ÷ silver ratio', [], v => v.toFixed(0))}${ch('Gold', 'Gold: % vs 50-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}${ch('Crude', 'Brent crude: % vs 50-day average', [{ y: 0, label: '' }], v => v.toFixed(0) + '%')}</div>`;
 }
 
 
@@ -1520,7 +1860,7 @@ function verdictHtml(M, PF, rule) {
   if (watch.length) L.push(['warn', '🟡', `${watch.map(r => r.sym).join(', ')} within 2% of the exit line.`]);
   if (!sell.length && !below.length) L.push(['up', '🟢', `All ${rows.length} MID 10 stocks are HOLD. No buying or selling until the ${nextRebalance()} rebalance${sell.length ? '' : ' (or a Friday exit)'}.`]);
   if (M.br.above200 != null) L.push([M.br.above200 >= 40 ? 'up' : 'warn', '🌡', `Breadth ${M.br.above200.toFixed(0)}% → MID 10 rule now: <b>${rule}</b>. It is applied only on rebalance day.`]);
-  const X = listRows('crash_auto.csv'); if (X && X.length) { const r = riskState(X); L.push([r.sc >= 5 ? 'dn' : r.sc >= 3 ? 'warn' : 'up', '🚨', `<span data-gov="risk" style="cursor:pointer">Crash engine risk <b>${r.lvl[0]}</b> (${r.sc} of ${r.flags.length} warnings) →</span>`]); }
+  if (listRows('crash_auto.csv') || (CRISK && CRISK.j)) { const k = crashCheck(); L.push([k.tone === 'r' ? 'dn' : k.tone === 'a' ? 'warn' : 'up', '🚨', `<span data-gov="risk" style="cursor:pointer">Crash check: <b>${esc(k.head)}</b> →</span>`]); }
   const fl = flaggedMine(7); if (fl.length) { const r = fl.filter(x => x.lvl === 'red'); L.unshift([r.length ? 'dn' : 'warn', r.length ? '🔴' : '🟠', `<span data-gov="lists" style="cursor:pointer">${r.length ? '<b>Bad news</b>' : 'News to read'} on ${[...new Set(fl.map(x => x.s))].slice(0, 4).join(', ')}: ${esc(fl[0].sub.slice(0, 90))}… →</span>`]); }
   const hit = LS.get('palerts', []).filter(a => a.done && a.at).length; if (hit) L.push(['', '🔔', `${hit} of your price alerts have hit. <span data-gov="lists" style="cursor:pointer;color:var(--acc)">See them →</span>`]);
   return `<div class="card c5"><h3>Today's verdict <span class="r mute">plain English</span></h3>${L.map(([c, ic, t]) => `<div style="display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span>${ic}</span><span class="${c === 'dn' ? 'dn' : ''}">${t}</span></div>`).join('')}</div>`;
@@ -1592,7 +1932,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v11.13 · 7 Dec';
+const APPV = 'v12.2 · 8 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
@@ -1711,12 +2051,305 @@ function newsCard() {
     <p class="hint">🔴 serious · 🟠 worth reading · 🟢 good news. <span class="x">🤖 Google Gemini (free) reads every new NSE filing of about 900 stocks (NIFTY Total Market + recent IPOs + the engine's lists): hourly 9:20–15:20 on weekdays, every 3 hours otherwise, and writes one plain line; routine filings are skipped. Headlines come from Google News and are shown only when they sound worrying. BSE-only filings are not covered (BSE blocks GitHub). You get a phone/Mac alert while the app is open, and Telegram for bad news on paper holdings.</span></p></div>`;
 }
 
+// ───── 💰 Wealth · 🔁 Rebalance · 📓 Diary (PARESH 7 Dec 2026: "All 3 in one") ─────
+// Everything here is personal: kept only in this device's storage (wealth, diary, ticks) and in the backup file.
+// Nothing is sent anywhere except fund NAV look-ups to api.mfapi.in (free, public) and prices from Upstox.
+const WB = { stocks: ['Stocks', 40, '#2f6bff'], funds: ['Indian funds', 35, '#12b76a'], us: ['US', 10, '#7a5af8'], gold: ['Gold', 15, '#eab308'] };
+const BAND = 5, STOCK_CAP = 45;
+const GOLD_ETF = /^(GOLDBEES|GOLDIETF|SETFGOLD|HDFCGOLD|AXISGOLD|GOLD1|BSLGOLDETF|GOLDCASE|LICMFGOLD|QGOLDHALF|TATAGOLD|GOLDETF|IVZINGOLD|EGOLD|GOLDSHARE|UTIGOLD|KOTAKGOLD|GOLDETFADD)$/;
+const US_ETF = /^(MON100|MAFANG|MASPTOP50|MONQ50|NASDAQ100|SPY|HNGSNGBEES_US)$/;
+const bucketOfSym = s => GOLD_ETF.test(s) ? 'gold' : US_ETF.test(s) ? 'us' : 'stocks';
+const W0 = () => Object.assign({ items: [], monthly: 110000, goldWeek: 4000 }, LS.get('wealth', {}));
+const saveW = w => LS.set('wealth', w);
+let moneySel = LS.get('moneySel', 'wealth');
+const mySeg = cur => `<div class="seg" style="margin-bottom:12px;flex-wrap:wrap">${[['real', 'Real (Zerodha)'], ['paper', 'My paper list'], ['wealth', '💰 Wealth'], ['rebal', '🔁 Rebalance'], ['diary', '📓 Diary' + (diaryDue().length ? ` <span class="badge" style="background:var(--dn);color:#fff;border-radius:8px;padding:0 5px;font-size:10px">${diaryDue().length}</span>` : '')]].map(([k, l]) => `<button data-book="${k}" class="${cur === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+const bindSeg = el => el.querySelectorAll('[data-book]').forEach(b => b.onclick = () => { book = b.dataset.book; LS.set('book', book); render(); window.scrollTo(0, 0); });
+const addDays = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const dShort = d => d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' }) : '–';
+const ghRaw = async path => { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); };
+
+// fund NAVs from api.mfapi.in (free, CORS open), cached per day
+let NAV = LS.get('navs', {}), navBusy = false;
+async function loadNavs(force) {
+  if (navBusy) return; const w = W0(), codes = [...new Set(w.items.filter(i => i.code).map(i => i.code))], today = ist().date;
+  const need = codes.filter(c => force || !NAV[c] || NAV[c].at !== today); if (!need.length) return; navBusy = true;
+  await Promise.all(need.map(async c => { try { const j = await (await fetch(`https://api.mfapi.in/mf/${c}/latest`)).json(); const d = (j.data || [])[0];
+    if (d) NAV[c] = { nav: +d.nav, d: d.date, at: today, name: (j.meta || {}).scheme_name }; } catch (e) {} }));
+  LS.set('navs', NAV); navBusy = false; render();
+}
+let WSTAT;   // state/wealth_status.json (gold crash rule; public, no amounts)
+async function loadWstat() { if (WSTAT !== undefined || !gh()) return; WSTAT = null; try { WSTAT = await ghRaw('state/wealth_status.json'); render(); } catch (e) {} }
+
+function wealthNow() {
+  const w = W0(), parts = [], tot = { stocks: 0, funds: 0, us: 0, gold: 0 }; let outside = 0;
+  for (const h of myHoldings(false).filter(h => h.qty > 0)) { const b = bucketOfSym(h.sym); tot[b] += h.val; parts.push({ auto: 1, name: h.sym, bucket: b, val: h.val, note: `${f0(h.qty)} shares (Zerodha list)` }); }
+  for (const it of w.items) {
+    const n = it.code && NAV[it.code], val = it.code && it.units && n ? it.units * n.nav : (+it.value || 0);
+    const p = { ...it, val, note: it.code && it.units ? `${(+it.units).toLocaleString('en-IN', { maximumFractionDigits: 3 })} units × ₹${n ? f2(n.nav) : '…'}${n ? ' · NAV ' + n.d : ''}` : 'value typed in' };
+    parts.push(p); if (it.bucket === 'outside') outside += val; else tot[it.bucket] += val;
+  }
+  const total = Object.values(tot).reduce((a, v) => a + v, 0);
+  return { w, parts, tot, total, outside, pct: Object.fromEntries(Object.keys(WB).map(k => [k, total ? 100 * tot[k] / total : 0])) };
+}
+function newMoneySplit(W, m) {   // build-up phase: put new money where the gaps are, never sell (plan rule until Mar 2028)
+  const T = W.total + m, need = Object.fromEntries(Object.keys(WB).map(k => [k, Math.max(0, T * WB[k][1] / 100 - W.tot[k])]));
+  const s = Object.values(need).reduce((a, v) => a + v, 0) || 1;
+  return Object.fromEntries(Object.keys(WB).map(k => [k, s <= m ? need[k] + (m - s) * WB[k][1] / 100 : m * need[k] / s]));
+}
+function goldWeek() {   // this week's ₹4k GOLDBEES buy
+  const w = W0(), gk = D.gold.key, g = price('GOLDBEES', gk), t = ist(), mon = addDays(t.date, -((t.day + 6) % 7));
+  const bought = TR().filter(x => GOLD_ETF.test(x.sym) && x.side !== 'S' && x.date >= mon && x.date <= t.date);
+  const c = chg(g.ltp, g.cp); let msg, cls;
+  if (bought.length) { msg = `✅ Bought this week (₹${f0(bought.reduce((a, x) => a + x.qty * x.price, 0))})`; cls = 'p-hold'; }
+  else if (t.day === 1) { msg = '🟢 Monday: buy today (or let the weekly SIP do it)'; cls = 'p-hold'; }
+  else if (t.day >= 2 && t.day <= 5) { msg = '🟠 Not logged yet this week: buy today, or log the SIP buy'; cls = 'p-watch'; }
+  else { msg = 'Next buy: Monday'; cls = 'p-blue'; }
+  return { g, c, msg, cls, qty: g.lv ? Math.floor(w.goldWeek / g.lv) : null };
+}
+const bar = (k, pct) => { const [l, tg, col] = WB[k], gap = pct - tg, st = Math.abs(gap) <= 2 ? 'var(--up)' : Math.abs(gap) <= BAND ? 'var(--warn)' : 'var(--dn)', mx = Math.max(60, Math.ceil(pct / 10) * 10 + 10);
+  return `<div style="margin:10px 0"><div style="display:flex;font-size:13px"><b style="color:${col}">${l}</b><span class="mute" style="margin-left:6px">target ${tg}% (${tg - BAND}–${tg + BAND})</span><span style="margin-left:auto;font-weight:700;color:${st}">${pct.toFixed(1)}% <span style="font-size:11px">${gap >= 0 ? '+' : ''}${gap.toFixed(1)}</span></span></div>
+    <div style="position:relative;height:12px;border-radius:6px;background:var(--chip);margin-top:4px;overflow:hidden">
+      <div style="position:absolute;left:${100 * (tg - BAND) / mx}%;width:${100 * 2 * BAND / mx}%;top:0;bottom:0;background:color-mix(in srgb, ${col} 16%, transparent)"></div>
+      <div style="position:absolute;left:0;top:3px;height:6px;border-radius:3px;width:${Math.min(100, 100 * pct / mx)}%;background:${col}"></div>
+      <div style="position:absolute;left:${100 * tg / mx}%;top:0;bottom:0;width:2px;background:var(--ink)"></div></div></div>`; };
+function donut(W) {
+  const R = 52, C = 2 * Math.PI * R; let off = 0;
+  const segs = Object.keys(WB).map(k => { const f = W.total ? W.tot[k] / W.total : 0, s = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${WB[k][2]}" stroke-width="18" stroke-dasharray="${f * C} ${C}" stroke-dashoffset="${-off * C}" transform="rotate(-90 70 70)"/>`; off += f; return s; }).join('');
+  return `<svg viewBox="0 0 140 140" style="width:150px;height:150px;flex:none"><circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--chip)" stroke-width="18"/>${segs}<text x="70" y="66" text-anchor="middle" font-size="10" fill="var(--mute)">total</text><text x="70" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">₹${W.total >= 1e7 ? (W.total / 1e7).toFixed(2) + ' Cr' : (W.total / 1e5).toFixed(1) + ' L'}</text></svg>`;
+}
+function renderWealth() {
+  loadNavs(false); loadWstat();
+  const el = $('v-my'), W = wealthNow(), w = W.w, nm = newMoneySplit(W, +w.monthly || 0), gw = goldWeek(), t = ist();
+  if (W.total) { const h = LS.get('wealthHist', {}); h[t.date] = Math.round(W.total); const ks = Object.keys(h).sort(); while (ks.length > 800) delete h[ks.shift()]; LS.set('wealthHist', h); }
+  const hist = Object.entries(LS.get('wealthHist', {})).sort(), out = Object.keys(WB).filter(k => Math.abs(W.pct[k] - WB[k][1]) > BAND);
+  const goldGap = Math.max(0, W.total * WB.gold[1] / 100 - W.tot.gold), weeks = w.goldWeek ? Math.ceil(goldGap / w.goldWeek) : null;
+  const ws = WSTAT, dd = ws && ws.nifty ? ws.nifty.live_dd ?? ws.nifty.dd : null;
+  const verdict = !W.total ? '<span class="mute">Add your funds below to see the split.</span>'
+    : out.length ? `<span class="dn">⚠ Outside the ±${BAND} band: ${out.map(k => WB[k][0]).join(', ')}.</span> In the build-up phase (to March 2028), fix it with new money below, don't sell.`
+    : '<span class="up">✓ Every part is inside its band.</span> Keep the SIPs going; the full check is once a year in March.';
+  el.innerHTML = `${mySeg('wealth')}<div class="grid">
+    <div class="card c12"><h3>💰 Whole wealth · 40 / 35 / 10 / 15 <span class="r mute">kept only on this device</span></h3>
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${donut(W)}<div style="flex:1;min-width:240px">${Object.keys(WB).map(k => bar(k, W.pct[k])).join('')}</div></div>
+      <div class="kv" style="margin-top:10px"><div><div class="k">Total (plan)</div><div class="v">₹${f0(W.total)}</div><div class="s mute">${W.outside ? '+ ₹' + f0(W.outside) + ' outside the plan' : ''}</div></div>
+        ${Object.keys(WB).map(k => `<div><div class="k">${WB[k][0]}</div><div class="v" style="font-size:18px">₹${f0(W.tot[k])}</div><div class="s ${W.tot[k] < W.total * WB[k][1] / 100 ? 'warn' : 'mute'}">${W.total ? (W.tot[k] >= W.total * WB[k][1] / 100 ? '+' : '−') + '₹' + f0(Math.abs(W.tot[k] - W.total * WB[k][1] / 100)) + ' vs target' : ''}</div></div>`).join('')}</div>
+      <p style="margin:12px 0 0">${verdict}${W.pct.stocks > STOCK_CAP ? ` <b class="dn">Stocks are above the ${STOCK_CAP}% cap: send new money elsewhere.</b>` : ''}</p></div>
+    <div class="card c6"><h3>🪙 Gold this week <span class="r mute">₹${f0(w.goldWeek)} every Monday</span></h3>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="pill ${gw.cls}" style="font-size:12.5px">${gw.msg}</span></div>
+      <div class="kv" style="margin-top:12px"><div><div class="k">GOLDBEES</div><div class="v">₹${f2(gw.g.lv)}</div><div class="s">${pc(gw.c)} today</div></div>
+        <div><div class="k">Weekly buy</div><div class="v">₹${f0(w.goldWeek)}</div><div class="s mute">≈ ${gw.qty ?? '–'} units</div></div>
+        <div><div class="k">Gap to 15%</div><div class="v">${goldGap ? '₹' + f0(goldGap) : '✓'}</div><div class="s mute">${goldGap && weeks ? `≈ ${weeks} weeks at this pace` : W.total ? 'gold is at target' : ''}</div></div></div>
+      <p class="hint">Tested on GOLDBEES 2015–2026: waiting for a dip made each buy only about 0.03% cheaper (≈₹1 a week) and did worse since 2021. So the plan is a fixed Monday buy (a weekly GOLDBEES SIP in Kite does it by itself). Log each buy in Real (Zerodha) so it ticks off here.</p>
+      ${ws ? `<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:13px">Gold crash rule: <b class="${ws.crash_on ? 'dn' : 'up'}">${ws.crash_on ? 'ON: move half the gold into equity funds' : 'off'}</b> <span class="mute">· NIFTY ${dd == null ? '–' : (100 * dd).toFixed(1) + '%'} from its high (turns on at −20% at a month end)</span></div>` : ''}</div>
+    <div class="card c6"><h3>➕ Where this month's new money goes <span class="r mute">fills the gaps first</span></h3>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><label>New money a month ₹</label><input class="f" id="wmon" type="number" inputmode="numeric" value="${w.monthly || ''}" style="width:140px;margin:0"><label style="margin-left:6px">Gold a week ₹</label><input class="f" id="wgw" type="number" inputmode="numeric" value="${w.goldWeek || ''}" style="width:100px;margin:0"></div>
+      <table><tbody>${Object.keys(WB).map(k => `<tr><td><b style="color:${WB[k][2]}">${WB[k][0]}</b></td><td>₹${f0(nm[k])}</td><td class="mute" style="font-size:12px">${W.total + (+w.monthly || 0) ? (100 * nm[k] / ((+w.monthly) || 1)).toFixed(0) + '% of it' : ''}</td></tr>`).join('')}</tbody></table>
+      <p class="hint">Plan rule: until March 2028 the split is fixed with new money only (SIPs never stop, nothing is sold). After that, a yearly March check moves anything outside its ±${BAND} band back to target. Stocks are capped at ${STOCK_CAP}%.</p></div>
+    <div class="card c12"><h3>What you hold <span class="r mute">${W.parts.length} items · stocks and ETFs come from Real (Zerodha)</span></h3>
+      <div class="wrap"><table><thead><tr><th>Item</th><th>Part</th><th>Value</th><th class="hide-s">Share</th><th class="hide-s">Detail</th><th></th></tr></thead><tbody>
+      ${W.parts.sort((a, b) => (a.bucket > b.bucket ? 1 : a.bucket < b.bucket ? -1 : b.val - a.val)).map(p => `<tr ${p.auto ? `data-s="${p.name}"` : ''}><td style="text-align:left;white-space:normal"><b>${esc(p.name)}</b>${p.sip ? `<small>SIP ₹${f0(p.sip)}/month</small>` : ''}</td>
+        <td><span style="color:${(WB[p.bucket] || ['', 0, 'var(--mute)'])[2]};font-weight:650">${(WB[p.bucket] || ['Outside plan'])[0]}</span></td><td>₹${f0(p.val)}</td><td class="hide-s">${W.total && p.bucket !== 'outside' ? (100 * p.val / W.total).toFixed(1) + '%' : '–'}</td>
+        <td class="hide-s mute" style="font-size:12px;white-space:normal">${esc(p.note || '')}</td><td>${p.auto ? '' : `<button class="iconbtn" data-wed="${p.id}" style="width:28px;height:28px;font-size:12px" title="Edit">✎</button> <button class="iconbtn" data-wdel="${p.id}" style="width:28px;height:28px;font-size:12px" title="Remove">✕</button>`}</td></tr>`).join('') || '<tr><td colspan="6" class="mute">Nothing yet. Add your funds below, and your Zerodha stocks and GOLDBEES under Real (Zerodha).</td></tr>'}</tbody></table></div></div>
+    <div class="card c6" id="wform"><h3>${wEdit ? 'Edit' : 'Add a fund or holding'}</h3>${wFormHtml()}</div>
+    <div class="card c6"><h3>Total over time <span class="r mute">one point a day you open this</span></h3>${hist.length >= 2 ? lineChart([{ pts: hist.map(([d, v]) => [new Date(d).getTime(), v]), color: 'var(--acc)', area: true, w: 2.2 }], { h: 150, xfmt: dmy, yfmt: v => '₹' + (v / 1e5).toFixed(1) + 'L' }) : '<div class="empty" style="padding:30px">The chart fills in as you open this page on different days.</div>'}
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="wnav">Refresh NAVs</button><button class="btn" id="wexp">Back up everything</button><label class="btn">Restore / import<input type="file" id="wimp" accept=".json,application/json" hidden></label></div></div>
+  </div>`;
+  bindSeg(el); bindWForm();
+  $('wmon').onchange = () => { const w2 = W0(); w2.monthly = +$('wmon').value || 0; saveW(w2); render(); };
+  $('wgw').onchange = () => { const w2 = W0(); w2.goldWeek = +$('wgw').value || 0; saveW(w2); render(); };
+  el.querySelectorAll('[data-wdel]').forEach(b => b.onclick = () => { if (confirm('Remove this item?')) { const w2 = W0(); w2.items = w2.items.filter(i => i.id !== +b.dataset.wdel); saveW(w2); render(); } });
+  el.querySelectorAll('[data-wed]').forEach(b => b.onclick = () => { wEdit = +b.dataset.wed; wPick = null; render(); $('wform').scrollIntoView({ behavior: 'smooth' }); });
+  $('wnav').onclick = () => { loadNavs(true); toast('Fetching fund NAVs…'); };
+  $('wexp').onclick = backupAll; $('wimp').onchange = restoreAll;
+}
+let wEdit = null, wPick = null, wRes = [];
+function wFormHtml() {
+  const it = wEdit ? W0().items.find(i => i.id === wEdit) || {} : {}, code = wPick ? wPick.code : it.code, name = wPick ? wPick.name : it.name || '';
+  return `<label>Fund (search the free AMFI list) or any name</label><div style="display:flex;gap:8px"><input class="f" id="wq" value="${esc(name)}" placeholder="e.g. Invesco India Mid Cap" style="margin:4px 0 8px"><button class="btn" id="wfind" style="margin:4px 0 8px">Find</button></div>
+    <div id="wres" style="max-height:180px;overflow-y:auto;font-size:13px">${wRes.map((r, i) => `<div data-wpick="${i}" style="padding:6px 4px;border-bottom:1px dashed var(--line);cursor:pointer">${esc(r.schemeName)} <span class="mute">#${r.schemeCode}</span></div>`).join('')}</div>
+    ${code ? `<div class="pill p-blue" style="margin:6px 0">Linked to NAV #${code}: value updates by itself</div>` : ''}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Part of the plan</label><select class="f" id="wb">${[...Object.entries(WB).map(([k, v]) => [k, v[0]]), ['outside', 'Outside plan (emergency, PPF…)']].map(([k, l]) => `<option value="${k}" ${(it.bucket || (/s&p|nasdaq|us |feeder|global/i.test(name) ? 'us' : /gold/i.test(name) ? 'gold' : 'funds')) === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div><label>${code ? 'Units held' : 'Value now ₹'}</label><input class="f" id="wu" type="number" inputmode="decimal" step="any" value="${code ? it.units ?? '' : it.value ?? ''}"></div>
+      <div><label>SIP ₹ a month (optional)</label><input class="f" id="wsip" type="number" inputmode="numeric" value="${it.sip ?? ''}"></div><div></div></div>
+    <button class="btn pri" id="wsave">${wEdit ? 'Save' : 'Add'}</button> ${wEdit ? '<button class="btn" id="wcancel">Cancel</button>' : ''}
+    <p class="hint">Units are on Kuvera / Coin / your CAS statement. Without a NAV link, type the value and update it now and then.</p>`;
+}
+function bindWForm() {
+  const find = async () => { const q = $('wq').value.trim(); if (q.length < 3) return; $('wres').innerHTML = '<div class="mute">Searching…</div>';
+    try { const a = await (await fetch('https://api.mfapi.in/mf/search?q=' + encodeURIComponent(q))).json(); wRes = a.sort((x, y) => (/direct/i.test(y.schemeName) && /growth/i.test(y.schemeName)) - (/direct/i.test(x.schemeName) && /growth/i.test(x.schemeName))).slice(0, 25);
+      $('wres').innerHTML = wRes.length ? wRes.map((r, i) => `<div data-wpick="${i}" style="padding:6px 4px;border-bottom:1px dashed var(--line);cursor:pointer">${esc(r.schemeName)} <span class="mute">#${r.schemeCode}</span></div>`).join('') : '<div class="mute">No match. Try fewer words (e.g. "HDFC Flexi Cap"), or just type the value.</div>'; bindPick(); }
+    catch (e) { $('wres').innerHTML = '<div class="mute">Fund list not reachable now: type the value instead.</div>'; } };
+  const bindPick = () => document.querySelectorAll('[data-wpick]').forEach(d => d.onclick = () => { const r = wRes[+d.dataset.wpick]; wPick = { code: String(r.schemeCode), name: r.schemeName }; wRes = []; $('wform').innerHTML = `<h3>${wEdit ? 'Edit' : 'Add a fund or holding'}</h3>` + wFormHtml(); bindWForm(); });
+  $('wfind').onclick = find; $('wq').onkeydown = e => { if (e.key === 'Enter') find(); }; bindPick();
+  if ($('wcancel')) $('wcancel').onclick = () => { wEdit = null; wPick = null; render(); };
+  $('wsave').onclick = () => {
+    const w = W0(), old = wEdit ? w.items.find(i => i.id === wEdit) : null, code = wPick ? wPick.code : old && old.code, name = (wPick ? wPick.name : $('wq').value.trim()) || 'Holding', v = +$('wu').value || 0;
+    const it = { id: old ? old.id : Date.now(), name, bucket: $('wb').value, code: code || null, units: code ? v : null, value: code ? null : v, sip: +$('wsip').value || null };
+    w.items = old ? w.items.map(i => i.id === old.id ? it : i) : [...w.items, it]; saveW(w); wEdit = null; wPick = null; wRes = []; loadNavs(false); render();
+  };
+}
+function backupAll() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ trades: TR(), paper: TR('paper'), watch: LS.get('watch', []), palerts: LS.get('palerts', []), keyx: LS.get('keyx', {}),
+  wealth: LS.get('wealth', null), wealthHist: LS.get('wealthHist', {}), diary: LS.get('diary', []), realCap: LS.get('realCap', ''), rbTicks: LS.get('rbTicks', {}) }, null, 1)], { type: 'application/json' })); a.download = `live-app-backup-${ist().date}.json`; a.click(); }
+async function restoreAll(e) { try { const j = JSON.parse(await e.target.files[0].text());
+  if (j.trades) LS.set('mytrades', j.trades); if (j.paper) LS.set('mypaper', j.paper); if (j.watch) LS.set('watch', j.watch); if (j.palerts) LS.set('palerts', j.palerts); if (j.keyx) LS.set('keyx', Object.assign(LS.get('keyx', {}), j.keyx));
+  if (j.wealth) { const w = W0(); if (j.merge) { const have = new Set(w.items.map(i => i.code || i.name)); w.items.push(...(j.wealth.items || []).filter(i => !have.has(i.code || i.name))); for (const k of ['monthly', 'goldWeek']) if (j.wealth[k] != null && !LS.get('wealth', null)) w[k] = j.wealth[k]; saveW(w); } else LS.set('wealth', j.wealth); }
+  if (j.wealthHist) LS.set('wealthHist', Object.assign(LS.get('wealthHist', {}), j.wealthHist)); if (j.diary) LS.set('diary', j.diary); if (j.realCap) LS.set('realCap', j.realCap); if (j.rbTicks) LS.set('rbTicks', j.rbTicks);
+  loadNavs(true); render(); toast('Restored from the file.'); } catch (x) { alert('That file is not a backup from this app.'); } }
+
+// ───── 🔁 Rebalance day: what to sell and buy in Zerodha, as a tick-off list ─────
+function kthTradingDay(y, m, k) { const d = new Date(Date.UTC(y, m, 1)); let n = 0; for (;;) { if (![0, 6].includes(d.getUTCDay()) && ++n === k) return d.toISOString().slice(0, 10); d.setUTCDate(d.getUTCDate() + 1); } }
+const nextWeekday = s => { let d = addDays(s, 1); while ([0, 6].includes(new Date(d + 'T00:00:00Z').getUTCDay())) d = addDays(d, 1); return d; };
+function rbDates() {
+  const t = ist(), out = [];
+  for (const [k, who] of [[1, 'MID 10 (half A) + GROWTH 10'], [11, 'MID 10 B (half B)']]) {
+    let y = t.y, m = t.m, s = kthTradingDay(y, m, k); if (nextWeekday(s) < t.date) { m++; if (m > 11) { m = 0; y++; } s = kthTradingDay(y, m, k); }
+    out.push({ who, sig: s, buy: nextWeekday(s) });
+  }
+  return out.sort((a, b) => a.buy.localeCompare(b.buy));
+}
+function rbPlan(PF) {
+  const cap = num(LS.get('realCap', '')) || 0, R = realRows(PF), mine = new Map(myHoldings(false).filter(h => h.qty > 0 && bucketOfSym(h.sym) === 'stocks').map(h => [h.sym, h]));
+  const L = [];
+  for (const r of R) {
+    const h = mine.get(r.sym), have = h ? h.qty : 0, want = cap && r.lv ? Math.floor(cap * r.tot / 100 / r.lv) : 0, d = want - have;
+    const inBand = have && want && Math.abs(d) / want <= 0.25;
+    L.push({ sym: r.sym, flag: r.flag, w: r.tot, lv: r.lv, have, want, d, side: inBand || !d ? 'ok' : d > 0 ? 'B' : 'S', act: r.act, why: inBand && d ? 'within the 25% band: leave it' : '' });
+  }
+  const own = [...mine.values()].filter(h => !R.some(r => r.sym === h.sym));
+  return { cap, L, own, R };
+}
+function renderRebal(PF) {
+  const el = $('v-my'), P0 = rbPlan(PF), ticks = LS.get('rbTicks', {}), dates = rbDates(), t = ist(), pend = ports().filter(p => isFinal(p) && p.pending);
+  const W = wealthNow(), stockTarget = W.total ? W.total * WB.stocks[1] / 100 : 0;
+  const sells = P0.L.filter(x => x.side === 'S'), buys = P0.L.filter(x => x.side === 'B'), oks = P0.L.filter(x => x.side === 'ok');
+  const tk = x => `${t.date.slice(0, 7)}|${x.sym}|${x.side}`, done = [...sells, ...buys].filter(x => ticks[tk(x)]).length;
+  const exitWatch = PF.filter(p => isFinal(ports().find(q => q.id === p.id) || {})).flatMap(p => p.rows.filter(r => r.st && r.st.k !== 'hold').map(r => ({ ...r, pt: p.title })));
+  const line = x => { const amt = Math.abs(x.d) * (x.lv || 0), on = ticks[tk(x)];
+    return `<div class="rbl" style="display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);${on ? 'opacity:.5;' : ''}">
+      <input type="checkbox" data-tick="${tk(x)}" ${on ? 'checked' : ''} style="width:22px;height:22px;flex:none;accent-color:${x.side === 'S' ? 'var(--dn)' : 'var(--up)'}">
+      <div style="flex:1;min-width:0"><div><span class="pill ${x.side === 'S' ? 'p-sell' : 'p-hold'}">${x.side === 'S' ? 'SELL' : 'BUY'} ${f0(Math.abs(x.d))}</span> <b data-s="${x.sym}" style="cursor:pointer;${on ? 'text-decoration:line-through' : ''}">${x.sym}</b> <span class="mute" style="font-size:11.5px">${x.flag}</span></div>
+        <div class="mute" style="font-size:12px">${x.have ? 'have ' + f0(x.have) + ' → ' : ''}target ${f0(x.want)} · ≈₹${f0(amt)} at ₹${f2(x.lv)}${x.act.length ? ' · ' + x.act.map(esc).join(', ') : ''}</div></div>
+      <a class="btn" style="padding:5px 9px;font-size:12px" href="https://kite.zerodha.com/chart/ext/tvc/NSE/${encodeURIComponent(x.sym)}" target="_blank" rel="noopener">Kite ↗</a></div>`; };
+  el.innerHTML = `${mySeg('rebal')}<div class="grid">
+    <div class="card c12"><h3>🔁 Rebalance day <span class="r mute">50% MID 10 + 50% GROWTH 10 · your Zerodha list vs the rules</span></h3>
+      <div class="kv"><div><div class="k">Stock money ₹</div><input class="f" id="rbcap" type="number" inputmode="numeric" value="${P0.cap || ''}" placeholder="e.g. 1000000" style="margin:4px 0 0;max-width:170px">${stockTarget ? `<div class="s mute" style="margin-top:4px">Wealth plan: 40% = ₹${f0(stockTarget)} <a href="#" id="rbuse">use</a></div>` : ''}</div>
+        ${dates.map(d => `<div><div class="k">${esc(d.who)}</div><div class="v" style="font-size:17px">${dShort(d.buy)}</div><div class="s mute">list on ${dShort(d.sig)} evening, buy at the ${dShort(d.buy)} close</div></div>`).join('')}
+        <div><div class="k">Ticked off</div><div class="v">${done} / ${sells.length + buys.length}</div><div class="s mute">${sells.length} sells · ${buys.length} buys</div></div></div>
+      ${pend.length ? `<p style="margin:10px 0 0"><span class="pill p-watch">NEW LIST</span> ${pend.map(p => `<b>${p.title}</b> (signal ${esc(p.signal_date || '')})`).join(', ')}: buy at the next close.</p>` : ''}
+      ${!P0.cap ? '<p class="warn" style="margin:10px 0 0">Type your stock money above to see shares.</p>' : ''}</div>
+    <div class="card c7"><h3>Orders to place <span class="r"><button class="btn" id="rbcopy" style="padding:4px 9px;font-size:12px">Copy list</button> <button class="btn" id="rbclear" style="padding:4px 9px;font-size:12px">Clear ticks</button></span></h3>
+      ${sells.length ? `<div class="mute" style="font-size:12px;margin-top:2px">1 · Sell first (frees the cash)</div>${sells.map(line).join('')}` : ''}
+      ${buys.length ? `<div class="mute" style="font-size:12px;margin-top:12px">${sells.length ? '2 · Then buy' : 'Buy'}</div>${buys.map(line).join('')}` : ''}
+      ${!sells.length && !buys.length ? `<div class="empty" style="padding:30px">${P0.cap ? '✓ Nothing to do: your Zerodha list matches the rules.' : 'Add stock money above.'}</div>` : ''}
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px"><button class="btn pri" id="rbsave" ${done ? '' : 'disabled'}>Save ticked as trades</button><span class="mute" style="font-size:12px">adds them to Real (Zerodha) at the live price, with a diary note</span></div>
+      <p class="hint">Place orders near the close (3:20–3:29 PM) on the buy day, like the paper portfolio. Holdings within 25% of their target are left alone, which saves costs. NSE holidays are not counted in the dates.</p></div>
+    <div class="card c5"><h3>Holding, nothing to do <span class="r mute">${oks.length}</span></h3>
+      ${oks.map(x => `<div class="mv" data-s="${x.sym}"><span class="symb">${x.sym}</span><span class="mute" style="font-size:12px">${f0(x.have)} / ${f0(x.want)}${x.why ? ' · ' + x.why : ''}</span></div>`).join('') || '<div class="mute">–</div>'}
+      ${exitWatch.length ? `<h3 style="margin-top:16px">Exit watch · Friday close</h3>${exitWatch.map(r => `<div class="mv" data-s="${r.sym}"><span><span class="symb">${r.sym}</span> <span class="mute" style="font-size:11px">${r.pt}</span></span><span class="pill p-${r.st.k}">${r.st.t}</span></div>`).join('')}` : ''}
+      ${P0.own.length ? `<h3 style="margin-top:16px">Your own stocks (not in the system)</h3>${P0.own.map(h => `<div class="mv" data-s="${h.sym}"><span class="symb">${h.sym}</span><span>${rs(h.pnl)} <span style="font-size:12px">${pc(h.pnlp)}</span></span></div>`).join('')}<p class="hint">Not touched by the rules: your call. The diary scores these separately.</p>` : ''}</div>
+  </div>`;
+  bindSeg(el);
+  $('rbcap').onchange = () => { LS.set('realCap', $('rbcap').value.replace(/[^0-9.]/g, '')); render(); };
+  if ($('rbuse')) $('rbuse').onclick = e => { e.preventDefault(); LS.set('realCap', String(Math.round(stockTarget))); render(); };
+  el.querySelectorAll('[data-tick]').forEach(c => c.onchange = () => { const k = LS.get('rbTicks', {}); for (const x of Object.keys(k)) if (!x.startsWith(t.date.slice(0, 7))) delete k[x]; if (c.checked) k[c.dataset.tick] = Date.now(); else delete k[c.dataset.tick]; LS.set('rbTicks', k); render(); });
+  $('rbclear').onclick = () => { LS.set('rbTicks', {}); render(); };
+  $('rbcopy').onclick = () => { const txt = [...sells, ...buys].map(x => `${x.side === 'S' ? 'SELL' : 'BUY'} ${x.sym} ${Math.abs(x.d)} (≈₹${f0(Math.abs(x.d) * (x.lv || 0))})`).join('\n'); navigator.clipboard && navigator.clipboard.writeText(txt).then(() => toast('Copied ' + (sells.length + buys.length) + ' orders')); };
+  $('rbsave').onclick = () => { const u = universe(), n5 = n5now(); let n = 0;
+    for (const x of [...sells, ...buys].filter(x => ticks[tk(x)])) { if (!x.lv) continue; addTrade({ sym: x.sym, key: u.get(x.sym), side: x.side, qty: Math.abs(x.d), price: x.lv, date: t.date, n5 }); addDiary({ sym: x.sym, kind: x.side === 'S' ? 'sell' : 'buy', why: `Rule rebalance (${x.flag})`, src: 'system', conv: 3, price: x.lv }); n++; }
+    LS.set('rbTicks', {}); toast(`Saved ${n} trades. Fix any price in Real (Zerodha) if your fill differed.`); render(); };
+}
+
+// ───── 📓 Diary: why you bought / sold, reminders, and a score of your calls ─────
+const DS = { system: 'System rule', own: 'My own idea', tip: 'Tip from someone', news: 'News / results' }, DK = { buy: 'Bought', sell: 'Sold', watch: 'Watching', skip: 'Decided not to buy' };
+const DY = () => LS.get('diary', []), saveDY = a => LS.set('diary', a);
+function addDiary(e) { const a = DY(), u = universe(); a.push({ id: Date.now() + Math.random(), date: ist().date, review: addDays(ist().date, 90), n5: n5now(), key: u.get(e.sym), reviews: [], ...e }); saveDY(a); }
+const diaryDue = () => { try { const d = ist().date; return DY().filter(e => !e.closed && e.review && e.review <= d); } catch (x) { return []; } };
+function callScore(e) {
+  const u = universe(), x = price(e.sym, e.key || u.get(e.sym)), n5 = n5now();
+  if (!e.price || !x.lv) return { ret: null, edge: null, age: 0 };
+  const ret = 100 * (x.lv / e.price - 1), idx = e.n5 && n5 ? 100 * (n5 / e.n5 - 1) : 0, age = Math.round((Date.now() - new Date(e.date + 'T10:00:00Z')) / 864e5);
+  const edge = ['buy', 'watch'].includes(e.kind) ? ret - idx : idx - ret;   // a good sell / skip is one that lagged the market afterwards
+  return { ret, idx, edge, age, lv: x.lv };
+}
+async function fillPast(e) {   // back-dated note: price and NIFTY 500 on that day from Upstox daily candles
+  if (!up()) return; const n5k = (D.indices.find(i => i.name === 'NIFTY 500') || {}).key, at = (c, d) => { const r = c.filter(z => z[0].slice(0, 10) <= d); return r.length ? r[r.length - 1][4] : null; };
+  try { const a = DY(), x = a.find(z => z.id === e.id); if (!x) return; const [cs, ci] = await Promise.all([candles(x.key, 'day'), n5k ? candles(n5k, 'day') : []]);
+    if (!x.price) x.price = at(cs, x.date); x.n5 = at(ci, x.date) || x.n5; saveDY(a); render(); } catch (z) {}
+}
+let dyOpen = null, dyFilter = 'open';
+function renderDiary() {
+  const el = $('v-my'), A = DY(), d0 = ist().date, due = diaryDue(), u = universe();
+  for (const e of A) if (!e.key && u.get(e.sym)) e.key = u.get(e.sym);
+  const keysNeed = A.map(e => e.key).filter(k => k && !(P[k] || {}).ltp && !(P[k] || {}).cp); if (keysNeed.length) snapshotKeys([...new Set(keysNeed)].slice(0, 400));
+  const S = A.map(e => ({ e, s: callScore(e) })), ripe = S.filter(z => z.s.edge != null && z.s.age >= 30);
+  const grp = (f, labels) => Object.entries(labels).map(([k, l]) => { const g = ripe.filter(z => f(z.e) === k); return g.length ? { l, n: g.length, hit: 100 * g.filter(z => z.s.edge > 0).length / g.length, avg: g.reduce((a, z) => a + z.s.edge, 0) / g.length } : null; }).filter(Boolean);
+  const bySrc = grp(e => e.src, DS), byConv = grp(e => e.conv >= 4 ? 'hi' : e.conv <= 2 ? 'lo' : 'mid', { hi: 'Very sure (4–5 ★)', mid: 'Fairly sure (3 ★)', lo: 'Not sure (1–2 ★)' });
+  const hit = ripe.length ? 100 * ripe.filter(z => z.s.edge > 0).length / ripe.length : null, avg = ripe.length ? ripe.reduce((a, z) => a + z.s.edge, 0) / ripe.length : null;
+  const best = ripe.slice().sort((a, b) => b.s.edge - a.s.edge);
+  const show = S.filter(z => dyFilter === 'all' || (dyFilter === 'due' ? due.some(x => x.id === z.e.id) : !z.e.closed)).sort((a, b) => (b.e.date || '').localeCompare(a.e.date || '') || b.e.id - a.e.id);
+  const tbl = rows => `<table><thead><tr><th>Group</th><th>Calls</th><th>Right</th><th>vs NIFTY 500</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.l}</td><td>${r.n}</td><td><b style="color:${r.hit >= 55 ? 'var(--up)' : r.hit >= 45 ? 'var(--warn)' : 'var(--dn)'}">${r.hit.toFixed(0)}%</b></td><td>${pc(r.avg)}</td></tr>`).join('')}</tbody></table>`;
+  const dueIds = new Set(due.map(x => x.id)), entry = ({ e, s }) => { const isDue = dueIds.has(e.id), open = dyOpen === e.id;
+    return `<div style="padding:10px 2px;border-bottom:1px solid var(--line)"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="pill ${e.kind === 'buy' ? 'p-hold' : e.kind === 'sell' ? 'p-below' : 'p-blue'}">${DK[e.kind] || e.kind}</span><b data-s="${esc(e.sym)}" style="cursor:pointer">${esc(e.sym)}</b>
+      <span class="mute" style="font-size:12px">${dShort(e.date)} @ ₹${f2(e.price)} · ${DS[e.src] || ''} · ${'★'.repeat(e.conv || 0)}</span>
+      <span style="margin-left:auto;text-align:right;font-size:12.5px">${s.ret == null ? '<span class="mute">no price yet</span>' : `${pc(s.ret)} <span class="mute">· market ${s.idx >= 0 ? '+' : ''}${s.idx.toFixed(1)}%</span>`}
+        ${s.edge == null ? '' : s.age < 30 ? '<span class="pill p-blue">too early</span>' : s.edge > 0 ? '<span class="pill p-hold">✓ good call</span>' : '<span class="pill p-below">✗ missed</span>'}</span></div>
+      <div style="margin:5px 0 0;font-size:13.5px;white-space:pre-wrap">${esc(e.why || '')}</div>
+      ${(e.target || e.stop) ? `<div class="mute" style="font-size:12px">${e.target ? 'target ₹' + f2(e.target) : ''}${e.target && e.stop ? ' · ' : ''}${e.stop ? 'exit if below ₹' + f2(e.stop) : ''}${s.lv && e.target && s.lv >= e.target ? ' <b class="up">· target reached</b>' : ''}${s.lv && e.stop && s.lv <= e.stop ? ' <b class="dn">· below your exit level</b>' : ''}</div>` : ''}
+      ${(e.reviews || []).map(r => `<div style="font-size:12.5px;margin-top:4px;padding-left:10px;border-left:3px solid ${r.v === 'right' ? 'var(--up)' : r.v === 'wrong' ? 'var(--dn)' : 'var(--mute)'}"><span class="mute">${dShort(r.date)} @ ₹${f2(r.price)}:</span> ${r.v === 'right' ? 'Reason held' : r.v === 'wrong' ? 'Reason was wrong' : 'Too early'}${r.note ? ' · ' + esc(r.note) : ''}</div>`).join('')}
+      <div style="display:flex;gap:8px;align-items:center;margin-top:6px;font-size:12px">${e.closed ? '<span class="mute">closed</span>' : `<span class="${isDue ? 'warn' : 'mute'}">${isDue ? '⏰ review due' : 'review on ' + dShort(e.review)}</span>`}
+        <button class="btn" data-dyrev="${e.id}" style="padding:3px 9px;font-size:12px">${open ? 'Cancel' : 'Review'}</button><button class="iconbtn" data-dydel="${e.id}" style="width:26px;height:26px;font-size:11px;margin-left:auto">✕</button></div>
+      ${open ? `<div style="margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px"><label>Looking back, was your reason right?</label>
+        <div class="chips" style="margin:6px 0">${[['right', '✓ It held'], ['wrong', '✗ It was wrong'], ['early', '… Too early']].map(([k, l]) => `<button data-rv="${k}">${l}</button>`).join('')}</div>
+        <input class="f" id="rvnote" placeholder="What did you learn? (optional)"><div style="display:flex;gap:8px;flex-wrap:wrap"><select class="f" id="rvnext" style="width:auto;margin:0"><option value="90">Remind me again in 3 months</option><option value="30">in 1 month</option><option value="180">in 6 months</option><option value="0">Close this note</option></select>
+        <button class="btn pri" id="rvsave">Save review</button></div></div>` : ''}</div>`; };
+  el.innerHTML = `${mySeg('diary')}<div class="grid">
+    ${due.length ? `<div class="card c12" style="border-color:var(--warn)"><h3>⏰ ${due.length} note${due.length > 1 ? 's' : ''} to review <span class="r mute">look back with today's price</span></h3><div style="line-height:2.1">${due.map(e => `<button class="btn" data-dyrev="${e.id}" style="padding:4px 10px;font-size:12.5px">${esc(e.sym)} · ${DK[e.kind]} ${dShort(e.date)}</button>`).join(' ')}</div></div>` : ''}
+    <div class="card c12"><h3>📓 Your score <span class="r mute">calls at least 30 days old · ${ripe.length} of ${A.length}</span></h3>
+      <div class="kv"><div><div class="k">Calls right</div><div class="v" style="color:${hit == null ? 'var(--mute)' : hit >= 55 ? 'var(--up)' : hit >= 45 ? 'var(--warn)' : 'var(--dn)'}">${hit == null ? '–' : hit.toFixed(0) + '%'}</div><div class="s mute">beat NIFTY 500 after the call</div></div>
+        <div><div class="k">Average edge</div><div class="v">${pc(avg)}</div><div class="s mute">vs NIFTY 500, per call</div></div>
+        <div><div class="k">Best call</div><div class="v" style="font-size:16px">${best[0] ? esc(best[0].e.sym) + ' ' + pc(best[0].s.edge) : '–'}</div></div>
+        <div><div class="k">Worst call</div><div class="v" style="font-size:16px">${best.length > 1 ? esc(best[best.length - 1].e.sym) + ' ' + pc(best[best.length - 1].s.edge) : '–'}</div></div></div>
+      ${ripe.length ? `<div class="grid" style="margin-top:12px"><div class="c6">${tbl(bySrc)}</div><div class="c6">${tbl(byConv)}</div></div>` : '<p class="hint">Scores appear once notes are 30 days old. A buy or "watching" note is right if the stock beat NIFTY 500 since; a sell or "not buying" note is right if the stock did worse than NIFTY 500 after.</p>'}</div>
+    <div class="card c5"><h3>New note</h3>
+      <label>Stock</label><input class="f" id="dysym" list="dylist" autocapitalize="characters" autocomplete="off" placeholder="e.g. RPEL"><datalist id="dylist">${[...u.keys()].sort().map(s => `<option value="${s}">`).join('')}</datalist>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>What</label><select class="f" id="dykind">${Object.entries(DK).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></div>
+        <div><label>Idea from</label><select class="f" id="dysrc">${Object.entries(DS).map(([k, l]) => `<option value="${k}" ${k === 'own' ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
+      <label>Why? (the reason you'll check later)</label><textarea class="f" id="dywhy" rows="3" style="font:inherit;width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:4px 0 12px" placeholder="e.g. Results beat, ROCE 30%, breaking out of a 3-month base"></textarea>
+      <label>How sure?</label><div class="chips" id="dyconv" style="margin:4px 0 12px">${[1, 2, 3, 4, 5].map(n => `<button data-cv="${n}" class="${n === 3 ? 'on' : ''}">${'★'.repeat(n)}</button>`).join('')}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Date</label><input class="f" id="dydate" type="date" value="${d0}"></div><div><label>Review in</label><select class="f" id="dyrev"><option value="30">1 month</option><option value="90" selected>3 months</option><option value="180">6 months</option><option value="365">1 year</option></select></div>
+        <div><label>Target ₹ (optional)</label><input class="f" id="dytgt" type="number" step="any" inputmode="decimal"></div><div><label>Exit if below ₹ (optional)</label><input class="f" id="dystop" type="number" step="any" inputmode="decimal"></div></div>
+      <button class="btn pri" id="dyadd">Save note</button> <span class="mute" id="dymsg" style="font-size:12px"></span>
+      <p class="hint">The price is taken now (or from that day's close if you pick an earlier date). Notes stay on this device; "Back up everything" in 💰 Wealth saves them.</p></div>
+    <div class="card c7"><h3>Notes <span class="r"><span class="seg">${[['open', 'Open'], ['due', 'Due'], ['all', 'All']].map(([k, l]) => `<button data-dyf="${k}" class="${dyFilter === k ? 'on' : ''}">${l}</button>`).join('')}</span></span></h3>
+      ${show.map(entry).join('') || '<div class="empty" style="padding:30px">No notes yet. Write one each time you buy or sell, even a line. In 3 months you\'ll see which of your reasons work.</div>'}</div>
+  </div>`;
+  bindSeg(el);
+  let conv = 3; el.querySelectorAll('[data-cv]').forEach(b => b.onclick = () => { conv = +b.dataset.cv; el.querySelectorAll('[data-cv]').forEach(x => x.classList.toggle('on', x === b)); });
+  el.querySelectorAll('[data-dyf]').forEach(b => b.onclick = () => { dyFilter = b.dataset.dyf; render(); });
+  el.querySelectorAll('[data-dydel]').forEach(b => b.onclick = () => { if (confirm('Delete this note?')) { saveDY(DY().filter(e => String(e.id) !== b.dataset.dydel)); render(); } });
+  el.querySelectorAll('[data-dyrev]').forEach(b => b.onclick = () => { const id = DY().find(e => String(e.id) === b.dataset.dyrev).id; dyOpen = dyOpen === id ? null : id; if (dyOpen && !show.some(z => z.e.id === id)) dyFilter = 'all'; render(); });
+  let rv = 'right'; el.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { rv = b.dataset.rv; el.querySelectorAll('[data-rv]').forEach(x => x.classList.toggle('on', x === b)); });
+  if ($('rvsave')) $('rvsave').onclick = () => { const a = DY(), e = a.find(z => z.id === dyOpen), n = +$('rvnext').value, x = price(e.sym, e.key);
+    (e.reviews || (e.reviews = [])).push({ date: ist().date, price: x.lv, v: rv, note: $('rvnote').value.trim() }); if (n) e.review = addDays(ist().date, n); else e.closed = true; saveDY(a); dyOpen = null; render(); };
+  $('dyadd').onclick = async () => { const sym = $('dysym').value.trim().toUpperCase(), msg = $('dymsg'); if (!sym) { msg.textContent = 'Enter a stock.'; return; }
+    let key = u.get(sym); if (!key) { msg.textContent = 'Looking up ' + sym + '…'; key = await masterKey(sym); } if (!key) { msg.textContent = sym + ' is not an NSE symbol.'; return; }
+    const date = $('dydate').value || d0, back = date < d0, p = P[key] || {}, lp = back ? null : p.ltp || p.cp || (refOf[sym] || [])[2];
+    addDiary({ sym, key, kind: $('dykind').value, src: $('dysrc').value, why: $('dywhy').value.trim(), conv, date, review: addDays(date, +$('dyrev').value), price: lp || null, n5: back ? null : n5now(), target: +$('dytgt').value || null, stop: +$('dystop').value || null });
+    const e = DY()[DY().length - 1]; snapshotKeys([key]); if (back || !lp) fillPast(e); render(); toast('Saved to your diary.'); };
+}
+function diaryNag() {   // once a day: remind about due reviews
+  const due = diaryDue(), d = ist().date; if (!due.length || LS.get('diaryNag', '') === d) return; LS.set('diaryNag', d);
+  pushAlerts([`📓 ${due.length} diary note${due.length > 1 ? 's' : ''} to review: ${due.slice(0, 4).map(e => e.sym).join(', ')}${due.length > 4 ? '…' : ''} (Mine → 📓 Diary)`]);
+}
+const diaryTodayHtml = () => { const due = diaryDue(); return due.length ? `<div class="card c12" data-godiary="1" style="cursor:pointer;border-color:var(--warn);padding:10px 16px"><b class="warn">📓 ${due.length} diary note${due.length > 1 ? 's' : ''} to review</b> <span class="mute">${due.slice(0, 6).map(e => esc(e.sym)).join(' · ')} → open</span></div>` : ''; };
+
 // ───── shell ─────
 function navHtml(m) { const log = LS.get('alertlog', []).filter(a => a.d === ist().date).length;
   return TABS.filter(t => !m || MTABS.includes(t[0])).map(([k, l, ic]) => `<button data-v="${k}" class="${view === k ? 'on' : ''}">${m ? `<i>${ic}</i>` : ''}${m && k === 'my' ? 'Mine' : m && k === 'heat' ? 'Heat' : l}${k === 'more' && log ? `<span class="badge">${log}</span>` : ''}</button>`).join(''); }
 let pSaved = 0;
 function savePrices() { if (Date.now() - pSaved < 20e3) return; pSaved = Date.now(); const o = {}; for (const [k, v] of Object.entries(P)) if (v.ltp || v.cp) o[k] = { ltp: v.ltp, cp: v.cp, h: v.h, l: v.l }; LS.set('lastP', { at: Date.now(), d: ist().date, P: o }); }
-(() => { const c = LS.get('lastP', null); if (c && Date.now() - c.at < 4 * 864e5) for (const [k, v] of Object.entries(c.P)) P[k] = v; })();
+// 8 Dec 2026: a saved previous close is only reused on the same day; before, Friday's close was saved again and again, so Today % on Tuesday was measured from Friday
+(() => { const c = LS.get('lastP', null); if (c && Date.now() - c.at < 4 * 864e5) for (const [k, v] of Object.entries(c.P)) P[k] = c.d === ist().date ? v : { ...v, cp: undefined }; })();
 function render() {
   const t = ist(), live = wsState === 'live';
   $('dot').className = 'dot ' + (live ? 'on' : inWindow() ? 'off' : '');
@@ -1730,14 +2363,16 @@ function render() {
   const M = market(), PF = ports().map(p => ({ id: p.id, title: p.title, ...portfolio(p) }));
   alerts(M, PF); checkPriceAlerts(); recordAdl(M);
   $('ticker').innerHTML = M.idx.map(i => `<span><b>${i.name}</b>${i.name === 'INDIA VIX' ? f2(i.ltp) : f0(i.ltp)} ${pc(i.chg)}</span>`).join('') + `<span><b>GOLD</b>${f2(M.gold.ltp)} ${pc(M.gold.chg)}</span>` + (errMsg ? `<span class="dn">${esc(errMsg)}</span>` : '');
-  if (view === 'today') renderToday(M, PF);
+  diaryNag();
+  if (view === 'today') { renderToday(M, PF); const g0 = $('v-today').querySelector('.grid'); if (g0) g0.insertAdjacentHTML('afterbegin', diaryTodayHtml()); }
   else if (view === 'heat') renderHeat();
   else if (view === 'more') renderMore(M);
-  else if (view === 'my') { if (!document.activeElement.closest('#v-my input, #v-my select')) renderMy(PF); }
+  else if (view === 'my') { if (!document.activeElement.closest('#v-my input:not([type=checkbox]), #v-my select, #v-my textarea')) { if (book === 'wealth') renderWealth(); else if (book === 'rebal') renderRebal(PF); else if (book === 'diary') renderDiary(); else renderMy(PF, book === 'paper' ? 'paper' : 'real'); } }
   else if (view === 'lists') { if (!document.activeElement.closest('#v-lists input, #v-lists select')) renderLists(); }
   else if (view === 'setups') { view = 'lists'; listSel = 'setups'; render(); }
   else if (view === 'risk') renderRisk();
-  else if (view === 'paper' && paperSel === 'mylist') { if (!document.activeElement.closest('#v-paper input, #v-paper select')) { renderMy(PF, 'paper', 'v-paper'); $('v-paper').querySelectorAll('[data-psel]').forEach(b => b.onclick = () => { paperSel = b.dataset.psel; LS.set('paperSel', paperSel); render(); }); } }
+  else if (view === 'paper' && paperSel === 'real') { if (!document.activeElement.closest('#v-paper input')) renderReal(PF); }
+  else if (view === 'paper' && paperSel === 'mylist') { if (!document.activeElement.closest('#v-paper input, #v-paper select')) { renderMy(PF, 'paper', 'v-paper'); $('v-paper').querySelectorAll('[data-psel]').forEach(b => b.onclick = () => { paperSel = b.dataset.psel; LS.set('paperSel2', paperSel); render(); }); } }
   else if (view === 'paper') { const i = Math.max(0, ports().findIndex(p => p.id === paperSel)); if (ports()[i]) renderPort(ports()[i], PF[i]); }
   if (drawerSym && !document.activeElement.closest('#drawer input, #drawer select')) drawDrawer();
   savePrices();
@@ -1755,22 +2390,55 @@ function dirty() { if (!pending) { pending = true; setTimeout(() => { pending = 
 // clicks on any stock → drawer; portfolio cards → tab
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-s]'); if (s && !e.target.closest('th') && !e.target.closest('a')) { openDrawer(s.dataset.s); return; }
+  const gt = e.target.closest('[data-gothemes]'); if (gt) { listSel = 'themes'; LS.set('listSel2', listSel); view = 'lists'; LS.set('view3', view); render(); window.scrollTo(0, 0); return; }
+  if (e.target.closest('[data-godiary]')) { view = 'my'; book = 'diary'; LS.set('book', book); LS.set('view3', view); render(); window.scrollTo(0, 0); return; }
   const gv = e.target.closest('[data-gov]'); if (gv) { view = gv.dataset.gov; LS.set('view3', view); render(); window.scrollTo(0, 0); return; }
-  const g = e.target.closest('[data-go]'); if (g) { view = 'paper'; paperSel = g.dataset.go; LS.set('paperSel', paperSel); LS.set('view3', view); render(); window.scrollTo(0, 0); }
+  const g = e.target.closest('[data-go]'); if (g) { view = 'paper'; paperSel = g.dataset.go; LS.set('paperSel2', paperSel); LS.set('view3', view); render(); window.scrollTo(0, 0); }
 });
 $('scrim').onclick = closeDrawer;
 $('fresh').onclick = async () => { toast('Refreshing…'); await loadData(true); await loadLists(true); await loadNews(true); await snapshot(); if (!ws) connect(); render(); toast('Up to date: ' + ist().txt.slice(0, 5)); };
+// stock-symbol boxes (trade / paper trade, watchlist, alerts): suggestions from all NSE + BSE stocks, by symbol or company name
+const PICK = new Set(['tsym', 'wsym', 'asym']); let pickQ = '';
+// the list sits right under the box, in the page flow (not floating), so it stays put when the phone keyboard opens or the page scrolls
+function pickBox(inp) { let b = $('spick'); if (!b) { b = document.createElement('div'); b.id = 'spick'; b.className = 'spick';
+  b.addEventListener('mousedown', e => e.preventDefault());
+  b.addEventListener('click', e => { const d = e.target.closest('[data-pk]'); if (!d) return; const i = $(b.dataset.for); if (i) choosePick(i, d.dataset.pk); }); }
+  if (inp && b.previousElementSibling !== inp) inp.insertAdjacentElement('afterend', b); return b; }
+// a stock was chosen: fill the box, fetch its price, and show "✓ SYMBOL · Company · ₹price" so the right stock is visible before Add
+async function choosePick(inp, sym) {
+  inp.value = sym; const b = pickBox(inp); b.dataset.for = inp.id; pickQ = sym;
+  const show = () => { if (inp.value !== sym || !inp.isConnected) return; const k = keyOf(sym), x = k ? price(sym, k) : {}, e = (MASTER && MASTER[sym]) || SEEN[sym] || [];
+    b.innerHTML = `<div class="ok">✓ <b>${sym}</b>${e[1] ? ' · ' + esc(e[1].slice(0, 40)) : ''}${e[2] === 'BSE' ? ' · BSE' : ''}${x.lv ? ' · ₹' + f2(x.lv) : k ? ' · getting price…' : ''}</div>`; b.style.display = 'block'; };
+  show(); const k = keyOf(sym) || (await masterKey(sym)); show(); if (k && !((P[k] || {}).ltp || (P[k] || {}).cp)) { await snapshotKeys([k]); show(); }
+}
+function showPick(inp) {
+  const b = pickBox(inp), qv = inp.value.trim(); pickQ = qv; b.dataset.for = inp.id; if (!qv) { b.style.display = 'none'; return; }
+  const u = universe(), res = symMatches(qv, 8);
+  b.innerHTML = res.map(m => { const x = m.all ? {} : price(m.s, u.get(m.s)); return `<div data-pk="${m.s}"><span><span class="symb">${m.s}</span>${m.name ? `<small class="mute" style="display:block;font-size:11px">${esc(m.name.slice(0, 34))}</small>` : ''}</span><span class="${m.all ? 'mute' : 'num'}" style="font-size:11px">${m.all ? (m.ex === 'BSE' ? 'BSE only' : 'all NSE') : x.lv ? f2(x.lv) : ''}</span></div>`; }).join('')
+    + (!MASTER && qv.length >= 2 && !ASKED.has(qv) ? '<div class="mute" style="font-size:12px">Searching all NSE + BSE stocks…</div>' : '') || '<div class="mute" style="font-size:12px">No NSE or BSE stock matches</div>';
+  b.style.display = 'block';
+  if (!MASTER && qv.length >= 2 && !ASKED.has(qv) && ASKED.add(qv)) loadMaster().then(m => Object.keys(m).length ? 0 : upstoxFind(qv)).then(() => { if (pickQ === qv && document.activeElement === inp) showPick(inp); });
+}
+document.addEventListener('focusin', e => { const t = e.target; if (t && PICK.has(t.id)) { t.removeAttribute('list'); loadMaster(); if (t.value) showPick(t); } });
+document.addEventListener('input', e => { if (e.target && PICK.has(e.target.id)) showPick(e.target); });
+document.addEventListener('keydown', e => { const t = e.target; if (!t || !PICK.has(t.id)) return; const b = $('spick'); if (!b || b.style.display !== 'block') return;
+  if (e.key === 'Escape') b.style.display = 'none';
+  if (e.key === 'Enter') { const f = b.querySelector('[data-pk]'); if (f) { e.preventDefault(); choosePick(t, f.dataset.pk); } } }, true);
+document.addEventListener('focusout', e => { const t = e.target; if (!t || !PICK.has(t.id)) return;
+  // typed a full symbol or a company name (e.g. "ajax engineering")? settle on that stock when one clearly fits (runs before the Add button's click)
+  const v = t.value.trim(), V = v.toUpperCase(); if (!v) return;
+  if (universe().has(V) || (MASTER && MASTER[V]) || SEEN[V]) { if (t.value !== V || !($('spick') || {}).innerHTML.includes('✓')) choosePick(t, V); return; }
+  const m = symMatches(v, 2); if (m[0] && (m[0].rank <= 0.5 || (m.length === 1 && m[0].rank >= 2))) choosePick(t, m[0].s);
+  else setTimeout(() => { const b = $('spick'); if (b && document.activeElement !== t && !b.innerHTML.includes('✓')) b.style.display = 'none'; }, 200); });
+
 // search
 let sq = '';
 function doSearch(qv) {
   const box = $('sres'); sq = qv; if (!D || !qv) { box.style.display = 'none'; return; }
-  const q = qv.toUpperCase(), u = universe(), res = [...u.keys()].filter(s => s.includes(q)).sort((a, b) => (a.startsWith(q) ? 0 : 1) - (b.startsWith(q) ? 0 : 1) || a.localeCompare(b)).slice(0, 10);
-  const row = (s, i, name) => { const x = price(s, u.get(s)); return `<div data-s="${s}" class="${i ? '' : 'on'}"><span><span class="symb">${s}</span>${name ? `<small class="mute" style="display:block;font-size:11px">${esc(name.slice(0, 34))}</small>` : ''}</span><span class="num">${x.lv ? f2(x.lv) + ' ' + pc(chg(x.ltp, x.cp)) : ''}</span></div>`; };
-  let html = res.map((s, i) => row(s, i)).join('');
-  if (MASTER && res.length < 10) { const more = Object.keys(MASTER).filter(s => !u.has(s) && (s.includes(q) || MASTER[s][1].toUpperCase().includes(q))).sort((a, b) => (a.startsWith(q) ? 0 : 1) - (b.startsWith(q) ? 0 : 1) || a.localeCompare(b)).slice(0, 10 - res.length);
-    html += more.map((s, i) => `<div data-s="${s}" data-m="1" class="${res.length || i ? '' : 'on'}"><span><span class="symb">${s}</span><small class="mute" style="display:block;font-size:11px">${esc(MASTER[s][1].slice(0, 34))}</small></span><span class="mute" style="font-size:11px">all NSE</span></div>`).join(''); }
-  else if (!MASTER && q.length >= 2) { html += `<div class="mute" style="font-size:12px">Searching all NSE stocks…</div>`; loadMaster().then(() => { if (sq === qv) doSearch(qv); }); }
-  box.innerHTML = html || '<div class="mute">No NSE stock matches</div>'; box.style.display = 'block';
+  const u = universe(), res = symMatches(qv, 10);
+  let html = res.map((m, i) => { const x = m.all ? {} : price(m.s, u.get(m.s)); return `<div data-s="${m.s}"${m.all ? ' data-m="1"' : ''} class="${i ? '' : 'on'}"><span><span class="symb">${m.s}</span>${m.name ? `<small class="mute" style="display:block;font-size:11px">${esc(m.name.slice(0, 34))}</small>` : ''}</span>${m.all ? `<span class="mute" style="font-size:11px">${m.ex === 'BSE' ? 'BSE only' : 'all NSE'}</span>` : `<span class="num">${x.lv ? f2(x.lv) + ' ' + pc(chg(x.ltp, x.cp)) : ''}</span>`}</div>`; }).join('');
+  if (!MASTER && qv.length >= 2 && !ASKED.has('s:' + qv) && ASKED.add('s:' + qv)) { html += `<div class="mute" style="font-size:12px">Searching all NSE + BSE stocks…</div>`; loadMaster().then(m => Object.keys(m).length ? 0 : upstoxFind(qv)).then(() => { if (sq === qv) doSearch(qv); }); }
+  box.innerHTML = html || '<div class="mute">No NSE or BSE stock matches</div>'; box.style.display = 'block';
 }
 $('q').oninput = e => doSearch(e.target.value.trim());
 $('q').onkeydown = e => { if (e.key === 'Enter') { const f = $('sres').querySelector('[data-s]'); if (f) { openDrawer(f.dataset.s); $('q').value = ''; doSearch(''); $('q').blur(); } } if (e.key === 'Escape') { $('q').value = ''; doSearch(''); $('q').blur(); } };

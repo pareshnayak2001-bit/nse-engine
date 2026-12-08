@@ -61,7 +61,9 @@ def write_live_ref(F, t):
     out = pd.DataFrame({'symbol': syms, 'close': C.loc[t, syms].round(2).values,
                         's199': W.sum(min_count=180).round(2).values, 's49': W.iloc[-49:].sum(min_count=45).round(2).values,
                         's19': W.iloc[-19:].sum(min_count=17).round(2).values, 'hi20': W.iloc[-20:].max().round(2).values,
-                        'top500': [int(bool(top.get(s, False))) for s in syms]})
+                        'top500': [int(bool(top.get(s, False))) for s in syms],
+                        # previous session's NSE close, so the app's "Today %" after the evening run is exact (8 Dec 2026)
+                        'prev': C.loc[:t, syms].iloc[-2].round(2).values})
     out.insert(0, 'date', str(t.date())); out.to_csv(core.paper_path('live_ref.csv'), index=False)
     core.log.info('live_ref.csv: %d stocks (%d in the breadth set)', len(out), int(out['top500'].sum()))
 
@@ -157,7 +159,9 @@ def write_live_app(c=None):
            'ports': ports, 'mood': mood, 'fii': fii, 'sectors': sectors,
            'cands': [{'sym': s, 'key': keys.get(s)} for s in cands],
            # breadth: [symbol, key, last close, sum of last 199 / 49 / 19 closes, 20-day high, in the 500-stock set]
-           'ref': [[r.symbol, keys.get(r.symbol), num(r.close), num(r.s199), num(r.s49), num(r.s19), num(r.hi20), int(r.top500)]
+           # + previous session's close (index 8, 8 Dec 2026)
+           'ref': [[r.symbol, keys.get(r.symbol), num(r.close), num(r.s199), num(r.s49), num(r.s19), num(r.hi20), int(r.top500),
+                    num(getattr(r, 'prev', None))]
                    for r in ref.itertuples() if keys.get(r.symbol)]}
     have = {r[0] for r in out['ref']}
     for P in ports:      # holdings outside the 500-stock list still need a key and a last close
