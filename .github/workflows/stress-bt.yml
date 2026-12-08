@@ -1,0 +1,68 @@
+name: Backtest - Stress test of live MID 10 and GROWTH 10 (research only)
+
+# Research run on the claude/project-thread-dfosgc branch only. Does not touch the live engine, paper portfolios or sheets.
+on:
+  push:
+    branches: [claude/project-thread-dfosgc]
+    paths: ['.github/workflows/stress-bt.yml', 'backtest/stress_bt.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stress-bt
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TZ: Asia/Kolkata
+      SCREENER_GAP: '3'
+      FETCH_MIN: '90'
+      RUNS: '200'
+      RANDOM_MIN: '150'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Restore NSE history cache
+        uses: actions/cache/restore@v4
+        with:
+          path: bt_data
+          key: bt-data-v1-${{ github.run_id }}-q
+          restore-keys: bt-data-v1-
+      - name: Download NSE bhavcopies since 2013 (skips cached days)
+        run: python backtest/fetch_history.py
+      - name: Save NSE history cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: bt_data
+          key: bt-data-v1-${{ github.run_id }}-h
+      - name: Stress test
+        run: python backtest/stress_bt.py
+      - name: Save cache with Screener pages + growth data
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: bt_data
+          key: bt-data-v1-${{ github.run_id }}-g
+      - name: Job summary
+        if: always()
+        run: if ls backtest/results/stress_summary.md; then cat backtest/results/stress_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Commit results to this branch
+        if: always()
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest/results/stress_* || true
+          git commit -m "recovery backtest results $(date +%Y-%m-%d_%H%M) [skip ci]" || echo "nothing to commit"
+          git pull --rebase || true
+          git push
