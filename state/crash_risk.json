@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "score": 53.9,
+ "score": 54.0,
  "level": "NORMAL",
  "raw_level": "NORMAL",
  "meaning": "Usual ups and downs. 2007-2026: a 10% fall within a month followed ~6% of such days. No action.",
@@ -8,12 +8,12 @@
   {
    "name": "Emerging markets vs 200-day average",
    "risk_pct": 86.0,
-   "value": "Emerging markets -8.9% vs 200-day average"
+   "value": "Emerging markets -9.0% vs 200-day average"
   },
   {
    "name": "US VIX (global fear)",
-   "risk_pct": 75.0,
-   "value": "US VIX 22.0"
+   "risk_pct": 77.0,
+   "value": "US VIX 22.7"
   },
   {
    "name": "NIFTY daily swings (20-day)",
@@ -1079,7 +1079,7 @@
   ],
   [
    "2026-12-08",
-   53.9
+   54.0
   ]
  ],
  "note": "Info only. Backtest 2007-2026: this score describes stress now; no free input reliably predicts a 10% fall in advance. MID 10 keeps its breadth/gold rule.",
