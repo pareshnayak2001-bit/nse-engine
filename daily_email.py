@@ -456,6 +456,9 @@ def main():
         except Exception as e: core.log.warning('scorecard failed: %s', e)
     if sc: parts += sc
     elif sb: parts += ['<h3 style="margin:16px 0 4px">Paper portfolios since start</h3>', table(['Portfolio', 'As of', 'Return', 'NIFTY 500 same period', 'Stocks'], sb)]
+    try:   # 🐋 big bulk/block deals of the day (deals_alert.py; empty until NSE posts the day's file)
+        import deals_alert; parts += deals_alert.email_section(sys.modules[__name__], c, day)
+    except Exception as e: core.log.warning('deals section failed: %s', e)
     if monthly or os.environ.get('FORCE_SMART') == 'true':   # 🧠 smart money (smart_money.py, weekly refresh), monthly in the email
         try:
             import smart_money; parts += smart_money.email_section(sys.modules[__name__])

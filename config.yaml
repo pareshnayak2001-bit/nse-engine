@@ -190,7 +190,12 @@ smart_money:                     # smart_money.py: names matched (case-insensiti
     Jupiter India: 'JUPITER (INDIA|SOUTH ASIA)'
     Matthews: 'MATTHEWS'
     IFC (World Bank): 'INTERNATIONAL FINANCE CORPORATION'
+    GQG Partners: 'GQG PARTNERS'   # 9 Dec 2026: sold Rs 10,153 Cr of Adani Power in one day (deals_alert.py)
   no_deal_alerts: 'MORGAN STANLEY|SOCIETE GENERALE|NOMURA|GOLDMAN SACHS'   # these trade daily as brokers / market makers: their deals stay in the sheet only
+deals_alert:                     # 🐋 deals_alert.py: big bulk/block deals of the day -> NEWS Telegram bot + evening email table (info only)
+  min_cr: 100                    # list a stock when one side adds up to Rs 100 Cr or more
+  named_cr: 5                    # ... or a tracked investor / foreign fund / Indian MF dealt Rs 5 Cr or more
+  mine_cr: 1                     # ... or any deal of Rs 1 Cr+ in a MID 10 / GROWTH 10 stock
 wealth:                          # 💰 whole-wealth plan (wealth.py): alerts only, never trades, MID 10 rules untouched
   targets: {mid10: 40, funds: 35, us: 10, gold: 15}   # % of all long-term money (PARESH 5 Dec 2026; backtest/wealth_bt.py)
   band: 5                        # act only when a part is more than 5 points from its target (checked every March)

@@ -1,0 +1,106 @@
+{
+ "day": "2026-12-08",
+ "fii_net": -10230.39,
+ "dii_net": 14879.4,
+ "foreign_deal_net": -10115.6,
+ "stocks": [
+  {
+   "symbol": "ADANIPOWER",
+   "name": "Adani Power Limited",
+   "kind": "bulk",
+   "mine": "",
+   "sell_cr": 10153.4,
+   "buy_cr": 0.0,
+   "big": true,
+   "sell": [
+    {
+     "who": "GQG Partners",
+     "tag": "\ud83c\udf0d",
+     "cr": 10153.4,
+     "qty": 560588385,
+     "price": 181.12,
+     "pct": 2.91,
+     "funds": 2
+    }
+   ],
+   "buy": []
+  },
+  {
+   "symbol": "SHILPAMED",
+   "name": "Shilpa Medicare Ltd",
+   "kind": "block",
+   "mine": "GROWTH 10",
+   "sell_cr": 433.7,
+   "buy_cr": 408.6,
+   "big": true,
+   "sell": [
+    {
+     "who": "Dharmavati Bhutada",
+     "tag": "",
+     "cr": 175.2,
+     "qty": 1955818,
+     "price": 896.0,
+     "pct": 1.0,
+     "funds": 1
+    },
+    {
+     "who": "Vishnukanth Chaturbhuj Bhutada",
+     "tag": "",
+     "cr": 175.2,
+     "qty": 1955818,
+     "price": 896.0,
+     "pct": 1.0,
+     "funds": 1
+    },
+    {
+     "who": "Deepak Kumar Innani",
+     "tag": "",
+     "cr": 43.8,
+     "qty": 488955,
+     "price": 896.0,
+     "pct": 0.25,
+     "funds": 1
+    },
+    {
+     "who": "Ramakant Innani",
+     "tag": "",
+     "cr": 39.4,
+     "qty": 440000,
+     "price": 896.0,
+     "pct": 0.23,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "Hdfc Mutual Fund",
+     "tag": "\ud83c\udfe6",
+     "cr": 300.3,
+     "qty": 3351636,
+     "price": 896.0,
+     "pct": 1.71,
+     "funds": 1
+    },
+    {
+     "who": "Sbi Life Insurance Company Limited",
+     "tag": "\ud83c\udfe6",
+     "cr": 68.9,
+     "qty": 768955,
+     "price": 896.0,
+     "pct": 0.39,
+     "funds": 1
+    },
+    {
+     "who": "Abu Dhabi Investment Authority",
+     "tag": "\ud83c\udf0d",
+     "cr": 39.4,
+     "qty": 440000,
+     "price": 896.0,
+     "pct": 0.23,
+     "funds": 1
+    }
+   ]
+  }
+ ],
+ "built": "2026-12-08T23:20"
+}

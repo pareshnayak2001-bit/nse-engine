@@ -48,6 +48,9 @@ jobs:
           else
             python collector.py
           fi
+      - name: Big deals alert (NEWS bot, once per day after the FII figure)
+        if: github.event.schedule != '50 3-9 * * 1-5'
+        run: python deals_alert.py || echo "deals alert failed (not fatal)"
       - name: Commit
         run: |
           git config user.name "nse-engine bot"
