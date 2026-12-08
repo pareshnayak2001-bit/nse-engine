@@ -6,6 +6,9 @@ on:
     paths: ['.github/workflows/tight-dev.yml', 'dev/tight_dev.py']
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   dev:
     runs-on: ubuntu-latest
@@ -31,9 +34,12 @@ jobs:
         run: python update_data.py
       - name: Dev run
         run: python dev/tight_dev.py
-      - uses: actions/upload-artifact@v4
+      - name: Commit dev outputs to this branch (dev_out/, removed before merge)
         if: always()
-        with:
-          name: dev-out
-          path: dev_out
-          retention-days: 3
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dev_out || true
+          git commit -m "dev check outputs $(date +%H%M) [skip ci]" || echo "nothing to commit"
+          git pull --rebase || true
+          git push
