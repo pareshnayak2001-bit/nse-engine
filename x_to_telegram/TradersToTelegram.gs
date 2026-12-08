@@ -125,6 +125,11 @@ function fetchFeed_(handle) {
         muteHttpExceptions: true, followRedirects: true,
         headers: {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) RSS reader'}
       });
+      if (r.getResponseCode() === 429) {                 // busy: wait a little and ask once more
+        Utilities.sleep(8000);
+        r = UrlFetchApp.fetch('https://' + host + '/' + handle + '/rss?_=' + Date.now(),
+                              {muteHttpExceptions: true, followRedirects: true, headers: {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) RSS reader'}});
+      }
       if (r.getResponseCode() !== 200) continue;
       var items = parseRss_(r.getContentText());
       if (!items.length) continue;
@@ -180,7 +185,8 @@ function pictures_(html) {           // Nitter's /pic/media%2FXXX.jpg -> the pub
 }
 
 function post_(handle, it) {
-  var text = decode_(it.html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<img[^>]*>/gi, '')
+  var text = decode_(it.html.replace(/<footer>[\s\S]*?<\/footer>/gi, '').replace(/<hr\s*\/?>\s*<blockquote>/gi, '\n\n↪ quoting:\n')
+                            .replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<img[^>]*>/gi, '')
                             .replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n').trim()) || it.title;
   var when = it.date ? Utilities.formatDate(new Date(it.date), 'Asia/Kolkata', 'd MMM, h:mm a') : '';
   var head = '<b>' + esc_(HANDLES[handle] || '@' + handle) + '</b> · @' + handle + (when ? ' · ' + when : '');
