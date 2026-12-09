@@ -138,6 +138,11 @@ def write_live_app(c=None):
                                                   ('growth20', 'GROWTH 20', 'Same as GROWTH 10 with 20 stocks (keep while top 40) · paper only')]
                if g in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP[g], 'holdings.json')))],
              port('main', 'MOMENTUM 20', 'All stocks ≥ ₹10 Cr/day, top 20 · monthly rebalance · half when NIFTY < 200-DMA')]
+    try:      # 🏹 NITIN 9 swing paper book (nitin_book.py refreshes it again after its own evening step)
+        import nitin_book
+        np9 = nitin_book.app_port(keys)
+        if np9: ports.append(np9)
+    except Exception as e: core.log.warning('nitin9 port: %s', e)
     gk = keys.get('GOLDBEES')
     mood = {}
     try:

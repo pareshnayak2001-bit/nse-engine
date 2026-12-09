@@ -1,0 +1,49 @@
+name: 🏹 NITIN 9 paper book - reset (needs the code)
+
+# Started from the live app's Reset button (or Actions → this workflow → Run workflow). Starts the NITIN 9 paper book again
+# at ₹10 lakh from the next session; the old book is saved as state/nitin_paper_until_<date>.json. Paper only.
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: 'Reset code'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nitin-reset
+  cancel-in-progress: false
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Kolkata
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - name: Check the code
+        env:
+          CODE: ${{ inputs.code }}
+        run: if [ "$CODE" != "1234" ]; then echo "Wrong code, nothing reset."; exit 1; fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Reset the book
+        env:
+          CODE: ${{ inputs.code }}
+        run: python nitin_book.py --reset "$CODE"
+      - name: Commit
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state/nitin_paper*.json state/live_app.json
+          git commit -m "NITIN 9 paper book reset $(date +%Y-%m-%d_%H%M)" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
