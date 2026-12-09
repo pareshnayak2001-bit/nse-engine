@@ -222,9 +222,72 @@ def main():
     D = summarise(B, C, A, X, cols)
     D.to_csv(core.paper_path('nitin_setups.csv'), index=False)
     B['events'] = B['events'][-400:]
+    try:      # daily value vs NIFTY 500 for the app's chart
+        I = core.load_index(c)['NIFTY500'].dropna()
+        n0 = I[I.index <= pd.Timestamp(B['start'])]; n0 = float(n0.iloc[-1]) if len(n0) else None
+        B['bench0'] = {'NIFTY500': n0} if n0 else {}
+        n1 = float(I.iloc[-1]) if len(I) else None
+    except Exception: n1 = n0 = None
+    nav = [r for r in B.get('nav', []) if r[0] != str(t.date())]
+    nav.append([str(t.date()), B['equity'], round(100 * (B['equity'] / CAPITAL - 1), 2), round(100 * (n1 / n0 - 1), 2) if n0 and n1 else None])
+    B['nav'] = nav[-400:]
     json.dump(B, open(pth, 'w'), indent=1, default=float)
+    try: patch_app(D)
+    except Exception as e: core.log.warning('nitin: live_app.json not updated: %s', e)
     core.log.info('nitin: equity %s, %d open, %d closed, %d set-ups', B['equity'], len(B['pos']), len(B['closed']), len(D))
     alert(c, B, D, t, pth)
+
+
+RULE = 'Nitin R style swing book · max 9 · tight-base breakouts, stop at the 5-day low, breakeven at +1.5R, one add, sell below the 50-day avg · paper only'
+
+
+def app_port(keys=None):
+    """The book as a portfolio for the live app's Today and Paper tabs (same shape as run_monthly.port)."""
+    import core
+    pth = core.paper_path('nitin_paper.json')
+    if not os.path.exists(pth): return None
+    B = json.load(open(pth))
+    if keys is None:
+        try: keys = {s: v[0] for s, v in json.load(open(core.paper_path('nse_symbols.json'))).items()}
+        except Exception: keys = {}
+    try: tg = list(pd.read_csv(core.paper_path('nitin_setups.csv')).query('held != "yes"')['symbol'])[:12]
+    except Exception: tg = []
+    rows = [{'sym': s, 'key': keys.get(s), 'units': float(ps['qty']), 'entry': round(ps['entry'], 2), 'since': ps['date'], 'exit': round(ps['stop'], 2),
+             'peak': None, 'last': round(float(ps.get('last') or 0), 2) or None, 'stop0': round(ps['stop0'], 2), 'r': round(ps['r'], 2), 'type': ps['type'], 'be': ps['be'], 'added': ps['added']}
+            for s, ps in sorted(B['pos'].items())]
+    return {'id': 'nitin9', 'title': 'NITIN 9', 'rule': RULE, 'final': False, 'capital': float(CAPITAL), 'cash': float(B['cash']), 'start': B['start'],
+            'bench0': B.get('bench0') or {}, 'exposure': 1.0, 'gold_units': 0.0, 'pending': False, 'rows': rows, 'targets': [], 'setups': tg, 'signal_date': None,
+            'nav': [[d, v, r, n] for d, v, r, n in B.get('nav', [])][-120:]}
+
+
+def patch_app(D=None):
+    """Put the fresh book into state/live_app.json (written earlier in the evening by run_monthly) without a full rebuild."""
+    import core
+    p = core.paper_path('live_app.json')
+    if not os.path.exists(p): return
+    J = json.load(open(p)); P_ = app_port()
+    if not P_: return
+    J['ports'] = [q for q in J.get('ports', []) if q.get('id') != 'nitin9'] + [P_]
+    json.dump(J, open(p, 'w'), separators=(',', ':'))
+
+
+def reset(code):
+    """Start the book again from the next session (PARESH 9 Dec 2026: a reset button with confirmation and a code).
+    The old book is kept as state/nitin_paper_<date>.json."""
+    import core, outputs
+    if str(code).strip() != '1234': raise SystemExit('wrong reset code')
+    c = core.cfg(); pth = core.paper_path('nitin_paper.json')
+    last = None
+    if os.path.exists(pth):
+        B = json.load(open(pth)); last = B.get('done') or B.get('as_of')
+        os.replace(pth, core.paper_path(f"nitin_paper_until_{last or 'start'}.json"))
+    start = last or str(pd.Timestamp.today().date())
+    B = new_book(start); B['params'] = P; B['equity'] = CAPITAL; B['as_of'] = start; B['open_view'] = []; B['done'] = start
+    B['events'] = [[start, '—', 'RESET', 0, 'book reset to ₹10 lakh; new trades from the next session']]
+    json.dump(B, open(pth, 'w'), indent=1, default=float)
+    patch_app()
+    try: outputs.telegram(c, f"🏹 NITIN 9 paper book reset to ₹10 lakh (old book saved). New trades start after {start}.")
+    except Exception: pass
 
 
 def replay(B, C, A, cols):
@@ -275,4 +338,6 @@ def alert(c, B, D, t, pth):
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == '--reset': reset(sys.argv[2])
+    else: main()
