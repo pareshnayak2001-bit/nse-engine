@@ -1,0 +1,58 @@
+name: Backtest - NITIN 9 swing book + fair tuning (research only)
+
+# Research run on the claude/project-thread-k44ze4 branch only. Does not touch the live engine, paper portfolios or sheets.
+on:
+  push:
+    branches: [claude/project-thread-k44ze4]
+    paths: ['.github/workflows/nitin-bt.yml', 'backtest/nitin_bt.py', 'nitin_book.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nitin-bt
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Restore NSE history cache
+        uses: actions/cache/restore@v4
+        with:
+          path: bt_data
+          key: bt-data-v1-${{ github.run_id }}-q
+          restore-keys: bt-data-v1-
+      - name: Download NSE bhavcopies since 2013 (skips cached days)
+        run: python backtest/fetch_history.py
+      - name: Save NSE history cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: bt_data
+          key: bt-data-v1-${{ github.run_id }}-h
+      - name: NITIN 9 backtest + tuning
+        run: python backtest/nitin_bt.py
+      - name: Job summary
+        if: always()
+        run: if ls backtest/results/nitin_summary.md; then cat backtest/results/nitin_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Commit results to this branch
+        if: always()
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest/results/nitin_* || true
+          git commit -m "nitin backtest results $(date +%Y-%m-%d_%H%M) [skip ci]" || echo "nothing to commit"
+          git pull --rebase || true
+          git push
