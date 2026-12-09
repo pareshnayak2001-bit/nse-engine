@@ -1242,7 +1242,7 @@ function themesMini() {   // Heatmap: the top improving groups at a glance
     ${R.map(g => `<div style="padding:7px 0;border-top:1px solid var(--line)"><b>${esc(g.g)}</b> <span class="mute">#${g.rank5 ?? '–'}→#${g.rank}</span> <span class="up">▲${g.chg ?? 0}</span> <span class="pill ${g.steam === 'Holding' ? 'p-hold' : 'p-below'}" style="font-size:9.5px">${g.steam}</span>
       <div style="font-size:12px;margin-top:3px">${g.stocks.slice(0, 5).map(x => `<span class="symb" data-s="${esc(x.s)}" style="cursor:pointer">${esc(x.s)}</span><small class="mute"> ${x.rs}</small>`).join(' · ')}</div></div>`).join('')}</div>`;
 }
-async function loadLists(force) { loadRisk(force); loadSmart(force); loadThemes(force); await Promise.all(['fund_app.csv', 'universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv', 'alerts_log.csv', 'stock_checks.csv', 'bse_only_top.csv', 'growth_list.csv', 'guidance.csv', 'strong_list.csv', 'verdicts.csv', 'tight_setups.csv', 'eps_pe.csv', 'stock_groups.csv'].map(n => loadCsv(n, force)).concat([loadNew(force)],
+async function loadLists(force) { loadRisk(force); loadSmart(force); loadThemes(force); await Promise.all(['fund_app.csv', 'universe_board.csv', 'quality_app.csv', 'quality_list.csv', 'watch150.csv', 'ipo_tracker.csv', 'patterns.csv', 'crash_auto.csv', 'alerts_log.csv', 'stock_checks.csv', 'bse_only_top.csv', 'growth_list.csv', 'guidance.csv', 'strong_list.csv', 'verdicts.csv', 'tight_setups.csv', 'nitin_setups.csv', 'eps_pe.csv', 'stock_groups.csv'].map(n => loadCsv(n, force)).concat([loadNew(force)],
   [loadCsv('market_monitor.csv', force, 'state/', 70)], ['paper_nav_mid10.csv', 'paper_nav_mid10b.csv', 'paper_nav.csv', 'paper_nav_mid.csv', 'paper_nav_midsmall.csv', 'paper_nav_q10.csv'].map(n => loadCsv(n, force, '', 400)))); resolveKeys(); }
 const listRows = n => (LISTS[n] || {}).rows || null;
 let keysTried = false;
@@ -1265,7 +1265,7 @@ function sortRows(id, rows, cols, def) {
 const sth = (id, so, k, l, c = '') => `<th data-ls="${id}|${k}" class="${c} ${so.k === k ? 's' + (so.asc ? ' asc' : '') : ''}">${l}</th>`;
 const live = s => { const x = price(s, universe().get(s)); return { ...x, c: chg(x.ltp, x.cp) }; };
 function renderLists() {
-  const seg = [['stocks', '🧭 Stocks'], ['themes', '🔥 Themes'], ['strong', '💎 Strong'], ['growth', '🌱 Growth'], ['rate', '📊 Ratings'], ['tight', '🎯 Tight'], ['verdict', '⚖️ Verdicts'], ['epspe', '📈 EPS↑ P/E↓'], ['setups', '📐 Setups'], ['all', '🌐 All ~900'], ['watch', '★ Watch'], ['smart', '🧠 Superstars'], ['qual', '⭐ Quality', 'x'], ['top', '🎯 Top 150', 'x'], ['ipo', '🆕 IPOs', 'x']].map(([k, l, c]) => `<button data-lsel="${k}" class="${listSel === k ? 'on' : ''} ${c || ''}">${l}</button>`).join('');
+  const seg = [['stocks', '🧭 Stocks'], ['themes', '🔥 Themes'], ['strong', '💎 Strong'], ['growth', '🌱 Growth'], ['rate', '📊 Ratings'], ['tight', '🎯 Tight'], ['nitin', '🏹 Nitin 9'], ['verdict', '⚖️ Verdicts'], ['epspe', '📈 EPS↑ P/E↓'], ['setups', '📐 Setups'], ['all', '🌐 All ~900'], ['watch', '★ Watch'], ['smart', '🧠 Superstars'], ['qual', '⭐ Quality', 'x'], ['top', '🎯 Top 150', 'x'], ['ipo', '🆕 IPOs', 'x']].map(([k, l, c]) => `<button data-lsel="${k}" class="${listSel === k ? 'on' : ''} ${c || ''}">${l}</button>`).join('');
   let body = '';
   if (listSel === 'watch') { $('v-lists').innerHTML = `<div class="seg" style="margin-bottom:12px">${seg}</div><div id="v-watch"></div>`; renderWatch(); bindLists(); return; }
   if (listSel === 'setups') { $('v-lists').innerHTML = `<div class="seg" style="margin-bottom:12px">${seg}</div><div id="v-setups2"></div>`; renderSetups(); bindLists(); return; }
@@ -1277,6 +1277,7 @@ function renderLists() {
   else if (listSel === 'rate') body = ratingsHtml();
   else if (listSel === 'smart') body = smartHtml();
   else if (listSel === 'tight') body = tightHtml();
+  else if (listSel === 'nitin') body = nitinHtml();
   else if (listSel === 'verdict') body = verdictsHtml();
   else if (listSel === 'epspe') body = epsPeHtml();
   else if (listSel === 'qual') {
@@ -1566,7 +1567,7 @@ async function loadJson(path, force) { const c = JX[path]; if (!gh() || (!force 
   try { const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { headers: { Authorization: 'Bearer ' + gh(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
     JX[path] = { at: Date.now(), d: r.ok ? await r.json() : null }; try { LS.set('jx', JX); } catch (e) {} render(); return JX[path].d; } catch (e) { return c && c.d; } }
 const jx = p => (JX[p] || {}).d || null;
-const loadNew = force => Promise.all(['state/breadth_ledger.json', 'state/tight_paper.json', 'backtest/results/tight_bt.json'].map(p => loadJson(p, force)));
+const loadNew = force => Promise.all(['state/breadth_ledger.json', 'state/tight_paper.json', 'backtest/results/tight_bt.json', 'state/nitin_paper.json', 'backtest/results/nitin_bt.json'].map(p => loadJson(p, force)));
 const byS = (() => { const m = new Map(); return n => { const R = listRows(n); if (!R) return null; let x = m.get(n); if (!x || x.R !== R) { x = { R, M: new Map(R.map(r => [r.symbol, r])) }; m.set(n, x); } return x.M; }; })();
 const vOf = s => (byS('verdicts.csv') || new Map()).get(s), tOf = s => (byS('tight_setups.csv') || new Map()).get(s), eOf = s => (byS('eps_pe.csv') || new Map()).get(s);
 const vcls = v => v === 'BUY' ? 'p-hold' : v === 'AVOID' ? 'p-below' : 'p-watch';
@@ -1649,6 +1650,59 @@ function tightHtml() {
   return `<div class="card">${head}${chips}${body}</div>`;
 }
 
+// ───── 🏹 NITIN 9 swing paper book (9 Dec 2026; engine: nitin_book.py, backtest/nitin_bt.py) ─────
+let nFilt = LS.get('nFilt', 'book');
+function nitinHtml() {
+  const Bk = jx('state/nitin_paper.json'), S = listRows('nitin_setups.csv'), J = jx('backtest/results/nitin_bt.json');
+  const F = { book: '📄 Book', setups: '🎯 Tomorrow' + (S ? ' ' + S.filter(r => !r.held).length : ''), log: '🧾 Trades', bt: '📊 Backtest', rules: 'ℹ️ Rules' };
+  if (!F[nFilt]) nFilt = 'book';
+  const chips = `<div class="chips">${Object.entries(F).map(([k, l]) => `<button data-nf="${k}" class="${nFilt === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const P = (Bk && Bk.params) || (J && J.best_params) || {};
+  const head = `<h3>🏹 NITIN 9 <span class="r mute">Nitin R style swing book · paper only${Bk ? ' · ' + esc(Bk.as_of || '') : ''}</span></h3>`;
+  const ty = t => t === 'GAP+' ? '<span class="pill p-blue" style="font-size:10px">📣 GAP+</span>' : '<span class="pill p-watch" style="font-size:10px">🎯 TIGHT</span>';
+  let body = '';
+  if (nFilt === 'book') {
+    if (!Bk) body = '<div class="mute">The paper book starts with the first evening run after this update (₹10 lakh, replayed from 1 Dec 2026).</div>';
+    else { const C = Bk.closed || [], w = C.filter(t => t.pnl > 0).length, ret = 100 * (Bk.equity / 1e6 - 1), O = Bk.open_view || [];
+      const inv = O.reduce((a, o) => a + o.qty * (live(o.symbol).lv || o.last), 0);
+      body = `<div class="kv">${[['Paper equity', '₹' + f0(Bk.equity), pp1(ret) + ' since ' + esc(Bk.start)], ['Open', O.length + ' / ' + (P.maxpos || 9), f0(100 * inv / Bk.equity) + '% invested'], ['Closed trades', C.length, C.length ? `${w} wins (${(100 * w / C.length).toFixed(0)}%)` : ''], ['Risk per trade', P.risk ? (100 * P.risk).toFixed(2) + '%' : '–', 'of equity if the stop hits']].map(([k, v, s]) => `<div><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('')}</div>
+      <div class="wrap" style="margin-top:10px"><table><thead><tr><th style="text-align:left">Stock</th><th>Entry</th><th>Stop</th><th>1R</th><th>Now</th><th>R now</th><th class="hide-s">Shares</th><th class="hide-s">P&amp;L</th></tr></thead><tbody>
+      ${O.map(o => { const x = live(o.symbol), lv = x.lv || o.last, rn = (lv - o.entry) / o.r_rs;
+        return `<tr data-s="${o.symbol}"><td style="text-align:left"><span class="symb">${o.symbol}</span>${lk(o.symbol)}<small>${ty(o.type)} ${esc(o.in)}${o.added ? ' · ➕ added' : ''}</small></td><td>${f2(o.entry)}</td>
+        <td>${f2(o.stop)}<small>${o.be ? '🛡 breakeven' : (100 * (o.stop / o.entry - 1)).toFixed(1) + '%'}</small></td><td>₹${f2(o.r_rs)}</td><td>${f2(lv)}<small>${pc(x.c)}</small></td>
+        <td class="${rn > 0 ? 'up' : 'dn'}"><b>${rn >= 0 ? '+' : ''}${rn.toFixed(1)}R</b></td><td class="hide-s">${f0(o.qty)}</td><td class="hide-s">${rs(o.qty * (lv - o.entry))}</td></tr>`; }).join('') || '<tr><td colspan="8" class="mute">No open trades. New buys need a set-up in a strong sector.</td></tr>'}</tbody></table></div>
+      <p class="hint"><b>1R</b> = entry minus the first stop, the money at risk per share. <b>R now</b> = profit so far in R. 🛡 = stop moved up to the buy price, so the trade can no longer lose (apart from a gap down). ➕ = one add made on strength. Updated each evening from NSE closing data; prices above are live. Paper only: real money stays on MID 10 / GROWTH 10.</p>`; }
+  } else if (nFilt === 'setups') {
+    if (!S) body = '<div class="mute">Tonight\'s set-ups appear after the evening run.</div>';
+    else { const cap = num(LS.get('realCap', ''));
+      body = `<div class="wrap"><table><thead><tr><th style="text-align:left">Stock</th><th>Price</th><th>Buy above</th><th>Stop</th><th>Risk</th><th class="hide-s">RS</th><th class="hide-s">Sector rank</th></tr></thead><tbody>
+      ${S.map(r => { const x = live(r.symbol), q = cap && P.risk ? Math.floor(cap * P.risk / (r.pivot - r.stop)) : null;
+        return `<tr data-s="${r.symbol}"><td style="text-align:left"><span class="symb">${r.symbol}</span>${lk(r.symbol)}<small>${ty(r.type)}${r.held ? ' <span class="pill p-hold" style="font-size:9.5px">in book</span>' : ''}${q ? ` ${f0(q)} sh` : ''}</small></td><td>${f2(x.lv || +r.close)}<small>${pc(x.c)}</small></td><td>${f2(+r.pivot)}</td><td>${f2(+r.stop)}</td><td>${(+r.risk).toFixed(1)}%</td><td class="hide-s">${r.rs}</td><td class="hide-s">${r.sector_rank === '' ? '–' : r.sector_rank + '%'}</td></tr>`; }).join('') || '<tr><td colspan="7" class="mute">No set-ups tonight.</td></tr>'}</tbody></table></div>
+      <p class="hint">The paper book buys tomorrow if the price trades above "Buy above" (skipped if it opens more than 4% higher), strongest RS first, while slots are free. Sector rank = how strong the stock's industry group is (100% = strongest).${cap && P.risk ? ` Share counts use ${(100 * P.risk).toFixed(2)}% risk of your ₹${f0(cap)}.` : ''}</p>`; }
+  } else if (nFilt === 'log') {
+    const C = (Bk && Bk.closed) || [], E = ((Bk && Bk.events) || []).slice(-40).reverse();
+    body = `${C.length ? `<div class="wrap"><table style="font-size:12.5px"><thead><tr><th style="text-align:left">Closed</th><th>In → out</th><th>Entry → exit</th><th>R</th><th>₹</th><th class="hide-s" style="text-align:left">Why</th></tr></thead><tbody>
+      ${C.slice(-30).reverse().map(t => `<tr data-s="${t.symbol}"><td style="text-align:left"><span class="symb">${t.symbol}</span><small>${ty(t.type)}${t.added ? ' ➕' : ''}</small></td><td class="mute">${esc(t.in)} → ${esc(t.out)}</td><td>${f2(t.entry)} → ${f2(t.exit)}</td><td class="${t.r > 0 ? 'up' : 'dn'}">${(+t.r).toFixed(1)}</td><td>${rs(t.pnl)}</td><td class="hide-s mute" style="text-align:left">${esc(t.why)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="mute">No closed trades yet.</div>'}
+      ${E.length ? `<div style="margin-top:10px;font-size:12.5px">${E.map(e => `<div><span class="mute">${esc(e[0])}</span> <b>${esc(e[2])}</b> ${esc(e[1])} ₹${f2(e[3])} <span class="mute">${esc(e[4])}</span></div>`).join('')}</div>` : ''}`;
+  } else if (nFilt === 'bt') {
+    if (!J) body = '<div class="mute">The backtest is running on GitHub; results appear here when it finishes.</div>';
+    else { const row = (n, m) => `<tr><td style="text-align:left">${n}</td><td>${pp1(100 * m.choose_cagr)}</td><td>${pp1(100 * m.check_cagr)}</td><td>${pp1(100 * m.final_cagr)}</td><td><b>${pp1(100 * m.cagr)}</b></td><td class="dn">${pp1(100 * m.maxdd)}</td><td>${m.win == null ? '–' : (100 * m.win).toFixed(0) + '%'}</td><td class="hide-s">${m.per_year == null ? '–' : (+m.per_year).toFixed(0)}</td></tr>`;
+      body = `<div class="wrap"><table style="font-size:12.5px"><thead><tr><th style="text-align:left">Version</th><th>2015–20</th><th>2021–23</th><th>2024–now</th><th>Whole %/yr</th><th>Worst fall</th><th>Win</th><th class="hide-s">Trades/yr</th></tr></thead><tbody>
+        ${J.nifty500 ? row('NIFTY 500 (no tax)', { ...J.nifty500, win: null, per_year: null }) : ''}${row('Plain Nitin-style', J.plain)}${row('⭐ Tuned (used by the book)', J.best)}</tbody></table></div>
+        ${J.best && J.best.final_cagr < 0 ? `<div class="card" style="margin:10px 0;border-left:4px solid #d33;font-size:13px">⚠️ <b>Warning:</b> the tuned book lost ${(-100 * J.best.final_cagr).toFixed(1)}%/yr in the 2024–now final test, when NIFTY 500 made ${pp1(100 * (J.nifty500 || {}).final_cagr)}. Most of its long-run gain came from 2017 and 2020–21. Treat it as a paper experiment only.</div>` : ''}
+        <p class="hint">After 0.2% costs per side and short-term tax, delisted stocks included. ${J.tried} versions tried. The numbers were <b>chosen</b> on 2015–20, the best five <b>checked</b> on 2021–23, and 2024–now was kept aside as a <b>final test</b>. For comparison: MID 10 tested 26.6%/yr, GROWTH 10 32.4%/yr, 🎯 Tight 19.5%/yr.</p>`; }
+  } else {
+    const pr = x => x == null ? '–' : x;
+    body = `<div style="font-size:13.5px;line-height:1.55">
+      <p><b>Two ways in</b> (bought the next day only if the price trades above the pivot):<br>🎯 <b>TIGHT</b>: a leader (RS 80+, uptrend, near its high) resting quietly in a tight range; buy above the 5-day high, stop under the 5-day low.<br>📣 <b>GAP+</b>: a big up day on very heavy volume (usually results) 3–15 days ago, the gain held since then; buy when it breaks the high since that day, stop under the 5-day low.</p>
+      <p><b>Filters</b>: ${P.sector ? `industry group in the top ${Math.round(100 - 100 * P.sector)}% by strength` : 'no sector filter'}; stop no wider than ${pr(P.stopmax && (100 * P.stopmax).toFixed(0))}%; ${P.setups === 'both' ? 'both set-ups' : P.setups === 'ep' ? 'GAP+ only' : 'TIGHT only'}.</p>
+      <p><b>Size</b>: a stop-out costs ${pr(P.risk && (100 * P.risk).toFixed(2))}% of the book; at most ${pr(P.mw && (100 * P.mw).toFixed(0))}% in one stock and ${pr(P.maxpos)} stocks.</p>
+      <p><b>Managing</b>: ${P.be ? `stop to breakeven at +${P.be}R; ` : ''}${P.pyr ? `one add (half size) on a close at +${P.pyr}R; ` : ''}sell on a close below the ${({ ma20: '20-day average', e21: '21-day EMA', e10: '10-day EMA (after +2R)', ma50: '50-day average' })[P.exit] || P.exit}${P.tstop ? `; sell if not +1R after ${P.tstop} days` : ''}. ${P.cool ? `After a stop-out, wait ${P.cool} sessions before buying the same stock again.` : 'If stopped out, the stock can be bought again on a fresh set-up.'}</p>
+      <p class="hint">Paper only. Numbers tuned by the backtest (📊). Real money stays on MID 10 / GROWTH 10.</p></div>`;
+  }
+  return `<div class="card">${head}${chips}${body}</div>`;
+}
+
 let eFilt = LS.get('eFilt', 'up');
 function epsPeHtml() {
   const E = listRows('eps_pe.csv');
@@ -1718,6 +1772,7 @@ function ledgerHtml() {
 }
 function bindNew(root) {
   root.querySelectorAll('[data-vf]').forEach(b => b.onclick = () => { vFilt = b.dataset.vf; LS.set('vFilt', vFilt); render(); });
+  root.querySelectorAll('[data-nf]').forEach(b => b.onclick = () => { nFilt = b.dataset.nf; LS.set('nFilt', nFilt); render(); });
   root.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { tFilt = b.dataset.tf; LS.set('tFilt', tFilt); render(); });
   root.querySelectorAll('[data-ef]').forEach(b => b.onclick = () => { eFilt = b.dataset.ef; LS.set('eFilt', eFilt); render(); });
   root.querySelectorAll('select[data-led]').forEach(s => s.onchange = () => { const k = s.dataset.led; LED[k] = ['ind', 'ind2'].includes(k) ? s.value : +s.value; LS.set('led', LED); render(); });
@@ -1933,7 +1988,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v12.3 · 8 Dec';
+const APPV = 'v12.4 · 9 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
