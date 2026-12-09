@@ -1,11 +1,32 @@
 {
  "start": "2026-12-08",
- "cash": 1000000,
- "open": {},
+ "cash": 841024.684,
+ "open": {
+  "MOTILALOFS": {
+   "date": "2026-12-09",
+   "entry": 1279.5,
+   "stop": 1199.4993,
+   "stop0": 1199.4993,
+   "r": 80.00070000000005,
+   "qty": 124,
+   "peak": 1290.9,
+   "days": 0
+  }
+ },
  "closed": [],
- "done": null,
+ "done": "2026-12-09",
  "exit": "ma50",
- "equity": 1000000,
- "as_of": "2026-12-08",
- "open_view": []
+ "equity": 999683,
+ "as_of": "2026-12-09",
+ "open_view": [
+  {
+   "symbol": "MOTILALOFS",
+   "in": "2026-12-09",
+   "entry": 1279.5,
+   "stop": 1199.5,
+   "qty": 124,
+   "last": 1279.5,
+   "pnl_pct": 0.0
+  }
+ ]
 }

@@ -1,6 +1,6 @@
 {
  "start": "2026-11-30",
- "cash": 273952.8206211999,
+ "cash": 156003.3926211999,
  "pos": {
   "SMSPHARMA": {
    "date": "2026-12-01",
@@ -13,10 +13,10 @@
    "qty0": 211,
    "cost": 105023.8785,
    "peak": 518.9,
-   "days": 5,
+   "days": 6,
    "be": false,
    "added": false,
-   "last": 503.45,
+   "last": 501.75,
    "stale": 0
   },
   "SAILIFE": {
@@ -29,11 +29,11 @@
    "qty": 70,
    "qty0": 70,
    "cost": 131687.85,
-   "peak": 2018.5,
-   "days": 4,
+   "peak": 2031.3,
+   "days": 5,
    "be": false,
    "added": false,
-   "last": 2007.7,
+   "last": 2004.2,
    "stale": 0
   },
   "APLLTD": {
@@ -47,10 +47,10 @@
    "qty0": 164,
    "cost": 172577.2656,
    "peak": 1068.7,
-   "days": 4,
+   "days": 5,
    "be": false,
    "added": false,
-   "last": 1038.6,
+   "last": 1019.5,
    "stale": 0
   },
   "GESHIP": {
@@ -64,10 +64,10 @@
    "qty0": 55,
    "cost": 91603.842,
    "peak": 1750.0,
-   "days": 4,
+   "days": 5,
    "be": false,
    "added": false,
-   "last": 1656.2,
+   "last": 1725.9,
    "stale": 0
   },
   "ATHERENERG": {
@@ -80,11 +80,12 @@
    "qty": 59,
    "qty0": 59,
    "cost": 120180.98220000001,
-   "peak": 2040.0,
-   "days": 0,
+   "peak": 2063.6,
+   "days": 1,
    "be": false,
    "added": false,
-   "last": 2032.9
+   "last": 2006.0,
+   "stale": 0
   },
   "CPPLUS": {
    "date": "2026-12-08",
@@ -96,11 +97,28 @@
    "qty": 18,
    "qty0": 18,
    "cost": 81605.6856,
-   "peak": 4550.0,
+   "peak": 4581.6,
+   "days": 1,
+   "be": false,
+   "added": false,
+   "last": 4528.5,
+   "stale": 0
+  },
+  "MOTILALOFS": {
+   "date": "2026-12-09",
+   "type": "TIGHT",
+   "entry": 1279.5,
+   "stop": 1199.4993,
+   "stop0": 1199.4993,
+   "r": 80.00070000000005,
+   "qty": 92,
+   "qty0": 92,
+   "cost": 117949.428,
+   "peak": 1290.9,
    "days": 0,
    "be": false,
    "added": false,
-   "last": 4524.6
+   "last": 1279.5
   }
  },
  "closed": [
@@ -149,7 +167,7 @@
   "SAREGAMA": "2026-12-07"
  },
  "gains": -23367.675478799967,
- "done": "2026-12-08",
+ "done": "2026-12-09",
  "events": [
   [
    "2026-12-01",
@@ -234,6 +252,13 @@
    "BUY",
    4524.6,
    "TIGHT, stop \u20b94118.88 (9.0% risk), 18 shares"
+  ],
+  [
+   "2026-12-09",
+   "MOTILALOFS",
+   "BUY",
+   1279.5,
+   "TIGHT, stop \u20b91199.50 (6.3% risk), 92 shares"
   ]
  ],
  "params": {
@@ -250,8 +275,8 @@
   "tstop": 20,
   "cool": 10
  },
- "equity": 983525,
- "as_of": "2026-12-08",
+ "equity": 981870,
+ "as_of": "2026-12-09",
  "open_view": [
   {
    "symbol": "SMSPHARMA",
@@ -264,9 +289,9 @@
    "qty": 211,
    "added": false,
    "be": false,
-   "last": 503.45,
-   "r_now": 0.19,
-   "pnl_pct": 1.3
+   "last": 501.75,
+   "r_now": 0.14,
+   "pnl_pct": 1.0
   },
   {
    "symbol": "SAILIFE",
@@ -279,9 +304,9 @@
    "qty": 70,
    "added": false,
    "be": false,
-   "last": 2007.7,
-   "r_now": 1.25,
-   "pnl_pct": 6.9
+   "last": 2004.2,
+   "r_now": 1.22,
+   "pnl_pct": 6.7
   },
   {
    "symbol": "APLLTD",
@@ -294,9 +319,9 @@
    "qty": 164,
    "added": false,
    "be": false,
-   "last": 1038.6,
-   "r_now": -0.26,
-   "pnl_pct": -1.1
+   "last": 1019.5,
+   "r_now": -0.68,
+   "pnl_pct": -2.9
   },
   {
    "symbol": "GESHIP",
@@ -309,9 +334,9 @@
    "qty": 55,
    "added": false,
    "be": false,
-   "last": 1656.2,
-   "r_now": -0.04,
-   "pnl_pct": -0.4
+   "last": 1725.9,
+   "r_now": 0.48,
+   "pnl_pct": 3.8
   },
   {
    "symbol": "ATHERENERG",
@@ -324,9 +349,9 @@
    "qty": 59,
    "added": false,
    "be": false,
-   "last": 2032.9,
-   "r_now": 0.0,
-   "pnl_pct": 0.0
+   "last": 2006.0,
+   "r_now": -0.22,
+   "pnl_pct": -1.3
   },
   {
    "symbol": "CPPLUS",
@@ -339,10 +364,36 @@
    "qty": 18,
    "added": false,
    "be": false,
-   "last": 4524.6,
+   "last": 4528.5,
+   "r_now": 0.01,
+   "pnl_pct": 0.1
+  },
+  {
+   "symbol": "MOTILALOFS",
+   "type": "TIGHT",
+   "in": "2026-12-09",
+   "entry": 1279.5,
+   "stop": 1199.5,
+   "stop0": 1199.5,
+   "r_rs": 80.0,
+   "qty": 92,
+   "added": false,
+   "be": false,
+   "last": 1279.5,
    "r_now": 0.0,
    "pnl_pct": 0.0
   }
  ],
- "alerted": "2026-12-08"
+ "alerted": "2026-12-09",
+ "bench0": {
+  "NIFTY500": 24389.8
+ },
+ "nav": [
+  [
+   "2026-12-09",
+   981870,
+   -1.81,
+   -0.34
+  ]
+ ]
 }
