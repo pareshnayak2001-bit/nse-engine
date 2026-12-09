@@ -1,0 +1,348 @@
+{
+ "start": "2026-11-30",
+ "cash": 273952.8206211999,
+ "pos": {
+  "SMSPHARMA": {
+   "date": "2026-12-01",
+   "type": "TIGHT",
+   "entry": 496.75,
+   "stop": 461.28825,
+   "stop0": 461.28825,
+   "r": 35.461749999999995,
+   "qty": 211,
+   "qty0": 211,
+   "cost": 105023.8785,
+   "peak": 518.9,
+   "days": 5,
+   "be": false,
+   "added": false,
+   "last": 503.45,
+   "stale": 0
+  },
+  "SAILIFE": {
+   "date": "2026-12-02",
+   "type": "TIGHT",
+   "entry": 1877.5,
+   "stop": 1773.225,
+   "stop0": 1773.225,
+   "r": 104.27500000000009,
+   "qty": 70,
+   "qty0": 70,
+   "cost": 131687.85,
+   "peak": 2018.5,
+   "days": 4,
+   "be": false,
+   "added": false,
+   "last": 2007.7,
+   "stale": 0
+  },
+  "APLLTD": {
+   "date": "2026-12-02",
+   "type": "TIGHT",
+   "entry": 1050.2,
+   "stop": 1005.1938,
+   "stop0": 1005.1938,
+   "r": 45.006200000000035,
+   "qty": 164,
+   "qty0": 164,
+   "cost": 172577.2656,
+   "peak": 1068.7,
+   "days": 4,
+   "be": false,
+   "added": false,
+   "last": 1038.6,
+   "stale": 0
+  },
+  "GESHIP": {
+   "date": "2026-12-02",
+   "type": "TIGHT",
+   "entry": 1662.2,
+   "stop": 1528.47,
+   "stop0": 1528.47,
+   "r": 133.73000000000002,
+   "qty": 55,
+   "qty0": 55,
+   "cost": 91603.842,
+   "peak": 1750.0,
+   "days": 4,
+   "be": false,
+   "added": false,
+   "last": 1656.2,
+   "stale": 0
+  },
+  "ATHERENERG": {
+   "date": "2026-12-08",
+   "type": "TIGHT",
+   "entry": 2032.9,
+   "stop": 1908.6894,
+   "stop0": 1908.6894,
+   "r": 124.21060000000011,
+   "qty": 59,
+   "qty0": 59,
+   "cost": 120180.98220000001,
+   "peak": 2040.0,
+   "days": 0,
+   "be": false,
+   "added": false,
+   "last": 2032.9
+  },
+  "CPPLUS": {
+   "date": "2026-12-08",
+   "type": "TIGHT",
+   "entry": 4524.6,
+   "stop": 4118.877,
+   "stop0": 4118.877,
+   "r": 405.72299999999996,
+   "qty": 18,
+   "qty0": 18,
+   "cost": 81605.6856,
+   "peak": 4550.0,
+   "days": 0,
+   "be": false,
+   "added": false,
+   "last": 4524.6
+  }
+ },
+ "closed": [
+  {
+   "symbol": "ALIVUS",
+   "type": "TIGHT",
+   "in": "2026-12-01",
+   "entry": 1452.85,
+   "out": "2026-12-02",
+   "exit": 1403.5,
+   "why": "stop",
+   "pnl": -8315,
+   "r": -1.0,
+   "days": 1,
+   "added": false
+  },
+  {
+   "symbol": "SAREGAMA",
+   "type": "TIGHT",
+   "in": "2026-12-03",
+   "entry": 628.25,
+   "out": "2026-12-07",
+   "exit": 589.35,
+   "why": "stop (gap)",
+   "pnl": -10540,
+   "r": -1.35,
+   "days": 2,
+   "added": false
+  },
+  {
+   "symbol": "KROSS",
+   "type": "TIGHT",
+   "in": "2026-12-01",
+   "entry": 281.58,
+   "out": "2026-12-08",
+   "exit": 273.35,
+   "why": "close < 50-day avg",
+   "pnl": -4512,
+   "r": -0.53,
+   "days": 5,
+   "added": false
+  }
+ ],
+ "cool": {
+  "ALIVUS": "2026-12-02",
+  "SAREGAMA": "2026-12-07"
+ },
+ "gains": -23367.675478799967,
+ "done": "2026-12-08",
+ "events": [
+  [
+   "2026-12-01",
+   "SMSPHARMA",
+   "BUY",
+   496.75,
+   "TIGHT, stop \u20b9461.29 (7.1% risk), 211 shares"
+  ],
+  [
+   "2026-12-01",
+   "KROSS",
+   "BUY",
+   281.58,
+   "TIGHT, stop \u20b9266.08 (5.5% risk), 483 shares"
+  ],
+  [
+   "2026-12-01",
+   "ALIVUS",
+   "BUY",
+   1452.85,
+   "TIGHT, stop \u20b91403.50 (3.4% risk), 151 shares"
+  ],
+  [
+   "2026-12-02",
+   "ALIVUS",
+   "EXIT",
+   1403.5,
+   "stop, -1.0R, \u20b9-8,315"
+  ],
+  [
+   "2026-12-02",
+   "SAILIFE",
+   "BUY",
+   1877.5,
+   "TIGHT, stop \u20b91773.22 (5.6% risk), 70 shares"
+  ],
+  [
+   "2026-12-02",
+   "APLLTD",
+   "BUY",
+   1050.2,
+   "TIGHT, stop \u20b91005.19 (4.3% risk), 164 shares"
+  ],
+  [
+   "2026-12-02",
+   "GESHIP",
+   "BUY",
+   1662.2,
+   "TIGHT, stop \u20b91528.47 (8.0% risk), 55 shares"
+  ],
+  [
+   "2026-12-03",
+   "SAREGAMA",
+   "BUY",
+   628.25,
+   "TIGHT, stop \u20b9599.40 (4.6% risk), 255 shares"
+  ],
+  [
+   "2026-12-07",
+   "SAREGAMA",
+   "EXIT",
+   589.35,
+   "stop (gap), -1.3R, \u20b9-10,540"
+  ],
+  [
+   "2026-12-08",
+   "KROSS",
+   "EXIT",
+   273.35,
+   "close < 50-day avg, -0.5R, \u20b9-4,512"
+  ],
+  [
+   "2026-12-08",
+   "ATHERENERG",
+   "BUY",
+   2032.9,
+   "TIGHT, stop \u20b91908.69 (6.1% risk), 59 shares"
+  ],
+  [
+   "2026-12-08",
+   "CPPLUS",
+   "BUY",
+   4524.6,
+   "TIGHT, stop \u20b94118.88 (9.0% risk), 18 shares"
+  ]
+ ],
+ "params": {
+  "setups": "tight",
+  "ep": "loose",
+  "sector": 0,
+  "stopmax": 0.08,
+  "risk": 0.0075,
+  "maxpos": 9,
+  "mw": 0.3,
+  "be": 1.5,
+  "pyr": 1.5,
+  "exit": "ma50",
+  "tstop": 20,
+  "cool": 10
+ },
+ "equity": 983525,
+ "as_of": "2026-12-08",
+ "open_view": [
+  {
+   "symbol": "SMSPHARMA",
+   "type": "TIGHT",
+   "in": "2026-12-01",
+   "entry": 496.75,
+   "stop": 461.29,
+   "stop0": 461.29,
+   "r_rs": 35.46,
+   "qty": 211,
+   "added": false,
+   "be": false,
+   "last": 503.45,
+   "r_now": 0.19,
+   "pnl_pct": 1.3
+  },
+  {
+   "symbol": "SAILIFE",
+   "type": "TIGHT",
+   "in": "2026-12-02",
+   "entry": 1877.5,
+   "stop": 1773.22,
+   "stop0": 1773.22,
+   "r_rs": 104.28,
+   "qty": 70,
+   "added": false,
+   "be": false,
+   "last": 2007.7,
+   "r_now": 1.25,
+   "pnl_pct": 6.9
+  },
+  {
+   "symbol": "APLLTD",
+   "type": "TIGHT",
+   "in": "2026-12-02",
+   "entry": 1050.2,
+   "stop": 1005.19,
+   "stop0": 1005.19,
+   "r_rs": 45.01,
+   "qty": 164,
+   "added": false,
+   "be": false,
+   "last": 1038.6,
+   "r_now": -0.26,
+   "pnl_pct": -1.1
+  },
+  {
+   "symbol": "GESHIP",
+   "type": "TIGHT",
+   "in": "2026-12-02",
+   "entry": 1662.2,
+   "stop": 1528.47,
+   "stop0": 1528.47,
+   "r_rs": 133.73,
+   "qty": 55,
+   "added": false,
+   "be": false,
+   "last": 1656.2,
+   "r_now": -0.04,
+   "pnl_pct": -0.4
+  },
+  {
+   "symbol": "ATHERENERG",
+   "type": "TIGHT",
+   "in": "2026-12-08",
+   "entry": 2032.9,
+   "stop": 1908.69,
+   "stop0": 1908.69,
+   "r_rs": 124.21,
+   "qty": 59,
+   "added": false,
+   "be": false,
+   "last": 2032.9,
+   "r_now": 0.0,
+   "pnl_pct": 0.0
+  },
+  {
+   "symbol": "CPPLUS",
+   "type": "TIGHT",
+   "in": "2026-12-08",
+   "entry": 4524.6,
+   "stop": 4118.88,
+   "stop0": 4118.88,
+   "r_rs": 405.72,
+   "qty": 18,
+   "added": false,
+   "be": false,
+   "last": 4524.6,
+   "r_now": 0.0,
+   "pnl_pct": 0.0
+  }
+ ],
+ "alerted": "2026-12-08"
+}

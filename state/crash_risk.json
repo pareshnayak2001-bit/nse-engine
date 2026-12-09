@@ -1,24 +1,24 @@
 {
- "date": "2026-12-07",
- "score": 53.5,
+ "date": "2026-12-08",
+ "score": 53.9,
  "level": "NORMAL",
  "raw_level": "NORMAL",
  "meaning": "Usual ups and downs. 2007-2026: a 10% fall within a month followed ~6% of such days. No action.",
  "drivers": [
   {
    "name": "Emerging markets vs 200-day average",
-   "risk_pct": 86.0,
-   "value": "Emerging markets -9.1% vs 200-day average"
+   "risk_pct": 85.0,
+   "value": "Emerging markets -8.5% vs 200-day average"
   },
   {
    "name": "US VIX (global fear)",
-   "risk_pct": 79.0,
-   "value": "US VIX 23.3"
+   "risk_pct": 75.0,
+   "value": "US VIX 21.8"
   },
   {
    "name": "NIFTY daily swings (20-day)",
-   "risk_pct": 64.0,
-   "value": "17% yearly swing size"
+   "risk_pct": 57.0,
+   "value": "16% yearly swing size"
   },
   {
    "name": "NIFTY vs its 200-day average",
@@ -27,8 +27,8 @@
   },
   {
    "name": "Rupee move vs dollar (3 months)",
-   "risk_pct": 16.0,
-   "value": "Rupee stronger by 2.1% in 3 months"
+   "risk_pct": 18.0,
+   "value": "Rupee stronger by 1.9% in 3 months"
   }
  ],
  "early_warning": false,
@@ -41,10 +41,6 @@
   "HIGH": "80+"
  },
  "history": [
-  [
-   "2025-11-17",
-   36.8
-  ],
   [
    "2025-11-18",
    38.1
@@ -1080,6 +1076,10 @@
   [
    "2026-12-07",
    53.5
+  ],
+  [
+   "2026-12-08",
+   53.9
   ]
  ],
  "note": "Info only. Backtest 2007-2026: this score describes stress now; no free input reliably predicts a 10% fall in advance. MID 10 keeps its breadth/gold rule.",
