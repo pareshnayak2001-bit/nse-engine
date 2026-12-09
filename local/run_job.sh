@@ -32,7 +32,7 @@ engine)
   step "update data" $PY update_data.py
   if [ -z "$FAILED" ]; then
     step "paper run" $PY run_monthly.py
-    for s in market_monitor crash_sheet crash_risk watchlists quality_list patterns fund_app growth_list strong_list themes bse_watch wealth alerts bot_data daily_email dashboard; do
+    for s in market_monitor crash_sheet crash_risk watchlists quality_list patterns fund_app growth_list strong_list themes badges bse_watch wealth alerts bot_data daily_email dashboard; do
       step "$s" $PY $s.py
     done
     step "sheet history" $PY sheet_history.py

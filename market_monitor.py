@@ -66,6 +66,27 @@ def compute(c):
     M['all_nhnl_%'] = pw(Cf >= hiW) - pw(Cf <= loW)
     e10 = Cf.ewm(span=10, adjust=False).mean()
     M['all_10pct_above_10ema_%'] = pw(Cf >= 1.1 * e10); M['all_10pct_below_10ema_%'] = pw(Cf <= 0.9 * e10)
+    # 9 Dec 2026 (ChartsMaze-style breadth): daily counts on all liquid stocks, turnover vs its 20-day average,
+    # % of the top 500 with weekly AND monthly RSI(14) above 60 (current week / month, as chart sites show it)
+    M['all_adv'] = ((r > 0) & W).sum(axis=1); M['all_dec'] = ((r < 0) & W).sum(axis=1)
+    M['all_up45'] = ((r >= .045) & W).sum(axis=1); M['all_dn45'] = ((r <= -.045) & W).sum(axis=1)
+    M['all_nh52'] = ((Cf >= hiW) & W).sum(axis=1); M['all_nl52'] = ((Cf <= loW) & W).sum(axis=1)
+    TVf = TV.reindex_like(Cf); ta = TVf.rolling(20, min_periods=15).mean().shift(1)
+    M['all_volup'] = ((TVf > ta) & W).sum(axis=1); M['all_voldn'] = ((TVf < ta) & W).sum(axis=1)
+    try:
+        def rsi(x):
+            d = x.diff(); g = d.clip(lower=0).ewm(alpha=1 / 14, adjust=False, min_periods=14).mean(); l_ = (-d.clip(upper=0)).ewm(alpha=1 / 14, adjust=False, min_periods=14).mean()
+            return 100 - 100 / (1 + g / l_.replace(0, np.nan))
+        wk, mo = Cf.index.to_period('W-FRI'), Cf.index.to_period('M')
+        RW, RM = pd.DataFrame(index=Cf.index, columns=Cf.columns, dtype=float), pd.DataFrame(index=Cf.index, columns=Cf.columns, dtype=float)
+        days = Cf.index[-260:]   # last ~year, day by day: weekly/monthly closes up to that day
+        Wc, Mc = Cf.groupby(wk).last(), Cf.groupby(mo).last()
+        for t_ in days:
+            w_, m_ = Wc.loc[:t_.to_period('W-FRI')].copy(), Mc.loc[:t_.to_period('M')].copy()
+            w_.iloc[-1], m_.iloc[-1] = Cf.loc[t_], Cf.loc[t_]
+            RW.loc[t_], RM.loc[t_] = rsi(w_.iloc[-40:]).iloc[-1], rsi(m_.iloc[-40:]).iloc[-1]
+        M['rsi_wm60_%'] = pct((RW > 60) & (RM > 60)).where(RW.notna().sum(axis=1) > 0)
+    except Exception as e: core.log.warning('W&M RSI breadth: %s', e)
     ledger(M, Cf, F)
     return M.dropna(subset=['above_200dma_%'])
 
