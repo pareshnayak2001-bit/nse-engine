@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Live market">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f1216">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.upstox.com https://assets.upstox.com wss://*.upstox.com https://api.github.com https://raw.githubusercontent.com https://api.mfapi.in; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.upstox.com https://assets.upstox.com wss://*.upstox.com https://api.github.com https://raw.githubusercontent.com https://api.mfapi.in https://generativelanguage.googleapis.com; worker-src 'self'; manifest-src 'self'">
 <style>
   :root { --bg:#f4f5f7; --card:#fff; --card2:#fafbfc; --ink:#0f1419; --mute:#667085; --line:#e5e7eb; --up:#0a8f4f; --dn:#d92d20; --warn:#c4700a; --chip:#eef0f3; --acc:#2f6bff; --nav:#ffffffe8; --shadow:0 1px 2px #1018280d, 0 1px 3px #1018281a; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --bg:#0a0d11; --card:#12161c; --card2:#161b22; --ink:#e6e9ee; --mute:#8b95a3; --line:#222933; --up:#2fbf71; --dn:#ff5c5c; --warn:#f5a524; --chip:#1a2029; --acc:#5b8cff; --nav:#12161ce8; --shadow:0 0 0 1px #ffffff08; } }
@@ -206,7 +206,7 @@ const $ = id => document.getElementById(id);
 const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
              set: (k, v) => { const j = JSON.stringify(v); try { localStorage.setItem(k, j); return true; } catch (e) {}
                // storage full: drop the caches that reload from GitHub (never your trades, watchlist or tokens) and try once more
-               for (const c of ['lists', 'master', 'lastP', 'themes', 'smart', 'crisk', 'adl']) if (c !== k) try { localStorage.removeItem(c); } catch (e) {}
+               for (const c of ['lists', 'master', 'lastP', 'themes', 'smart', 'crisk', 'adl', 'gana', 'gmods']) if (c !== k) try { localStorage.removeItem(c); } catch (e) {}
                try { localStorage.setItem(k, j); return true; } catch (e) { return false; } } };
 // your own data (trades, paper list, watchlist, alerts, wealth, diary) is ALSO copied into IndexedDB, a second store on the
 // same device that browsers clear far less often; if localStorage ever loses it, it comes back from there on the next open.
@@ -571,15 +571,16 @@ const heldIn = sym => ports().filter(p => p.rows.some(r => r.sym === sym)).map(p
 // ───── settings ─────
 function setupHtml(open) {
   return open ? `<div class="card" style="margin-bottom:14px"><h3>Settings · kept only on this device</h3>
-    <p class="hint" style="margin-top:0">Your keys stay in this app on this device and go only to Upstox and GitHub. Never send them to anyone.</p>
+    <p class="hint" style="margin-top:0">Your keys stay in this app on this device and go only to Upstox, GitHub and Google. Never send them to anyone.</p>
     <label>Upstox Analytics Token</label><input class="f" id="tUp" type="password" autocomplete="off" placeholder="paste the long token" value="${esc(up())}">
     <label>GitHub read-only token (paper portfolios and levels)</label><input class="f" id="tGh" type="password" autocomplete="off" placeholder="github_pat_…" value="${esc(gh())}">
+    <label>Google Gemini API key (free, for 🔍 Analyse; goes only to Google) · <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">get one ↗</a></label><input class="f" id="tGem" type="password" autocomplete="off" placeholder="AIza…" value="${esc(gem())}">
     <button class="btn pri" id="save">Save and start</button> <button class="btn" id="notif">Allow notifications</button> <button class="btn" id="closeSet">Close</button></div>` : '';
 }
 let setupOpen = false;
 function showSetup(on) {
   setupOpen = on; $('setupWrap').innerHTML = setupHtml(on); if (!on) return;
-  $('save').onclick = async () => { LS.set('tUp', $('tUp').value.trim()); LS.set('tGh', $('tGh').value.trim()); showSetup(false); errMsg = ''; disconnect(); await loadData(true); await loadSectors(true); await snapshot(); connect(); render(); };
+  $('save').onclick = async () => { LS.set('tUp', $('tUp').value.trim()); LS.set('tGh', $('tGh').value.trim()); LS.set('tGem', $('tGem').value.trim()); GMOD = null; showSetup(false); errMsg = ''; disconnect(); await loadData(true); await loadSectors(true); await snapshot(); connect(); render(); };
   $('notif').onclick = () => { if ('Notification' in window) Notification.requestPermission(); else alert('No notifications here. On iPhone, add the app to the Home Screen first.'); };
   $('closeSet').onclick = () => showSetup(false);
 }
@@ -957,6 +958,7 @@ function drawDrawer() {
       ${st('52-week high', f2(hi52), x.lv && hi52 ? pc(100 * (x.lv / hi52 - 1)) : '')}${xs(st('52-week low', f2(lo52), x.lv && lo52 ? pc(100 * (x.lv / lo52 - 1)) : ''))}
       ${xs(st('vs 50-day avg', x.lv && d50 ? pc(100 * (x.lv / d50 - 1)) : '–'))}${st('vs 200-day avg', x.lv && d200 ? pc(100 * (x.lv / d200 - 1)) : '–')}
       ${stw ? st('Weekly SuperTrend', `<span class="${stw[1] ? 'up' : 'dn'}">${stw[1] ? 'Up' : 'Down'}</span>`, f2(stw[0])) : ''}</div>
+    ${gemCard(sym)}
     <div class="x">${depthHtml(p)}</div>
     ${mine ? `<div class="card" style="margin-top:14px"><h3>Your position <span class="r mute">on this device</span></h3><div class="kv">
       ${st('Qty @ avg', f0(mine.qty) + ' @ ' + f2(mine.avg))}${st('Value', '₹' + f0(mine.val))}${st('P&amp;L', rs(mine.pnl), pc(mine.pnlp))}${st('Today', rs(mine.todayRs), pc(mine.today))}</div></div>` : ''}
@@ -977,6 +979,7 @@ function drawDrawer() {
       <a class="btn" href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(sym)}" target="_blank" rel="noopener">NSE ↗</a><a class="btn" href="https://kite.zerodha.com/chart/ext/tvc/NSE/${encodeURIComponent(sym)}" target="_blank" rel="noopener">Kite chart ↗</a></div>`;
   $('drawer').scrollTop = scroll;
   $('dclose').onclick = closeDrawer; bindSize(sym);
+  if ($('gemgo')) $('gemgo').onclick = () => { if (GBUSY[sym] && GBUSY[sym][0] !== '⚠') return; delete GBUSY[sym]; gemAsk(sym, true); };
   $('dstar').onclick = () => { toggleWatch(sym); drawDrawer(); };
   $('dadd').onclick = () => { const v = parseFloat($('dav').value); if (!isNaN(v)) { addAlert(sym, $('dak').value, v); drawDrawer(); } };
   $('drawer').querySelectorAll('[data-delal]').forEach(b => b.onclick = () => { delAlert(+b.dataset.delal); drawDrawer(); });
@@ -2020,6 +2023,176 @@ function anaHtml(id, hold, value) {
 document.addEventListener('click', e => { const b = e.target.closest('[data-ana]'); if (!b) return; e.preventDefault(); const id = b.dataset.ana, h = ANAH[id]; if (h) analyse(id, h); });
 const ANAH = {};
 
+// ───── 🔍 Analyse with Google Gemini (9 Dec 2026). Uses PARESH's own free Gemini key, kept on this device (⚙︎); the app
+// sends Google only the stock's numbers below, never other keys or holdings amounts. One answer per stock per day is kept.
+const gem = () => LS.get('tGem', '');
+const GA = LS.get('gana', {}), GBUSY = {};
+let GMOD = LS.get('gmods', null);
+async function gemModels(key) {   // newest free Flash models this key can use (names change every few months, so ask Google)
+  if (GMOD && Date.now() - GMOD.at < 3 * 864e5 && GMOD.m.length) return GMOD.m;
+  let m = [];
+  try { const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': key } });
+    if (r.ok) { const ms = ((await r.json()).models || []).filter(x => (x.supportedGenerationMethods || []).includes('generateContent')).map(x => x.name.split('/').pop());
+      const ver = s => +((s.match(/(\d+(?:\.\d+)?)/) || [])[1] || 0);
+      const fl = ms.filter(s => /flash/.test(s) && !/lite|image|tts|live|audio|thinking|exp|preview|8b/.test(s)).sort((a, b) => ver(b) - ver(a));
+      const lite = ms.filter(s => /flash-lite/.test(s) && !/image|tts|live|audio|preview|exp/.test(s)).sort((a, b) => ver(b) - ver(a));
+      m = [...new Set([...fl.slice(0, 3), ...lite.slice(0, 1), ...['gemini-flash-latest', 'gemini-flash-lite-latest'].filter(x => ms.includes(x))])]; } } catch (e) {}
+  if (!m.length) m = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
+  GMOD = { at: Date.now(), m }; LS.set('gmods', GMOD); return m;
+}
+const gemOrder = m => { const ok = LS.get('gmodok', ''); return ok && m.includes(ok) ? [ok, ...m.filter(x => x !== ok)] : m; };   // the model that answered last time goes first
+function techOf(daily, lv) {    // chart facts from ~2 years of daily candles [t, o, h, l, c, v]
+  if (!daily || daily.length < 30) return null;
+  const cl = daily.map(c => c[4]), n = cl.length, last = lv || cl[n - 1], a50 = sma(cl, 50).at(-1), a200 = n >= 200 ? sma(cl, 200).at(-1) : null;
+  const a200m = n >= 222 ? sma(cl.slice(0, -22), 200).at(-1) : null, y = daily.slice(-250), hi = Math.max(...y.map(c => c[2])), lo = Math.min(...y.map(c => c[3]));
+  const ret = d => n > d ? 100 * (last / cl[n - 1 - d] - 1) : null, st = n > 80 ? weeklySuperTrend(daily).at(-1) : null, R = rsi(cl).at(-1);
+  const v20 = daily.slice(-20).reduce((s, c) => s + c[5], 0) / 20, v50 = daily.slice(-50).reduce((s, c) => s + c[5], 0) / Math.min(50, n);
+  // support / resistance: swing lows/highs (lowest/highest of 5 days either side) in the last ~9 months, nearest first
+  const sw = daily.slice(-190), lows = [], highs = [];
+  for (let i = 5; i < sw.length - 2; i++) { const w = sw.slice(i - 5, i + 6);
+    if (sw[i][3] === Math.min(...w.map(c => c[3]))) lows.push(sw[i][3]); if (sw[i][2] === Math.max(...w.map(c => c[2]))) highs.push(sw[i][2]); }
+  const uniq = a => a.filter((v, i) => !a.slice(0, i).some(u => Math.abs(u / v - 1) < 0.02));
+  const sup = uniq(lows.filter(v => v < last).sort((a, b) => b - a)).slice(0, 3), res = uniq(highs.filter(v => v > last).sort((a, b) => a - b)).slice(0, 3);
+  return { last, a50, a200, a200up: a200 && a200m ? a200 > a200m : null, hi, lo, st, rsi: R, r1m: ret(21), r3m: ret(63), r6m: ret(126), r1y: ret(250), vol: v50 ? v20 / v50 : null, sup, res };
+}
+const GSYS = `MID 10 (real money, 50%): NSE mid caps (size rank 101-250) trading at least ₹10 Cr a day, above a rising 200-day average, most volatile 10% skipped, top 10 by risk-adjusted momentum, IPOs need 6 months of history, skipped if promoters cut holding 1+ pt last quarter or sold 1%+ in 90 days; picked monthly (two halves, 1st and 11th); exit when the weekly close is below the weekly SuperTrend(10,3); when fewer than 40% of stocks are above their 50-day average half goes to gold, below 25% all gold.
+GROWTH 10 (real money, 50%): top 50 mid+small caps by the same momentum, fast growers first (TTM EPS +50% or sales +30%, latest quarter must agree), same protections and SuperTrend exit, plus sell on a 5%+ one-day fall within 3 days of results.
+💎 Strong share: all 8 pass: ROCE 20%+ (3-yr 18%+), debt/equity ≤ 0.5, profit growth 20%+/yr over 3 and 5 yrs, TTM EPS +20% and last-quarter profit not below a year ago, cash flow ≥ 70% of profit, promoter not cut 1+ pt, above 200-day average, P/E ≤ 2x its 5-yr median.
+🏆 Excellent business: RPEL-type: high ROCE, low debt, strong multi-year profit growth (info tag).`;
+async function gemFacts(sym) {
+  const key = keyOf(sym) || (await masterKey(sym)); const x = key ? price(sym, key) : {};
+  await Promise.all(['fund_app.csv', 'growth_list.csv', 'universe_board.csv', 'strong_list.csv', 'verdicts.csv', 'guidance.csv', 'stock_checks.csv'].map(n => loadCsv(n)));
+  const daily = key ? ((CC[key + '|daily'] || {}).c || await candles(key, 'daily')) : null, t = techOf(daily, x.lv);
+  const row = n => (listRows(n) || []).find(r => r.symbol === sym), F = row('fund_app.csv'), G = row('growth_list.csv'), B = row('universe_board.csv'), S = row('strong_list.csv'), V = row('verdicts.csv'), GU = row('guidance.csv'), C = row('stock_checks.csv');
+  const pick = (r, ks) => r ? ks.filter(k => r[k] !== '' && r[k] != null).map(k => `${k}=${String(r[k]).slice(0, 300)}`).join('; ') : '';
+  const r2 = v => v == null ? '–' : (+v).toFixed(v > 100 ? 0 : 2), p1 = v => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+  const held = heldIn(sym), mine = myHoldings().find(h => h.sym === sym), pend = Object.entries(PEND).filter(([, v]) => v && v.t.includes(sym)).map(([k]) => k);
+  const L = [`Stock: ${sym} (NSE), sector: ${sectorOf(sym)}. Today (India): ${ist().date}.`,
+    `Price now ₹${r2(x.lv)}${x.cp && x.ltp ? ` (${p1(100 * (x.ltp / x.cp - 1))} today)` : ''}.`];
+  if (t) L.push(`Chart: 50-day avg ₹${r2(t.a50)} (price ${p1(100 * (t.last / t.a50 - 1))}); 200-day avg ₹${r2(t.a200)}${t.a200 ? ` (price ${p1(100 * (t.last / t.a200 - 1))}, 200-day ${t.a200up ? 'rising' : 'falling'})` : ''}; 52-week high ₹${r2(t.hi)} (${p1(100 * (t.last / t.hi - 1))}), low ₹${r2(t.lo)}; weekly SuperTrend(10,3) ${t.st ? (t.st[1] ? 'UP, exit line ₹' : 'DOWN, line ₹') + r2(t.st[0]) : '–'}; RSI(14) ${t.rsi == null ? '–' : t.rsi.toFixed(0)}; returns 1m ${p1(t.r1m)}, 3m ${p1(t.r3m)}, 6m ${p1(t.r6m)}, 1y ${p1(t.r1y)}; 20-day volume ${t.vol ? t.vol.toFixed(1) + 'x' : '–'} the 50-day; swing supports ₹${t.sup.map(r2).join(', ₹') || '–'}; swing resistances ₹${t.res.map(r2).join(', ₹') || '–'}.`);
+  if (F) L.push('Fundamentals (Screener, ₹ Cr; *_g = growth % yoy, qs_g/qp_g = latest quarter sales/profit growth, pg3/sg3 = 3-yr profit/sales CAGR, cfo_np = cash flow/profit, prom = promoter %, rs = relative strength 1-99, rating 0-100, excel=1 means 🏆): ' + pick(F, ['about', 'mcap', 'pe', 'peg', 'bv', 'dy', 'roce', 'roe', 'roce3', 'de', 'sales', 'profit', 'eps', 'eps_g', 'qs_g', 'qp_g', 'pg3', 'pg5', 'sg3', 'sg5', 'cfo_np', 'prom', 'prom_chg', 'fii', 'fii_chg', 'dii', 'dii_chg', 'rs', 'rating', 'excel']));
+  else if (G) L.push('Fundamentals: ' + pick(G, ['about', 'mcap', 'pe', 'eps_g', 'qs_g', 'qp_g', 'sg3', 'pg3', 'roce', 'de', 'cfo_np', 'rs', 'excel']));
+  if (G) L.push(`On our 🌱 Growth list (fast grower${+G.good_biz ? ', good business' : ''}${+G.excel ? ', 🏆 excellent' : ''}).`);
+  if (B) L.push('Momentum board: ' + pick(B, ['score', 'rs', 'r5', 'r30', 'r100', 'vs200', 'off_high', 'bigvol', 'cr_day', 'why']));
+  L.push(S ? `💎 Strong-share test: ${S.status}, passed ${S.passed}/8${S.failed ? ', failed: ' + S.failed : ''}. ${S.detail || ''}` : '💎 Strong-share test: not on the list (fails or no data).');
+  if (V) L.push(`Our rules-based verdict: ${V.verdict} (${V.timing}); ${V.why}${V.missing ? '; missing: ' + V.missing : ''}.`);
+  if (GU) L.push(`Management guidance (${GU.call}): ${GU.tone}. ${GU.outlook} ${GU.numbers || ''} Watch: ${GU.watch || '-'}${GU.kpis ? ' Industry numbers from that call: ' + GU.kpis : ''}`);
+  if (C) L.push('Holding checks: ' + pick(C, ['next_results', 'promoter_%', 'promoter_prev_%', 'promoter_net_90d_%', 'pledge_filings_90d', 'insider_filings_90d', 'deals_30d_buy', 'deals_30d_sell']));
+  const sm = ((SMART && SMART.moves) || []).filter(m => m[1] === sym).map(m => `${m[0]} ${m[2] ? m[2].toFixed(2) + '%' : 'exited'} ${m[4]}`);
+  if (sm.length) L.push('Big investors (last quarter): ' + sm.join('; ') + '.');
+  const dl = ((SMART && SMART.deals) || []).filter(d => d.symbol === sym).map(d => `${d.date} ${d.who} ${d.side} ${d.cr ? '₹' + d.cr + ' Cr' : ''}`);
+  if (dl.length) L.push('Bulk/block deals: ' + dl.join('; ') + '.');
+  const nw = newsOf(sym, 90).slice(0, 8).map(n => `${String(n.d || '').slice(0, 11)}: ${(n.ai && n.ai.line ? n.ai.line + ' (AI read of filing: ' + (n.ai.verdict || n.ai.v || '') + ')' : String(n.sub || '')).slice(0, 220)}`);
+  if (nw.length) L.push('Recent filings/news we have: ' + nw.join(' | '));
+  if (F) { const lg = v => Math.log(Math.max(1, num(v) || 1)), sec = sectorOf(sym);
+    const cand = (listRows('fund_app.csv') || []).filter(r => r.symbol !== sym && sectorOf(r.symbol) === sec && num(r.mcap)).sort((a, b) => Math.abs(lg(a.mcap) - lg(F.mcap)) - Math.abs(lg(b.mcap) - lg(F.mcap))).slice(0, 30);
+    if (cand.length) L.push(`Same-sector stocks we have data for (symbol ₹mcap Cr), for picking peers: ${cand.map(r => r.symbol + ' ' + Math.round(num(r.mcap))).join(', ')}.`); }
+  const KP = (listRows('guidance.csv') || []).filter(r => r.kpis && (r.symbol === sym || sectorOf(r.symbol) === sectorOf(sym))).slice(0, 40);
+  if (KP.length) L.push('Industry numbers from the latest earnings calls (our evening run reads them): ' + KP.map(r => `${r.symbol} (${r.call}): ${r.kpis}`).join(' | '));
+  const inS = id => ports().some(pp => pp.id === id && pp.rows.some(r => r.sym === sym)) || (PEND[id] && PEND[id].t.includes(sym));
+  L.push(`Live systems today: MID 10 ${inS('mid10') || inS('mid10b') ? 'HOLDS or is buying it' : 'does NOT hold it and it is not on its next buy list'}; GROWTH 10 ${inS('growth10') ? 'HOLDS or is buying it' : 'does NOT hold it and it is not on its next buy list'}.`);
+  L.push(`In our systems now: ${held.length ? 'held in paper ' + held.join(', ') : 'not held in any paper portfolio'}${pend.length ? '; on the next buy list of ' + pend.join(', ') : ''}. ${mine ? `PARESH OWNS it (avg ₹${r2(mine.avg)}, ${p1(mine.pnlp)}).` : 'PARESH does not own it.'}`);
+  return { text: L.join('\n'), t, owns: !!mine };
+}
+function gemPrompt(sym, f) {
+  return `You are a careful Indian stock analyst writing for PARESH, a retail investor (rules-based momentum system, long-term view). Analyse ${sym} (NSE) using the facts below${'\n'}and Google Search for the latest news, results and promoter/deal activity (last 3 months). Use plain, short English; Indian ₹ and Cr; no hype. NUMBERS: use only numbers given in the facts below (or, if you have Google Search results, numbers from them with their date); never estimate, annualise or recall figures from memory; if a number is not given, leave it out or say it is not known.
+${f.owns ? 'He already holds it: verdict must be HOLD, ADD or SELL.' : 'He does not hold it: verdict must be BUY, WATCH or AVOID.'} Be honest; WATCH/HOLD is fine. Real money only follows MID 10 / GROWTH 10 rules, so say clearly if it fits them.
+
+OUR SYSTEMS:
+${GSYS}
+
+FACTS FROM OUR APP (trust these over memory):
+${f.text}
+
+Reply with ONLY one JSON object, no markdown fences:
+{"verdict":"BUY|WATCH|AVOID|HOLD|ADD|SELL","summary":"one sentence, max 25 words, why",
+"business":"what the company does and its edge, max 35 words","results":"latest quarter and trend with numbers, max 40 words",
+"valuation":"P/E, PEG vs growth and history, cheap/fair/expensive, max 30 words","chart":"trend vs 50/200-day, 52w high, SuperTrend, max 35 words",
+"levels":{"support":"₹x, ₹y","resistance":"₹x, ₹y","buy_above":"₹x (a breakout level), or \"\" if not a buy","stop":"₹x (why)"},
+"news":"latest news, promoter buying/selling, pledges, bulk/block deals, with dates, max 45 words",
+"fit":{"mid10":"yes only if MID 10 holds it or is buying it (see Live systems), else no + which rule it fails","growth10":"yes only if GROWTH 10 holds it or is buying it, else no + which rule it fails","strong":"💎 yes/no + reason","excellent":"🏆 yes/no + reason"},
+"risks":["max 3 short risks"],"plan":"what to do now, max 30 words",
+"peers":{"kpis":["2-4 short names of the industry-specific numbers that matter most for THIS industry, with unit, e.g. Order book ₹Cr, Capacity use %, Order book/Sales x for capital goods and rail; AUM ₹Cr, NIM %, GNPA % for lenders; ARPU ₹ for telecom; same-store sales % for retail; volume growth % for FMCG; US sales % for pharma"],
+ "rows":[{"sym":"NSE symbol","name":"short name","kpi":["value WITH its period, e.g. ₹25,600 Cr (Sep-26), ONLY if it is in the earnings-call industry numbers above (or Google Search results); else \"\""],"pe":0,"roce":0,"mcap":0,"de":0,"prom":0}],
+ "verdict":"how ${sym} compares with these peers on growth, quality, the industry numbers and valuation, and which peer looks best, max 45 words"}}
+For peers: first row must be ${sym} itself, then the 4-6 closest LISTED Indian peers that make the SAME products for the same customers (like Screener's peer list, e.g. for a rail wagon maker: other wagon/rolling-stock makers), never a company just because its market cap is similar; the same-sector list above is only a help, any NSE/BSE stock is fine. kpis must be industry operating numbers (never P/E, ROCE, ROE, EPS, debt, market cap or holdings: the app shows those itself). Fill pe/roce (%)/mcap (₹ Cr)/de/prom (%) only from Google Search results, else null.`;
+}
+async function gemAsk(sym, force) {
+  const key = gem(); if (!key) { closeDrawer(); showSetup(true); window.scrollTo(0, 0); return; }
+  const day = ist().date; if (!force && GA[sym] && GA[sym].day === day) return;
+  GBUSY[sym] = 'Collecting the numbers…'; drawDrawer();
+  try {
+    const f = await gemFacts(sym), prompt = gemPrompt(sym, f), models = gemOrder(await gemModels(key));
+    let out = null, err = '';
+    // Google Search needs a paid key on today's free tier: try it once a day with one model, else answer from the app's own data
+    const tries = [...(LS.get('gnog', '') === day ? [] : [[models[0], true]]), ...models.map(m => [m, false])];
+    for (const [m, grounded] of tries) {
+      GBUSY[sym] = `Asking Google Gemini${grounded ? ' (with Google Search)' : ''}… ${m}`; drawDrawer();
+      for (const think of [true, false]) {
+        try {
+          const body = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 8192, ...(think ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) } };
+          if (grounded) body.tools = [{ google_search: {} }];
+          const ac = new AbortController(), to = setTimeout(() => ac.abort(), 50e3);   // some newest models hang; move on after 50 s
+          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { signal: ac.signal, method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) });
+          const j = await r.json().catch(() => ({})); clearTimeout(to);
+          if (!r.ok) { err = `${m}: ${(j.error && j.error.message) || r.status}`.slice(0, 160);
+            if (/API key/i.test(err) && (r.status === 400 || r.status === 403)) throw new Error('Google says the key is not valid. Check it in ⚙︎.');
+            if (grounded) LS.set('gnog', day);
+            if (r.status === 400 && think && /think/i.test(err)) continue;   // model without thinking levels: ask again plainly
+            break; }
+          const c = (j.candidates || [])[0] || {}, txt = ((c.content || {}).parts || []).map(p => p.text || '').join('');
+          const mm = txt.match(/\{[\s\S]*\}/); if (!mm) { err = m + ': no answer'; break; }
+          let a; try { a = JSON.parse(mm[0]); } catch (e) { err = m + ': unreadable answer'; break; }
+          const src = ((c.groundingMetadata || {}).groundingChunks || []).map(g => g.web).filter(w => w && w.uri).slice(0, 6).map(w => ({ u: w.uri, t: w.title || '' }));
+          LS.set('gmodok', m); out = { day, at: Date.now(), m, grounded: grounded && !!(c.groundingMetadata), a, src }; break;
+        } catch (e) { if (/not valid/.test(e.message)) throw e; err = m + ': ' + (e.name === 'AbortError' ? 'too slow' : e.message); break; }
+      }
+      if (out) break;
+    }
+    if (!out) throw new Error('Gemini did not answer (' + err + '). Free keys allow about 20 answers a day per model and reset each day; try again in a minute.');
+    GA[sym] = out; const ks = Object.keys(GA).sort((a, b) => GA[b].at - GA[a].at); ks.slice(40).forEach(k => delete GA[k]); LS.set('gana', GA);
+    delete GBUSY[sym];
+  } catch (e) { GBUSY[sym] = '⚠ ' + e.message; }
+  if (drawerSym === sym) drawDrawer();
+}
+function peerTable(sym, P, grounded) {   // peers + industry numbers from Gemini; standard columns from our Screener data where we have it (else Gemini's, marked ~)
+  if (!P || !(P.rows || []).length) return '';
+  const K = (P.kpis || []).slice(0, 4).map(k => String(k)), s = v => esc(String(v == null ? '' : v));
+  const fr = sy => (listRows('fund_app.csv') || []).find(r => r.symbol === sy) || (listRows('growth_list.csv') || []).find(r => r.symbol === sy), br = sy => (listRows('universe_board.csv') || []).find(r => r.symbol === sy) || {};
+  const rows = P.rows.slice(0, 7).map((r, i) => { const sy = String(r.sym || '').toUpperCase().replace(/^(NSE|BSE):/, '').trim(), f = fr(sy), b = br(sy);
+    const pick = (k, gv) => f && num(f[k]) != null ? { v: num(f[k]) } : num(gv) != null ? { v: num(gv), w: 1 } : { v: null };
+    return { sy, me: i === 0 || sy === sym, name: r.name || sy, kpi: r.kpi || [], pe: pick('pe', r.pe), roce: pick('roce', r.roce), mcap: pick('mcap', r.mcap), de: pick('de', r.de), prom: pick('prom', r.prom),
+      eps: f ? num(f.eps_g) : null, peg: f ? num(f.peg) : null, pch: f ? num(f.prom_chg) : null, fch: f ? num(f.fii_chg) : null, dch: f ? num(f.dii_chg) : null, w1: num(b.r5) }; });
+  const c = (o, d = 1) => o.v == null ? '<span class="mute">–</span>' : `${o.w ? '<span class="mute">~</span>' : ''}${o.v.toFixed(d)}`, n1 = (v, d = 1) => v == null ? '<span class="mute">–</span>' : v.toFixed(d);
+  const ch = v => v == null ? '<span class="mute">–</span>' : `<span class="${cls(v)}">${v > 0 ? '+' : ''}${v.toFixed(2)}</span>`, p0 = v => v == null ? '<span class="mute">–</span>' : `<span class="${cls(v)}">${v > 0 ? '+' : ''}${v.toFixed(0)}%</span>`;
+  return `<div style="margin-top:9px"><b>👥 Peers &amp; industry numbers</b><div class="wrap" style="margin-top:4px"><table style="font-size:12px"><thead><tr><th style="text-align:left">Stock</th>${K.map(k => `<th style="background:color-mix(in srgb, var(--acc) 9%, transparent)">${s(k)}</th>`).join('')}<th>P/E</th><th>ROCE %</th><th>EPS gr</th><th>PEG</th><th>MCap ₹Cr</th><th>D/E</th><th>Prom % (chg)</th><th>FII chg</th><th>DII chg</th><th>1W</th></tr></thead><tbody>
+    ${rows.map(r => `<tr ${r.me ? 'style="font-weight:700;background:color-mix(in srgb, var(--acc) 6%, transparent)"' : `data-s="${s(r.sy)}" style="cursor:pointer"`}><td style="text-align:left;white-space:nowrap">${s(r.name).slice(0, 22)}</td>${K.map((_, j) => `<td style="background:color-mix(in srgb, var(--acc) 5%, transparent)">${s(r.kpi[j] || '–')}</td>`).join('')}
+      <td>${c(r.pe, 1)}</td><td>${c(r.roce, 0)}</td><td>${p0(r.eps)}</td><td>${n1(r.peg, 2)}</td><td>${r.mcap.v == null ? '–' : (r.mcap.w ? '~' : '') + f0(r.mcap.v)}</td><td>${c(r.de, 2)}</td><td>${c(r.prom, 0)} ${r.pch ? ch(r.pch) : ''}</td><td>${ch(r.fch)}</td><td>${ch(r.dch)}</td><td>${r.w1 == null ? '–' : pc(r.w1)}</td></tr>`).join('')}</tbody></table></div>
+    ${rows.map(r => { const g = (listRows('guidance.csv') || []).find(x => x.symbol === r.sy); return g && g.kpis ? `<div style="font-size:12px;margin-top:4px">🎙 <b>${s(r.name)}</b> (${s(g.call)} call): ${s(g.kpis)}</div>` : ''; }).join('')}
+    ${P.verdict ? `<div style="margin-top:6px">⚖️ ${s(P.verdict)}</div>` : ''}<div class="mute" style="font-size:11px;margin-top:3px">Shaded columns: the numbers this industry is judged on, taken from each company's latest earnings call (our evening run reads them${grounded ? '' : '; – = not read yet, more fill in each night'}), never guessed. Other columns from our Screener data; ~ = Gemini's figure where we have none. Tap a peer to open it.</div></div>`;
+}
+function gemCard(sym) {
+  const g = GA[sym], b = GBUSY[sym], a = g && g.a, s = v => esc(String(v == null ? '' : v));
+  const head = `<h3>🔍 Analysis <span class="r mute">Google Gemini${g ? ' · ' + dmyhm(g.at) : ''}</span></h3>`;
+  if (!a) return `<div class="card" style="margin-top:14px">${head}${b ? `<div class="${b[0] === '⚠' ? 'dn' : 'mute'}" style="font-size:13px">${s(b)}</div>` : ''}
+    ${!b || b[0] === '⚠' ? `<button class="btn pri" id="gemgo">🔍 Analyse ${s(sym)}</button>` : ''}
+    <p class="hint">${gem() ? 'Business, results, valuation, chart levels, news and whether it fits MID 10 / GROWTH 10, in plain English. Takes 10–40 seconds.' : 'Needs your free Google Gemini key once: tap the button, paste it in Settings.'}</p></div>`;
+  const vc = { BUY: 'p-hold', ADD: 'p-hold', HOLD: 'p-blue', WATCH: 'p-watch', AVOID: 'p-sell', SELL: 'p-sell' }[String(a.verdict).toUpperCase()] || 'p-watch';
+  const sec = (t, v) => v ? `<div style="margin-top:9px"><b>${t}</b><div>${s(v)}</div></div>` : '';
+  const lv = a.levels || {}, fit = a.fit || {}, yn = v => /^\s*(yes|✅|💎 yes|🏆 yes)/i.test(String(v)) ? '✅' : '✗';
+  return `<div class="card" style="margin-top:14px">${head}
+    <div style="display:flex;gap:8px;align-items:flex-start"><span class="pill ${vc}" style="font-size:13px">${s(a.verdict)}</span><div style="font-weight:650;font-size:14px">${s(a.summary)}</div></div>
+    <div style="font-size:13px;line-height:1.5">${sec('🏢 Business', a.business)}${sec('📊 Results', a.results)}${sec('💰 Valuation', a.valuation)}${peerTable(sym, a.peers, g.grounded)}${sec('📈 Chart', a.chart)}
+    <div style="margin-top:9px"><b>🎯 Levels</b><div class="kv" style="margin-top:4px">${[['Support', lv.support], ['Resistance', lv.resistance], ['Buy above', lv.buy_above], ['Stop', lv.stop]].filter(z => z[1]).map(([k, v]) => `<div><div class="k">${k}</div><div class="v" style="font-size:13.5px">${s(v)}</div></div>`).join('')}</div></div>
+    ${sec('📰 News, promoters, deals', a.news)}
+    <div style="margin-top:9px"><b>🧩 Fits our systems</b>${[['MID 10', fit.mid10], ['GROWTH 10', fit.growth10], ['💎 Strong', fit.strong], ['🏆 Excellent', fit.excellent]].filter(z => z[1]).map(([k, v]) => `<div>${yn(v)} <b>${k}</b>: ${s(String(v).replace(/^\s*(💎|🏆)?\s*(yes|no)\s*[,:;.–-]?\s*/i, ''))}</div>`).join('')}</div>
+    ${(a.risks || []).length ? `<div style="margin-top:9px"><b>⚠ Risks</b>${a.risks.slice(0, 3).map(r => `<div>• ${s(r)}</div>`).join('')}</div>` : ''}
+    ${sec('👉 What to do', a.plan)}</div>
+    ${g.src.length ? `<div class="mute" style="font-size:11.5px;margin-top:9px">Sources: ${g.src.map(w => `<a href="${esc(w.u)}" target="_blank" rel="noopener">${s(w.t || 'link')}</a>`).join(' · ')}</div>` : ''}
+    <div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button class="btn" id="gemgo">${b && b[0] !== '⚠' ? s(b) : '↻ Ask again'}</button>${b && b[0] === '⚠' ? `<span class="dn" style="font-size:12px">${s(b)}</span>` : ''}</div>
+    <p class="hint">AI opinion from the app's numbers${g.grounded ? ' + Google Search' : ' (no web search this time)'} · ${s(g.m)} · kept for today. It can be wrong: check the chart and filings. Real money follows MID 10 / GROWTH 10 only.</p></div>`;
+}
+
 // ───── position size (risk-based) ─────
 function sizeHtml(sym, x, exit, daily) {
   if (!x.lv) return '';
@@ -2039,7 +2212,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v12.8 · 9 Dec';
+const APPV = 'v12.9 · 9 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
