@@ -2,7 +2,7 @@
 // Upstox candles replaced by Yahoo daily prices (no Upstox token in CI). Writes screenshots + the answer to ./out.
 const { chromium, devices } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
-const APP = process.argv[2], SYM = process.argv[3] || 'SHILPAMED', OUT = 'out';
+const APP = process.argv[2], SYM = process.argv[3] || 'SHILPAMED', OUT = 'out/' + SYM;
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
   let candles = [];
@@ -23,13 +23,16 @@ fs.mkdirSync(OUT, { recursive: true });
       if (/historical-candle\/NSE_EQ[^/]*\/days\/1/.test(decodeURIComponent(u))) return r.fulfill({ json: { status: 'success', data: { candles } } });
       if (/historical-candle/.test(u)) return r.fulfill({ json: { status: 'success', data: { candles: [] } } });
       return r.fulfill({ status: 401, json: { status: 'error' } }); });
-    const p = await ctx.newPage(); p.on('console', m => { if (m.type() === 'error') console.log('console:', m.text().slice(0, 200)); });
+    const p = await ctx.newPage(); p.on('console', m => { if (m.type() === 'error' && !/401/.test(m.text())) console.log('console:', m.text().slice(0, 200)); });
+    p.on('response', async r => { if (/generativelanguage/.test(r.url()) && !r.ok()) console.log('gemini', r.status(), r.url().replace(/key=[^&]+/, ''), (await r.text().catch(() => '')).slice(0, 300).replace(/\s+/g, ' ')); });
     await p.goto('http://localhost:8080/'); await p.waitForTimeout(9000);
     await p.evaluate(s => openDrawer(s), SYM); await p.waitForTimeout(4000);
     if (name === 'mac') {
       const facts = await p.evaluate(async s => (await gemFacts(s)).text, SYM); fs.writeFileSync(`${OUT}/facts.txt`, facts); console.log('FACTS:\n' + facts);
       await p.click('#gemgo'); const t0 = Date.now();
-      await p.waitForFunction(s => { const g = JSON.parse(localStorage.getItem('gana') || '{}'); return (g[s] && g[s].a) || /⚠/.test(document.getElementById('drawer').innerText); }, SYM, { timeout: 300e3, polling: 2000 }).catch(e => console.log('wait', e.message));
+      let lastB = '';
+      for (let i = 0; i < 200; i++) { await p.waitForTimeout(2000); const st = await p.evaluate(s => ({ b: GBUSY[s] || '', ok: !!(GA[s] && GA[s].a) }), SYM);
+        if (st.b !== lastB) { console.log('status:', st.b); lastB = st.b; } if (st.ok || st.b.startsWith('⚠')) break; }
       console.log('seconds', (Date.now() - t0) / 1000);
       const g = await p.evaluate(() => localStorage.getItem('gana')); fs.writeFileSync(`${OUT}/answer.json`, g || '{}'); console.log('ANSWER:', g);
       console.log('DRAWER TEXT:', (await p.evaluate(() => document.getElementById('drawer').innerText)).slice(0, 4000));
