@@ -1,0 +1,22 @@
+name: TEMP gemini analyse test
+on:
+  push:
+    branches: [claude/project-thread-4r4mf4]
+    paths: ['.github/workflows/gemini-analyse-test.yml', 'live/test/**']
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: pareshnayak2001-bit/live-app, ref: claude/project-thread-4r4mf4, path: app }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i playwright@1.49.0 && npx playwright install --with-deps chromium
+      - run: node live/test/gemini_analyse_test.js app SHILPAMED
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', GH_TOKEN: '${{ github.token }}' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: out }
