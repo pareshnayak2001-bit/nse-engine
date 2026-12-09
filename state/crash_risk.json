@@ -1,6 +1,6 @@
 {
- "date": "2026-12-08",
- "score": 54.0,
+ "date": "2026-12-07",
+ "score": 53.5,
  "level": "NORMAL",
  "raw_level": "NORMAL",
  "meaning": "Usual ups and downs. 2007-2026: a 10% fall within a month followed ~6% of such days. No action.",
@@ -8,17 +8,17 @@
   {
    "name": "Emerging markets vs 200-day average",
    "risk_pct": 86.0,
-   "value": "Emerging markets -9.0% vs 200-day average"
+   "value": "Emerging markets -9.1% vs 200-day average"
   },
   {
    "name": "US VIX (global fear)",
-   "risk_pct": 77.0,
-   "value": "US VIX 22.7"
+   "risk_pct": 79.0,
+   "value": "US VIX 23.3"
   },
   {
    "name": "NIFTY daily swings (20-day)",
-   "risk_pct": 57.0,
-   "value": "16% yearly swing size"
+   "risk_pct": 64.0,
+   "value": "17% yearly swing size"
   },
   {
    "name": "NIFTY vs its 200-day average",
@@ -41,6 +41,10 @@
   "HIGH": "80+"
  },
  "history": [
+  [
+   "2025-11-17",
+   36.8
+  ],
   [
    "2025-11-18",
    38.1
@@ -1076,19 +1080,15 @@
   [
    "2026-12-07",
    53.5
-  ],
-  [
-   "2026-12-08",
-   54.0
   ]
  ],
  "note": "Info only. Backtest 2007-2026: this score describes stress now; no free input reliably predicts a 10% fall in advance. MID 10 keeps its breadth/gold rule.",
  "vix_rule": {
   "state": "IN",
-  "vix": 14.43,
+  "vix": 14.96,
   "peak": null,
   "since": null,
-  "text": "IN: no sudden VIX jump. Exit signal if India VIX rises 5+ points in 2 days (now 14.4). Info only.",
+  "text": "IN: no sudden VIX jump. Exit signal if India VIX rises 5+ points in 2 days (now 15.0). Info only.",
   "last_events": [
    [
     "2022-01-24",
