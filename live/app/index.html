@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Live market">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f1216">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.upstox.com https://assets.upstox.com wss://*.upstox.com https://api.github.com https://raw.githubusercontent.com https://api.mfapi.in https://generativelanguage.googleapis.com; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.upstox.com https://assets.upstox.com wss://*.upstox.com https://api.github.com https://raw.githubusercontent.com https://api.mfapi.in https://generativelanguage.googleapis.com https://api.groq.com; worker-src 'self'; manifest-src 'self'">
 <style>
   :root { --bg:#f4f5f7; --card:#fff; --card2:#fafbfc; --ink:#0f1419; --mute:#667085; --line:#e5e7eb; --up:#0a8f4f; --dn:#d92d20; --warn:#c4700a; --chip:#eef0f3; --acc:#2f6bff; --nav:#ffffffe8; --shadow:0 1px 2px #1018280d, 0 1px 3px #1018281a; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --bg:#0a0d11; --card:#12161c; --card2:#161b22; --ink:#e6e9ee; --mute:#8b95a3; --line:#222933; --up:#2fbf71; --dn:#ff5c5c; --warn:#f5a524; --chip:#1a2029; --acc:#5b8cff; --nav:#12161ce8; --shadow:0 0 0 1px #ffffff08; } }
@@ -571,16 +571,17 @@ const heldIn = sym => ports().filter(p => p.rows.some(r => r.sym === sym)).map(p
 // ───── settings ─────
 function setupHtml(open) {
   return open ? `<div class="card" style="margin-bottom:14px"><h3>Settings · kept only on this device</h3>
-    <p class="hint" style="margin-top:0">Your keys stay in this app on this device and go only to Upstox, GitHub and Google. Never send them to anyone.</p>
+    <p class="hint" style="margin-top:0">Your keys stay in this app on this device and go only to Upstox, GitHub, Google and Groq. Never send them to anyone.</p>
     <label>Upstox Analytics Token</label><input class="f" id="tUp" type="password" autocomplete="off" placeholder="paste the long token" value="${esc(up())}">
     <label>GitHub read-only token (paper portfolios and levels)</label><input class="f" id="tGh" type="password" autocomplete="off" placeholder="github_pat_…" value="${esc(gh())}">
     <label>Google Gemini API key (free, for 🔍 Analyse; goes only to Google) · <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">get one ↗</a></label><input class="f" id="tGem" type="password" autocomplete="off" placeholder="AIza…" value="${esc(gem())}">
+    <label>Groq API key (free, optional backup for 🔍 Analyse when Gemini's daily limit is used up; goes only to Groq) · <a href="https://console.groq.com/keys" target="_blank" rel="noopener">get one ↗</a></label><input class="f" id="tGroq" type="password" autocomplete="off" placeholder="gsk_…" value="${esc(grq())}">
     <button class="btn pri" id="save">Save and start</button> <button class="btn" id="notif">Allow notifications</button> <button class="btn" id="closeSet">Close</button></div>` : '';
 }
 let setupOpen = false;
 function showSetup(on) {
   setupOpen = on; $('setupWrap').innerHTML = setupHtml(on); if (!on) return;
-  $('save').onclick = async () => { LS.set('tUp', $('tUp').value.trim()); LS.set('tGh', $('tGh').value.trim()); LS.set('tGem', $('tGem').value.trim()); GMOD = null; showSetup(false); errMsg = ''; disconnect(); await loadData(true); await loadSectors(true); await snapshot(); connect(); render(); };
+  $('save').onclick = async () => { LS.set('tUp', $('tUp').value.trim()); LS.set('tGh', $('tGh').value.trim()); LS.set('tGem', $('tGem').value.trim()); LS.set('tGroq', $('tGroq').value.trim()); GMOD = null; showSetup(false); errMsg = ''; disconnect(); await loadData(true); await loadSectors(true); await snapshot(); connect(); render(); };
   $('notif').onclick = () => { if ('Notification' in window) Notification.requestPermission(); else alert('No notifications here. On iPhone, add the app to the Home Screen first.'); };
   $('closeSet').onclick = () => showSetup(false);
 }
@@ -2025,7 +2026,27 @@ const ANAH = {};
 
 // ───── 🔍 Analyse with Google Gemini (9 Dec 2026). Uses PARESH's own free Gemini key, kept on this device (⚙︎); the app
 // sends Google only the stock's numbers below, never other keys or holdings amounts. One answer per stock per day is kept.
-const gem = () => LS.get('tGem', '');
+const gem = () => LS.get('tGem', ''), grq = () => LS.get('tGroq', '');
+// Groq (free key, no card): used when Gemini's free daily limit runs out, or when only a Groq key is saved
+const GROQ_M = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b'];
+async function groqAsk(key, prompt, day, onTry) {
+  let err = '';
+  for (const m of GROQ_M) {
+    onTry(m);
+    try {
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 60e3);
+      const body = { model: m, messages: [{ role: 'user', content: prompt }], temperature: 0.3, max_tokens: 6000, ...(/gpt-oss/.test(m) ? { reasoning_effort: 'low' } : {}) };
+      const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { signal: ac.signal, method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({})); clearTimeout(to);
+      if (!r.ok) { err = `${m}: ${(j.error && j.error.message) || r.status}`.slice(0, 160); if (r.status === 401) throw new Error('Groq says the key is not valid. Check it in ⚙︎.'); continue; }
+      const txt = ((((j.choices || [])[0] || {}).message || {}).content || ''), mm = txt.match(/\{[\s\S]*\}/);
+      if (!mm) { err = m + ': no answer'; continue; }
+      let a; try { a = JSON.parse(mm[0]); } catch (e) { err = m + ': unreadable answer'; continue; }
+      return { day, at: Date.now(), m: 'Groq ' + m.split('/').pop(), grounded: false, a, src: [] };
+    } catch (e) { if (/not valid/.test(e.message)) throw e; err = m + ': ' + (e.name === 'AbortError' ? 'too slow' : e.message); }
+  }
+  throw new Error('Groq did not answer either (' + err + ').');
+}
 const GA = LS.get('gana', {}), GBUSY = {};
 let GMOD = LS.get('gmods', null);
 async function gemModels(key) {   // newest free Flash models this key can use (names change every few months, so ask Google)
@@ -2118,14 +2139,14 @@ Reply with ONLY one JSON object, no markdown fences:
 For peers: first row must be ${sym} itself, then the 4-6 closest LISTED Indian peers that make the SAME products for the same customers (like Screener's peer list, e.g. for a rail wagon maker: other wagon/rolling-stock makers), never a company just because its market cap is similar; the same-sector list above is only a help, any NSE/BSE stock is fine. kpis must be industry operating numbers (never P/E, ROCE, ROE, EPS, debt, market cap or holdings: the app shows those itself). Fill pe/roce (%)/mcap (₹ Cr)/de/prom (%) only from Google Search results, else null.`;
 }
 async function gemAsk(sym, force) {
-  const key = gem(); if (!key) { closeDrawer(); showSetup(true); window.scrollTo(0, 0); return; }
+  const key = gem(); if (!key && !grq()) { closeDrawer(); showSetup(true); window.scrollTo(0, 0); return; }
   const day = ist().date; if (!force && GA[sym] && GA[sym].day === day) return;
   GBUSY[sym] = 'Collecting the numbers…'; drawDrawer();
   try {
-    const f = await gemFacts(sym), prompt = gemPrompt(sym, f), models = gemOrder(await gemModels(key));
+    const f = await gemFacts(sym), prompt = gemPrompt(sym, f), models = key ? gemOrder(await gemModels(key)) : [];
     let out = null, err = '';
     // Google Search needs a paid key on today's free tier: try it once a day with one model, else answer from the app's own data
-    const tries = [...(LS.get('gnog', '') === day ? [] : [[models[0], true]]), ...models.map(m => [m, false])];
+    const tries = [...(LS.get('gnog', '') === day || !models.length ? [] : [[models[0], true]]), ...models.map(m => [m, false])];
     for (const [m, grounded] of tries) {
       GBUSY[sym] = `Asking Google Gemini${grounded ? ' (with Google Search)' : ''}… ${m}`; drawDrawer();
       for (const think of [true, false]) {
@@ -2149,6 +2170,7 @@ async function gemAsk(sym, force) {
       }
       if (out) break;
     }
+    if (!out && grq()) out = await groqAsk(grq(), prompt, day, m => { GBUSY[sym] = `Gemini's free limit is used up; asking Groq… ${m}`; drawDrawer(); });
     if (!out) throw new Error('Gemini did not answer (' + err + '). Free keys allow about 20 answers a day per model and reset each day; try again in a minute.');
     GA[sym] = out; const ks = Object.keys(GA).sort((a, b) => GA[b].at - GA[a].at); ks.slice(40).forEach(k => delete GA[k]); LS.set('gana', GA);
     delete GBUSY[sym];
@@ -2173,10 +2195,10 @@ function peerTable(sym, P, grounded) {   // peers + industry numbers from Gemini
 }
 function gemCard(sym) {
   const g = GA[sym], b = GBUSY[sym], a = g && g.a, s = v => esc(String(v == null ? '' : v));
-  const head = `<h3>🔍 Analysis <span class="r mute">Google Gemini${g ? ' · ' + dmyhm(g.at) : ''}</span></h3>`;
+  const head = `<h3>🔍 Analysis <span class="r mute">${g && /^Groq/.test(g.m) ? 'Groq' : 'Google Gemini'}${g ? ' · ' + dmyhm(g.at) : ''}</span></h3>`;
   if (!a) return `<div class="card" style="margin-top:14px">${head}${b ? `<div class="${b[0] === '⚠' ? 'dn' : 'mute'}" style="font-size:13px">${s(b)}</div>` : ''}
     ${!b || b[0] === '⚠' ? `<button class="btn pri" id="gemgo">🔍 Analyse ${s(sym)}</button>` : ''}
-    <p class="hint">${gem() ? 'Business, results, valuation, chart levels, news and whether it fits MID 10 / GROWTH 10, in plain English. Takes 10–40 seconds.' : 'Needs your free Google Gemini key once: tap the button, paste it in Settings.'}</p></div>`;
+    <p class="hint">${gem() || grq() ? 'Business, results, valuation, chart levels, news and whether it fits MID 10 / GROWTH 10, in plain English. Takes 10–40 seconds.' : 'Needs your free Google Gemini key once: tap the button, paste it in Settings.'}</p></div>`;
   const vc = { BUY: 'p-hold', ADD: 'p-hold', HOLD: 'p-blue', WATCH: 'p-watch', AVOID: 'p-sell', SELL: 'p-sell' }[String(a.verdict).toUpperCase()] || 'p-watch';
   const sec = (t, v) => v ? `<div style="margin-top:9px"><b>${t}</b><div>${s(v)}</div></div>` : '';
   const lv = a.levels || {}, fit = a.fit || {}, yn = v => /^\s*(yes|✅|💎 yes|🏆 yes)/i.test(String(v)) ? '✅' : '✗';
@@ -2212,7 +2234,7 @@ function bindSize(sym) {
 }
 
 
-const APPV = 'v12.9 · 9 Dec';
+const APPV = 'v12.10 · 9 Dec';
 function freshHtml() {
   const t = ist(), hm = ms => new Date(ms + 5.5 * 3600e3).toISOString().slice(11, 16);
   let pr;
