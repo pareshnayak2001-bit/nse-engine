@@ -39,7 +39,9 @@ fs.mkdirSync(OUT, { recursive: true });
     }
     await p.waitForTimeout(1500);
     const card = p.locator('#drawer .card', { hasText: '🔍 Analysis' }).first(); await card.scrollIntoViewIfNeeded();
-    await card.screenshot({ path: `${OUT}/${name}_analysis.png` });
+    const hh = await card.evaluate(e => e.getBoundingClientRect().height); const vp = p.viewportSize();
+    await p.setViewportSize({ width: vp.width, height: Math.max(vp.height, Math.ceil(hh) + 200) }); await p.waitForTimeout(800); await card.scrollIntoViewIfNeeded();
+    await card.screenshot({ path: `${OUT}/${name}_analysis.png` }); await p.setViewportSize(vp);
     await p.evaluate(() => document.getElementById('drawer').scrollTop = 0); await p.waitForTimeout(500);
     await p.screenshot({ path: `${OUT}/${name}_drawer_top.png` });
     const ga = await p.evaluate(() => localStorage.getItem('gana')); await ctx.close(); return ga;
