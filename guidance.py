@@ -16,7 +16,9 @@ Transcript: the newest of
   If a quarter has no transcript, its investor presentation (PPT) is used instead and the row says so.
 
 Gemini (free tier, GEMINI_API_KEY) writes, from the transcript only: tone (positive / mixed / cautious), a one-line outlook,
-the guidance numbers management gave (revenue / margin / capex / order book), and one thing to watch.
+the guidance numbers management gave (revenue / margin / capex / order book), one thing to watch,
+and the industry numbers it is judged on (kpis: order book, capacity use, AUM, ARPU ...; read by the app's 🔍 Analyse peer table).
+Older rows without kpis are read once more, GUIDANCE_REFILL (10) a run, without a Telegram message.
 A stock is redone only when a newer transcript appears, so after the first fill each run needs only a few calls.
 Output: state/guidance.csv (read by the live app: the stock's detail page shows a small 🎙 card)."""
 import os, re, io, json, glob, time, html as H, datetime as dt, urllib.request
@@ -26,7 +28,8 @@ import core
 OUT = core.paper_path('guidance.csv')
 N_STOCKS = int(os.environ.get('GUIDANCE_STOCKS', '150'))
 MAX_CALLS = int(os.environ.get('GUIDANCE_CALLS', '25'))
-COLS = ['symbol', 'call', 'kind', 'tone', 'outlook', 'numbers', 'watch', 'source', 'via', 'model', 'at']
+COLS = ['symbol', 'call', 'kind', 'tone', 'outlook', 'numbers', 'watch', 'kpis', 'source', 'via', 'model', 'at']
+REFILL = int(os.environ.get('GUIDANCE_REFILL', '10'))   # per run: older summaries redone once to add the industry numbers (kpis)
 
 def log(*a): core.log.info(' '.join(str(x) for x in a))
 
@@ -142,7 +145,10 @@ PROMPT = ("You read an Indian listed company's latest earnings-call {what} for a
           "\"outlook\": \"one plain sentence, max 28 words: what management expects next (demand, growth, margins)\", "
           "\"numbers\": \"guidance numbers management gave, max 4 short items joined by ' · ' (e.g. FY27 revenue growth 18-20% · "
           "EBITDA margin ~22% · capex Rs 400 Cr · order book Rs 3,200 Cr); empty string if they gave none\", "
-          "\"watch\": \"one risk or open question management raised, max 14 words\"}}\n"
+          "\"watch\": \"one risk or open question management raised, max 14 words\", "
+          "\"kpis\": \"the 2-4 operating numbers THIS industry is judged on, as stated in the {what}, each as 'name value (as of)', joined by ' · ' "
+          "(e.g. capital goods/rail: Order book Rs 25,600 Cr (Sep-26) · Order inflow Rs 2,100 Cr (Q2) · Capacity use 80%; lenders: AUM · NIM · GNPA; "
+          "telecom: ARPU; retail: same-store sales growth; FMCG: volume growth; pharma: US sales share); empty string if none were given\"}}\n"
           "tone: positive = raised or confident guidance; cautious = cut guidance, weak demand or big headwinds; else mixed.\n")
 
 def _models(key):
@@ -168,7 +174,7 @@ def gemini(key, models, sym, url, text, kind):
             clean = lambda k, n: re.sub(r'\s+', ' ', str(j.get(k, '') or '')).strip()[:n]
             tone = clean('tone', 10).lower(); tone = tone if tone in ('positive', 'mixed', 'cautious') else 'mixed'
             return {'call': clean('call', 20), 'tone': tone, 'outlook': clean('outlook', 260), 'numbers': clean('numbers', 260),
-                    'watch': clean('watch', 140), 'model': m}
+                    'watch': clean('watch', 140), 'kpis': clean('kpis', 260), 'model': m}
         except Exception as e:
             log(f'{sym}: Gemini via {m} failed: {type(e).__name__} {str(e)[:120]}')
             time.sleep(5)
@@ -181,9 +187,11 @@ def run(c):
     if not key: log('guidance: no GEMINI_API_KEY, skipped'); return
     syms, strong = stock_list()
     old = pd.read_csv(OUT, dtype=str).fillna('') if os.path.exists(OUT) else pd.DataFrame(columns=COLS)
+    old = old.reindex(columns=COLS, fill_value='')
+    nokpi = set(old.loc[old['kpis'] == '', 'symbol'])
     have = dict(zip(old['symbol'], old['source']))
     NSE = nse_transcripts(); models = _models(key)
-    todo = []
+    todo, refill = [], set()
     for s in syms:
         if time.time() - t0 > budget * 0.4: break
         try: sc = screener_concall(c, s)
@@ -196,7 +204,9 @@ def run(c):
         if src is None and sc and sc[2]: src = (month_of(sc[0]), sc[2], 'presentation', sc[0])
         if src is None: continue
         if src[0] and src[0] < dt.date.today() - dt.timedelta(days=270): continue   # no call in 9 months: nothing current to say
-        if have.get(s) == src[1]: continue
+        if have.get(s) == src[1]:
+            if s in nokpi and len(refill) < REFILL: refill.add(s); todo.append((s, src))   # same call, read once more for the industry numbers
+            continue
         todo.append((s, src))
     log(f'guidance: {len(syms)} stocks ({len(strong & set(syms))} strong businesses), {len(todo)} with a new transcript, up to {MAX_CALLS} calls this run')
     rows, calls = [], 0
@@ -214,11 +224,12 @@ def run(c):
     N = pd.concat([old[~old['symbol'].isin([r['symbol'] for r in rows])], pd.DataFrame(rows, columns=COLS)], ignore_index=True)[COLS]
     N.sort_values('symbol').to_csv(OUT, index=False)
     log(f'guidance: {len(rows)} new summaries ({calls} Gemini calls) in {time.time() - t0:.0f}s; {len(N)} stocks on file')
-    if rows:    # news bot only (never the portfolio bot): one message with the new summaries
-        H = set(holdings() + holdings('holdings_growth*.json')); rows.sort(key=lambda r: r['symbol'] not in H)
+    news = [r for r in rows if r['symbol'] not in refill]   # a refill is not new guidance: no Telegram for it
+    if news:    # news bot only (never the portfolio bot): one message with the new summaries
+        H = set(holdings() + holdings('holdings_growth*.json')); news.sort(key=lambda r: r['symbol'] not in H)
         icon = {'positive': '🟢', 'mixed': '🟡', 'cautious': '🔴'}
-        L = [f'🎙 New earnings-call guidance ({len(rows)} stocks)']
-        for r in rows[:25]:
+        L = [f'🎙 New earnings-call guidance ({len(news)} stocks)']
+        for r in news[:25]:
             L.append(f"{icon.get(str(r.get('tone', '')).lower(), '⚪')} {r['symbol']}{' ★' if r['symbol'] in H else ''} ({r.get('call', '')}): {str(r.get('outlook', ''))[:220]}")
         L.append('★ = in your portfolios. Info only. Full notes in the app (🎙).')
         try:
