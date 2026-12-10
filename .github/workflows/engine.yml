@@ -159,6 +159,14 @@ jobs:
         timeout-minutes: 20
         run: python themes.py
 
+      - name: 🛒 Everyday brands for the app (hand list + new consumer-brand listings found by Gemini, info only)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python brands.py
+
       - name: 🏷 Warning badges for the app (ASM, price band change, results soon, promoter SAST, insider filing, bulk/block deals; info only)
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
