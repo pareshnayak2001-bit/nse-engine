@@ -38,6 +38,8 @@ jobs:
           key: bt-data-v1-${{ github.run_id }}-q
           restore-keys: bt-data-v1-
       - name: Download NSE bhavcopies since 2013 (skips cached days)
+        continue-on-error: true
+        timeout-minutes: 15
         run: python backtest/fetch_history.py
       - name: Save NSE history cache
         if: always()

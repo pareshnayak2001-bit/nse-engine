@@ -17,7 +17,39 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 import core, stop_bt as sb
 
 t0 = time.time()
-c, A, O, H, Lo, TV, I = sb.load()
+def load_yf():
+    """Fallback when NSE's old bhavcopy archive refuses GitHub runners (10 Dec 2026: every pre-2024 file failed).
+    yfinance daily prices (split-adjusted) for today's NSE symbols. Survivorship caveat: stocks delisted since are missing."""
+    os.makedirs(sb.DATA, exist_ok=True); pk = os.path.join(sb.DATA, 'yf_prices.pkl')
+    if os.path.exists(pk): return pd.read_pickle(pk)
+    import yfinance as yf
+    syms = sorted(json.load(open(os.path.join(HERE, '..', 'state', 'nse_symbols.json'))).keys())
+    parts = {k: [] for k in ('Close', 'High', 'Low', 'Volume')}
+    for i in range(0, len(syms), 150):
+        ch = syms[i:i + 150]
+        try: y = yf.download([s + '.NS' for s in ch], start='2016-01-01', auto_adjust=True, progress=False, group_by='column', threads=True)
+        except Exception as e: sb.log('yf batch failed', i, e); continue
+        for k in parts:
+            if k in y: x = y[k].copy(); x.columns = [str(cc).replace('.NS', '') for cc in x.columns]; parts[k].append(x)
+        sb.log('yf', i + len(ch), '/', len(syms))
+    P = {k: pd.concat(v, axis=1).sort_index() for k, v in parts.items()}
+    P = {k: v.loc[:, ~v.columns.duplicated()] for k, v in P.items()}
+    ix = {}
+    for t, k in [('^CRSLDX', 'NIFTY500'), ('^NSEI', 'NIFTY50')]:
+        y = yf.download(t, start='2016-01-01', auto_adjust=True, progress=False)
+        if y is not None and len(y): ix[k] = y['Close'].squeeze()
+    P['I'] = pd.DataFrame(ix)
+    pd.to_pickle(P, pk); return P
+
+import glob as _g
+if len(_g.glob(os.path.join(sb.DATA, 'raw', '*.csv.gz'))) > 2000:
+    c, A, O, H, Lo, TV, I = sb.load(); SRC = 'NSE bhavcopies (delisted included)'
+else:
+    c = core.cfg(); P_ = load_yf(); A = P_['Close'].where(P_['Close'] > 0); A.index = pd.to_datetime(A.index).tz_localize(None)
+    A = A.loc[:, A.notna().sum() > 260]
+    H, Lo, V = [P_[k].reindex(columns=A.columns).set_axis(A.index) for k in ('High', 'Low', 'Volume')]
+    TV = A * V; I = P_['I'].copy(); I.index = pd.to_datetime(I.index).tz_localize(None); I = I.reindex(A.index).ffill()
+    SRC = 'yfinance (today\'s NSE symbols, delisted stocks missing)'
 dates = A.index; nD = len(dates)
 FROM = pd.Timestamp(os.environ.get('FROM', '2018-01-01'))
 Cf = A.ffill(limit=5); Hf = H.ffill(limit=5).reindex_like(A).fillna(Cf); Lf = Lo.ffill(limit=5).reindex_like(A).fillna(Cf)
@@ -206,9 +238,9 @@ def md(df):
 keep = ['group', 'n', '3m vs N500', '6m vs N500', '6m median vs N500', '6m beat %', '12m vs N500', '12m beat %', 'failed %', 'best gain in 6m (median)']
 txt = [f'# Quality breakout check ({dates[0].date()} data, events {FROM.date()} to {dates[-1].date()})', '',
        'Event study, research only. Returns from the close the day AFTER the breakout, before tax and costs; "vs N500" = stock return minus NIFTY 500 over the same days.',
-       f'EPS/P/E history found for {len(GS)} of {len(U)} stocks. Base = prior L-day high, base no deeper than 40%, close above 200-day average, >= Rs 3 Cr/day.', '',
+       f'Prices: {SRC}. EPS/P/E history found for {len(GS)} of {len(U)} stocks. Base = prior L-day high, base no deeper than 40%, close above 200-day average, >= Rs 3 Cr/day.', '',
        '## All variants', md(S[[k for k in keep if k in S]]), '', '## Halves (120-day base, 1.5x volume)', md(H2[[k for k in keep if k in H2]]), '',
-       '## By year (120-day base, 1.5x volume, 6 months vs NIFTY 500)', md(Yd.pivot(index='year', columns='group', values='6m vs N500').reset_index()), '',
+       '## By year (120-day base, 1.5x volume, 6 months vs NIFTY 500)', (md(Yd.pivot(index='year', columns='group', values='6m vs N500').reset_index()) if len(Yd) else '(no data)'), '',
        'Caveats: Screener P/E points may switch to new EPS at quarter end rather than publish date (small look-ahead in the P/E test). ',
        'Stocks Screener no longer lists have no EPS data, so quality groups lean toward survivors (compare with the "with EPS data" rows). ',
        'Overlapping events in the same months are not independent, so treat differences under ~3 points as noise.',
