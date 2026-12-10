@@ -1,0 +1,187 @@
+cat,symbol,brands
+Food & drinks,NESTLEIND,"Maggi, Nescafé, KitKat, Munch"
+Food & drinks,BRITANNIA,"Good Day, Marie Gold, 50-50, Tiger"
+Food & drinks,TATACONSUM,"Tata Tea, Tata Salt, Tetley, Himalayan, Ching's"
+Food & drinks,HINDUNILVR,"Surf Excel, Lux, Dove, Lipton, Kissan, Horlicks"
+Food & drinks,ITC,"Aashirvaad, Sunfeast, Bingo!, Classmate, Savlon"
+Food & drinks,VBL,"Pepsi, 7UP, Mountain Dew, Tropicana (bottler)"
+Food & drinks,JUBLFOOD,"Domino's, Popeyes, Dunkin'"
+Food & drinks,DEVYANI,"KFC, Pizza Hut, Costa Coffee"
+Food & drinks,SAPPHIRE,"KFC, Pizza Hut"
+Food & drinks,WESTLIFE,McDonald's (West & South)
+Food & drinks,BIKAJI,"Bikaji bhujia, namkeen"
+Food & drinks,HATSUN,"Arun Ice Creams, Arokya milk, Ibaco"
+Food & drinks,HERITGFOOD,"Heritage milk, curd"
+Food & drinks,DODLA,Dodla Dairy milk
+Food & drinks,AWL,"Fortune oil, atta, rice"
+Food & drinks,PATANJALI,"Patanjali / Ruchi oils, Nutrela"
+Food & drinks,MARICO,"Parachute, Saffola, Livon, Set Wet"
+Food & drinks,ZYDUSWELL,"Glucon-D, Complan, Nutralite, Everyuth"
+Food & drinks,BBTC,Britannia parent (Wadia)
+Food & drinks,UBL,"Kingfisher beer, Heineken"
+Food & drinks,UNITDSPR,"McDowell's, Royal Challenge, Johnnie Walker"
+Food & drinks,RADICO,"Magic Moments, 8PM, Rampur"
+Food & drinks,CCL,Continental Coffee
+Food & drinks,BECTORFOOD,"Cremica biscuits, English Oven bread"
+Food & drinks,LTFOODS,Daawat basmati rice
+Food & drinks,KRBL,India Gate basmati rice
+Food & drinks,GODREJAGRO,"Real Good chicken, Jersey milk, Yummiez"
+Home & personal care,DABUR,"Dabur Red, Real juice, Vatika, Odonil, Hajmola"
+Home & personal care,COLPAL,"Colgate, Palmolive"
+Home & personal care,GODREJCP,"Good Knight, HIT, Cinthol, Godrej No.1"
+Home & personal care,EMAMILTD,"Navratna, Boroplus, Zandu, Fair and Handsome"
+Home & personal care,JYOTHYLAB,"Ujala, Exo, Pril, Margo, Henko"
+Home & personal care,GILLETTE,"Gillette, Oral-B"
+Home & personal care,PGHH,"Vicks, Whisper"
+Home & personal care,HONASA,"Mamaearth, The Derma Co"
+Home & personal care,NYKAA,Nykaa beauty & fashion
+Home & personal care,BAJAJCON,Bajaj Almond Drops hair oil
+Health,APOLLOHOSP,Apollo hospitals & pharmacies
+Health,MEDPLUS,MedPlus pharmacies
+Health,LALPATHLAB,Dr Lal PathLabs tests
+Health,METROPOLIS,Metropolis lab tests
+Health,ABBOTINDIA,"Digene, Thyronorm, Vertin"
+Health,SANOFI,"Combiflam, Allegra"
+Home & paint,ASIANPAINT,"Asian Paints, Royale, Tractor Emulsion"
+Home & paint,BERGEPAINT,Berger Paints
+Home & paint,PIDILITIND,"Fevicol, M-Seal, Dr. Fixit, Fevikwik"
+Home & paint,HAVELLS,"Havells fans, Lloyd ACs, switches"
+Home & paint,CROMPTON,"Crompton fans, Butterfly kitchen"
+Home & paint,POLYCAB,"Polycab wires, fans"
+Home & paint,VOLTAS,"Voltas ACs, Voltas Beko"
+Home & paint,BLUESTARCO,"Blue Star ACs, water purifiers"
+Home & paint,WHIRLPOOL,"Whirlpool fridges, washing machines"
+Home & paint,TTKPRESTIG,Prestige pressure cookers
+Home & paint,HAWKINCOOK,"Hawkins cookers, Futura"
+Home & paint,BAJAJELEC,"Bajaj fans, mixers, Morphy Richards"
+Home & paint,VGUARD,"V-Guard stabilisers, fans, Sunflame"
+Home & paint,CERA,Cera sanitaryware
+Home & paint,KAJARIACER,Kajaria tiles
+Home & paint,SFL,"Sleepwell mattresses, Kurl-on"
+Home & paint,DIXON,"Makes phones/TVs for Samsung, Xiaomi, Motorola"
+Home & paint,AMBER,Makes ACs for many brands
+"Clothes, shoes, jewellery",TITAN,"Titan, Tanishq, Fastrack, Titan Eye+"
+"Clothes, shoes, jewellery",TRENT,"Westside, Zudio, Star Bazaar"
+"Clothes, shoes, jewellery",PAGEIND,"Jockey, Speedo"
+"Clothes, shoes, jewellery",ABFRL,"Pantaloons, Allen Solly, Van Heusen, Peter England"
+"Clothes, shoes, jewellery",BATAINDIA,"Bata, Hush Puppies, Power"
+"Clothes, shoes, jewellery",RELAXO,"Sparx, Flite, Bahamas"
+"Clothes, shoes, jewellery",METROBRAND,"Metro Shoes, Mochi, Crocs stores"
+"Clothes, shoes, jewellery",CAMPUS,Campus shoes
+"Clothes, shoes, jewellery",KALYANKJIL,"Kalyan Jewellers, Candere"
+"Clothes, shoes, jewellery",SENCO,Senco Gold & Diamonds
+"Clothes, shoes, jewellery",RAYMOND,Raymond suits & fabric
+"Clothes, shoes, jewellery",VMART,V-Mart value stores
+Shopping & online,DMART,DMart supermarkets
+Shopping & online,ETERNAL,"Zomato, Blinkit, District"
+Shopping & online,SWIGGY,"Swiggy, Instamart"
+Shopping & online,PAYTM,Paytm
+Shopping & online,POLICYBZR,"PolicyBazaar, PaisaBazaar"
+Shopping & online,INDIAMART,IndiaMART
+Shopping & online,NAUKRI,"Naukri, 99acres, Jeevansathi, Shiksha"
+Shopping & online,RELIANCE,"Jio, Reliance Retail, JioMart, Campa"
+Shopping & online,IRCTC,"Train tickets, Rail Neer"
+"Phone, TV, travel",BHARTIARTL,"Airtel mobile, broadband, DTH"
+"Phone, TV, travel",IDEA,Vi (Vodafone Idea)
+"Phone, TV, travel",INDIGO,IndiGo flights
+"Phone, TV, travel",PVRINOX,PVR INOX cinemas
+"Phone, TV, travel",SUNTV,Sun TV channels
+"Phone, TV, travel",ZEEL,"Zee TV, ZEE5"
+"Phone, TV, travel",NAZARA,Nazara games
+"Phone, TV, travel",INDHOTEL,"Taj, Vivanta, Ginger hotels"
+"Phone, TV, travel",LEMONTREE,Lemon Tree hotels
+"Phone, TV, travel",EIHOTEL,"Oberoi, Trident hotels"
+"Phone, TV, travel",THOMASCOOK,"Thomas Cook, SOTC holidays"
+"Phone, TV, travel",EASEMYTRIP,EaseMyTrip
+"Phone, TV, travel",GMRAIRPORT,Delhi & Hyderabad airports
+Cars & bikes,MARUTI,Maruti Suzuki cars
+Cars & bikes,M&M,"Mahindra Thar, Scorpio, XUV"
+Cars & bikes,TMPV,"Tata Nexon, Punch, Tiago (cars)"
+Cars & bikes,HYUNDAI,"Hyundai Creta, Venue, i20"
+Cars & bikes,HEROMOTOCO,"Hero Splendor, HF Deluxe"
+Cars & bikes,BAJAJ-AUTO,"Pulsar, Chetak, KTM"
+Cars & bikes,EICHERMOT,Royal Enfield
+Cars & bikes,TVSMOTOR,"TVS Jupiter, Apache, iQube"
+Cars & bikes,OLAELEC,Ola electric scooters
+Cars & bikes,MRF,MRF tyres
+Cars & bikes,APOLLOTYRE,Apollo tyres
+Cars & bikes,CEATLTD,CEAT tyres
+Cars & bikes,EXIDEIND,Exide batteries
+Cars & bikes,ARE&M,Amaron batteries
+Fuel & gas,IOC,"Indian Oil petrol pumps, Indane gas"
+Fuel & gas,BPCL,"Bharat Petroleum pumps, Bharatgas"
+Fuel & gas,HINDPETRO,"HP petrol pumps, HP Gas"
+Fuel & gas,IGL,"Indraprastha Gas (CNG, piped gas)"
+Fuel & gas,MGL,"Mahanagar Gas (CNG, piped gas)"
+Fuel & gas,CASTROLIND,Castrol engine oil
+Money,HDFCBANK,HDFC Bank
+Money,ICICIBANK,ICICI Bank
+Money,SBIN,SBI
+Money,KOTAKBANK,Kotak Mahindra Bank
+Money,AXISBANK,Axis Bank
+Money,BAJFINANCE,Bajaj Finance EMI card
+Money,LICI,LIC policies
+Money,SBICARD,SBI Card
+Money,HDFCLIFE,HDFC Life insurance
+Money,ICICIGI,ICICI Lombard insurance
+Money,STARHEALTH,Star Health insurance
+Money,MUTHOOTFIN,Muthoot gold loans
+Money,CDSL,Demat accounts
+Money,ANGELONE,Angel One trading app
+Money,BSE,BSE / Sensex
+Building,ULTRACEMCO,UltraTech cement
+Building,AMBUJACEM,Ambuja cement
+Building,SHREECEM,"Shree cement, Bangur"
+Building,ASTRAL,Astral pipes
+Building,SUPREMEIND,"Supreme pipes, furniture"
+Building,CENTURYPLY,CenturyPly
+Building,GREENPLY,Greenply
+Home & paint,LGEINDIA,"LG TVs, fridges, washing machines, ACs"
+Home & paint,IFBIND,"IFB washing machines, microwaves"
+Home & paint,CELLO,"Cello bottles, pens, Kleeno"
+Home & paint,FINCABLES,"Finolex wires, cables"
+Home & paint,FINPIPE,Finolex pipes
+Home & paint,SYMPHONY,Symphony air coolers
+Home & paint,EUREKAFORB,"Aquaguard, Eureka Forbes vacuum cleaners"
+Home & paint,ORIENTELEC,"Orient fans, lights"
+Home & paint,STOVEKRAFT,"Pigeon cookware, Gilma"
+Home & paint,EVEREADY,"Eveready batteries, torches"
+Home & paint,SOMANYCERA,Somany tiles
+"Clothes, shoes, jewellery",LENSKART,"Lenskart spectacles, John Jacobs"
+"Clothes, shoes, jewellery",MANYAVAR,"Manyavar, Mohey wedding wear"
+"Clothes, shoes, jewellery",ARVINDFASN,"U.S. Polo Assn., Arrow, Flying Machine"
+"Clothes, shoes, jewellery",VIPIND,"VIP, Skybags, Carlton bags"
+"Clothes, shoes, jewellery",SAFARI,"Safari suitcases, Genius, Genie"
+"Clothes, shoes, jewellery",GOCOLORS,Go Colors leggings
+"Clothes, shoes, jewellery",SHOPERSTOP,Shoppers Stop
+Shopping & online,MEESHO,Meesho shopping app
+Shopping & online,URBANCO,Urban Company home services
+Shopping & online,PWL,Physics Wallah classes
+Shopping & online,DOMS,"DOMS pencils, crayons"
+Shopping & online,SPENCERS,Spencer's supermarkets
+Shopping & online,IXIGO,"ixigo train, bus and flight app"
+Shopping & online,YATRA,Yatra travel bookings
+Shopping & online,NAVNETEDUL,"Navneet school books, Youva notebooks"
+Shopping & online,PINELABS,Pine Labs card machines at shops
+"Phone, TV, travel",NETWORK18,"CNBC-TV18, News18, Moneycontrol"
+"Phone, TV, travel",WONDERLA,Wonderla amusement parks
+"Phone, TV, travel",CHALET,Marriott/Westin hotels (Chalet)
+"Phone, TV, travel",MHRIL,Club Mahindra holidays
+Cars & bikes,ATHERENERG,Ather electric scooters
+Food & drinks,DIAMONDYD,"Yellow Diamond chips, Rings"
+Money,INDUSINDBK,IndusInd Bank
+Money,IDFCFIRSTB,IDFC First Bank
+Money,BANKBARODA,Bank of Baroda
+Money,CANBK,Canara Bank
+Money,YESBANK,Yes Bank
+Money,JIOFIN,"Jio Finance, JioBlackRock"
+Money,BAJAJFINSV,"Bajaj Finserv, Bajaj Allianz insurance"
+Money,SBILIFE,SBI Life insurance
+Money,TATACAP,Tata Capital loans
+Money,GROWW,Groww investing app
+Money,BAJAJHFL,Bajaj Housing Finance home loans
+Health,CIPLA,"Cipla medicines, Nicotex"
+Health,SUNPHARMA,"Sun Pharma medicines, Revital"
+Health,MANKIND,"Manforce, Prega News, Gas-O-Fast"
+Health,DRREDDY,Dr. Reddy's medicines
+Health,ZYDUSLIFE,Zydus medicines
