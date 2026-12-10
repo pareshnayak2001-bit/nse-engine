@@ -11,6 +11,7 @@ Patterns (latest day; liquid stocks only: >= Rs 5 Cr/day median traded value, pr
   3 weeks tight  last three weekly closes within 1.5% of each other, above the 50-day average
   NR7 / inside   today's range is the narrowest of 7 days, or an inside day, in an uptrend (above 50- and 200-day averages)
   Squeeze        10-day average range < 55% of the 50-day average range, within 15% of the 52-week high, above the 50-day average
+  9 Dec 2026: Near resistance, Shakeout 200 EMA, Gap filling, IPO setup, Accumulation, Highest volume (year / quarter)
 """
 import os, numpy as np, pandas as pd
 import core
@@ -165,6 +166,52 @@ def main():
     vs = ok & (V.iloc[-1] >= 3 * V.iloc[-51:-1].mean()) & (ch.iloc[-1] >= .03)
     for s in vs[vs.fillna(False)].index:
         add(s, 'Volume surge', H[s].iloc[-1], f'{V[s].iloc[-1] / V[s].iloc[-51:-1].mean():.1f}x normal volume, +{ch.iloc[-1][s] * 100:.1f}% today')
+
+    # ── 9 Dec 2026 (ChartsMaze-style watch screens; info only — the scorecard in backtest/results/entry_bt.json says which have any edge) ──
+    # Near resistance: a flat ceiling touched 3+ separate times in ~6 months, price within 5% below it, not broken yet
+    for s in C.columns[(ok & (px > s50)).fillna(False)]:
+        h = H[s].iloc[-123:-1].values
+        if np.isnan(h).sum() > 10: continue
+        res = np.nanmax(h); near = np.where(h >= .975 * res)[0]
+        touches = 1 + int((np.diff(near) > 5).sum()) if len(near) else 0
+        if touches >= 3 and near[0] <= len(h) - 20 and .95 * res <= px[s] < res:
+            add(s, 'Near resistance', res, f'{100 * (res / px[s] - 1):.1f}% below a ceiling touched {touches} times since {C.index[-123 + int(near[0])]:%d %b}')
+    # Shakeout 200 EMA: was above the 200-day EMA a month ago, closed below it in the last 5 days, back above today
+    e200 = Cf.ewm(span=200, adjust=False, min_periods=180).mean()
+    lowr = (Cf / e200).iloc[-6:-1].min()
+    so = ok & (lowr < .99) & (px > e200.iloc[-1]) & (Cf.iloc[-26] > e200.iloc[-26])
+    for s in so[so.fillna(False)].index:
+        add(s, 'Shakeout 200 EMA', H[s].iloc[-6:].max(), f'dipped to {100 * (lowr[s] - 1):.1f}% under the 200-day EMA, back above it today')
+    # Gap filling: a gap-up of the last 20 days (low above the previous high) that the price has come back to
+    for k in range(2, 21):
+        i = n - k; g = H.iloc[i - 1]
+        gf = ok & (L.iloc[i] > 1.01 * g) & (Cf.iloc[i] >= 1.03 * Cf.iloc[i - 1]) & (L.iloc[-1] <= 1.02 * g) & (px >= .97 * g)
+        for s in gf[gf.fillna(False)].index:
+            if not any(r['symbol'] == s and r['pattern'] == 'Gap filling' for r in rows):
+                add(s, 'Gap filling', g[s], f'back at the {C.index[i]:%d %b} gap ({g[s]:.1f}); a hold here keeps the gap as support', days=k - 1)
+    # IPO setups: listed within about a year, a flat ceiling since listing (2+ touches) or a tight last 10 days, near the high
+    nd = Cf.notna().sum(); hs = H.iloc[-1:].max()
+    for s in C.columns[(ok & (nd >= 20) & (nd <= 250)).fillna(False)]:
+        h = H[s].dropna().values; l = L[s].dropna().values
+        if len(h) < 20: continue
+        res = np.nanmax(h[:-1]); near = np.where(h[:-1] >= .975 * res)[0]; touches = 1 + int((np.diff(near) > 3).sum()) if len(near) else 0
+        t10 = (np.nanmax(h[-10:]) - np.nanmin(l[-10:])) / np.nanmax(h[-10:])
+        if px[s] < .85 * res or px[s] > 1.03 * res: continue
+        kind = [x for x, f in [('flat ceiling (%d touches)' % touches, touches >= 2 and px[s] < res), ('tight %.0f%% last 10 days' % (100 * t10), t10 <= .10)] if f]
+        if kind: add(s, 'IPO setup', res, f'listed {int(nd[s])} days ago; ' + ' + '.join(kind), tight=round(100 * float(t10), 1))
+    # Accumulation (volume footprint): up-day volume 1.5x down-day volume over 50 days, in a base near the high, above the 200-day average
+    upv = V.where(ch > 0, 0).iloc[-50:].sum(); dnv = V.where(ch < 0, 0).iloc[-50:].sum(); ud = upv / dnv.replace(0, np.nan)
+    acc = ok & (ud >= 1.5) & (px > s200n) & (px >= .75 * hi52) & (rng(-25, None) <= .20)
+    for s in acc[acc.fillna(False)].index:
+        add(s, 'Accumulation', H[s].iloc[-25:].max(), f'up-day volume {ud[s]:.1f}x down-day volume over 50 days, base {100 * rng(-25, None)[s]:.0f}% deep', tight=round(float(ud[s]), 2))
+    # Highest volume: the biggest volume day of the year (or quarter) in the last 5 days, on an up day
+    for lab, w in (('year', 250), ('quarter', 63)):
+        vm = V.iloc[-w:].max()
+        for k in range(1, 6):
+            hv = ok & (V.iloc[-k] >= vm) & (ch.iloc[-k] > 0)
+            for s in hv[hv.fillna(False)].index:
+                if not any(r['symbol'] == s and r['pattern'] == 'Highest volume' for r in rows):
+                    add(s, 'Highest volume', H[s].iloc[-k], f'biggest volume of the {lab} on {C.index[-k]:%d %b} (+{100 * ch.iloc[-k][s]:.1f}%)', days=k - 1)
 
     P = pd.DataFrame(rows)
     if P.empty: P = pd.DataFrame(columns=['symbol', 'pattern', 'close', 'pivot', 'to_pivot', 'detail', 'r6', 'cr_day', 'date', 'tight', 'days'])

@@ -123,7 +123,8 @@ def main():
         px = c_.iloc[i]
         return pd.DataFrame({'rs': rs_at(c_, i), 'a50': (px > ma50.iloc[i]).astype(float).where(ma50.iloc[i].notna()),
                              'nh': (px >= .9 * hi52.iloc[i]).astype(float), 'r21': 100 * (px / c_.iloc[i - 21] - 1),
-                             'r5': 100 * (px / c_.iloc[i - 5] - 1), 'r2': 100 * (px / c_.iloc[i - 2] - 1), 'grp': grp})
+                             'r5': 100 * (px / c_.iloc[i - 5] - 1), 'r2': 100 * (px / c_.iloc[i - 2] - 1),
+                             'r63': 100 * (px / c_.iloc[i - 63] - 1) if len(c_) > 63 - i else np.nan, 'grp': grp})
     S0, S2, S5, S20 = snap(-1), snap(-3), snap(-6), snap(-21)
 
     def groups(S):
@@ -135,6 +136,12 @@ def main():
         g['rank'] = g['score'].rank(ascending=False, method='first').astype(int)
         return g
     G, G2, G5, G20 = groups(S0), groups(S2), groups(S5), groups(S20)
+    try:   # 9 Dec 2026: industry 1-week / 1-month / 3-month performance + ranks (median stock), for rank columns on the app's lists
+        IR = S0.groupby('grp').agg(n=('r5', 'size'), r1w=('r5', 'median'), r1m=('r21', 'median'), r3m=('r63', 'median'))
+        IR = IR[IR['n'] >= MIN_N]
+        for k in ('1w', '1m', '3m'): IR['rk' + k] = IR['r' + k].rank(ascending=False, method='min')
+        IR['of'] = len(IR); IR.round(2).rename_axis('grp').to_csv(core.paper_path('industry_ranks.csv'))
+    except Exception as e: core.log.warning('industry ranks: %s', e)
     G = G.join(G5[['rank', 'score', 'pct50', 'pcthi', 'med_rs']].add_suffix('_5')).join(G20[['rank']].add_suffix('_20')).join(G2[['pct50']].add_suffix('_2'))
     G['chg'] = G['rank_5'] - G['rank']                       # + = climbed
     ds = G['score'] - G['score_5']

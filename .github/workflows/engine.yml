@@ -159,6 +159,12 @@ jobs:
         timeout-minutes: 20
         run: python themes.py
 
+      - name: 🏷 Warning badges for the app (ASM, price band change, results soon, promoter SAST, insider filing, bulk/block deals; info only)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python badges.py
+
       - name: 🎯 Tight setups (Manas Arora style) + paper book, 🏹 NITIN 9 paper book, then 🧭 verdicts and 📈 EPS up / P/E down for the app (info + paper only)
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
