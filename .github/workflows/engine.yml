@@ -173,14 +173,15 @@ jobs:
         timeout-minutes: 8
         run: python badges.py
 
-      - name: 🎯 Tight setups (Manas Arora style) + paper book, 🏹 NITIN 9 paper book, then 🧭 verdicts and 📈 EPS up / P/E down for the app (info + paper only)
+      - name: 🎯 Tight setups (Manas Arora style) + paper book, 🏹 NITIN 9 paper book, then 🧭 verdicts, 📈 EPS up / P/E down and ↗ improving flags for the app (info + paper only)
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         timeout-minutes: 15
         run: |
           python tight_setups.py || echo "tight setups failed"
           python nitin_book.py || echo "nitin book failed"
-          python verdict.py
+          python verdict.py || echo "verdicts failed"
+          python improving.py
 
       - name: BSE-only watch tab (stocks on BSE but not NSE)
         id: bse
