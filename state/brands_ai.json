@@ -1,0 +1,842 @@
+{
+"AASTHA": {
+"brands": "",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"ACEVECTOR": {
+"brands": "Fcuk, Unlimited",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"ADROITIND": {
+"brands": "Adroit Industries",
+"cat": "Cars & bikes",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"AMAGI": {
+"brands": "",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"ANNU": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"AONESTEELS": {
+"brands": "A-One Steels",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"ARCIL": {
+"brands": "Arcil",
+"cat": "Money",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"ARDEE": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"ARMEE": {
+"brands": "Armee Infotech",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"AUGMONT": {
+"brands": "Augmont GoldForYou",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"AYE": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"BCSSL": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"BHARATCOAL": {
+"brands": "",
+"cat": "Fuel & gas",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"BLEL": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"BLSPOLY": {
+"brands": "BLS Polymers",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"BONFIG": {
+"brands": "Bonfiglioli",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"BUILDPRO": {
+"brands": "Shankara Buildpro",
+"cat": "Home & paint",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"CLEANMAX": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"CMLL": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"CMPDI": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"CMRGREEN": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"CORDELIA": {
+"brands": "Cordelia Cruises",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"CRYSTALCP": {
+"brands": "Crystal Crop Protection",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"DECNGOLD": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"DEEPA": {
+"brands": "Deepa Jewellers",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"DHOOTTRANS": {
+"brands": "Dhoot Transmission",
+"cat": "Cars & bikes",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"EDELALTS": {
+"brands": "Edelweiss Alternatives",
+"cat": "Money",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"ELEVATE": {
+"brands": "Elevate Campuses",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"ENCUBE": {
+"brands": "Encube",
+"cat": "Health",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"ESDS": {
+"brands": "ESDS",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"FOODLINK": {
+"brands": "Foodlink, Catering",
+"cat": "Food & drinks",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"FRACTAL": {
+"brands": "",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"FUSIONCX": {
+"brands": "Fusion CX",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"GAJA": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"GAUDIUMIVF": {
+"brands": "Gaudium IVF",
+"cat": "Health",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"GERMAN": {
+"brands": "German Green Steel",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"GLASSWALL": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"GSPCROP": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"HDFIRE": {
+"brands": "HD Fire Protect",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"HEGRAPHITE": {
+"brands": "HEG",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"HEROMOTORS": {
+"brands": "Hero Motors",
+"cat": "Cars & bikes",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"HEXAGON": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"HORIZONIND": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"HTEL": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"IGLSPIRITS": {
+"brands": "IGL Spirits",
+"cat": "Food & drinks",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"INDOMIM": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"INNOVISION": {
+"brands": "",
+"cat": "Shopping & online",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"JNPR": {
+"brands": "Juniper Green Energy",
+"cat": "Fuel & gas",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"JPL": {
+"brands": "Jio, JioFiber, JioCinema",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"JSIPL": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"KANOHAR": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"KARAMTARA": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"KISSHT": {
+"brands": "Kissht, RING",
+"cat": "Money",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"KNACK": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"KUSUMGAR": {
+"brands": "",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"KWIL": {
+"brands": "Kwality Wall's, Cornetto, Magnum, Feast",
+"cat": "Food & drinks",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"LALITHAA": {
+"brands": "Lalithaa Jewellery",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"LASERPOWER": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"LCCPROJECT": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"LCL": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"LUMINO": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"MAHACOAL": {
+"brands": "Mahanadi Coalfields",
+"cat": "Fuel & gas",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"MANIKA": {
+"brands": "",
+"cat": "Home & paint",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"MANIPALHOS": {
+"brands": "Manipal Hospitals",
+"cat": "Health",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"MATANGI": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"MILKYMIST": {
+"brands": "Milky Mist",
+"cat": "Food & drinks",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"MKJEWELS": {
+"brands": "MK Sons Fine Jewels",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"MOLBIO": {
+"brands": "Truenat",
+"cat": "Health",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"MOMSBELIEF": {
+"brands": "Mom's Belief",
+"cat": "Health",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"MONEYVIEW": {
+"brands": "Moneyview",
+"cat": "Money",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"MONOMARK": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"MPIMANIPAL": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"MVELECTRO": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"NITYAS": {
+"brands": "Nityas Gems",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"OLIL": {
+"brands": "OneClick Logistics",
+"cat": "Shopping & online",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"OMNI": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"OMPOWER": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"ORIENTCABL": {
+"brands": "Orient Cables",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"PARASHLTH": {
+"brands": "Paras Hospitals",
+"cat": "Health",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"PERNIASPOP": {
+"brands": "Pernia's Pop-Up Shop",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"PNGSREVA": {
+"brands": "PNGS Reva",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"POWERICA": {
+"brands": "Powerica Gensets",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"PRANAV": {
+"brands": "Pranav Constructions",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"PRASOLCHEM": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"PRIORITY": {
+"brands": "Priority Jewels",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"RAMBHAJO": {
+"brands": "Rambhajos",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"RENTOMOJO": {
+"brands": "RentoMojo",
+"cat": "Shopping & online",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"RSL": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"RUNWALENTR": {
+"brands": "Runwal",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"SAIPARENT": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SBIFUNDS": {
+"brands": "SBI Mutual Fund",
+"cat": "Money",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"SEDEMAC": {
+"brands": "",
+"cat": "Cars & bikes",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SFCTECH": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SHADOWFAX": {
+"brands": "",
+"cat": "Shopping & online",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SHAHINVEST": {
+"brands": "Shah Investors",
+"cat": "Money",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SHANKESH": {
+"brands": "Shankesh Jewellers",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"SHIPROCKET": {
+"brands": "Shiprocket",
+"cat": "Shopping & online",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"SKYWAYS": {
+"brands": "Skyways Air Services",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SMT": {
+"brands": "Sahajanand Medical",
+"cat": "Health",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SONA": {
+"brands": "Sona Selection",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"SRIT": {
+"brands": "SRIT India",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SRTL": {
+"brands": "",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SSRETAIL": {
+"brands": "SS Retail",
+"cat": "Shopping & online",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"STEAMHOUSE": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SUNSHINE": {
+"brands": "Sunshine Pictures",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SWARA": {
+"brands": "Swara",
+"cat": "Home & personal care",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"SWASTIKAIN": {
+"brands": "Swastika Infra",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SYMBIOTEC": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"TCC": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"TECHNOCRAF": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"TEMPSENS": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"TONBO": {
+"brands": "Tonbo Imaging",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"TURTLEMINT": {
+"brands": "Turtlemint",
+"cat": "Money",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"VAML": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"VARMORA": {
+"brands": "Varmora Granito",
+"cat": "Home & paint",
+"checked": "2026-12-10",
+"everyday": true,
+"found": "2026-12-10"
+},
+"VEEGALAND": {
+"brands": "Veegaland Homes",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"VISL": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"VOGL": {
+"brands": "",
+"cat": "Fuel & gas",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"XTRANET": {
+"brands": "",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"ZETWERK": {
+"brands": "Zetwerk",
+"cat": "Building",
+"checked": "2026-12-10",
+"everyday": false,
+"found": ""
+}
+}

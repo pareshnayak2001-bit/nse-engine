@@ -1,6 +1,6 @@
 {
  "start": "2026-11-30",
- "cash": 156003.3926211999,
+ "cash": 148237.04152239993,
  "pos": {
   "SMSPHARMA": {
    "date": "2026-12-01",
@@ -13,27 +13,27 @@
    "qty0": 211,
    "cost": 105023.8785,
    "peak": 518.9,
-   "days": 6,
+   "days": 7,
    "be": false,
    "added": false,
-   "last": 501.75,
+   "last": 496.15,
    "stale": 0
   },
   "SAILIFE": {
    "date": "2026-12-02",
    "type": "TIGHT",
    "entry": 1877.5,
-   "stop": 1773.225,
+   "stop": 1885.01,
    "stop0": 1773.225,
    "r": 104.27500000000009,
    "qty": 70,
    "qty0": 70,
    "cost": 131687.85,
-   "peak": 2031.3,
-   "days": 5,
-   "be": false,
+   "peak": 2050.0,
+   "days": 6,
+   "be": true,
    "added": false,
-   "last": 2004.2,
+   "last": 2031.9,
    "stale": 0
   },
   "APLLTD": {
@@ -47,10 +47,10 @@
    "qty0": 164,
    "cost": 172577.2656,
    "peak": 1068.7,
-   "days": 5,
+   "days": 6,
    "be": false,
    "added": false,
-   "last": 1019.5,
+   "last": 1011.6,
    "stale": 0
   },
   "GESHIP": {
@@ -64,10 +64,10 @@
    "qty0": 55,
    "cost": 91603.842,
    "peak": 1750.0,
-   "days": 5,
+   "days": 6,
    "be": false,
    "added": false,
-   "last": 1725.9,
+   "last": 1624.0,
    "stale": 0
   },
   "ATHERENERG": {
@@ -81,10 +81,10 @@
    "qty0": 59,
    "cost": 120180.98220000001,
    "peak": 2063.6,
-   "days": 1,
+   "days": 2,
    "be": false,
    "added": false,
-   "last": 2006.0,
+   "last": 2035.0,
    "stale": 0
   },
   "CPPLUS": {
@@ -97,11 +97,11 @@
    "qty": 18,
    "qty0": 18,
    "cost": 81605.6856,
-   "peak": 4581.6,
-   "days": 1,
+   "peak": 4681.8,
+   "days": 2,
    "be": false,
    "added": false,
-   "last": 4528.5,
+   "last": 4418.8,
    "stale": 0
   },
   "MOTILALOFS": {
@@ -115,10 +115,11 @@
    "qty0": 92,
    "cost": 117949.428,
    "peak": 1290.9,
-   "days": 0,
+   "days": 1,
    "be": false,
    "added": false,
-   "last": 1279.5
+   "last": 1283.0,
+   "stale": 0
   }
  },
  "closed": [
@@ -160,14 +161,28 @@
    "r": -0.53,
    "days": 5,
    "added": false
+  },
+  {
+   "symbol": "UNIMECH",
+   "type": "TIGHT",
+   "in": "2026-12-10",
+   "entry": 1986.08,
+   "out": "2026-12-10",
+   "exit": 1868.53,
+   "why": "stop (same day)",
+   "pnl": -7766,
+   "r": -1.0,
+   "days": 0,
+   "added": false
   }
  ],
  "cool": {
   "ALIVUS": "2026-12-02",
-  "SAREGAMA": "2026-12-07"
+  "SAREGAMA": "2026-12-07",
+  "UNIMECH": "2026-12-10"
  },
- "gains": -23367.675478799967,
- "done": "2026-12-09",
+ "gains": -31134.026577599943,
+ "done": "2026-12-10",
  "events": [
   [
    "2026-12-01",
@@ -259,6 +274,27 @@
    "BUY",
    1279.5,
    "TIGHT, stop \u20b91199.50 (6.3% risk), 92 shares"
+  ],
+  [
+   "2026-12-10",
+   "SAILIFE",
+   "STOP\u2192BE",
+   1885.01,
+   "+1.5R reached"
+  ],
+  [
+   "2026-12-10",
+   "UNIMECH",
+   "BUY",
+   1986.08,
+   "TIGHT, stop \u20b91868.53 (5.9% risk), 62 shares"
+  ],
+  [
+   "2026-12-10",
+   "UNIMECH",
+   "EXIT",
+   1868.53,
+   "stop (same day), -1.0R, \u20b9-7,766"
   ]
  ],
  "params": {
@@ -275,8 +311,8 @@
   "tstop": 20,
   "cool": 10
  },
- "equity": 981870,
- "as_of": "2026-12-09",
+ "equity": 968019,
+ "as_of": "2026-12-10",
  "open_view": [
   {
    "symbol": "SMSPHARMA",
@@ -289,24 +325,24 @@
    "qty": 211,
    "added": false,
    "be": false,
-   "last": 501.75,
-   "r_now": 0.14,
-   "pnl_pct": 1.0
+   "last": 496.15,
+   "r_now": -0.02,
+   "pnl_pct": -0.1
   },
   {
    "symbol": "SAILIFE",
    "type": "TIGHT",
    "in": "2026-12-02",
    "entry": 1877.5,
-   "stop": 1773.22,
+   "stop": 1885.01,
    "stop0": 1773.22,
    "r_rs": 104.28,
    "qty": 70,
    "added": false,
-   "be": false,
-   "last": 2004.2,
-   "r_now": 1.22,
-   "pnl_pct": 6.7
+   "be": true,
+   "last": 2031.9,
+   "r_now": 1.48,
+   "pnl_pct": 8.2
   },
   {
    "symbol": "APLLTD",
@@ -319,9 +355,9 @@
    "qty": 164,
    "added": false,
    "be": false,
-   "last": 1019.5,
-   "r_now": -0.68,
-   "pnl_pct": -2.9
+   "last": 1011.6,
+   "r_now": -0.86,
+   "pnl_pct": -3.7
   },
   {
    "symbol": "GESHIP",
@@ -334,9 +370,9 @@
    "qty": 55,
    "added": false,
    "be": false,
-   "last": 1725.9,
-   "r_now": 0.48,
-   "pnl_pct": 3.8
+   "last": 1624.0,
+   "r_now": -0.29,
+   "pnl_pct": -2.3
   },
   {
    "symbol": "ATHERENERG",
@@ -349,9 +385,9 @@
    "qty": 59,
    "added": false,
    "be": false,
-   "last": 2006.0,
-   "r_now": -0.22,
-   "pnl_pct": -1.3
+   "last": 2035.0,
+   "r_now": 0.02,
+   "pnl_pct": 0.1
   },
   {
    "symbol": "CPPLUS",
@@ -364,9 +400,9 @@
    "qty": 18,
    "added": false,
    "be": false,
-   "last": 4528.5,
-   "r_now": 0.01,
-   "pnl_pct": 0.1
+   "last": 4418.8,
+   "r_now": -0.26,
+   "pnl_pct": -2.3
   },
   {
    "symbol": "MOTILALOFS",
@@ -379,12 +415,12 @@
    "qty": 92,
    "added": false,
    "be": false,
-   "last": 1279.5,
-   "r_now": 0.0,
-   "pnl_pct": 0.0
+   "last": 1283.0,
+   "r_now": 0.04,
+   "pnl_pct": 0.3
   }
  ],
- "alerted": "2026-12-09",
+ "alerted": "2026-12-10",
  "bench0": {
   "NIFTY500": 24389.8
  },
@@ -394,6 +430,12 @@
    981870,
    -1.81,
    -0.34
+  ],
+  [
+   "2026-12-10",
+   968019,
+   -3.2,
+   -1.14
   ]
  ]
 }
