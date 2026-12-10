@@ -7,6 +7,7 @@ Stocks: paper holdings, the Top 150 watch list, the Quality list and the whole a
 Fundamentals come from the public Screener company page (no login; cached in data/screener, refreshed when older than
 14 days, at most FUND_FETCH new pages per run, 8 s apart): price, market cap, P/E, book value, ROCE, ROE, TTM sales / profit /
 EPS, 3-year profit growth, borrowings vs equity, promoter / FII / DII holding and their change over the last quarter.
+Industry: Screener's peer breadcrumb (ind, ind_broad, ind_code) for the app's 👥 Peers card.
 Derived: PEG = P/E / 3-year profit growth, Graham value = sqrt(22.5 x EPS x book value) ("IV"), price / sales, shares (Cr).
 
 Rating (0-100, higher = better) = 50% fundamentals + 50% technicals, each a percentile within this list:
@@ -95,6 +96,7 @@ def parse(html):
     ra, _ = _table(html, 'ratios')
     rc = _row(ra, 'roce')
     if len(rc) >= 3: o['roce3'] = sum(rc[-3:]) / 3                  # 3-year average ROCE (for the 💎 Strong list)
+    if rc and o.get('roce') is None: o['roce'] = rc[-1]                # top box missing on some pages (~1 in 10): last year's ROCE
     bs, _ = _table(html, 'balance-sheet')
     eq, res, bor = _row(bs, 'equity capital'), _row(bs, 'reserves'), _row(bs, 'borrowings')
     if eq and res and bor and (eq[-1] + res[-1]) > 0: o['de'] = bor[-1] / (eq[-1] + res[-1])
@@ -104,6 +106,16 @@ def parse(html):
         if v:
             o[key] = v[-1]
             if len(v) > 1: o[key + '_chg'] = v[-1] - v[-2]
+    # Screener's own industry (the peer-comparison breadcrumb, e.g. Electrical Equipment > Heavy Electrical Equipment): links to
+    # /market/IN07/IN0701/IN070101/IN070101002/ ; the deepest code is the industry the Peers table groups by (app 👥 Peers card)
+    mk = {}
+    for code, name in re.findall(r'<a[^>]*href="/market/((?:IN\d+/)*IN\d+)/?"[^>]*>\s*([^<]{2,80}?)\s*</a>', html):
+        mk.setdefault(code, re.sub(r'\s+', ' ', name).replace('&amp;', '&').strip())
+    if mk:
+        deep = sorted(mk, key=lambda k: k.count('IN'))
+        o['ind'] = mk[deep[-1]]; o['ind_code'] = deep[-1].split('/')[-1]
+        if len(deep) > 1: o['ind_broad'] = mk[deep[-2]]
+    if o.get('pe') is None and o.get('price') and o.get('eps') and o['eps'] > 0: o['pe'] = round(o['price'] / o['eps'], 1)   # same gap: price / TTM EPS
     if o.get('price') and o.get('mcap'): o['shares_cr'] = o['mcap'] / o['price']
     if o.get('mcap') and o.get('sales'): o['ps'] = o['mcap'] / o['sales']
     if o.get('eps') and o.get('bv') and o['eps'] > 0 and o['bv'] > 0: o['iv'] = math.sqrt(22.5 * o['eps'] * o['bv'])
