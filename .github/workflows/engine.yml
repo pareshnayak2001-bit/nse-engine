@@ -241,7 +241,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for p in paper_log*.csv paper_nav*.csv latest_signal*.txt state; do if [ -e "$p" ]; then git add -A "$p"; fi; done
           if git diff --cached --quiet; then echo "nothing to commit"; else
-            git commit -m "paper run $(date +%Y-%m-%d)" && (git pull --rebase --quiet || true) && git push; fi
+            git commit -m "paper run $(date +%Y-%m-%d)"
+            # other workflows also write state/ files; on a clash this run's newer files win, and the push is retried
+            for i in 1 2 3 4 5; do
+              git rebase --abort 2>/dev/null || true
+              git fetch --quiet origin "${GITHUB_REF_NAME}" && git rebase --quiet -X theirs FETCH_HEAD && git push && exit 0
+              echo "push attempt $i failed, retrying"; sleep $((i * 10))
+            done
+            exit 1; fi
 
       - name: Upload logs
         if: always()
