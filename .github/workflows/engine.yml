@@ -242,6 +242,7 @@ jobs:
           for p in paper_log*.csv paper_nav*.csv latest_signal*.txt state; do if [ -e "$p" ]; then git add -A "$p"; fi; done
           if git diff --cached --quiet; then echo "nothing to commit"; else
             git commit -m "paper run $(date +%Y-%m-%d)"
+            git stash --include-untracked --quiet || true   # other files the run changed (not saved) would block the rebase
             # other workflows also write state/ files; on a clash this run's newer files win, and the push is retried
             for i in 1 2 3 4 5; do
               git rebase --abort 2>/dev/null || true
