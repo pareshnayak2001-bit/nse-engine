@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 10 Dec 2026 10:25 IST from the nse-engine; prices are NSE closing prices of Wed 09 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 10 Dec 2026 11:47 IST from the nse-engine; prices are NSE closing prices of Wed 09 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -35,7 +35,7 @@ Breadth trend, last 10 trading days (date, above_20dma_%, above_50dma_%, above_2
   2026-12-07, 55.6, 63.4, 61.8, 37, 9, 47, 4, 25921.2
   2026-12-08, 57.4, 65.0, 62.2, 25, 7, 35, 4, 25935.35
   2026-12-09, 55.8, 64.8, 63.2, 24, 11, 41, 4, 25963.35
-Crash engine (latest): date = 2026-12-10; NIFTY 500 = 24262.70; 200 DMA = 6.22; 500 DMA = 6.66; DMA chg 4d = 0.79; SIGNAL = -; VIX = 14.28; VIX change % = -1.20; TREND (dist. days 25d) = 0.00; Dollar/INR = -1.82; Dollar index = 1.81; Bond yield = -2.33; Gold = -3.73; Crude = -12.72; GSR risk = 🟠 HIGH RISK
+Crash engine (latest): date = 2026-12-10; NIFTY 500 = 24232.45; 200 DMA = 6.09; 500 DMA = 6.53; DMA chg 4d = 0.66; SIGNAL = -; VIX = 14.37; VIX change % = -0.50; TREND (dist. days 25d) = 0.00; Dollar/INR = -1.78; Dollar index = 1.72; Bond yield = -2.33; Gold = -3.75; Crude = -12.40; GSR risk = -
 Last crash-engine BUY/SELL signal (500-DMA 4-day change beyond ±1.7): SELL on 2026-12-04
 Sector strength (n stocks, average return % over 1 month = r1, 3 months = r3), strongest first:
   Textiles, 12, 10.78, 7.97
