@@ -13,6 +13,13 @@
 "everyday": false,
 "found": ""
 },
+"AADHARHFC": {
+"brands": "Aadhar Housing Finance",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "AARTIDRUGS": {
 "brands": "",
 "cat": "Health",
@@ -34,9 +41,37 @@
 "everyday": false,
 "found": ""
 },
+"AAVAS": {
+"brands": "Aavas Financiers",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"ABCAPITAL": {
+"brands": "Aditya Birla Capital, Aditya Birla Health Insurance, Aditya Birla Sun Life",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "ABDL": {
 "brands": "Officer's Choice, Sterling Reserve, Officer's Choice Blue",
 "cat": "Food & drinks",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"ABLBL": {
+"brands": "Louis Philippe, Van Heusen, Allen Solly, Peter England",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"ABREL": {
+"brands": "Birla Estates",
+"cat": "Building",
 "checked": "2026-12-11",
 "everyday": true,
 "found": "2026-12-11"
@@ -62,6 +97,13 @@
 "everyday": false,
 "found": ""
 },
+"ADVENZYMES": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "AEGISLOG": {
 "brands": "",
 "cat": "Fuel & gas",
@@ -83,6 +125,27 @@
 "everyday": false,
 "found": ""
 },
+"AIIL": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"AJANTPHARM": {
+"brands": "Ajanta Pharma, Met XL",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"AJAXENGG": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "AKUMS": {
 "brands": "",
 "cat": "Health",
@@ -97,6 +160,13 @@
 "everyday": false,
 "found": ""
 },
+"ALKEM": {
+"brands": "Pan, Pan-D, Clavam, Azee, Gemcal",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "AMAGI": {
 "brands": "",
 "cat": "Phone, TV, travel",
@@ -107,6 +177,13 @@
 "ANANDRATHI": {
 "brands": "",
 "cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"ANANTRAJ": {
+"brands": "",
+"cat": "Building",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -181,6 +258,13 @@
 "everyday": false,
 "found": ""
 },
+"ARYAMAN": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "ASAHIINDIA": {
 "brands": "AIS Windshield Experts, AIS Glass",
 "cat": "Cars & bikes",
@@ -191,6 +275,20 @@
 "ASTERDM": {
 "brands": "Aster Hospital, Aster Medcity",
 "cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"ATGL": {
+"brands": "Adani Total Gas, Adani CNG, Adani PNG",
+"cat": "Fuel & gas",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"AUBANK": {
+"brands": "AU Small Finance Bank, AU 0101",
+"cat": "Money",
 "checked": "2026-12-11",
 "everyday": true,
 "found": "2026-12-11"
@@ -216,6 +314,27 @@
 "everyday": false,
 "found": ""
 },
+"AVANTEL": {
+"brands": "",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"AVANTIFEED": {
+"brands": "",
+"cat": "Food & drinks",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"AVL": {
+"brands": "Aditya Vision",
+"cat": "Shopping & online",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "AYE": {
 "brands": "",
 "cat": "Money",
@@ -226,6 +345,13 @@
 "BAJAJHLDNG": {
 "brands": "",
 "cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"BALKRISIND": {
+"brands": "BKT Tires",
+"cat": "Cars & bikes",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -258,12 +384,33 @@
 "everyday": false,
 "found": ""
 },
+"BELRISE": {
+"brands": "",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "BHARATCOAL": {
 "brands": "",
 "cat": "Fuel & gas",
 "checked": "2026-12-10",
 "everyday": false,
 "found": ""
+},
+"BHARATFORG": {
+"brands": "",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"BHARTIHEXA": {
+"brands": "Airtel",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "BIOCON": {
 "brands": "",
@@ -279,12 +426,33 @@
 "everyday": false,
 "found": ""
 },
+"BLS": {
+"brands": "BLS International",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "BLSPOLY": {
 "brands": "BLS Polymers",
 "cat": "Building",
 "checked": "2026-12-10",
 "everyday": false,
 "found": ""
+},
+"BLUEJET": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"BLUESTONE": {
+"brands": "BlueStone",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "BONFIG": {
 "brands": "Bonfiglioli",
@@ -300,6 +468,13 @@
 "everyday": true,
 "found": "2026-12-11"
 },
+"BRIGADE": {
+"brands": "Brigade",
+"cat": "Building",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "BUILDPRO": {
 "brands": "Shankara Buildpro",
 "cat": "Home & paint",
@@ -307,12 +482,89 @@
 "everyday": true,
 "found": "2026-12-10"
 },
+"CAMS": {
+"brands": "myCAMS, CAMS",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"CANFINHOME": {
+"brands": "Can Fin Homes",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"CANHLIFE": {
+"brands": "Canara HSBC Life Insurance",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"CAPLIPOINT": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"CARTRADE": {
+"brands": "CarWale, BikeWale, CarTrade, OLX",
+"cat": "Shopping & online",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "CENTRALBK": {
 "brands": "Central Bank of India, Cent Mobile",
 "cat": "Money",
 "checked": "2026-12-11",
 "everyday": true,
 "found": "2026-12-11"
+},
+"CGCL": {
+"brands": "Capri Global",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"CHENNPETRO": {
+"brands": "",
+"cat": "Fuel & gas",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"CHOICEIN": {
+"brands": "Choice Broking, Choice FinX",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"CHOLAFIN": {
+"brands": "Cholamandalam, Chola Finance",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"CHOLAHLDNG": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"CIEINDIA": {
+"brands": "CIE Automotive",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
 },
 "CLEANMAX": {
 "brands": "",
@@ -342,6 +594,13 @@
 "everyday": false,
 "found": ""
 },
+"COALINDIA": {
+"brands": "",
+"cat": "Fuel & gas",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "COHANCE": {
 "brands": "",
 "cat": "Health",
@@ -352,6 +611,13 @@
 "COMSYN": {
 "brands": "",
 "cat": "Building",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"CONCORDBIO": {
+"brands": "",
+"cat": "Health",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -377,12 +643,33 @@
 "everyday": false,
 "found": ""
 },
+"CRAMC": {
+"brands": "Canara Robeco Mutual Fund",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"CRISIL": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "CRYSTALCP": {
 "brands": "Crystal Crop Protection",
 "cat": "Building",
 "checked": "2026-12-10",
 "everyday": false,
 "found": ""
+},
+"CUB": {
+"brands": "City Union Bank",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "CUPID": {
 "brands": "Cupid Condoms, Cupid Lubricants",
@@ -468,6 +755,20 @@
 "everyday": false,
 "found": ""
 },
+"EDELWEISS": {
+"brands": "Edelweiss Mutual Fund, Edelweiss Life Insurance",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"EIDPARRY": {
+"brands": "Parry's Sugar, Parry's Pure Home",
+"cat": "Food & drinks",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "ELEVATE": {
 "brands": "Elevate Campuses",
 "cat": "Phone, TV, travel",
@@ -482,10 +783,24 @@
 "everyday": false,
 "found": ""
 },
+"EMIL": {
+"brands": "Bajaj Electronics, Electronics Mart",
+"cat": "Shopping & online",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "ENCUBE": {
 "brands": "Encube",
 "cat": "Health",
 "checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"ENDURANCE": {
+"brands": "",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
 "everyday": false,
 "found": ""
 },
@@ -495,6 +810,13 @@
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
+},
+"ERIS": {
+"brands": "Glimisave, Eritel, Tendia",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "ESDS": {
 "brands": "ESDS",
@@ -509,6 +831,13 @@
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
+},
+"FEDERALBNK": {
+"brands": "Federal Bank, FedMobile",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "FIEMIND": {
 "brands": "",
@@ -566,6 +895,20 @@
 "everyday": false,
 "found": ""
 },
+"GABRIEL": {
+"brands": "",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"GAEL": {
+"brands": "",
+"cat": "Food & drinks",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "GAIL": {
 "brands": "GAIL, GAIL Gas",
 "cat": "Fuel & gas",
@@ -615,6 +958,13 @@
 "everyday": false,
 "found": ""
 },
+"GICRE": {
+"brands": "GIC Re",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "GKSL": {
 "brands": "Gujarat Kidney Hospital",
 "cat": "Health",
@@ -657,9 +1007,37 @@
 "everyday": false,
 "found": ""
 },
+"GODFRYPHLP": {
+"brands": "Marlboro, Four Square, Red & White, Cavanders, Funda Goli",
+"cat": "Food & drinks",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"GODREJPROP": {
+"brands": "Godrej Properties",
+"cat": "Building",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "GOKEX": {
 "brands": "",
 "cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"GOKULAGRO": {
+"brands": "Vitalite, Mahek, Zaika, Richfield",
+"cat": "Food & drinks",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"GRANULES": {
+"brands": "Granules India",
+"cat": "Health",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -671,12 +1049,26 @@
 "everyday": false,
 "found": ""
 },
+"GUJENERGY": {
+"brands": "",
+"cat": "Fuel & gas",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "HALDYNGL": {
 "brands": "",
 "cat": "Food & drinks",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
+},
+"HCG": {
+"brands": "HCG Cancer Centre, HCG Hospitals, Milann",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "HDFCAMC": {
 "brands": "HDFC Mutual Fund",
@@ -710,6 +1102,13 @@
 "brands": "",
 "cat": "Health",
 "checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"HFCL": {
+"brands": "",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
 "everyday": false,
 "found": ""
 },
@@ -748,8 +1147,22 @@
 "everyday": false,
 "found": ""
 },
+"IBULLSLTD": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "ICICIAMC": {
 "brands": "ICICI Prudential Mutual Fund, ICICI Pru MF",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"ICICILIFE": {
+"brands": "ICICI Prudential Life Insurance",
 "cat": "Money",
 "checked": "2026-12-11",
 "everyday": true,
@@ -762,9 +1175,23 @@
 "everyday": false,
 "found": ""
 },
+"IDBI": {
+"brands": "IDBI Bank",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "IDEAFORGE": {
 "brands": "",
 "cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"IEX": {
+"brands": "Indian Energy Exchange",
+"cat": "Money",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -775,6 +1202,20 @@
 "checked": "2026-12-10",
 "everyday": true,
 "found": "2026-12-10"
+},
+"IIFL": {
+"brands": "IIFL Finance, IIFL Gold Loan",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"IIFLCAPS": {
+"brands": "IIFL Securities",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "INDGN": {
 "brands": "",
@@ -804,6 +1245,13 @@
 "everyday": false,
 "found": ""
 },
+"INDUSTOWER": {
+"brands": "",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "INNOVISION": {
 "brands": "",
 "cat": "Shopping & online",
@@ -811,9 +1259,79 @@
 "everyday": false,
 "found": ""
 },
+"IOB": {
+"brands": "Indian Overseas Bank",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"IOLCP": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"IPCALAB": {
+"brands": "Zerodol, Lariago, Folvite",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"IREDA": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"IRFC": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "ITCHOTELS": {
 "brands": "ITC Hotels, Welcomhotel, Fortune Hotels",
 "cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"ITI": {
+"brands": "",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"J&KBANK": {
+"brands": "J&K Bank",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"JAMNAAUTO": {
+"brands": "",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"JKTYRE": {
+"brands": "JK Tyre, Vikrant",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"JMFINANCIL": {
+"brands": "JM Financial",
+"cat": "Money",
 "checked": "2026-12-11",
 "everyday": true,
 "found": "2026-12-11"
@@ -846,6 +1364,13 @@
 "everyday": false,
 "found": ""
 },
+"JUSTDIAL": {
+"brands": "Justdial, JD Mart, JD Pay",
+"cat": "Shopping & online",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "KANOHAR": {
 "brands": "",
 "cat": "Building",
@@ -853,12 +1378,26 @@
 "everyday": false,
 "found": ""
 },
+"KANSAINER": {
+"brands": "Nerolac, Beauty, Impressions, Excel",
+"cat": "Home & paint",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "KARAMTARA": {
 "brands": "",
 "cat": "Building",
 "checked": "2026-12-10",
 "everyday": false,
 "found": ""
+},
+"KARURVYSYA": {
+"brands": "Karur Vysya Bank, KVB",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "KDDL": {
 "brands": "Ethos Watch Boutiques",
@@ -870,6 +1409,13 @@
 "KFINTECH": {
 "brands": "KFintech, KFINkart",
 "cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"KIMS": {
+"brands": "KIMS Hospitals",
+"cat": "Health",
 "checked": "2026-12-11",
 "everyday": true,
 "found": "2026-12-11"
@@ -930,12 +1476,33 @@
 "everyday": false,
 "found": ""
 },
+"KROSS": {
+"brands": "Kross",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"KSCL": {
+"brands": "",
+"cat": "Food & drinks",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "KSHINTL": {
 "brands": "",
 "cat": "Building",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
+},
+"KTKBANK": {
+"brands": "Karnataka Bank",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "KUSUMGAR": {
 "brands": "",
@@ -986,9 +1553,44 @@
 "everyday": false,
 "found": ""
 },
+"LEAPIND": {
+"brands": "LEAP India",
+"cat": "Shopping & online",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"LICHSGFIN": {
+"brands": "LIC Housing Finance",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"LODHA": {
+"brands": "Lodha, Lodha Palava",
+"cat": "Building",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "LOTUSDEV": {
 "brands": "",
 "cat": "Building",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"LTF": {
+"brands": "L&T Finance",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"LUMAXIND": {
+"brands": "Lumax",
+"cat": "Cars & bikes",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -1007,6 +1609,20 @@
 "everyday": false,
 "found": ""
 },
+"LUPIN": {
+"brands": "Lupin, Softovac, LupinLife",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"M&MFIN": {
+"brands": "Mahindra Finance",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "MAHABANK": {
 "brands": "Bank of Maharashtra, MahaBank",
 "cat": "Money",
@@ -1021,10 +1637,24 @@
 "everyday": false,
 "found": ""
 },
+"MANAPPURAM": {
+"brands": "Manappuram Finance, Manappuram Gold Loan",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "MANIKA": {
 "brands": "",
 "cat": "Home & paint",
 "checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"MANINDS": {
+"brands": "Man Industries",
+"cat": "Building",
+"checked": "2026-12-11",
 "everyday": false,
 "found": ""
 },
@@ -1035,9 +1665,23 @@
 "everyday": true,
 "found": "2026-12-10"
 },
+"MANORAMA": {
+"brands": "Manorama Industries",
+"cat": "Food & drinks",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "MARINE": {
 "brands": "",
 "cat": "Building",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"MARKSANS": {
+"brands": "",
+"cat": "Health",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -1056,6 +1700,13 @@
 "everyday": false,
 "found": ""
 },
+"MAXHEALTH": {
+"brands": "Max Healthcare, Max Hospital",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "MCX": {
 "brands": "",
 "cat": "Money",
@@ -1066,6 +1717,13 @@
 "MEDANTA": {
 "brands": "Medanta Hospital",
 "cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"MFSL": {
+"brands": "Max Life Insurance",
+"cat": "Money",
 "checked": "2026-12-11",
 "everyday": true,
 "found": "2026-12-11"
@@ -1105,6 +1763,13 @@
 "everyday": false,
 "found": ""
 },
+"MOBIKWIK": {
+"brands": "MobiKwik, Zaakpay",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "MOLBIO": {
 "brands": "Truenat",
 "cat": "Health",
@@ -1133,6 +1798,20 @@
 "everyday": false,
 "found": ""
 },
+"MOREPENLAB": {
+"brands": "Dr. Morepen, Burnol, Lemolate",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"MOTHERSON": {
+"brands": "",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "MOTILALOFS": {
 "brands": "Motilal Oswal",
 "cat": "Money",
@@ -1147,10 +1826,38 @@
 "everyday": false,
 "found": ""
 },
+"MRPL": {
+"brands": "",
+"cat": "Fuel & gas",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"MSUMI": {
+"brands": "",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "MVELECTRO": {
 "brands": "",
 "cat": "Building",
 "checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"NAM-INDIA": {
+"brands": "Nippon India Mutual Fund",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"NATCOPHARM": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-11",
 "everyday": false,
 "found": ""
 },
@@ -1196,9 +1903,44 @@
 "everyday": true,
 "found": "2026-12-10"
 },
+"NIVABUPA": {
+"brands": "Niva Bupa, ReAssure",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "NRL": {
 "brands": "",
 "cat": "Building",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"NUVAMA": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"OBEROIRLTY": {
+"brands": "Oberoi Realty, Oberoi Mall",
+"cat": "Building",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"OIL": {
+"brands": "",
+"cat": "Fuel & gas",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"OLECTRA": {
+"brands": "",
+"cat": "Cars & bikes",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -1231,6 +1973,13 @@
 "everyday": false,
 "found": ""
 },
+"ONGC": {
+"brands": "",
+"cat": "Fuel & gas",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "ORIENTCABL": {
 "brands": "Orient Cables",
 "cat": "Building",
@@ -1241,6 +1990,13 @@
 "ORIENTHOT": {
 "brands": "",
 "cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"PAISALO": {
+"brands": "Paisalo",
+"cat": "Money",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -1294,6 +2050,20 @@
 "everyday": false,
 "found": ""
 },
+"PGEL": {
+"brands": "PG Electroplast",
+"cat": "Home & personal care",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"PGHL": {
+"brands": "Evion, Neurobion, Polybion, Nasivion",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "PGIL": {
 "brands": "",
 "cat": "Clothes, shoes, jewellery",
@@ -1308,9 +2078,30 @@
 "everyday": true,
 "found": "2026-12-11"
 },
+"PIRAMALFIN": {
+"brands": "Piramal Finance",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "PNB": {
 "brands": "PNB, Punjab National Bank",
 "cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"PNBHOUSING": {
+"brands": "PNB Housing Finance",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"PNGJL": {
+"brands": "PNG Jewellers, P N Gadgil",
+"cat": "Clothes, shoes, jewellery",
 "checked": "2026-12-11",
 "everyday": true,
 "found": "2026-12-11"
@@ -1321,6 +2112,13 @@
 "checked": "2026-12-10",
 "everyday": true,
 "found": "2026-12-10"
+},
+"POLYMED": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
 },
 "POONAWALLA": {
 "brands": "Poonawalla Fincorp",
@@ -1364,6 +2162,13 @@
 "everyday": true,
 "found": "2026-12-11"
 },
+"PRICOLLTD": {
+"brands": "Pricol",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "PRIORITY": {
 "brands": "Priority Jewels",
 "cat": "Clothes, shoes, jewellery",
@@ -1385,12 +2190,33 @@
 "everyday": true,
 "found": "2026-12-11"
 },
+"PURVA": {
+"brands": "Puravankara, Provident",
+"cat": "Building",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "RACLGEAR": {
 "brands": "",
 "cat": "Cars & bikes",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
+},
+"RAILTEL": {
+"brands": "RailWire",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"RAINBOW": {
+"brands": "Rainbow Children's Hospital",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "RAMBHAJO": {
 "brands": "Rambhajos",
@@ -1401,6 +2227,13 @@
 },
 "RATNAVEER": {
 "brands": "",
+"cat": "Building",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"RAYMONDREL": {
+"brands": "Raymond Realty",
 "cat": "Building",
 "checked": "2026-12-11",
 "everyday": false,
@@ -1420,12 +2253,33 @@
 "everyday": true,
 "found": "2026-12-11"
 },
+"RECLTD": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"RELIGARE": {
+"brands": "Care Health Insurance, Religare Broking",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "RENTOMOJO": {
 "brands": "RentoMojo",
 "cat": "Shopping & online",
 "checked": "2026-12-10",
 "everyday": true,
 "found": "2026-12-10"
+},
+"RENUKA": {
+"brands": "Madhur Sugar",
+"cat": "Food & drinks",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "RKFORGE": {
 "brands": "",
@@ -1448,9 +2302,23 @@
 "everyday": false,
 "found": ""
 },
+"ROUTE": {
+"brands": "",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "RPEL": {
 "brands": "",
 "cat": "Building",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"RPTECH": {
+"brands": "",
+"cat": "Shopping & online",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -1497,6 +2365,20 @@
 "everyday": false,
 "found": ""
 },
+"SAMHI": {
+"brands": "",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"SAMMAANCAP": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "SANGAMIND": {
 "brands": "",
 "cat": "Clothes, shoes, jewellery",
@@ -1532,6 +2414,13 @@
 "everyday": true,
 "found": "2026-12-10"
 },
+"SCHAEFFLER": {
+"brands": "Schaeffler, LuK, INA, FAG",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "SEDEMAC": {
 "brands": "",
 "cat": "Cars & bikes",
@@ -1539,10 +2428,24 @@
 "everyday": false,
 "found": ""
 },
+"SENORES": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "SFCTECH": {
 "brands": "",
 "cat": "Building",
 "checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SGFIN": {
+"brands": "SG Finserve",
+"cat": "Money",
+"checked": "2026-12-11",
 "everyday": false,
 "found": ""
 },
@@ -1581,9 +2484,23 @@
 "everyday": true,
 "found": "2026-12-10"
 },
+"SHANTIGOLD": {
+"brands": "",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "SHARDAMOTR": {
 "brands": "",
 "cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"SHAREINDIA": {
+"brands": "",
+"cat": "Money",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -1609,9 +2526,37 @@
 "everyday": false,
 "found": ""
 },
+"SHRIPISTON": {
+"brands": "Shriram Pistons",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"SHRIRAMFIN": {
+"brands": "Shriram Finance",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"SHUKRAMED": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "SIGNATURE": {
 "brands": "Signature Global",
 "cat": "Building",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"SJS": {
+"brands": "SJS Enterprises",
+"cat": "Cars & bikes",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -1634,6 +2579,13 @@
 "brands": "Sahajanand Medical",
 "cat": "Health",
 "checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SOBHA": {
+"brands": "Sobha",
+"cat": "Building",
+"checked": "2026-12-11",
 "everyday": false,
 "found": ""
 },
@@ -1686,6 +2638,20 @@
 "everyday": true,
 "found": "2026-12-10"
 },
+"SSWL": {
+"brands": "Steel Strips Wheels",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"STAR": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "STEAMHOUSE": {
 "brands": "",
 "cat": "Building",
@@ -1700,6 +2666,20 @@
 "everyday": false,
 "found": ""
 },
+"STLTECH": {
+"brands": "STL",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"STYLAMIND": {
+"brands": "Stylam",
+"cat": "Building",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "STYLEBAAZA": {
 "brands": "Style Baazar, Express Baazar",
 "cat": "Clothes, shoes, jewellery",
@@ -1707,10 +2687,45 @@
 "everyday": true,
 "found": "2026-12-11"
 },
+"SUNDARMFIN": {
+"brands": "Sundaram Finance, Sundaram Mutual",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"SUNDRMFAST": {
+"brands": "Sundram Fasteners",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "SUNSHINE": {
 "brands": "Sunshine Pictures",
 "cat": "Phone, TV, travel",
 "checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"SUNTECK": {
+"brands": "Sunteck Realty, Sunteck City",
+"cat": "Building",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"SUPRIYA": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"SUVEN": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-11",
 "everyday": false,
 "found": ""
 },
@@ -1720,6 +2735,13 @@
 "checked": "2026-12-10",
 "everyday": true,
 "found": "2026-12-10"
+},
+"SWARAJ": {
+"brands": "Swaraj Suiting",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
 },
 "SWASTIKAIN": {
 "brands": "Swastika Infra",
@@ -1749,9 +2771,30 @@
 "everyday": false,
 "found": ""
 },
+"TARC": {
+"brands": "TARC",
+"cat": "Building",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"TATACOMM": {
+"brands": "Tata Communications",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "TATAINVEST": {
 "brands": "",
 "cat": "Money",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"TBOTEK": {
+"brands": "TBO.com",
+"cat": "Phone, TV, travel",
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
@@ -1770,10 +2813,24 @@
 "everyday": false,
 "found": ""
 },
+"TEJASNET": {
+"brands": "",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "TEMPSENS": {
 "brands": "",
 "cat": "Building",
 "checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"TENNIND": {
+"brands": "Tenneco",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
 "everyday": false,
 "found": ""
 },
@@ -1787,6 +2844,13 @@
 "THELEELA": {
 "brands": "The Leela, The Leela Palace",
 "cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"THYROCARE": {
+"brands": "Thyrocare, Aarogyam",
+"cat": "Health",
 "checked": "2026-12-11",
 "everyday": true,
 "found": "2026-12-11"
@@ -1805,12 +2869,33 @@
 "everyday": true,
 "found": "2026-12-11"
 },
+"TIPSMUSIC": {
+"brands": "Tips Music",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
+"TMB": {
+"brands": "Tamilnad Mercantile Bank",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
+},
 "TONBO": {
 "brands": "Tonbo Imaging",
 "cat": "Building",
 "checked": "2026-12-10",
 "everyday": false,
 "found": ""
+},
+"TORNTPHARM": {
+"brands": "Shelcal, Chymoral, Pantodac, Losar",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "TPLPLASTEH": {
 "brands": "",
@@ -1832,6 +2917,13 @@
 "checked": "2026-12-10",
 "everyday": true,
 "found": "2026-12-10"
+},
+"UCOBANK": {
+"brands": "UCO Bank",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "UDS": {
 "brands": "",
@@ -1860,6 +2952,13 @@
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
+},
+"UTIAMC": {
+"brands": "UTI Mutual Fund",
+"cat": "Money",
+"checked": "2026-12-11",
+"everyday": true,
+"found": "2026-12-11"
 },
 "VAML": {
 "brands": "",
@@ -1896,6 +2995,13 @@
 "everyday": false,
 "found": ""
 },
+"VIYASH": {
+"brands": "Viyash Scientific",
+"cat": "Health",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
 "VOGL": {
 "brands": "",
 "cat": "Fuel & gas",
@@ -1909,6 +3015,13 @@
 "checked": "2026-12-11",
 "everyday": true,
 "found": "2026-12-11"
+},
+"VTL": {
+"brands": "Vardhman",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-11",
+"everyday": false,
+"found": ""
 },
 "WAKEFIT": {
 "brands": "Wakefit, Wakefit Mattress, Wakefit Furniture",
@@ -1956,6 +3069,13 @@
 "brands": "Zetwerk",
 "cat": "Building",
 "checked": "2026-12-10",
+"everyday": false,
+"found": ""
+},
+"ZFCVINDIA": {
+"brands": "",
+"cat": "Cars & bikes",
+"checked": "2026-12-11",
 "everyday": false,
 "found": ""
 }
