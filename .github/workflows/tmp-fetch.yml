@@ -1,0 +1,13 @@
+name: tmp fetch screener samples
+on:
+  push:
+    branches: [claude/project-thread-op2ov3]
+    paths: [.github/workflows/tmp-fetch.yml]
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir out; for s in PRIZOR SKIPPER MARINE; do curl -sL -A "Mozilla/5.0 (Macintosh)" -o out/$s.html "https://www.screener.in/company/$s/consolidated/"; sleep 5; done; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: pages, path: out}
