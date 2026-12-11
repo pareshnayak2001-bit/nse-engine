@@ -7,6 +7,7 @@ Stocks: paper holdings, the Top 150 watch list, the Quality list and the whole a
 Fundamentals come from the public Screener company page (no login; cached in data/screener, refreshed when older than
 14 days, at most FUND_FETCH new pages per run, 8 s apart): price, market cap, P/E, book value, ROCE, ROE, TTM sales / profit /
 EPS, 3-year profit growth, borrowings vs equity, promoter / FII / DII holding and their change over the last quarter.
+Deep-verdict checks (deep_checks()): debt and its change, free cash flow by year, working-capital days, margins, share count growth.
 Industry: Screener's peer breadcrumb (ind, ind_broad, ind_code) for the app's 👥 Peers card.
 Derived: PEG = P/E / 3-year profit growth, Graham value = sqrt(22.5 x EPS x book value) ("IV"), price / sales, shares (Cr).
 
@@ -115,12 +116,75 @@ def parse(html):
         deep = sorted(mk, key=lambda k: k.count('IN'))
         o['ind'] = mk[deep[-1]]; o['ind_code'] = deep[-1].split('/')[-1]
         if len(deep) > 1: o['ind_broad'] = mk[deep[-2]]
+    o.update(deep_checks(html))
     if o.get('pe') is None and o.get('price') and o.get('eps') and o['eps'] > 0: o['pe'] = round(o['price'] / o['eps'], 1)   # same gap: price / TTM EPS
     if o.get('price') and o.get('mcap'): o['shares_cr'] = o['mcap'] / o['price']
     if o.get('mcap') and o.get('sales'): o['ps'] = o['mcap'] / o['sales']
     if o.get('eps') and o.get('bv') and o['eps'] > 0 and o['bv'] > 0: o['iv'] = math.sqrt(22.5 * o['eps'] * o['bv'])
     if o.get('pe') and o.get('pg3') and o['pg3'] > 0: o['peg'] = o['pe'] / o['pg3']
     return o
+
+def _ser(rows, heads, *names):
+    """[(period, value)] for the first row whose name starts with one of names, periods aligned to the table header."""
+    for n in names:
+        for k, v in rows.items():
+            if k.startswith(n): return [(h, x) for h, x in zip(heads[-len(v):] if len(heads) >= len(v) else heads, v)]
+    return []
+
+def deep_checks(html):
+    """🔍 Deep-verdict checks (11 Dec 2026, for the app's Analyse card): the things a headline hides. All from the same
+    cached Screener page: debt and its change, free cash flow (operating + investing cash) by year, working-capital /
+    debtor / inventory days, operating margin (year and latest quarter vs a year ago), share count growth (equity raises,
+    warrants, also bonus/split), and the latest periods so the app can show the data date."""
+    o = {}
+    pl, ph = _table(html, 'profit-loss'); q, qh = _table(html, 'quarters'); bs, bh = _table(html, 'balance-sheet')
+    cf, ch = _table(html, 'cash-flow'); ra, rh = _table(html, 'ratios')
+    last = lambda S: [(h, x) for h, x in S if x is not None]
+    bor = last(_ser(bs, bh, 'borrowings'))
+    if bor:
+        o['debt'] = bor[-1][1]; o['bs_date'] = bor[-1][0]
+        if len(bor) > 1: o['debt_prev'] = bor[-2][1]
+    eqc = last(_ser(bs, bh, 'equity capital'))
+    if len(eqc) >= 3: o['eqcap_raises'] = sum(1 for i in range(max(1, len(eqc) - 5), len(eqc)) if eqc[i][1] > eqc[i - 1][1] * 1.005)   # years the share capital grew (equity raise, warrants, bonus)
+    cfo, cfi = dict(last(_ser(cf, ch, 'cash from operating'))), dict(last(_ser(cf, ch, 'cash from investing')))
+    yrs = [h for h in cfo if h in cfi][-5:]
+    if yrs:
+        f = [cfo[h] + cfi[h] for h in yrs]
+        o['fcf'] = round(f[-1], 2); o['fcf_neg'] = sum(1 for x in f if x < 0); o['fcf_yrs'] = len(f); o['cf_date'] = yrs[-1]
+        o['fcf_hist'] = ';'.join(f'{h}:{x:g}' for h, x in zip(yrs, (round(v, 1) for v in f)))
+        o['cfo_hist'] = ';'.join(f'{h}:{cfo[h]:g}' for h in yrs)
+    for key, names in [('wc_days', ('working capital days',)), ('debtor_days', ('debtor days',)), ('inv_days', ('inventory days',)), ('ccc', ('cash conversion cycle',))]:
+        S = last(_ser(ra, rh, *names))
+        if S:
+            o[key] = S[-1][1]
+            if len(S) >= 3: o[key + '_prev'] = S[-3][1]      # two years earlier
+    opm = last(_ser(pl, ph, 'opm', 'financing margin'))
+    if opm: o['opm'] = opm[-1][1]
+    half = len(qh) >= 2 and _months_apart(qh[-2], qh[-1]) == 6     # SME companies report half-years: a year ago = 2 columns back
+    o['half'] = int(half); k = 3 if half else 5
+    qo = last(_ser(q, qh, 'opm', 'financing margin'))
+    if qo:
+        o['opm_q'] = qo[-1][1]; o['q_date'] = qo[-1][0]
+        if len(qo) >= k: o['opm_q_prev'] = qo[-k][1]
+    qs, qp = last(_ser(q, qh, 'sales', 'revenue')), last(_ser(q, qh, 'net profit'))
+    yoy = lambda S: round(100 * (S[-1][1] / S[-k][1] - 1), 1) if len(S) >= k and S[-k][1] and S[-k][1] > 0 else None
+    if qs: o['q_date'] = qs[-1][0]; o['qs_hist'] = ';'.join(f'{h}:{x:g}' for h, x in qs[-8:]); o['qs_yoy'] = yoy(qs)
+    if qp: o['qp_hist'] = ';'.join(f'{h}:{x:g}' for h, x in qp[-8:]); o['qp_yoy'] = yoy(qp)
+    an_s, an_p = last(_ser(pl, ph, 'sales', 'revenue')), last(_ser(pl, ph, 'net profit'))
+    if an_s: o['s_hist'] = ';'.join(f'{h}:{x:g}' for h, x in an_s[-6:])
+    if an_p: o['p_hist'] = ';'.join(f'{h}:{x:g}' for h, x in an_p[-6:])
+    # share count = profit / EPS, per year (Screener EPS is per share); growth over ~2 years = dilution from equity raises / warrants (bonus/split also show)
+    eps = dict(last(_ser(pl, ph, 'eps in rs'))); npd = dict(an_p)
+    sh = [(h, npd[h] / eps[h]) for h in eps if h in npd and eps[h] and npd[h] and eps[h] > 0 and npd[h] > 0]
+    if len(sh) >= 3 and sh[-3][1] > 0: o['sh_g2'] = round(100 * (sh[-1][1] / sh[-3][1] - 1), 1)
+    return o
+
+_MON = {m: i for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], 1)}
+def _months_apart(a, b):
+    try:
+        (ma, ya), (mb, yb) = [(_MON[x.split()[0][:3].lower()], int(x.split()[-1])) for x in (a, b)]
+        return (yb - ya) * 12 + mb - ma
+    except Exception: return None
 
 def excellent(o):
     """1 if the company passes the strict RPEL-like bar (see main), else 0. o = parse() output or a fund_app row."""
@@ -137,6 +201,9 @@ def pick():
             h = json.load(open(p))
             for s in list(h.get('units', {})) + list((h.get('pending') or {}).get('target', [])): S.setdefault(s, 'holding')
         except Exception: pass
+    dw = os.path.join(core.HERE, 'state', 'deep_watch.txt')     # stocks PARESH analysed in the app (deep.py): kept fresh too
+    if os.path.exists(dw):
+        for s in open(dw).read().split()[:300]: S.setdefault(s.strip(), 'deep')
     for f, why, n in [('watch150.csv', 'top150', 150), ('quality_app.csv', 'quality', 250), ('quality_list.csv', 'quality', 250), ('universe_board.csv', 'board', 1000)]:
         p = core.paper_path(f)
         if os.path.exists(p):
