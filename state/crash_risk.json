@@ -8,31 +8,31 @@
   {
    "name": "Emerging markets vs 200-day average",
    "risk_pct": 89.0,
-   "value": "Emerging markets -10.6% vs 200-day average"
+   "value": "Emerging markets -10.7% vs 200-day average"
   },
   {
    "name": "US VIX (global fear)",
-   "risk_pct": 87.0,
-   "value": "US VIX 26.2"
+   "risk_pct": 86.0,
+   "value": "US VIX 26.0"
   },
   {
    "name": "NIFTY daily swings (20-day)",
-   "risk_pct": 59.0,
+   "risk_pct": 60.0,
    "value": "16% yearly swing size"
   },
   {
    "name": "NIFTY vs its 200-day average",
-   "risk_pct": 35.0,
-   "value": "NIFTY +7.8% vs 200-day average"
+   "risk_pct": 34.0,
+   "value": "NIFTY +8.0% vs 200-day average"
   },
   {
    "name": "Rupee move vs dollar (3 months)",
-   "risk_pct": 16.0,
-   "value": "Rupee stronger by 2.1% in 3 months"
+   "risk_pct": 15.0,
+   "value": "Rupee stronger by 2.3% in 3 months"
   }
  ],
  "early_warning": false,
- "breadth200": 62.8,
+ "breadth200": 61.8,
  "early_warning_text": "Off: rally is broad (or NIFTY is not near its high).",
  "levels": {
   "LOW": "<50",
@@ -1085,10 +1085,10 @@
  "note": "Info only. Backtest 2007-2026: this score describes stress now; no free input reliably predicts a 10% fall in advance. MID 10 keeps its breadth/gold rule.",
  "vix_rule": {
   "state": "IN",
-  "vix": 14.88,
+  "vix": 14.85,
   "peak": null,
   "since": null,
-  "text": "IN: no sudden VIX jump. Exit signal if India VIX rises 5+ points in 2 days (now 14.9). Info only.",
+  "text": "IN: no sudden VIX jump. Exit signal if India VIX rises 5+ points in 2 days (now 14.8). Info only.",
   "last_events": [
    [
     "2022-01-24",

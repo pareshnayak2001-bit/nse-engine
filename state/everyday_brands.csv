@@ -191,6 +191,7 @@ Money,ABCAPITAL,"Aditya Birla Capital, Aditya Birla Health Insurance, Aditya Bir
 Food & drinks,ABDL,"Officer's Choice, Sterling Reserve, Officer's Choice Blue",auto,2026-12-11
 "Clothes, shoes, jewellery",ABLBL,"Louis Philippe, Van Heusen, Allen Solly, Peter England",auto,2026-12-11
 Building,ABREL,Birla Estates,auto,2026-12-11
+Money,ABSLAMC,Aditya Birla Sun Life Mutual Fund,auto,2026-12-11
 "Clothes, shoes, jewellery",ACEVECTOR,"Fcuk, Unlimited",auto,2026-12-10
 Health,AJANTPHARM,"Ajanta Pharma, Met XL",auto,2026-12-11
 Health,ALKEM,"Pan, Pan-D, Clavam, Azee, Gemcal",auto,2026-12-11
@@ -200,6 +201,7 @@ Fuel & gas,ATGL,"Adani Total Gas, Adani CNG, Adani PNG",auto,2026-12-11
 Money,AUBANK,"AU Small Finance Bank, AU 0101",auto,2026-12-11
 "Clothes, shoes, jewellery",AUGMONT,Augmont GoldForYou,auto,2026-12-10
 Shopping & online,AVL,Aditya Vision,auto,2026-12-11
+Money,BANDHANBNK,Bandhan Bank,auto,2026-12-11
 Money,BANKINDIA,"Bank of India, BOI",auto,2026-12-11
 "Phone, TV, travel",BHARTIHEXA,Airtel,auto,2026-12-11
 "Phone, TV, travel",BLS,BLS International,auto,2026-12-11
@@ -215,6 +217,7 @@ Money,CHOICEIN,"Choice Broking, Choice FinX",auto,2026-12-11
 Money,CHOLAFIN,"Cholamandalam, Chola Finance",auto,2026-12-11
 "Phone, TV, travel",CORDELIA,Cordelia Cruises,auto,2026-12-10
 Money,CRAMC,Canara Robeco Mutual Fund,auto,2026-12-11
+Money,CSBBANK,CSB Bank,auto,2026-12-11
 Money,CUB,City Union Bank,auto,2026-12-11
 Health,CUPID,"Cupid Condoms, Cupid Lubricants",auto,2026-12-11
 Money,DCBBANK,DCB Bank,auto,2026-12-11
@@ -224,8 +227,10 @@ Building,DLF,"DLF, DLF CyberHub, DLF Mall of India",auto,2026-12-11
 Money,EDELWEISS,"Edelweiss Mutual Fund, Edelweiss Life Insurance",auto,2026-12-11
 Food & drinks,EIDPARRY,"Parry's Sugar, Parry's Pure Home",auto,2026-12-11
 Shopping & online,EMIL,"Bajaj Electronics, Electronics Mart",auto,2026-12-11
+Money,EQUITASBNK,Equitas Small Finance Bank,auto,2026-12-11
 Health,ERIS,"Glimisave, Eritel, Tendia",auto,2026-12-11
 Money,FEDERALBNK,"Federal Bank, FedMobile",auto,2026-12-11
+Shopping & online,FIRSTCRY,"FirstCry, Babyhug",auto,2026-12-11
 Food & drinks,FOODLINK,"Foodlink, Catering",auto,2026-12-10
 Cars & bikes,FORCEMOT,"Force Traveller, Force Gurkha, Trax",auto,2026-12-11
 Health,FORTIS,Fortis Hospital,auto,2026-12-11
@@ -254,6 +259,8 @@ Money,J&KBANK,J&K Bank,auto,2026-12-11
 Cars & bikes,JKTYRE,"JK Tyre, Vikrant",auto,2026-12-11
 Money,JMFINANCIL,JM Financial,auto,2026-12-11
 "Phone, TV, travel",JPL,"Jio, JioFiber, JioCinema",auto,2026-12-10
+Money,JSFB,Jana Small Finance Bank,auto,2026-12-11
+Health,JSLL,Shuddhi Ayurveda,auto,2026-12-11
 Shopping & online,JUSTDIAL,"Justdial, JD Mart, JD Pay",auto,2026-12-11
 Home & paint,KANSAINER,"Nerolac, Beauty, Impressions, Excel",auto,2026-12-11
 Money,KARURVYSYA,"Karur Vysya Bank, KVB",auto,2026-12-11
@@ -285,6 +292,7 @@ Health,MOREPENLAB,"Dr. Morepen, Burnol, Lemolate",auto,2026-12-11
 Money,MOTILALOFS,Motilal Oswal,auto,2026-12-11
 Money,NAM-INDIA,Nippon India Mutual Fund,auto,2026-12-11
 Health,NH,"Narayana Health, Narayana Hrudayalaya",auto,2026-12-11
+Money,NIACL,New India Assurance,auto,2026-12-11
 "Clothes, shoes, jewellery",NITYAS,Nityas Gems,auto,2026-12-10
 Money,NIVABUPA,"Niva Bupa, ReAssure",auto,2026-12-11
 Building,OBEROIRLTY,"Oberoi Realty, Oberoi Mall",auto,2026-12-11
@@ -292,8 +300,10 @@ Food & drinks,PARAGMILK,"Gowardhan, Go Cheese, Pride of Cows, Avvatar",auto,2026
 Health,PARASHLTH,Paras Hospitals,auto,2026-12-10
 "Clothes, shoes, jewellery",PCJEWELLER,PC Jeweller,auto,2026-12-11
 "Clothes, shoes, jewellery",PERNIASPOP,Pernia's Pop-Up Shop,auto,2026-12-10
+Health,PFIZER,"Becosules, Gelusil, Corex",auto,2026-12-11
 Health,PGHL,"Evion, Neurobion, Polybion, Nasivion",auto,2026-12-11
 Shopping & online,PHOENIXLTD,"Phoenix Marketcity, Phoenix Palladium",auto,2026-12-11
+Food & drinks,PICCADIL,"Indri, Camikara",auto,2026-12-11
 Money,PIRAMALFIN,Piramal Finance,auto,2026-12-11
 Money,PNB,"PNB, Punjab National Bank",auto,2026-12-11
 Money,PNBHOUSING,PNB Housing Finance,auto,2026-12-11
@@ -308,6 +318,7 @@ Shopping & online,PROZONER,Prozone Mall,auto,2026-12-11
 "Phone, TV, travel",RAILTEL,RailWire,auto,2026-12-11
 Health,RAINBOW,Rainbow Children's Hospital,auto,2026-12-11
 "Clothes, shoes, jewellery",RAMBHAJO,Rambhajos,auto,2026-12-10
+"Clothes, shoes, jewellery",RAYMONDLSL,"Raymond, Park Avenue, Parx, ColorPlus",auto,2026-12-11
 Food & drinks,RBA,"Burger King, Popeyes",auto,2026-12-11
 Money,RBLBANK,"RBL Bank, MoBank",auto,2026-12-11
 Money,RELIGARE,"Care Health Insurance, Religare Broking",auto,2026-12-11
@@ -327,9 +338,11 @@ Shopping & online,SSRETAIL,SS Retail,auto,2026-12-10
 Building,SUNTECK,"Sunteck Realty, Sunteck City",auto,2026-12-11
 Home & personal care,SWARA,Swara,auto,2026-12-10
 Building,TARC,TARC,auto,2026-12-11
+"Clothes, shoes, jewellery",THANGAMAYL,Thangamayil Jewellery,auto,2026-12-11
 "Phone, TV, travel",THELEELA,"The Leela, The Leela Palace",auto,2026-12-11
 Health,THYROCARE,"Thyrocare, Aarogyam",auto,2026-12-11
 Food & drinks,TI,"Mansion House, Courrier Napoleon",auto,2026-12-11
+Cars & bikes,TIINDIA,"BSA, Hercules, Montra",auto,2026-12-11
 "Clothes, shoes, jewellery",TIMEX,"Timex, Helix",auto,2026-12-11
 "Phone, TV, travel",TIPSMUSIC,Tips Music,auto,2026-12-11
 Money,TMB,Tamilnad Mercantile Bank,auto,2026-12-11
@@ -337,10 +350,13 @@ Health,TORNTPHARM,"Shelcal, Chymoral, Pantodac, Losar",auto,2026-12-11
 Home & personal care,TRIDENT,"Trident Towels, Trident Spectra Paper",auto,2026-12-11
 Money,TURTLEMINT,Turtlemint,auto,2026-12-10
 Money,UCOBANK,UCO Bank,auto,2026-12-11
+Money,UJJIVANSFB,Ujjivan Small Finance Bank,auto,2026-12-11
 Money,UNIONBANK,"Union Bank of India, Vyom",auto,2026-12-11
 Money,UTIAMC,UTI Mutual Fund,auto,2026-12-11
+"Clothes, shoes, jewellery",V2RETAIL,V2 Retail,auto,2026-12-11
 Home & paint,VARMORA,Varmora Granito,auto,2026-12-10
 Health,VIJAYA,Vijaya Diagnostic Centre,auto,2026-12-11
+Shopping & online,VMM,Vishal Mega Mart,auto,2026-12-11
 "Phone, TV, travel",VRLLOG,"VRL Travels, VRL Logistics",auto,2026-12-11
 Home & personal care,WAKEFIT,"Wakefit, Wakefit Mattress, Wakefit Furniture",auto,2026-12-11
 Home & personal care,WELSPUNLIV,"Spaces, Welspun, Welspun Flooring",auto,2026-12-11
