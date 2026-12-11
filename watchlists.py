@@ -139,13 +139,30 @@ def ipo(c, days=365):
     symbol renames excluded). On the listing day NSE's 'previous close' is the IPO issue price."""
     import glob
     files = sorted(glob.glob(os.path.join(c['data']['path'], 'raw', '*.csv.gz')))
-    L = pd.concat([pd.read_csv(f, usecols=lambda k: k in ('date', 'SYMBOL', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL'), parse_dates=['date']) for f in files], ignore_index=True)
+    L = pd.concat([pd.read_csv(f, usecols=lambda k: k in ('date', 'SYMBOL', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL', 'HIGH'), parse_dates=['date']) for f in files], ignore_index=True)
     sc = core.symbol_changes(c); renamed = set(sc['new']) | set(sc['old'])
     first = L.groupby('SYMBOL')['date'].min()
     start = L['date'].min() + pd.Timedelta(days=20)                    # anything seen in the first weeks of the window is old
     cut = pd.Timestamp(dt.date.today() - dt.timedelta(days=days))
     new = first[(first > start) & (first >= cut) & ~first.index.isin(renamed)]
     A, TV = core.build_panel(c); Cf = A.ffill(limit=5); t = Cf.index[-1]
+    # 💪 strong new listing (11 Dec 2026, info only; the backtest of buying these early LOST to the 6-month rule):
+    # above listing-day high, within 10% of high since listing, above its 50-day (or since-listing) average, >= Rs 10 Cr/day,
+    # and return since day 5 in the top 20% of regular stocks' 6-month returns.
+    try:
+        okr = (A.notna().sum() >= 250) & (TV.tail(20).median() >= 1e8).reindex(A.columns).fillna(False) if len(Cf) > 127 else None
+        r6 = (Cf.iloc[-1] / Cf.iloc[-127] - 1)[okr] if okr is not None else pd.Series(dtype=float)
+        rs_cut = float(np.nanpercentile(r6.dropna(), 80)) if r6.notna().sum() > 50 else None
+    except Exception as e: core.log.warning('IPO RS cut failed: %s', e); rs_cut = None
+    def strong(px, list_hi, adv):
+        try: return _strong(px, list_hi, adv)
+        except Exception as e: core.log.warning('strong listing check failed: %s', e); return None, False
+    def _strong(px, list_hi, adv):
+        n = len(px)
+        if rs_cut is None or n < 20 or not list_hi or not (adv and adv >= 10): return None, False
+        now = float(px.iloc[-1]); ret = now / float(px.iloc[min(5, n - 21)]) - 1
+        ok = now > list_hi and now >= 0.9 * float(px.max()) and now > float(px.tail(50).mean()) and ret >= rs_cut
+        return round(ret * 100, 1), bool(ok)
     rows, recs = [], []
     for s, d0 in new.sort_values(ascending=False).items():
         r0 = L[(L['SYMBOL'] == s) & (L['date'] == d0)].iloc[0]
@@ -160,6 +177,8 @@ def ipo(c, days=365):
         adv = float(TV[s].tail(20).median()) / 1e7 if s in TV else None
         flag = ('🚀 new post-listing high' if new_hi else ('📈 above first-10-day high' if base_brk else ('🔻 below issue price' if issue and now < issue else '')))
         kind = 'IPO' if issue and 0.4 <= float(px.iloc[0]) / issue <= 3 else 'listing (demerger/other?)'
+        lh = float(r0['HIGH']) * k if 'HIGH' in r0 and pd.notna(r0['HIGH']) else None
+        ret5, st = strong(px, lh, adv)
         rows.append([*links(s), kind, str(d0.date()), n, round(issue, 2) if issue else '—', round(float(px.iloc[0]), 2),
                      round((float(px.iloc[0]) / issue - 1) * 100, 1) if issue else '—', round(now, 2),
                      round((now / issue - 1) * 100, 1) if issue else '—', round(hi, 2), round((now / hi - 1) * 100, 1),
@@ -167,19 +186,23 @@ def ipo(c, days=365):
         recs.append(dict(symbol=s, exch='NSE', kind=kind, listed=str(d0.date()), days=n, issue=round(issue, 2) if issue else None,
                          list_close=round(float(px.iloc[0]), 2), list_gain_pct=round((float(px.iloc[0]) / issue - 1) * 100, 1) if issue else None,
                          close=round(now, 2), gain_pct=round((now / issue - 1) * 100, 1) if issue else None, high=round(hi, 2),
-                         from_high_pct=round((now / hi - 1) * 100, 1), cr_day=round(adv, 1) if adv and adv == adv else None, signal=flag))
+                         from_high_pct=round((now / hi - 1) * 100, 1), cr_day=round(adv, 1) if adv and adv == adv else None, signal=flag,
+                         list_high=round(lh, 2) if lh else None, ret_since_d5=ret5, rs_cut=round(rs_cut * 100, 1) if rs_cut is not None else None, strong=int(st)))
     # BSE-only listings we track (NSE Ltd)
     p = core.paper_path('nse_ltd_bse.csv')
     if os.path.exists(p):
         h = pd.read_csv(p).sort_values('date'); cl = h['close'].astype(float)
         if len(h):
+            badv = h['value_rs'].astype(float).tail(20).median() / 1e7
+            bret, bst = strong(cl.reset_index(drop=True), float(h['high'].astype(float).iloc[0]), badv)
             rows.insert(0, ['NSE (BSE only)', '=HYPERLINK("https://www.screener.in/company/NSE/","Screener")', 'IPO (BSE)', h['date'].iloc[0], len(h), '—',
                             round(cl.iloc[0], 2), '—', round(cl.iloc[-1], 2), '—', round(cl.max(), 2), round((cl.iloc[-1] / cl.max() - 1) * 100, 1),
                             round(h['value_rs'].astype(float).tail(20).median() / 1e7, 1), '🚀 new post-listing high' if cl.iloc[-1] >= cl.max() and len(h) >= 15 else ''])
             recs.insert(0, dict(symbol='NSE', exch='BSE', kind='IPO (BSE only)', listed=h['date'].iloc[0], days=len(h), issue=None, list_close=round(cl.iloc[0], 2),
                                 list_gain_pct=None, close=round(cl.iloc[-1], 2), gain_pct=round((cl.iloc[-1] / cl.iloc[0] - 1) * 100, 1), high=round(cl.max(), 2),
                                 from_high_pct=round((cl.iloc[-1] / cl.max() - 1) * 100, 1), cr_day=round(h['value_rs'].astype(float).tail(20).median() / 1e7, 1),
-                                signal=rows[0][-1], date=h['date'].iloc[-1]))
+                                signal=rows[0][-1], date=h['date'].iloc[-1], list_high=round(float(h['high'].astype(float).iloc[0]), 2),
+                                ret_since_d5=bret, rs_cut=round(rs_cut * 100, 1) if rs_cut is not None else None, strong=int(bst)))
     hdr = ['Symbol (TradingView)', 'Screener', 'Type', 'Listing day', 'Trading days', 'Issue price', 'Listing-day close', 'Listing gain %', 'Close',
            'Gain vs issue %', 'High since listing', '% from high', 'Rs Cr/day', 'Signal']
     lines = [f'IPO tracker — mainboard stocks that listed in the last {days} days (newest first). Data to {t.date()}. INFO ONLY — not a portfolio.',
