@@ -33,10 +33,15 @@ sb.log('new listings in data', int(listed_late.sum()), f'{time.time()-t0:.0f}s')
 UK = os.environ.get('IPO_UNIV', 'mid'); UNI = {'mid': sb.UNIV['mid'], 'all': {'min_turnover_cr': 10}}[UK]
 NHOLD = 10 if UK == 'mid' else 20; FLOOR = UNI['min_turnover_cr'] * 1e7; SR = UNI.get('size_rank')
 AGES = [int(x) for x in os.environ.get('IPO_AGES', '42,63,126').split(',')]
-TAG = '' if UK == 'mid' and AGES == [63, 126] else f'_{UK}'
+STRONG = [int(x) for x in os.environ.get('IPO_STRONG_AGES', '').split(',') if x]   # 11 Dec 2026: 'strong listing' early entry
+TAG = ('' if UK == 'mid' and AGES == [63, 126] else f'_{UK}') + ('_strong' if STRONG else '')
+Hn = H.to_numpy(); lst_hi = Hn[np.minimum(first, len(dates) - 1), np.arange(len(cols))]   # listing-day high
+r6all = (Cf / Cf.shift(126) - 1).to_numpy()
 
 def scores(d, min_age):
     t = dates[d]
+    strong = False
+    if isinstance(min_age, tuple): min_age, strong = min_age
     reg = core.momentum_scores(F, t, c, UNI)          # regular ranking (unchanged)
     if min_age is None: return list(reg.index)
     # regular population (same eligibility as core) for size rank and z scale
@@ -48,7 +53,14 @@ def scores(d, min_age):
     if len(j) == 0: return list(reg.index)
     k0 = np.minimum(first[j] + 5, d - 20); k0 = np.maximum(k0, d - 126)
     ret = C[d, j] / C[k0, j] - 1; v = vol_short[d, j]
-    ok = np.isfinite(ret) & (C[d, j] > ma_short[d, j]) & (C[d, j] >= R['near_high'] * hi_since[d, j]) & (v <= F['vol'].loc[t][base].quantile(R['max_vol_quantile']))
+    ok = np.isfinite(ret) & (C[d, j] > ma_short[d, j])
+    if strong and min_age < 126:
+        # young listings (< 6 months) only if: above listing-day high, within 10% of high since listing,
+        # and return since day 5 beats 80% of regular stocks' 6-month return (high RS)
+        young = (d - first[j]) < 126
+        rs_cut = np.nanpercentile(r6all[d][base.to_numpy()], 80)
+        good = (C[d, j] > lst_hi[j]) & (C[d, j] >= 0.9 * hi_since[d, j]) & (ret >= rs_cut)
+        ok = ok & (~young | good) & (C[d, j] >= R['near_high'] * hi_since[d, j]) & (v <= F['vol'].loc[t][base].quantile(R['max_vol_quantile']))
     # size rank among regular eligible + IPOs
     pool = pd.concat([F['adv'].loc[t][base], pd.Series(adv[d, j], index=[cols[q] for q in j])])
     rk = pool.rank(ascending=False, method='first')
@@ -66,7 +78,8 @@ SIG = {k: set(int(v) for v in mk.groupby([dates.year, dates.month]).nth(k).value
 alld = [d for d in sorted(set().union(*SIG.values())) if dates[d] >= pd.Timestamp('2014-12-15')]
 
 NM = 'MID 10' if UK == 'mid' else 'ALL-SIZE 20'
-VAR = {f'{NM} (today: needs 1 year of prices)': None, **{f'{NM} + IPOs listed {a}+ trading days (~{a/21:.0f} months)': a for a in AGES}}
+VAR = {f'{NM} (today: needs 1 year of prices)': None, **{f'{NM} + IPOs listed {a}+ trading days (~{a/21:.0f} months)': a for a in AGES},
+       **{f'{NM} + STRONG IPOs from {a}+ days (~{a/21:.0f} mo), others 126+': (a, True) for a in STRONG}}
 RK = {k: {} for k in VAR}; ipo_in_top10 = {k: [] for k in VAR}
 for n_, d in enumerate(alld):
     for k, ma in VAR.items():
@@ -174,10 +187,12 @@ rows2 = []
 for key in VAR:
     for k in sb.OFFSETS:
         nav, tr, nst, _ = ns['simulate'](dates, Cx, Ox, Hx, Lx, None, RK[key], e, sig2[k], NHOLD, ('trail', .20), False, True, cash_rate=0.06)
-        st_, y = sb.stats(nav); rows2.append({'portfolio': key, 'offset': k, **st_, 'win_rate': np.mean(np.array(tr) > 0) if tr else np.nan})
+        st_, y = sb.stats(nav); yy = {yr: v for yr, v in zip(y.index.year, y.values)}
+        rows2.append({'portfolio': key, 'offset': k, **st_, 'y2018': yy.get(2018, np.nan), 'y2022': yy.get(2022, np.nan), 'y2024': yy.get(2024, np.nan), 'y2025': yy.get(2025, np.nan), 'win_rate': np.mean(np.array(tr) > 0) if tr else np.nan})
     sb.log('live', key, f'{time.time()-t0:.0f}s')
 S2 = pd.DataFrame(rows2).groupby('portfolio', sort=False).agg(cagr=('cagr', 'mean'), cmin=('cagr', 'min'), dd=('maxdd', 'mean'), ddw=('maxdd', 'min'),
-        wy=('worst_year', 'mean'), a=('cagr_2015_20', 'mean'), b=('cagr_2021_now', 'mean'), win=('win_rate', 'mean')).reset_index()
-L += ['', '## On the live exits (weekly SuperTrend + two-step gold)', '', '| Portfolio | %/yr | worst start | 2015-20 | 2021-now | worst fall avg / worst | worst year | win rate |', '|---|---|---|---|---|---|---|---|']
-L += [f"| {r.portfolio} | {p(r.cagr)} | {p(r.cmin)} | {p(r.a)} | {p(r.b)} | {p(r.dd)} / {p(r.ddw)} | {p(r.wy)} | {p(r.win)} |" for r in S2.itertuples()]
-open(os.path.join(sb.RES, 'ipo_summary' + TAG + '.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L[-6:]))
+        wy=('worst_year', 'mean'), a=('cagr_2015_20', 'mean'), b=('cagr_2021_now', 'mean'), win=('win_rate', 'mean'),
+        y18=('y2018', 'mean'), y22=('y2022', 'mean'), y24=('y2024', 'mean'), y25=('y2025', 'mean')).reset_index()
+L += ['', '## On the live exits (weekly SuperTrend + two-step gold)', '', '| Portfolio | %/yr | worst start | 2015-20 | 2021-now | worst fall avg / worst | worst year | 2018 | 2022 | 2024 | 2025 | win rate |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
+L += [f"| {r.portfolio} | {p(r.cagr)} | {p(r.cmin)} | {p(r.a)} | {p(r.b)} | {p(r.dd)} / {p(r.ddw)} | {p(r.wy)} | {p(r.y18)} | {p(r.y22)} | {p(r.y24)} | {p(r.y25)} | {p(r.win)} |" for r in S2.itertuples()]
+open(os.path.join(sb.RES, 'ipo_summary' + TAG + '.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L[-8:]))
