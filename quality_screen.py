@@ -6,8 +6,8 @@ Rules, exactly as his Screener query (all from the public Screener company page,
   Market cap > Rs 500 Cr · ROCE > 13% · profit growth 3 yrs > 13% · sales growth 3 yrs > 10% · debt / equity < 0.8 ·
   cash from operations last year > 0 · pledged % of promoter holding < 5 · change in promoter holding (last quarter) > -6 pts
 PASS = all rules. NEAR = misses exactly one rule (shown with the rule it misses), so he can see who is close to joining.
-Pledge: NSE's pledged-data filings (www.nseindia.com/api/corporate-pledgedata, % of promoter shares pledged). A company with no
-filing counts as 0%. If NSE does not answer, the last saved figures are used; a stock with no figure at all is not failed on it.
+Pledge: NSE's pledge disclosures per company (pledges(); % of promoter shares pledged), checked for stocks that pass the other
+rules, re-checked every 30 days. No filing = 0%. A stock not checked yet is not failed on pledge.
 Sales growth 3Y: Screener's box; when it is blank (gaps in the consolidated years) fund_app works it out from the yearly sales
 (sg3_calc = years used, 3, else 4 or 2) and the app marks it ≈.
 Stocks: everything in fund_app.csv (~950) plus every other cached Screener page (the 🌱 Growth universe, all NSE >= Rs 1 Cr/day).
@@ -60,45 +60,47 @@ def rd(name):
 def _norm(s): return re.sub(r'\b(the|ltd|limited|co|company|corporation|corp|india|inc)\b|[^a-z0-9]', '', str(s).lower())
 
 
-def pledges():
-    """{symbol: % of promoter shares pledged} from NSE filings, cached in state/pledge.csv (one fetch a day)."""
-    old = {}
+def pledges(syms, budget=None):
+    """{symbol: % of promoter shares pledged} from NSE's pledge disclosures, one call per company
+    (api/corporate-pledgedata?index=equities&symbol=X; field percPromoterShares = pledged promoter shares / promoter shares,
+    the same figure as Screener's 'Pledged percentage'). Cached in state/pledge.csv; each company is re-checked every 30 days,
+    at most PLEDGE_FETCH (default 150) calls a run, so the whole list fills over a few evenings. No filing = 0%."""
+    budget = int(os.environ.get('PLEDGE_FETCH', '150')) if budget is None else budget
+    C = {}
     if os.path.exists(PLEDGE):
         try:
-            P = pd.read_csv(PLEDGE); old = {r.symbol: float(r.pledge) for r in P.itertuples() if num(r.pledge) is not None}
-            if 'fetched' in P and len(P) and str(P['fetched'].iloc[0]) == str(dt.date.today()): return old, True
+            for r in pd.read_csv(PLEDGE).itertuples():
+                if num(r.pledge) is not None: C[r.symbol] = (float(r.pledge), str(r.fetched), str(getattr(r, 'shp', '') or ''))
         except Exception: pass
-    try:
-        from alerts import NSE
-        n = NSE(); J = n.get('corporate-pledgedata', index='equities') if n.ok else None
-        if not J or not (J.get('data') if isinstance(J, dict) else J):
-            t = dt.date.today(); J = n.get('corporate-pledgedata', index='equities', from_date=(t - dt.timedelta(days=400)).strftime('%d-%m-%Y'), to_date=t.strftime('%d-%m-%Y')) if n.ok else None
-    except Exception as e:
-        core.log.warning('pledge: NSE failed (%s)', e); J = None
-    rows = (J.get('data') if isinstance(J, dict) else J) or []
-    if not rows:
-        core.log.warning('pledge: no NSE data; using %d saved figures', len(old)); return old, bool(old)
-    names = {}
-    try:
-        for s, v in json.load(open(os.path.join(core.HERE, 'state', 'nse_symbols.json'))).items():
-            if isinstance(v, list) and len(v) > 1: names.setdefault(_norm(v[1]), s)
-    except Exception: pass
-    keys = list(rows[0].keys()); core.log.info('pledge: %d NSE rows, fields %s', len(rows), keys[:20])
-    kp = next((k for k in keys if re.search(r'perc.*promoter.*(share|pledg)|promoter.*pledg.*per|per.*pledg.*prom', k, re.I)), None) \
-        or next((k for k in keys if re.search(r'perc|per', k, re.I) and re.search(r'pledg|encumb', k, re.I)), None)
-    kd = next((k for k in keys if re.search(r'date|dt$', k, re.I)), None)
-    if not kp: core.log.warning('pledge: no %% field in %s', keys); return old, bool(old)
-    best = {}
-    for r in rows:
-        s = str(r.get('symbol') or '').strip() or names.get(_norm(r.get('comName') or r.get('companyName') or ''))
-        v = num(str(r.get(kp, '')).replace(',', '').replace('%', ''))
-        if not s or v is None: continue
-        d = pd.to_datetime(str(r.get(kd, '')), dayfirst=True, errors='coerce') if kd else pd.NaT
-        if s not in best or (pd.notna(d) and (pd.isna(best[s][1]) or d > best[s][1])): best[s] = (v, d)
-    out = {s: v for s, (v, _) in best.items()}
-    pd.DataFrame([{'symbol': s, 'pledge': v, 'fetched': str(dt.date.today())} for s, v in out.items()]).to_csv(PLEDGE, index=False)
-    core.log.info('pledge: %d companies with a pledge filing (%d at 5%%+)', len(out), sum(v >= 5 for v in out.values()))
-    return out, True
+    today = dt.date.today()
+    due = [s for s in syms if s not in C or (today - pd.Timestamp(C[s][1]).date()).days >= 30]
+    due.sort(key=lambda s: s in C)            # never-checked first
+    n = ok = 0
+    if due and budget > 0:
+        try:
+            from alerts import NSE
+            nse = NSE()
+        except Exception as e:
+            core.log.warning('pledge: NSE session failed (%s)', e); nse = None
+        if nse is not None and nse.ok:
+            for s in due[:budget]:
+                J = nse.get('corporate-pledgedata', index='equities', symbol=s); n += 1
+                rows = (J.get('data') if isinstance(J, dict) else J) if J is not None else None
+                if rows is None: continue           # no answer: try again next run
+                ok += 1
+                best, bd = 0.0, None
+                for r in rows or []:
+                    v = num(str(r.get('percPromoterShares', '')).replace(',', '').strip())
+                    d = pd.to_datetime(str(r.get('shp') or r.get('broadcastDt') or ''), dayfirst=True, errors='coerce')
+                    if v is None: continue
+                    if bd is None or (pd.notna(d) and d > bd): best, bd = v, d
+                C[s] = (best, str(today), '' if bd is None or pd.isna(bd) else str(bd.date()))
+                if n == 1: core.log.info('pledge: first answer for %s: %s rows%s', s, len(rows or []), (', fields ' + str(list(rows[0].keys())[:15])) if rows else '')
+    if C:
+        pd.DataFrame([{'symbol': s, 'pledge': v, 'fetched': f, 'shp': q} for s, (v, f, q) in C.items()]).to_csv(PLEDGE, index=False)
+    core.log.info('pledge: %d companies known (%d at 5%%+); %d asked now, %d answered; %d still to check',
+                  len(C), sum(v >= 5 for v, _, _ in C.values()), n, ok, len([s for s in syms if s not in C]))
+    return {s: v for s, (v, _, _) in C.items()}
 
 
 def universe(c):
@@ -118,7 +120,12 @@ def main():
     c = core.cfg(); core.setup_logging(c, 'quality_screen')
     U = universe(c)
     if not U: core.log.info('quality screen: no fundamentals yet'); return
-    PL, pl_ok = pledges()
+    cand = []                       # pledge is checked only for stocks that pass (or nearly pass) the other 7 rules
+    for s_, f_ in U.items():
+        bad = sum(1 for k, _, test, _ in RULES if k != 'pledge' and (num(f_.get(k)) is None or not test(num(f_.get(k)))))
+        if bad <= 1: cand.append(s_)
+    cand = sorted(set(cand) | {s_ for s_, o_ in (json.load(open(STATE)).get('stocks', {}) if os.path.exists(STATE) else {}).items() if o_.get('since')})
+    PL = pledges(cand)
     B = rd('universe_board.csv'); B = B.drop_duplicates('symbol').set_index('symbol') if not B.empty else pd.DataFrame()
     I = rd('improving.csv'); I = I.drop_duplicates('symbol').set_index('symbol') if not I.empty else pd.DataFrame()
     V = rd('verdicts.csv'); V = V.drop_duplicates('symbol').set_index('symbol') if not V.empty else pd.DataFrame()
@@ -138,7 +145,7 @@ def main():
 
     for s, f in U.items():
         vals = {k: num(f.get(k)) for k, *_ in RULES}
-        vals['pledge'] = PL.get(s, 0.0) if pl_ok else None
+        vals['pledge'] = PL.get(s)                    # None = not checked yet: not failed on it
         fails, unknown = [], []
         for k, lab, test, fmt in RULES:
             v = vals[k]
@@ -225,7 +232,7 @@ def main():
     n_in = int((D['status'] == 'PASS').sum())
     hist[:] = [h for h in hist if h[0] != today] + [[today, n_in, int((D['status'] == 'NEAR').sum())]]
     hist[:] = hist[-400:]
-    st.update(date=today, first=first, pledge_ok=pl_ok, rules=[r[1] for r in RULES])
+    st.update(date=today, first=first, pledge_known=sum(1 for x in PL if x in U), rules=[r[1] for r in RULES])
     json.dump(st, open(STATE, 'w'), separators=(',', ':'))
     L = rd('quality_screen_log.csv')
     if ev:
@@ -236,7 +243,7 @@ def main():
         L.to_csv(LOG, index=False)
     elif first: pd.DataFrame(columns=['date', 'symbol', 'event', 'detail']).to_csv(LOG, index=False)
     core.log.info('quality screen: %d pass, %d near (%d stocks checked, pledge %s); %d events today%s', n_in, int((D['status'] == 'NEAR').sum()),
-                  len(U), 'ok' if pl_ok else 'not available', len(ev), ' (first run: seeded, no alerts)' if first else '')
+                  len(U), f'{sum(1 for x in D.symbol if x in PL)} of {len(D)} checked', len(ev), ' (first run: seeded, no alerts)' if first else '')
     # Telegram digest (NEWS bot): only the big events, at most 12 lines
     T = [e for e in ev if e['event'] in TG_EVENTS]
     if T and os.environ.get('QUALITY_TG', '1') != '0':
