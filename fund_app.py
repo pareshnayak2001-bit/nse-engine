@@ -120,6 +120,8 @@ def parse(html):
         o['ind'] = mk[deep[-1]]; o['ind_code'] = deep[-1].split('/')[-1]
         if len(deep) > 1: o['ind_broad'] = mk[deep[-2]]
     o.update(deep_checks(html))
+    for k in ('sg3', 'pg3'):      # Screener's 3-year box blank: use the growth worked out from its yearly table (k + '_alt')
+        if o.get(k) is None and o.get(k + '_alt') is not None: o[k] = o[k + '_alt']; o[k + '_calc'] = o.get(k + '_alt_yrs', 3)
     if o.get('pe') is None and o.get('price') and o.get('eps') and o['eps'] > 0: o['pe'] = round(o['price'] / o['eps'], 1)   # same gap: price / TTM EPS
     if o.get('price') and o.get('mcap'): o['shares_cr'] = o['mcap'] / o['price']
     if o.get('mcap') and o.get('sales'): o['ps'] = o['mcap'] / o['sales']
@@ -176,6 +178,19 @@ def deep_checks(html):
     an_s, an_p = last(_ser(pl, ph, 'sales', 'revenue')), last(_ser(pl, ph, 'net profit'))
     if an_s: o['s_hist'] = ';'.join(f'{h}:{x:g}' for h, x in an_s[-6:])
     if an_p: o['p_hist'] = ';'.join(f'{h}:{x:g}' for h, x in an_p[-6:])
+    # 3-year growth worked out from the yearly figures (used only when Screener leaves its own 3-year box blank, which it does when
+    # the consolidated table has a gap in years): latest full year vs 3 years before; if that year is missing, 4 or 2 years before
+    for key, S in (('sg3_alt', an_s), ('pg3_alt', an_p)):
+        yv = {}
+        for h, x in S:
+            m = re.search(r'(?:Mar|Jun|Sep|Dec)\s+(\d{4})', str(h))
+            if m and 'TTM' not in str(h).upper(): yv[int(m.group(1))] = x
+        if not yv: continue
+        y1 = max(yv); v1 = yv[y1]
+        for n in (3, 4, 2):
+            v0 = yv.get(y1 - n)
+            if v0 and v0 > 0 and v1 and v1 > 0:
+                o[key] = round(100 * ((v1 / v0) ** (1 / n) - 1), 1); o[key + '_yrs'] = n; break
     # share count = profit / EPS, per year (Screener EPS is per share); growth over ~2 years = dilution from equity raises / warrants (bonus/split also show)
     eps = dict(last(_ser(pl, ph, 'eps in rs'))); npd = dict(an_p)
     sh = [(h, npd[h] / eps[h]) for h in eps if h in npd and eps[h] and npd[h] and eps[h] > 0 and npd[h] > 0]
