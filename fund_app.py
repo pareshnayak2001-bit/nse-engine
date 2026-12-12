@@ -86,8 +86,11 @@ def parse(html):
     if len(qp) >= 5: o['qp_g'] = yoy(qp, -1)
     if len(qp) >= 6: o['qp_prev'] = yoy(qp, -2)                     # the quarter before, to see acceleration
     for key, lab in [('pg', 'Compounded Profit Growth'), ('sg', 'Compounded Sales Growth')]:
-        for yrs in (3, 5):
-            m = re.search(lab + r'[\s\S]*?' + str(yrs) + r' Years:\s*</td>\s*<td>\s*(-?[\d.,]+)\s*%', html)
+        i = html.find(lab)
+        if i < 0: continue
+        seg = html[i:html.find('</table>', i) if html.find('</table>', i) > 0 else i + 3000]   # only this small table: a blank
+        for yrs in (3, 5):                                                                    # value must not pick up the next table's
+            m = re.search(str(yrs) + r' Years:\s*</td>\s*<td>\s*(-?[\d.,]+)\s*%', seg)
             if m: o[f'{key}{yrs}'] = _num(m.group(1))
     cf, _ = _table(html, 'cash-flow')
     cfo = _row(cf, 'cash from operating')
