@@ -1,0 +1,41 @@
+name: Check - 🔄 re-rating tag on real data (research branch only)
+on:
+  push:
+    branches: [claude/project-thread-n7fgps]
+    paths: ['rerating.py', '.github/workflows/rerating-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Restore price/fundamentals cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+      - name: Run rerating.py
+        run: |
+          git fetch -q origin main && git checkout origin/main -- state/fund_app.csv state/verdicts.csv
+          python rerating.py
+          cp state/rerating.csv backtest/results/rerating_live_check.csv
+          git checkout HEAD -- state/ 2>/dev/null || true
+      - name: Commit check output to this branch
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest/results/rerating_live_check.csv
+          git commit -m "rerating live check $(date +%Y-%m-%d_%H%M) [skip ci]" || echo "nothing to commit"
+          git pull --rebase || true
+          git push
