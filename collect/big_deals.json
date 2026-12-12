@@ -1,155 +1,82 @@
 {
- "day": "2026-12-10",
- "fii_net": 4985.56,
- "dii_net": 3944.39,
- "foreign_deal_net": -9197.7,
+ "day": "2026-12-11",
+ "fii_net": -444.45,
+ "dii_net": 1272.32,
+ "foreign_deal_net": 33.4,
  "stocks": [
   {
-   "symbol": "MPHASIS",
-   "name": "MphasiS Limited",
+   "symbol": "SHADOWFAX",
+   "name": "Shadowfax Technologies L",
    "kind": "block",
-   "mine": "",
-   "sell_cr": 11089.3,
-   "buy_cr": 9805.6,
-   "big": true,
+   "mine": "MID 10",
+   "sell_cr": 65.5,
+   "buy_cr": 65.5,
+   "big": false,
    "sell": [
     {
-     "who": "Bcp Topco Ix Pte. Ltd.",
+     "who": "Qualcomm Ventures Llc",
      "tag": "\ud83c\udf0d",
-     "cr": 11089.3,
-     "qty": 45260488,
-     "price": 2450.1,
-     "pct": 23.67,
+     "cr": 65.5,
+     "qty": 2180331,
+     "price": 300.4,
+     "pct": 0.37,
      "funds": 1
     }
    ],
    "buy": [
     {
-     "who": "Icici Prudential Mutual Fund",
-     "tag": "\ud83c\udfe6",
-     "cr": 1309.8,
-     "qty": 5346000,
-     "price": 2450.1,
-     "pct": 2.8,
-     "funds": 1
-    },
-    {
-     "who": "Bnp Paribas Arbitrage",
-     "tag": "",
-     "cr": 1103.0,
-     "qty": 4502000,
-     "price": 2450.1,
-     "pct": 2.35,
-     "funds": 1
-    },
-    {
-     "who": "Societe Generale",
+     "who": "Capital Group",
      "tag": "\ud83c\udf0d",
-     "cr": 1048.2,
-     "qty": 4278000,
-     "price": 2450.1,
-     "pct": 2.24,
-     "funds": 1
-    },
-    {
-     "who": "Edelweiss Mutual Fund",
-     "tag": "\ud83c\udfe6",
-     "cr": 798.7,
-     "qty": 3260000,
-     "price": 2450.1,
-     "pct": 1.71,
-     "funds": 1
+     "cr": 65.5,
+     "qty": 2180331,
+     "price": 300.4,
+     "pct": 0.37,
+     "funds": 2
     }
    ]
   },
   {
-   "symbol": "MEESHO",
-   "name": "Meesho Limited",
-   "kind": "block",
-   "mine": "",
-   "sell_cr": 3731.1,
-   "buy_cr": 1865.6,
-   "big": true,
-   "sell": [
-    {
-     "who": "Elevation Capital V Limited",
-     "tag": "",
-     "cr": 1865.6,
-     "qty": 70000000,
-     "price": 266.51,
-     "pct": 1.51,
-     "funds": 1
-    },
-    {
-     "who": "Peak Xv Partners Investments V",
-     "tag": "\ud83c\udf0d",
-     "cr": 1865.6,
-     "qty": 70000000,
-     "price": 266.51,
-     "pct": 1.51,
-     "funds": 1
-    }
-   ],
-   "buy": [
-    {
-     "who": "Societe Generale",
-     "tag": "\ud83c\udf0d",
-     "cr": 359.1,
-     "qty": 13473959,
-     "price": 266.51,
-     "pct": 0.29,
-     "funds": 1
-    },
-    {
-     "who": "Bnp Paribas Financial Markets-Odi",
-     "tag": "",
-     "cr": 211.4,
-     "qty": 7933725,
-     "price": 266.51,
-     "pct": 0.17,
-     "funds": 1
-    },
-    {
-     "who": "Goldman Sachs Bank Europe Se - Odi",
-     "tag": "",
-     "cr": 211.4,
-     "qty": 7933724,
-     "price": 266.51,
-     "pct": 0.17,
-     "funds": 1
-    },
-    {
-     "who": "Goldman Sachs Investments (Mauritius) I Limited",
-     "tag": "\ud83c\udf0d",
-     "cr": 165.3,
-     "qty": 6204007,
-     "price": 266.51,
-     "pct": 0.13,
-     "funds": 1
-    }
-   ]
-  },
-  {
-   "symbol": "BALUFORGE",
-   "name": "Balu Forge Industries Ltd",
+   "symbol": "HUBTOWN",
+   "name": "Ackruti City Limited",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 50.8,
+   "sell_cr": 0.0,
+   "buy_cr": 30.2,
+   "big": false,
+   "sell": [],
+   "buy": [
+    {
+     "who": "Nomura",
+     "tag": "\ud83c\udf0d",
+     "cr": 30.2,
+     "qty": 1275000,
+     "price": 237.0,
+     "pct": 0.9,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "FAZE3Q",
+   "name": "Faze Three Limited",
+   "kind": "bulk",
+   "mine": "",
+   "sell_cr": 8.4,
    "buy_cr": 0.0,
    "big": false,
    "sell": [
     {
-     "who": "Morgan Stanley",
-     "tag": "\ud83c\udf0d",
-     "cr": 50.9,
-     "qty": 1000000,
-     "price": 508.5,
-     "pct": 0.82,
+     "who": "Ashish Kacholia",
+     "tag": "\u2b50",
+     "cr": 8.4,
+     "qty": 133477,
+     "price": 632.25,
+     "pct": null,
      "funds": 1
     }
    ],
    "buy": []
   }
  ],
- "built": "2026-12-11T13:19"
+ "built": "2026-12-12T08:08"
 }
