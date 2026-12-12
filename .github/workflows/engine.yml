@@ -185,11 +185,13 @@ jobs:
           python rerating.py || echo "rerating failed"
           python cheap_growers.py
 
-      - name: ✅ My quality screen (PARESH's Screener rules, joins / leaves / good-news log, NEWS bot digest; info only)
+      - name: ✅ My quality screen (PARESH's Screener rules, joins / leaves / good-news log, NEWS bot digest) + tiny profit / P/E charts for every stock (info only)
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         timeout-minutes: 10
-        run: python quality_screen.py
+        run: |
+          python quality_screen.py || echo "quality screen failed"
+          python minis.py
 
       - name: BSE-only watch tab (stocks on BSE but not NSE)
         id: bse
