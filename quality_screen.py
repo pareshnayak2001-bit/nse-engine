@@ -8,6 +8,8 @@ Rules, exactly as his Screener query (all from the public Screener company page,
 PASS = all rules. NEAR = misses exactly one rule (shown with the rule it misses), so he can see who is close to joining.
 Pledge: NSE's pledged-data filings (www.nseindia.com/api/corporate-pledgedata, % of promoter shares pledged). A company with no
 filing counts as 0%. If NSE does not answer, the last saved figures are used; a stock with no figure at all is not failed on it.
+Sales growth 3Y: Screener's box; when it is blank (gaps in the consolidated years) fund_app works it out from the yearly sales
+(sg3_calc = years used, 3, else 4 or 2) and the app marks it ≈.
 Stocks: everything in fund_app.csv (~950) plus every other cached Screener page (the 🌱 Growth universe, all NSE >= Rs 1 Cr/day).
 
 Tracking (state/quality_screen_state.json): the date each stock joined, its price that day (so the app shows the move since it
@@ -191,7 +193,7 @@ def main():
         rows.append(dict(symbol=s, status=status or 'OUT', fails='; '.join(f'{SHORT[k]} {fmt[k](vals[k])}' for k in fails) + ('; ' if fails and hard_unknown else '') + '; '.join(f'{SHORT[k]} n/a' for k in hard_unknown),
                          npass=npass, since=o.get('since') or '', entry_px=o.get('entry_px') or '', seed=int(bool(o.get('seed'))),
                          chg_since=round(100 * (px / o['entry_px'] - 1), 1) if px and o.get('entry_px') and o.get('since') else '',
-                         price=px or '', mcap=vals['mcap'], roce=vals['roce'], pg3=vals['pg3'], sg3=vals['sg3'], de=round(vals['de'], 2) if vals['de'] is not None else '',
+                         price=px or '', mcap=vals['mcap'], roce=vals['roce'], pg3=vals['pg3'], sg3=vals['sg3'], sg3_calc=f.get('sg3_calc') if num(f.get('sg3_calc')) else '', de=round(vals['de'], 2) if vals['de'] is not None else '',
                          cfo=vals['cfo'], pledge='' if vals['pledge'] is None else round(vals['pledge'], 1), prom=f.get('prom', ''), prom_chg=vals['prom_chg'],
                          fii=f.get('fii', ''), inst=round(inst, 2), pe=f.get('pe', ''), eps_g=f.get('eps_g', ''), qs_g=qs if qs is not None else '', qp_g=qp if qp is not None else '',
                          q_date=qd or '', qs_hist=f.get('qs_hist', ''), qp_hist=f.get('qp_hist', ''), roce3=f.get('roce3', ''),
