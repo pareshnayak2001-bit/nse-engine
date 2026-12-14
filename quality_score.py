@@ -225,11 +225,11 @@ def gemini(lines):
     for m in ms:
         try:
             r = urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=body,
-                                       headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=120)
+                                       headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=100)
             out = parse(json.loads(r.read())['candidates'][0]['content']['parts'][0]['text'])
             for v in out.values(): v['model'] = m
             return out
-        except Exception as e: core.log.warning('quality AI via %s failed: %s %s', m, type(e).__name__, str(e)[:120])
+        except Exception as e: print(f'quality AI via {m} failed: {type(e).__name__} {str(e)[:120]}', flush=True)
     return {}
 
 
@@ -265,8 +265,7 @@ def ai_refresh(f, ask=gemini, batches=None):
             if s in got: cache[s] = {**got[s], 'at': today}; asked += 1
     if asked:
         json.dump(cache, open(CACHE, 'w', encoding='utf-8'), indent=0, ensure_ascii=False, sort_keys=True)
-    core.log.info('quality AI: %d stocks asked this run, %d cached, %d still waiting', asked, len(cache),
-                  sum(1 for s in f.symbol if s not in cache))
+    print(f'quality AI: {asked} stocks asked this run, {len(cache)} cached, {sum(1 for s in f.symbol if s not in cache)} still waiting', flush=True)
     return cache
 
 
@@ -331,9 +330,8 @@ def main():
     out['date'] = str(dt.date.today())
     out.to_csv(OUT, index=False)
     s = out.score.dropna()
-    core.log.info('quality score: %d stocks, median %.0f, excellent %d, good %d, average %d, weak %d',
-                  len(s), s.median(), (out.band == 'excellent').sum(), (out.band == 'good').sum(),
-                  (out.band == 'average').sum(), (out.band == 'weak').sum())
+    print(f"quality score: {len(s)} stocks, median {s.median():.0f}, excellent {(out.band == 'excellent').sum()}, good {(out.band == 'good').sum()}, "
+          f"average {(out.band == 'average').sum()}, weak {(out.band == 'weak').sum()}, provisional {int(out.prov.sum())}", flush=True)
 
 
 if __name__ == '__main__':

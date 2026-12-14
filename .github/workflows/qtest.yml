@@ -14,7 +14,9 @@ jobs:
       - run: pip install -q -r requirements.txt
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          QUALITY_AI_BATCHES: '2'
+          QUALITY_AI_BATCHES: '2'  # run 2
         run: python quality_score.py
-      - uses: actions/upload-artifact@v4
-        with: {name: q, path: "state/quality_ai.json\nstate/quality_score.csv"}
+      - run: |
+          cat state/quality_ai.json
+          python -c "import pandas as p; d=p.read_csv('state/quality_score.csv'); print(d[d.ai==1][['symbol','score','prov','used','applicable','biz','lend','ai_why']].to_string())"
+
