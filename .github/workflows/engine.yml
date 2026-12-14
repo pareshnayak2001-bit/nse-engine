@@ -193,6 +193,14 @@ jobs:
           python quality_screen.py || echo "quality screen failed"
           python minis.py
 
+      - name: 🏅 Business quality score 0-100 for every stock (~40 checks from Screener numbers + Gemini judgement checks, cached 120 days; info only)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python quality_score.py
+
       - name: BSE-only watch tab (stocks on BSE but not NSE)
         id: bse
         if: github.event.schedule != '37 4 * * 6'
