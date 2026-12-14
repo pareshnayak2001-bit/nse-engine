@@ -22,7 +22,7 @@ and list stocks first, so the whole board is covered within a few weeks and then
 
 Quality says nothing about price: a 90/100 business can be expensive. Not a trading rule; MID 10 / GROWTH 10 untouched.
 """
-import csv, datetime as dt, json, os, re, urllib.request
+import csv, datetime as dt, json, os, re, time, urllib.request
 import pandas as pd
 import core
 
@@ -31,32 +31,35 @@ CACHE = core.paper_path('quality_ai.json')
 LENDER = {'Banks', 'Finance', 'Insurance'}
 AI_DAYS = 120
 BATCH = 15
+AI_SECONDS = 420   # stop asking after 7 minutes so the step never runs into its timeout
+DEADLINE = [0.0]
+MODELS = []   # model list for this run; the one that answered moves to the front (Flash is often busy at night: 503 / timeouts)
 
 # id: (group, points, label)   the app has the same labels (QS_LABEL in app.js)
 CHECKS = {
-    'roce':   ('prof', 4, 'ROCE ≥ 15%'),
-    'roce3':  ('prof', 4, '3-yr average ROCE ≥ 15%'),
-    'roe':    ('prof', 3, 'ROE ≥ 15%'),
+    'roce':   ('prof', 4, 'ROCE ≥ 20% (half ≥ 15%)'),
+    'roce3':  ('prof', 4, '3-yr average ROCE ≥ 20% (half ≥ 15%)'),
+    'roe':    ('prof', 3, 'ROE ≥ 18% (half ≥ 14%)'),
     'rocetr': ('prof', 2, 'Returns not slipping (ROCE vs its 3-yr average)'),
     'pyrs':   ('prof', 4, 'Profit in each of the last 6 years'),
     'opmind': ('prof', 3, 'Operating margin ≥ industry median'),
     'opmq':   ('prof', 2, 'Margin holding up (last quarter vs a year ago)'),
-    'sg3':    ('grow', 3, 'Sales growth 3 yr ≥ 10%/yr'),
-    'pg3':    ('grow', 3, 'Profit growth 3 yr ≥ 12%/yr'),
-    'sg5':    ('grow', 3, 'Sales growth 5 yr ≥ 10%/yr'),
-    'pg5':    ('grow', 3, 'Profit growth 5 yr ≥ 12%/yr'),
+    'sg3':    ('grow', 3, 'Sales growth 3 yr ≥ 12%/yr'),
+    'pg3':    ('grow', 3, 'Profit growth 3 yr ≥ 15%/yr'),
+    'sg5':    ('grow', 3, 'Sales growth 5 yr ≥ 12%/yr'),
+    'pg5':    ('grow', 3, 'Profit growth 5 yr ≥ 15%/yr'),
     'sstd':   ('grow', 3, 'Sales rose in at least 4 of the last 5 years'),
     'lastq':  ('grow', 3, 'Last quarter sales and profit up vs a year ago'),
-    'cfonp':  ('cash', 5, 'Operating cash flow ≥ 80% of profit (3 yr)'),
+    'cfonp':  ('cash', 5, 'Operating cash flow ≥ 90% of profit (3 yr)'),
     'fcf':    ('cash', 4, 'Free cash flow positive in 3+ of 5 years'),
     'cfoall': ('cash', 3, 'Operating cash flow positive every year'),
     'debtor': ('cash', 2, 'Debtor days ≤ 90 and not rising'),
     'ccc':    ('cash', 2, 'Cash cycle not getting longer'),
-    'de':     ('bs',   5, 'Debt / equity ≤ 0.5'),
+    'de':     ('bs',   5, 'Debt / equity ≤ 0.3 (half ≤ 0.7)'),
     'debtup': ('bs',   3, 'Debt not rising fast (≤ 25% a year)'),
     'dilute': ('bs',   4, 'No big share dilution (≤ 5% in 2 years)'),
     'debtcf': ('bs',   2, 'Debt ≤ 3 years of operating cash flow'),
-    'prom':   ('own',  3, 'Promoter holding ≥ 40%'),
+    'prom':   ('own',  3, 'Promoter holding ≥ 50% (half ≥ 35%)'),
     'promchg': ('own', 3, 'Promoter stake not falling'),
     'pledge': ('own',  2, 'Promoter pledge < 5% (counts only when a pledge is found)'),
     'inst':   ('own',  2, 'FII + DII hold ≥ 10%'),
@@ -113,9 +116,9 @@ def number_checks(r, ind_opm, pledge):
     """{id: (result, value text)} for the checks the numbers answer."""
     g = lambda k: num(r.get(k))
     c = {}
-    c['roce'] = (tier(g('roce'), 15, 10), fmt(g('roce')))
-    c['roce3'] = (tier(g('roce3'), 15, 10), fmt(g('roce3')))
-    c['roe'] = (tier(g('roe'), 15, 12), fmt(g('roe')))
+    c['roce'] = (tier(g('roce'), 20, 15), fmt(g('roce')))
+    c['roce3'] = (tier(g('roce3'), 20, 15), fmt(g('roce3')))
+    c['roe'] = (tier(g('roe'), 18, 14), fmt(g('roe')))
     rc, r3 = g('roce'), g('roce3')
     c['rocetr'] = ((None, '') if rc is None or r3 is None else (1 if rc >= r3 - 2 else 0.5 if rc >= r3 * 0.8 else 0, f'{rc:.0f}% vs {r3:.0f}%'))
     p = hist(r.get('p_hist'))
@@ -130,10 +133,10 @@ def number_checks(r, ind_opm, pledge):
     oq, op = g('opm_q'), g('opm_q_prev')
     c['opmq'] = ((None if oq is None or op is None else 1 if oq >= op - 1 else 0.5 if oq >= op - 3 else 0),
                  '' if oq is None or op is None else f'{oq:.0f}% vs {op:.0f}%')
-    c['sg3'] = (tier(g('sg3'), 10, 5), fmt(g('sg3')))
-    c['pg3'] = (tier(g('pg3'), 12, 5), fmt(g('pg3')))
-    c['sg5'] = (tier(g('sg5'), 10, 5), fmt(g('sg5')))
-    c['pg5'] = (tier(g('pg5'), 12, 5), fmt(g('pg5')))
+    c['sg3'] = (tier(g('sg3'), 12, 8), fmt(g('sg3')))
+    c['pg3'] = (tier(g('pg3'), 15, 8), fmt(g('pg3')))
+    c['sg5'] = (tier(g('sg5'), 12, 8), fmt(g('sg5')))
+    c['pg5'] = (tier(g('pg5'), 15, 8), fmt(g('pg5')))
     s = hist(r.get('s_hist'))
     if len(s) >= 4:
         ups = sum(1 for a, b in zip(s, s[1:]) if b > a); n = len(s) - 1
@@ -147,7 +150,7 @@ def number_checks(r, ind_opm, pledge):
         txt = ', '.join(t for t in ['' if qs is None else f'sales {qs:+.0f}%', '' if qp is None else f'profit {qp:+.0f}%'] if t)
         c['lastq'] = (1 if all(ok) else 0.5 if any(ok) else 0, txt)
     cf = g('cfo_np')
-    c['cfonp'] = (tier(cf, 0.8, 0.5), '' if cf is None else f'{cf:.2f}x')
+    c['cfonp'] = (tier(cf, 0.9, 0.6), '' if cf is None else f'{cf:.2f}x')
     f = hist(r.get('fcf_hist'))[-5:]
     c['fcf'] = ((None, '') if len(f) < 3 else (1 if sum(x > 0 for x in f) >= 3 else 0.5 if sum(x > 0 for x in f) == 2 else 0, f'{sum(x > 0 for x in f)} of {len(f)} yrs'))
     o = hist(r.get('cfo_hist'))
@@ -158,7 +161,7 @@ def number_checks(r, ind_opm, pledge):
     cc, cp = g('ccc'), g('ccc_prev')
     c['ccc'] = ((None, '') if cc is None or cp is None else (1 if cc <= cp + 10 else 0.5 if cc <= cp + 30 else 0, f'{cc:.0f} days (was {cp:.0f})'))
     de = g('de')
-    c['de'] = (tier(de, 0.5, 1.0, high=False), '' if de is None else f'{de:.2f}')
+    c['de'] = (tier(de, 0.3, 0.7, high=False), '' if de is None else f'{de:.2f}')
     d, d0 = g('debt'), g('debt_prev')
     if d is None or d0 is None: c['debtup'] = (None, '')
     elif (de is not None and de <= 0.1) or d <= max(d0 * 1.25, d0 + 10): c['debtup'] = (1, f'₹{d0:,.0f} → ₹{d:,.0f} Cr')
@@ -175,7 +178,7 @@ def number_checks(r, ind_opm, pledge):
     if pr is None and inst is not None and inst >= 40:   # no promoter at all (HDFC Bank, MCX ...): widely held, not a missing number
         c['prom'] = ('na', 'no promoter, widely held'); c['promchg'] = ('na', '')
     else:
-        c['prom'] = (tier(pr, 40, 25), fmt(pr, nd=1))
+        c['prom'] = (tier(pr, 50, 35), fmt(pr, nd=1))
         c['promchg'] = (tier(pc, -1, -3), '' if pc is None else f'{pc:+.1f} pts')
     pl = pledge.get(r['symbol'])
     # the NSE pledge feed answered 0 for every company so far (unverified), so a 0 is not counted as a pass
@@ -215,19 +218,23 @@ Companies (symbol | industry | market cap ₹ Cr | what it does):
 def gemini(lines):
     key = os.environ.get('GEMINI_API_KEY', '').strip()
     if not key or not lines: return {}
-    try:
-        from news_email import gemini_models
-        ms = gemini_models(key)
-    except Exception: ms = ['gemini-flash-latest', 'gemini-flash-lite-latest']
-    ms = [m for m in ms if 'lite' not in m] + [m for m in ms if 'lite' in m]
+    if not MODELS:
+        try:
+            from news_email import gemini_models
+            ms = gemini_models(key)
+        except Exception: ms = ['gemini-flash-latest', 'gemini-flash-lite-latest']
+        MODELS.extend([m for m in ms if 'lite' not in m] + [m for m in ms if 'lite' in m])
+    ms = list(MODELS)
     body = json.dumps({'contents': [{'parts': [{'text': PROMPT + '\n'.join(lines)}]}],
                        'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.1, 'maxOutputTokens': 8192}}).encode()
     for m in ms:
+        if DEADLINE[0] and time.time() > DEADLINE[0]: break
         try:
             r = urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=body,
-                                       headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=100)
+                                       headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=60)
             out = parse(json.loads(r.read())['candidates'][0]['content']['parts'][0]['text'])
             for v in out.values(): v['model'] = m
+            if out: MODELS.remove(m); MODELS.insert(0, m)
             return out
         except Exception as e: print(f'quality AI via {m} failed: {type(e).__name__} {str(e)[:120]}', flush=True)
     return {}
@@ -253,8 +260,9 @@ def ai_refresh(f, ask=gemini, batches=None):
     todo = f[[cache.get(s, {}).get('at', '') < cut for s in f.symbol]].copy()
     todo['p'] = todo.why.map(pri).fillna(3)
     todo = todo.sort_values(['p', 'rank'])
-    asked = 0
+    asked = 0; DEADLINE[0] = time.time() + AI_SECONDS
     for i in range(0, min(len(todo), batches * BATCH), BATCH):
+        if time.time() > DEADLINE[0]: break
         part = todo.iloc[i:i + BATCH]
         lines = [f"{r.symbol} | {r.ind if isinstance(r.ind, str) else r.ind_broad} | {num(r.mcap) or 0:,.0f} | "
                  f"{re.sub(r'\s+', ' ', str(r.about))[:220]}" + (' | LENDER' if r.ind_broad in LENDER else '') for r in part.itertuples()]
