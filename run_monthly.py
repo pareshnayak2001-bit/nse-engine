@@ -205,10 +205,12 @@ def run_portfolio(c, a, F, I, t, P):
     if sd and not st['start'] and not st['pending'] and not st['units']:
         sd = pd.Timestamp(sd)
         if sd in F['C'].index and sd <= t:
-            core.log.info('[%s] seeding from the %s signal', P.get('id'), sd.date()); make_signal(c, F, sd, P, st, navp); save_state(c, st, P)
+            core.log.info('[%s] seeding from the %s signal', P.get('id'), sd.date()); make_signal(c, F, sd, P, st, navp)
+            if P.get('seed_fill_same_day') and st['pending']: st['pending']['fill_same_day'] = True   # 15 Dec 2026 (PARESH): buy at the seed day's own close
+            save_state(c, st, P)
 
     # 1) execute pending orders at today's close (only if the signal came from an earlier day)
-    if st['pending'] and pd.Timestamp(st['pending']['signal_date']) < t:
+    if st['pending'] and (pd.Timestamp(st['pending']['signal_date']) < t or (st['pending'].get('fill_same_day') and pd.Timestamp(st['pending']['signal_date']) == t)):
         p = st['pending']; units = {k: float(v) for k, v in st['units'].items()}
         gsym = P.get('gold'); gpx = core.gold_price(t, gsym) if gsym else None; gu = float(st.get('gold_units', 0) or 0)
         if gu and not gpx: gpx = float(st.get('gold_px') or 0)
