@@ -1,0 +1,48 @@
+name: 🏅 Quality score now (re-run on the last evening's data)
+
+# Actions → this workflow → Run workflow. Re-scores every stock from the saved fundamentals (state/fund_app.csv) and asks
+# Gemini (free key) the judgement checks for the next stocks in line, then saves state/quality_score.csv + quality_ai.json.
+# The evening engine run does the same every weekday; this is for a re-run in between. Info only. Takes about 2-9 minutes.
+on:
+  workflow_dispatch:
+    inputs:
+      batches:
+        description: 'Gemini calls (15 stocks each); the free key allows a few dozen a day across all steps'
+        default: '6'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quality-score
+  cancel-in-progress: false
+
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TZ: Asia/Kolkata
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      QUALITY_AI_BATCHES: ${{ inputs.batches }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python quality_score.py
+      - name: Save
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/quality_score.csv state/quality_ai.json
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "quality score $(date +%Y-%m-%d_%H%M)"
+          for i in 1 2 3 4 5; do
+            git rebase --abort 2>/dev/null || true
+            git fetch --quiet origin "${GITHUB_REF_NAME}" && git rebase --quiet -X theirs FETCH_HEAD && git push && exit 0
+            echo "push attempt $i failed, retrying"; sleep $((i * 10))
+          done
+          exit 1
