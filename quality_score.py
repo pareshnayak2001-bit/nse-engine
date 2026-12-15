@@ -9,7 +9,7 @@ PARESH 14 Dec 2026 saw ifintok's 25-point "Investment Quality" checklist and ask
   💵 Cash quality (16)   cash flow vs profit, free cash flow years, operating cash every year, debtor days, cash cycle
   🧱 Balance sheet (14)  debt/equity, debt not rising, no dilution, debt vs cash flow
   👥 Ownership (12)      promoter stake, promoter stake trend, pledge, institutions, institutions trend
-  🏰 Business (20, AI)   moat, pricing power, runway, governance, related parties, customer concentration,
+  🏰 Business (20, AI)   moat, pricing power, runway (market 5-10x sales / unorganised share), technology risk, governance, related parties, customer concentration,
                          regulation, commodity cycle, capital allocation  (Gemini, free key, cached 120 days)
   🏦 Lender health (AI)  banks / NBFCs / insurers only: asset quality, capital, funding (their ROCE, debt and
                          cash-flow checks don't apply and are marked n/a)
@@ -64,11 +64,12 @@ CHECKS = {
     'pledge': ('own',  2, 'Promoter pledge < 5% (counts only when a pledge is found)'),
     'inst':   ('own',  2, 'FII + DII hold ≥ 10%'),
     'instchg': ('own', 2, 'Institutions not selling (last quarter)'),
-    'moat':   ('biz',  4, 'Lasting moat (brand, cost, network, licence, switching cost)'),
+    'moat':   ('biz',  3, 'Lasting moat (brand, cost, network, licence, switching cost)'),
     'pricing': ('biz', 3, 'Pricing power'),
-    'runway': ('biz',  3, 'Long runway to grow'),
+    'runway': ('biz',  3, 'Long runway (market 5-10x its sales, or a big unorganised share to win)'),
+    'tech':   ('biz',  2, 'Not at risk of being replaced by new technology'),
     'gov':    ('biz',  3, 'No governance, audit or accounting red flags'),
-    'rpt':    ('biz',  2, 'Clean related-party dealings'),
+    'rpt':    ('biz',  1, 'Clean related-party dealings'),
     'conc':   ('biz',  2, 'Not dependent on a few customers or suppliers'),
     'reg':    ('biz',  1, 'Low regulatory risk'),
     'cycle':  ('biz',  1, 'Not tied to one commodity cycle'),
@@ -78,7 +79,7 @@ CHECKS = {
     'capad':  ('lend', 3, 'Comfortable capital adequacy / solvency'),
     'fund':   ('lend', 3, 'Stable, low-cost funding (deposits / ratings)'),
 }
-AI_KEYS = ['moat', 'pricing', 'runway', 'gov', 'rpt', 'conc', 'reg', 'cycle', 'capal']
+AI_KEYS = ['moat', 'pricing', 'runway', 'tech', 'gov', 'rpt', 'conc', 'reg', 'cycle', 'capal']
 LEND_KEYS = ['asset', 'capad', 'fund']
 NOT_LENDER = {'roce', 'roce3', 'rocetr', 'opmind', 'opmq', 'cfonp', 'fcf', 'cfoall', 'debtor', 'ccc', 'de', 'debtup', 'debtcf'}
 
@@ -197,7 +198,8 @@ Y = yes / clearly good, P = partly, N = no / a known problem, U = unsure or you 
 Prefer U over guessing. Checks:
 moat = lasting competitive advantage (brand, scale/cost, network, licence, switching cost)
 pricing = can raise prices without losing customers
-runway = long room to grow (10+ years) in its market
+runway = long room to grow (10+ years): the market it can serve is at least 5-10x its current sales, or a large unorganised / untapped share it can win
+tech = NOT at risk of being replaced or made obsolete by a new technology or business model (N if it is, e.g. a product that EVs, AI or digital tools are replacing)
 gov = no governance, auditor, accounting or regulator red flags (N if there were any in recent years)
 rpt = related-party dealings clean and small
 conc = not dependent on a few customers, suppliers or one government buyer
@@ -257,7 +259,8 @@ def ai_refresh(f, ask=gemini, batches=None):
     batches = int(os.environ.get('QUALITY_AI_BATCHES', '4')) if batches is None else batches
     cut = str(dt.date.today() - dt.timedelta(days=AI_DAYS))
     pri = {'holding': 0, 'top150': 1, 'quality': 2}
-    todo = f[[cache.get(s, {}).get('at', '') < cut for s in f.symbol]].copy()
+    # stale after 120 days, or asked before a check was added (15 Dec: 'tech')
+    todo = f[[cache.get(s, {}).get('at', '') < cut or 'tech' not in cache.get(s, {}) for s in f.symbol]].copy()
     todo['p'] = todo.why.map(pri).fillna(3)
     todo = todo.sort_values(['p', 'rank'])
     asked = 0; DEADLINE[0] = time.time() + AI_SECONDS
