@@ -68,8 +68,8 @@ JUBLFOOD,YES,2,rs str ma50,RS 18→27 in 5 sessions · Strength 13→24 in 5 ses
 SAMMAANCAP,YES,2,rs str ma50,RS 7→22 in 5 sessions · Strength 8→23 in 5 sessions · back above the 50-day average (11 Dec),22.0,7.0,24.0,23.0,8.0,24.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-15
 PFIZER,YES,2,rs str ma50,RS 13→22 in 5 sessions · Strength 13→23 in 5 sessions · back above the 50-day average (14 Dec),22.0,13.0,11.0,23.0,13.0,12.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-15
 CROMPTON,YES,2,rs str ma50,RS 12→24 in 5 sessions · Strength 10→23 in 5 sessions · back above the 50-day average (14 Dec),24.0,12.0,16.0,23.0,10.0,13.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-15
-YESBANK,YES,2,str ma50,Strength 13→22 in 5 sessions · back above the 50-day average (09 Dec),16.0,13.0,14.0,22.0,13.0,9.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-15
 JAINREC,YES,2,str ma50,Strength 12→22 in 5 sessions · back above the 50-day average (15 Dec),24.0,18.0,12.0,22.0,12.0,15.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-15
+YESBANK,YES,2,str ma50,Strength 13→22 in 5 sessions · back above the 50-day average (09 Dec),16.0,13.0,14.0,22.0,13.0,9.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-15
 RENUKA,YES,2,str ma50,Strength 12→21 in 5 sessions · back above the 50-day average (10 Dec),17.0,15.0,8.0,21.0,12.0,4.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-15
 GOLDIAM,YES,2,rs str ma50,RS 10→22 in 5 sessions · Strength 9→21 in 5 sessions · back above the 50-day average (15 Dec),22.0,10.0,18.0,21.0,9.0,12.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-15
 OMPOWER,YES,2,str ma50,Strength 11→19 in 5 sessions · back above the 50-day average (09 Dec),13.0,7.0,5.0,19.0,11.0,2.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-15
@@ -105,8 +105,8 @@ RACLGEAR,EARLY,1,str,Strength 74→90 in 20 sessions,86.0,89.0,82.0,90.0,95.0,74
 ACE,EARLY,1,str,Strength 75→90 in 20 sessions,83.0,82.0,72.0,90.0,90.0,75.0,1,1,BUY ZONE,at a buy point,0,2026-12-15
 SEDEMAC,EARLY,1,str,Strength 76→90 in 20 sessions,93.0,94.0,93.0,90.0,92.0,76.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-15
 CYIENT,EARLY,1,rs str,RS 69→86 in 20 sessions · Strength 66→89 in 20 sessions,86.0,86.0,69.0,89.0,91.0,66.0,1,1,WATCH,turning up; still TTM EPS -35%,0,2026-12-15
-BBOX,EARLY,1,st,weekly SuperTrend turned up (week to 11 Dec),91.0,92.0,83.0,89.0,96.0,78.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-15
 MINDACORP,EARLY,1,rs str,RS 65→79 in 5 sessions · Strength 76→89 in 5 sessions,79.0,65.0,70.0,89.0,76.0,76.0,1,1,WATCH,turning up; still RS 79 (need 80),0,2026-12-15
+BBOX,EARLY,1,st,weekly SuperTrend turned up (week to 11 Dec),91.0,92.0,83.0,89.0,96.0,78.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-15
 AEGISLOG,EARLY,1,str,Strength 70→89 in 20 sessions,89.0,92.0,88.0,89.0,89.0,70.0,1,1,WATCH,turning up; still promoters cut 4.4 pts last quarter (check: sale or dilution?),0,2026-12-15
 HALDYNGL,EARLY,1,str,Strength 66→89 in 20 sessions,86.0,88.0,80.0,89.0,92.0,66.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-15
 UNOMINDA,EARLY,1,str,Strength 74→88 in 20 sessions,76.0,71.0,67.0,88.0,86.0,74.0,1,1,WATCH,turning up; still RS 76 (need 80),0,2026-12-15
@@ -133,16 +133,16 @@ THOMASCOOK,EARLY,1,rs str,RS 49→77 in 20 sessions · Strength 46→83 in 20 se
 PROZONER,EARLY,1,str,Strength 67→83 in 20 sessions,76.0,74.0,71.0,83.0,81.0,67.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-15
 ANURAS,EARLY,1,str,Strength 70→83 in 20 sessions,67.0,67.0,62.0,83.0,83.0,70.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-15
 ASTERDM,EARLY,1,rs str,RS 60→70 in 5 sessions · Strength 71→83 in 5 sessions,70.0,60.0,58.0,83.0,71.0,61.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-15
-HMAAGRO,EARLY,1,rs str,RS 60→92 in 20 sessions · Strength 59→83 in 20 sessions,92.0,94.0,60.0,83.0,90.0,59.0,1,1,WATCH,turning up; still 21% off the 52-week high (need within 15%),0,2026-12-15
 360ONE,EARLY,1,str,Strength 69→83 in 20 sessions,69.0,64.0,58.0,83.0,81.0,69.0,1,1,WATCH,turning up; still RS 69 (need 80),0,2026-12-15
+HMAAGRO,EARLY,1,rs str,RS 60→92 in 20 sessions · Strength 59→83 in 20 sessions,92.0,94.0,60.0,83.0,90.0,59.0,1,1,WATCH,turning up; still 21% off the 52-week high (need within 15%),0,2026-12-15
 IDEAFORGE,EARLY,1,str,Strength 51→83 in 20 sessions,84.0,88.0,71.0,83.0,88.0,51.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-15
 JUBLPHARMA,EARLY,1,rs str,RS 59→68 in 5 sessions · Strength 64→82 in 5 sessions,68.0,59.0,48.0,82.0,64.0,41.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-15
 RBLBANK,EARLY,1,str,Strength 64→82 in 20 sessions,71.0,69.0,65.0,82.0,80.0,64.0,1,1,WATCH,turning up; still RS 71 (need 80),0,2026-12-15
 LODHA,EARLY,1,rs,RS 64→74 in 5 sessions,74.0,64.0,62.0,82.0,75.0,70.0,1,1,WATCH,turning up; still RS 74 (need 80),0,2026-12-15
 SYRMA,EARLY,1,str,Strength 67→82 in 20 sessions,89.0,91.0,86.0,82.0,89.0,67.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-15
 EICHERMOT,EARLY,1,str,Strength 68→81 in 20 sessions,67.0,64.0,54.0,81.0,79.0,68.0,1,1,WATCH,turning up; still RS 67 (need 80),0,2026-12-15
-TPLPLASTEH,EARLY,1,str,Strength 63→81 in 20 sessions,74.0,78.0,60.0,81.0,90.0,63.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-15
 AXISBANK,EARLY,1,str,Strength 69→81 in 20 sessions,67.0,64.0,62.0,81.0,78.0,69.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-15
+TPLPLASTEH,EARLY,1,str,Strength 63→81 in 20 sessions,74.0,78.0,60.0,81.0,90.0,63.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-15
 AVALON,EARLY,1,str,Strength 62→81 in 20 sessions,92.0,91.0,87.0,81.0,86.0,62.0,1,1,WATCH,turning up; still 16% off the 52-week high (need within 15%),0,2026-12-15
 SYMBIOTEC,EARLY,1,str,Strength 59→81 in 20 sessions,91.0,86.0,88.0,81.0,73.0,59.0,1,,WATCH,turning up; still not in a full uptrend,0,2026-12-15
 DATAPATTNS,EARLY,1,str,Strength 61→80 in 20 sessions,70.0,78.0,74.0,80.0,87.0,61.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-15
