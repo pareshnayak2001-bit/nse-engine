@@ -31,7 +31,7 @@ def main():
     budget = time.time() + 60 * float(os.environ.get('GROWTH_MIN', '15')); fetched = 0
     os.makedirs(os.path.join(c['data']['path'], 'screener'), exist_ok=True)
     held = {}
-    for pid in ('growth10', 'growth20'):
+    for pid in ('growth10', 'growth20', 'growth30'):
         P = {p['id']: p for p in c.get('portfolios', [])}.get(pid)
         hp = core.paper_path(core.paper_file(P, 'holdings.json')) if P else None
         if hp and os.path.exists(hp):

@@ -135,10 +135,13 @@ def write_live_app(c=None):
              *([port('mid10b', 'MID 10 B', 'Second half of MID 10 · same rule, rebalanced on trading day 11')] if 'mid10b' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['mid10b'], 'holdings.json'))) else []),
              *([port('midsmall', 'MID+SMALL 20', 'Mid + small caps (size rank 101-500, ≥ ₹5 Cr/day), top 20 · monthly rebalance · paper only')] if 'midsmall' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['midsmall'], 'holdings.json'))) else []),
              *[port(g, t_, r_) for g, t_, r_ in [('growth10', 'GROWTH 10', 'Mid + small caps, top 50 by momentum, strong growers first (EPS +50%, sales +30%) · 10 stocks · exits: weekly SuperTrend + 5% results-day fall · 50% of stock money (real)'),
-                                                  ('growth20', 'GROWTH 20', 'Same as GROWTH 10 with 20 stocks (keep while top 40) · paper only')]
+                                                  ('growth20', 'GROWTH 20', 'Same as GROWTH 10 with 20 stocks (keep while top 40) · paper only'),
+                                                  # 15 Dec 2026 (PARESH): same rules with 30 stocks, paper only
+                                                  ('growth30', 'GROWTH 30', 'Same as GROWTH 10 with 30 stocks (keep while top 60) · paper only')]
                if g in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP[g], 'holdings.json')))],
              # 🚀 QUALITY 10 paper portfolio (started 26 Nov 2026; PARESH 10 Dec: show it in the app, Paper tab + Today). Info only.
              *([port('q10', 'QUALITY 10', 'Mid + small caps (size rank 101-500, ≥ ₹10 Cr/day), top 10 by 60% momentum + 40% quality (ROCE, low debt, 3-yr profit + sales growth) · keep while top 20 · monthly rebalance · half cash when NIFTY < 200-DMA · paper only')] if 'q10' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['q10'], 'holdings.json'))) else []),
+             *([port('q30', 'QUALITY 30', 'Same as QUALITY 10 with 30 stocks (keep while top 60) · monthly rebalance · half cash when NIFTY < 200-DMA · paper only')] if 'q30' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['q30'], 'holdings.json'))) else []),
              port('main', 'MOMENTUM 20', 'All stocks ≥ ₹10 Cr/day, top 20 · monthly rebalance · half when NIFTY < 200-DMA')]
     try:      # 🏹 NITIN 9 swing paper book (nitin_book.py refreshes it again after its own evening step)
         import nitin_book
