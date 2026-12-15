@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "score": 55.2,
+ "score": 55.1,
  "level": "NORMAL",
  "raw_level": "NORMAL",
  "meaning": "Usual ups and downs. 2007-2026: a 10% fall within a month followed ~6% of such days. No action.",
@@ -12,8 +12,8 @@
   },
   {
    "name": "US VIX (global fear)",
-   "risk_pct": 82.0,
-   "value": "US VIX 24.1"
+   "risk_pct": 81.0,
+   "value": "US VIX 23.8"
   },
   {
    "name": "NIFTY daily swings (20-day)",
@@ -32,7 +32,7 @@
   }
  ],
  "early_warning": false,
- "breadth200": 62.2,
+ "breadth200": 62.4,
  "early_warning_text": "Off: rally is broad (or NIFTY is not near its high).",
  "levels": {
   "LOW": "<50",
@@ -1079,7 +1079,7 @@
   ],
   [
    "2026-12-15",
-   55.2
+   55.1
   ]
  ],
  "note": "Info only. Backtest 2007-2026: this score describes stress now; no free input reliably predicts a 10% fall in advance. MID 10 keeps its breadth/gold rule.",

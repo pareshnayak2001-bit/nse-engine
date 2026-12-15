@@ -1,8 +1,60 @@
 {
  "cash": 1000000.0,
  "units": {},
- "pending": null,
+ "pending": {
+  "signal_date": "2026-12-15",
+  "target": [
+   "SBC",
+   "SANSERA",
+   "TFCILTD",
+   "DIACABS",
+   "SAILIFE",
+   "SONACOMS",
+   "GREAVESCOT",
+   "ACUTAAS",
+   "SHADOWFAX",
+   "BOSCHLTD"
+  ],
+  "exposure": 1.0,
+  "ranks": {
+   "SBC": 1,
+   "SANSERA": 2,
+   "TFCILTD": 3,
+   "DIACABS": 4,
+   "SAILIFE": 5,
+   "SONACOMS": 6,
+   "GREAVESCOT": 12,
+   "ACUTAAS": 13,
+   "SHADOWFAX": 14,
+   "BOSCHLTD": 15
+  },
+  "fscores": {
+   "SBC": 4,
+   "SANSERA": 6,
+   "TFCILTD": 6,
+   "DIACABS": 7,
+   "SAILIFE": 8,
+   "SONACOMS": 5,
+   "GREAVESCOT": 5,
+   "ACUTAAS": 6,
+   "SHADOWFAX": 6,
+   "BOSCHLTD": 6
+  },
+  "last": {
+   "BOSCHLTD": 58000.0,
+   "DIACABS": 414.54998779296875,
+   "SANSERA": 5413.10009765625,
+   "SONACOMS": 999.0,
+   "TFCILTD": 172.27999877929688,
+   "SHADOWFAX": 326.29998779296875,
+   "ACUTAAS": 4189.7001953125,
+   "GREAVESCOT": 349.6000061035156,
+   "SBC": 81.44999694824219,
+   "SAILIFE": 2076.300048828125
+  }
+ },
  "start": null,
  "bench0": null,
- "exit_level": {}
+ "exit_level": {},
+ "stopped": []
 }
