@@ -1,204 +1,37 @@
 {
- "day": "2026-12-14",
- "fii_net": 1741.99,
- "dii_net": 812.33,
- "foreign_deal_net": -1023.0,
+ "day": "2026-12-15",
+ "fii_net": 1068.2,
+ "dii_net": -2475.95,
+ "foreign_deal_net": 4.7,
  "stocks": [
   {
-   "symbol": "GMRAIRPORT",
-   "name": "GMR AIRPORTS LIMITED",
+   "symbol": "BAJAJHCARE",
+   "name": "Bajaj Healthcare Limited",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 1095.4,
-   "buy_cr": 0.0,
-   "big": true,
-   "sell": [
-    {
-     "who": "GQG Partners",
-     "tag": "\ud83c\udf0d",
-     "cr": 1095.4,
-     "qty": 117782306,
-     "price": 93.0,
-     "pct": 1.11,
-     "funds": 1
-    }
-   ],
-   "buy": []
-  },
-  {
-   "symbol": "POONAWALLA",
-   "name": "Poonawalla Fincorp Ltd",
-   "kind": "block",
-   "mine": "",
-   "sell_cr": 505.0,
-   "buy_cr": 252.5,
-   "big": true,
-   "sell": [
-    {
-     "who": "Mayank Poddar",
-     "tag": "",
-     "cr": 505.0,
-     "qty": 10000000,
-     "price": 505.0,
-     "pct": 1.13,
-     "funds": 1
-    }
-   ],
-   "buy": [
-    {
-     "who": "Sageone Investment Managers Llp",
-     "tag": "",
-     "cr": 100.0,
-     "qty": 1980198,
-     "price": 505.0,
-     "pct": 0.22,
-     "funds": 1
-    },
-    {
-     "who": "Buoyant Capital Private Limited",
-     "tag": "",
-     "cr": 70.7,
-     "qty": 1400000,
-     "price": 505.0,
-     "pct": 0.16,
-     "funds": 1
-    },
-    {
-     "who": "Kotak Mahindra Mutual Fund",
-     "tag": "\ud83c\udfe6",
-     "cr": 51.8,
-     "qty": 1025743,
-     "price": 505.0,
-     "pct": 0.12,
-     "funds": 1
-    },
-    {
-     "who": "Sageone-Flagship Growth Oe Fund",
-     "tag": "",
-     "cr": 30.0,
-     "qty": 594059,
-     "price": 505.0,
-     "pct": 0.07,
-     "funds": 1
-    }
-   ]
-  },
-  {
-   "symbol": "DELHIVERY",
-   "name": "Delhivery Limited",
-   "kind": "bulk",
-   "mine": "",
-   "sell_cr": 253.9,
-   "buy_cr": 0.0,
-   "big": true,
-   "sell": [
-    {
-     "who": "Nexus Ventures Iii Limited",
-     "tag": "",
-     "cr": 253.9,
-     "qty": 5343964,
-     "price": 475.05,
-     "pct": 0.71,
-     "funds": 1
-    }
-   ],
-   "buy": []
-  },
-  {
-   "symbol": "BALUFORGE",
-   "name": "Balu Forge Industries Ltd",
-   "kind": "bulk",
-   "mine": "",
-   "sell_cr": 37.8,
-   "buy_cr": 62.2,
+   "sell_cr": 30.8,
+   "buy_cr": 38.5,
    "big": false,
    "sell": [
     {
-     "who": "Arthkumbh Ventures Llp",
-     "tag": "\u26a1",
-     "cr": 37.8,
-     "qty": 734454,
-     "price": 515.13,
-     "pct": 0.6,
-     "funds": 1
-    }
-   ],
-   "buy": [
-    {
-     "who": "Morgan Stanley",
-     "tag": "\ud83c\udf0d",
-     "cr": 62.2,
-     "qty": 1200000,
-     "price": 518.75,
-     "pct": 0.99,
-     "funds": 1
-    }
-   ]
-  },
-  {
-   "symbol": "GUJVICTORY",
-   "name": "Gujarat Victory Forging L",
-   "kind": "bulk",
-   "mine": "",
-   "sell_cr": 17.5,
-   "buy_cr": 50.3,
-   "big": false,
-   "sell": [
-    {
-     "who": "Zeal Global Opportunities Fund",
-     "tag": "\ud83c\udf0d",
-     "cr": 10.4,
-     "qty": 688956,
-     "price": 151.63,
-     "pct": null,
-     "funds": 1
-    },
-    {
-     "who": "Nova Global Opportunities Fund Pcc - Touchstone",
-     "tag": "\ud83c\udf0d",
-     "cr": 7.0,
-     "qty": 459327,
-     "price": 153.23,
-     "pct": null,
-     "funds": 1
-    }
-   ],
-   "buy": [
-    {
-     "who": "Kiri Industries Limited",
+     "who": "Swastik Capital",
      "tag": "",
-     "cr": 18.2,
-     "qty": 1200000,
-     "price": 152.0,
+     "cr": 30.8,
+     "qty": 782574,
+     "price": 394.1,
      "pct": null,
      "funds": 1
-    },
+    }
+   ],
+   "buy": [
     {
-     "who": "F3 Advisors Private Limited",
-     "tag": "\u26a1",
-     "cr": 9.0,
-     "qty": 600000,
-     "price": 149.91,
+     "who": "Vijay Kedia",
+     "tag": "\u2b50",
+     "cr": 38.5,
+     "qty": 979318,
+     "price": 393.2,
      "pct": null,
-     "funds": 1
-    },
-    {
-     "who": "Care Wealth Advisors Llp .",
-     "tag": "\u26a1",
-     "cr": 8.7,
-     "qty": 575000,
-     "price": 151.29,
-     "pct": null,
-     "funds": 1
-    },
-    {
-     "who": "A And S Tradelink",
-     "tag": "\u26a1",
-     "cr": 6.7,
-     "qty": 446000,
-     "price": 150.81,
-     "pct": null,
-     "funds": 1
+     "funds": 2
     }
    ]
   },
@@ -207,62 +40,32 @@
    "name": "TAC Infosec Limited",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 18.7,
-   "buy_cr": 14.0,
+   "sell_cr": 21.0,
+   "buy_cr": 9.4,
    "big": false,
    "sell": [
     {
      "who": "Vijay Kedia",
      "tag": "\u2b50",
-     "cr": 18.7,
-     "qty": 600000,
-     "price": 312.26,
+     "cr": 21.0,
+     "qty": 657000,
+     "price": 319.45,
      "pct": null,
-     "funds": 1
+     "funds": 2
     }
    ],
    "buy": [
     {
-     "who": "Ebisu Global Opportunities Fund Limited",
-     "tag": "\ud83c\udf0d",
-     "cr": 7.8,
-     "qty": 250000,
-     "price": 310.04,
-     "pct": null,
-     "funds": 1
-    },
-    {
      "who": "Venus Investments Vcc - Venus Stellar Fund",
      "tag": "",
-     "cr": 6.3,
-     "qty": 200000,
-     "price": 313.85,
-     "pct": null,
-     "funds": 1
-    }
-   ]
-  },
-  {
-   "symbol": "STUDDS",
-   "name": "Studds Accessories Ltd",
-   "kind": "bulk",
-   "mine": "",
-   "sell_cr": 0.0,
-   "buy_cr": 15.9,
-   "big": false,
-   "sell": [],
-   "buy": [
-    {
-     "who": "Pgim India Equity Growth Opportunities Fund Series Ii",
-     "tag": "\ud83c\udf0d",
-     "cr": 15.9,
-     "qty": 300000,
-     "price": 531.34,
+     "cr": 9.4,
+     "qty": 287800,
+     "price": 327.18,
      "pct": null,
      "funds": 1
     }
    ]
   }
  ],
- "built": "2026-12-15T17:44"
+ "built": "2026-12-15T21:13"
 }
