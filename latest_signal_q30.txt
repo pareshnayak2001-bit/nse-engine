@@ -1,0 +1,42 @@
+Quality 30 - Calm Trend MID + SMALL (size rank 101-500), 60% momentum + 40% quality rank, top 30 — signal 2026-12-14 (trade at the next trading day's close)
+Market filter: NIFTY 50 25,932 vs 200-DMA 24,009 → invest 100% in stocks
+Piotroski filter: off; 167 stocks pass the trend rules, 167 after the filter
+Each holding: 3.3% of capital
+
+SELL (0): —
+BUY (30): ANANDRATHI, RUBICON, SAILIFE, CPPLUS, FILATEX, KRISHANA, GCSL, DIACABS, ACUTAAS, SUDEEPPHRM, SKYGOLD, WELCORP, LOTUSDEV, SBC, BOSCHLTD, PARAS, SAMBHV, SANSERA, SYRMA, ACE, SONACOMS, ANTHEM, HONASA, GLAND, INOXINDIA, AKUMS, NYKAA, AETHER, PAISALO, UNIMECH
+HOLD (0): —
+
+Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
+1  ANANDRATHI  2440.0  40.0  68.0  19.0  5  38.0  EPS4:No (0)  PE:89 vs 58 (+54%) ⚠ stretched
+2  RUBICON  1999.2  56.0  217.0  44.0  5  30.0  EPS4:No (2)  PE:102 vs 78 (+30%)
+3  SAILIFE  2029.5  72.0  133.0  37.0  8  133.0  EPS4:Yes (5)  PE:113 vs 79 (+43%)
+4  CPPLUS  4410.0  32.0  188.0  43.0  5  56.0  EPS4:No (2)  PE:88 vs 95 (-8%)
+5  FILATEX  110.98  126.0  117.0  52.0  7  30.0  EPS4:No (2)  PE:25 vs 18 (+41%)
+6  KRISHANA  242.12  82.0  143.0  43.0  4  23.0  EPS4:  PE:n/a (loss/no data)
+7  GCSL  901.35  111.0  164.0  38.0  3  26.0  EPS4:No (0)  PE:106 vs 26 (+305%) ⚠ stretched
+8  DIACABS  413.6  113.0  187.0  49.0  7  79.0  EPS4:Yes (6)  PE:89 vs 127 (-30%)
+9  ACUTAAS  4282.0  37.0  147.0  45.0  6  146.0  EPS4:Yes (10)  PE:80 vs 61 (+31%)
+10  SUDEEPPHRM  1524.1  109.0  124.0  48.0  3  30.0  EPS4:Yes (4)  PE:91 vs 54 (+70%) ⚠ stretched
+11  SKYGOLD  857.25  75.0  149.0  53.0  5  104.0  EPS4:Yes (15)  PE:37 vs 36 (+3%)
+12  WELCORP  2159.2  55.0  159.0  47.0  4  125.0  EPS4:No (3)  PE:24 vs 18 (+34%)
+13  LOTUSDEV  233.27  80.0  43.0  46.0  2  31.0  EPS4:No (2)  PE:39 vs 37 (+6%)
+14  SBC  80.64  118.0  203.0  30.0  4  83.0  EPS4:No (2)  PE:104 vs 58 (+77%) ⚠ stretched
+15  BOSCHLTD  57700.0  54.0  58.0  31.0  6  159.0  EPS4:No (2)  PE:64 vs 42 (+50%) ⚠ stretched
+16  PARAS  1493.1  51.0  114.0  53.0  6  156.0  EPS4:Yes (10)  PE:118 vs 84 (+40%)
+17  SAMBHV  182.7  76.0  84.0  48.0  7  21.0  EPS4:Yes (6)  PE:27 vs 28 (-4%)
+18  SANSERA  5332.2  86.0  217.0  44.0  6  85.0  EPS4:Yes (6)  PE:82 vs 35 (+130%) ⚠ stretched
+19  SYRMA  1660.0  34.0  109.0  46.0  5  154.0  EPS4:Yes (9)  PE:75 vs 71 (+6%)
+20  ACE  1336.4  50.0  37.0  36.0  5  27.0  EPS4:No (2)  PE:33 vs 31 (+7%)
+21  SONACOMS  980.0  67.0  99.0  33.0  5  165.0  EPS4:No (3)  PE:79 vs 72 (+10%)
+22  ANTHEM  1023.6  31.0  54.0  31.0  7  48.0  EPS4:No (1)  PE:91 vs 81 (+13%)
+23  HONASA  529.65  27.0  88.0  34.0  6  62.0  EPS4:Yes (6)  PE:60 vs 105 (-42%)
+24  GLAND  3340.6  45.0  89.0  35.0  8  76.0  EPS4:No (2)  PE:44 vs 38 (+14%)
+25  INOXINDIA  2380.4  29.0  106.0  45.0  3  42.0  EPS4:No (1)  PE:80 vs 52 (+54%) ⚠ stretched
+26  AKUMS  867.55  42.0  106.0  35.0  5  23.0  EPS4:No (2)  PE:36 vs 27 (+33%)
+27  NYKAA  369.9  42.0  43.0  28.0  8  141.0  EPS4:Yes (13)  PE:319 vs 1190 (-73%)
+28  AETHER  1913.9  70.0  119.0  43.0  6  46.0  EPS4:Yes (9)  PE:101 vs 91 (+11%)
+29  PAISALO  74.19  27.0  100.0  42.0  2  40.0  EPS4:Yes (19)  PE:26 vs 27 (-4%)
+30  UNIMECH  1810.0  68.0  86.0  52.0  3  25.0  EPS4:No (2)  PE:110 vs 72 (+53%) ⚠ stretched
+
+Mechanical output of a backtested rule for paper trading — not investment advice.
