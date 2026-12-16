@@ -1,60 +1,61 @@
 {
- "cash": 1000000.0,
- "units": {},
- "pending": {
-  "signal_date": "2026-12-15",
-  "target": [
-   "SBC",
-   "SANSERA",
-   "TFCILTD",
-   "DIACABS",
-   "SAILIFE",
-   "SONACOMS",
-   "GREAVESCOT",
-   "ACUTAAS",
-   "SHADOWFAX",
-   "BOSCHLTD"
-  ],
-  "exposure": 1.0,
-  "ranks": {
-   "SBC": 1,
-   "SANSERA": 2,
-   "TFCILTD": 3,
-   "DIACABS": 4,
-   "SAILIFE": 5,
-   "SONACOMS": 6,
-   "GREAVESCOT": 12,
-   "ACUTAAS": 13,
-   "SHADOWFAX": 14,
-   "BOSCHLTD": 15
-  },
-  "fscores": {
-   "SBC": 4,
-   "SANSERA": 6,
-   "TFCILTD": 6,
-   "DIACABS": 7,
-   "SAILIFE": 8,
-   "SONACOMS": 5,
-   "GREAVESCOT": 5,
-   "ACUTAAS": 6,
-   "SHADOWFAX": 6,
-   "BOSCHLTD": 6
-  },
-  "last": {
-   "DIACABS": 414.54998779296875,
-   "SAILIFE": 2076.300048828125,
-   "GREAVESCOT": 349.6000061035156,
-   "SHADOWFAX": 326.29998779296875,
-   "SBC": 81.44999694824219,
-   "SONACOMS": 999.0,
-   "TFCILTD": 172.27999877929688,
-   "SANSERA": 5413.10009765625,
-   "ACUTAAS": 4189.7001953125,
-   "BOSCHLTD": 58000.0
-  }
+ "cash": 9.0,
+ "units": {
+  "DIACABS": 240.85033714200364,
+  "SONACOMS": 101.63098878695209,
+  "BOSCHLTD": 1.7160068846815835,
+  "GREAVESCOT": 281.32054660565564,
+  "SANSERA": 18.912304627765334,
+  "TFCILTD": 597.0775095879168,
+  "SBC": 1205.4165288791173,
+  "SHADOWFAX": 307.0999595699658,
+  "ACUTAAS": 23.70986920332937,
+  "SAILIFE": 48.19218757099084
  },
- "start": null,
- "bench0": null,
- "exit_level": {},
- "stopped": []
+ "pending": null,
+ "start": "2026-12-16",
+ "bench0": {
+  "NIFTY500": 24001.4,
+  "MOM30": 30213.95
+ },
+ "exit_level": {
+  "DIACABS": 279.37,
+  "SONACOMS": 805.79,
+  "BOSCHLTD": 46976.55,
+  "GREAVESCOT": 245.35,
+  "SANSERA": 4078.64,
+  "TFCILTD": 143.05,
+  "SBC": 60.96,
+  "SHADOWFAX": 242.2,
+  "ACUTAAS": 3343.04,
+  "SAILIFE": 1534.49
+ },
+ "stopped": [],
+ "gold_units": 0.0,
+ "gold_px": 103.37999725341797,
+ "exposure": 1.0,
+ "peak": {
+  "DIACABS": 413.95001220703125,
+  "SONACOMS": 981.0,
+  "BOSCHLTD": 58100.0,
+  "GREAVESCOT": 354.3999938964844,
+  "SANSERA": 5271.7001953125,
+  "TFCILTD": 166.97999572753906,
+  "SBC": 82.70999908447266,
+  "SHADOWFAX": 324.6499938964844,
+  "ACUTAAS": 4205.0,
+  "SAILIFE": 2068.800048828125
+ },
+ "bought": {
+  "DIACABS": "2026-12-16",
+  "SONACOMS": "2026-12-16",
+  "BOSCHLTD": "2026-12-16",
+  "GREAVESCOT": "2026-12-16",
+  "SANSERA": "2026-12-16",
+  "TFCILTD": "2026-12-16",
+  "SBC": "2026-12-16",
+  "SHADOWFAX": "2026-12-16",
+  "ACUTAAS": "2026-12-16",
+  "SAILIFE": "2026-12-16"
+ }
 }
