@@ -131,6 +131,17 @@ NEG = re.compile(r'fraud|raid|probe|arrest|forensic|whistle.?blower|default|inso
                  r'\bfire\b|blast|accident|on strike|workers.{0,15}strike|shut ?down|recall|lawsuit|litigation|tax demand|show.?cause|pledge|promoters? (sell|offload)|stake sale|warning', re.I)
 SEVERE = re.compile(r'fraud|raid|probe|arrest|forensic|whistle.?blower|default|insolven|NCLT|auditor.{0,20}resign|SEBI.{0,30}(ban|order|bar)|\bED\b|\bCBI\b|income.?tax (search|survey)', re.I)
 
+GENERIC = {'the', 'india', 'indian', 'industries', 'limited', 'ltd', 'company', 'corporation', 'enterprises', 'international', 'global',
+           'national', 'bharat', 'hindustan', 'new', 'first', 'united', 'general', 'capital', 'finance', 'financial', 'bank', 'and'}
+def names_company(title, sym, name):
+    """17 Dec 2026: Google's search also matches the article body, so a market-wide story ("Sebi bars intermediaries from
+    sharing IPO grey market premiums") was tagged to four stocks. Keep a headline only if its TITLE names the company:
+    the symbol, or the first distinctive word of the company name."""
+    t = title.lower()
+    if re.search(r'\b' + re.escape(sym.lower()) + r'\b', t): return True
+    words = [w for w in re.findall(r"[a-z0-9&]+", re.sub(r'\b(limited|ltd\.?)\b', '', name.lower())) if len(w) >= 3 and w not in GENERIC]
+    return bool(words) and re.search(r'\b' + re.escape(words[0]) + r'\b', t) is not None
+
 def collect_headlines(wide=False, budget_s=600):
     """Google News RSS headlines (last 2 days) for the stocks the app shows; keeps only worrying ones (NEG words).
     Rolling 14-day file collect/headlines.csv, read by the live app to flag bad news on the user's stocks. Info only."""
@@ -158,7 +169,7 @@ def collect_headlines(wide=False, budget_s=600):
             x = urllib.request.urlopen(urllib.request.Request(url, headers=core.UA), timeout=30).read()
             for it in ET.fromstring(x).iter('item'):
                 t = (it.findtext('title') or '').strip()
-                if not NEG.search(t): continue
+                if not NEG.search(t) or not names_company(t, s, names[s]): continue
                 src = (it.find('source').text if it.find('source') is not None else '') or ''
                 rows.append({'symbol': s, 'pub': it.findtext('pubDate') or '', 'title': t[:240], 'source': src[:60], 'link': it.findtext('link') or '',
                              'lvl': 'red' if SEVERE.search(t) else 'amber'})
@@ -170,6 +181,7 @@ def collect_headlines(wide=False, budget_s=600):
     if len(N):
         d = pd.to_datetime(N['pub'], errors='coerce', utc=True)
         N = N[d >= pd.Timestamp.now(tz='UTC') - pd.Timedelta(days=14)]
+        N = N[[names_company(str(t), str(sy), names.get(str(sy), str(sy))) for t, sy in zip(N['title'], N['symbol'])]]   # drop older mis-tags too
     os.makedirs(OUT, exist_ok=True); N.to_csv(p, index=False)
     core.log.info('headlines: %d stocks checked, %d new worrying, %d kept', len(syms), len(rows), len(N))
 
