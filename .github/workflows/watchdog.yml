@@ -1,0 +1,28 @@
+name: Missed-run alarm (9:30 PM)
+
+on:
+  workflow_dispatch:      # cron-job.org starts this at 21:30 IST Mon-Fri (see docs/CRON_JOB_ORG.md)
+  schedule:
+    - cron: '13 16 * * 1-5'   # 21:43 IST back-up, in case cron-job.org did not start it
+
+permissions:
+  actions: write          # read tonight's engine runs, restart the engine if it was skipped
+  contents: read
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: Asia/Kolkata
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Did tonight's runs happen?
+        run: python3 watchdog.py
