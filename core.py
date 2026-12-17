@@ -182,6 +182,35 @@ def momentum_scores(F, t, c, p=None):
         s = pd.concat([s, ipo_scores(F, t, c, p, base & (F['adv'].loc[t] >= floor * 1e7))])
     return s.sort_values(ascending=False)
 
+def new_listing_scores(F, t, c, p):
+    """🆕 NEW LISTINGS 10 (17 Dec 2026, PARESH: "NSE Ltd gave me 45%, get such shares in our logic"; backtest/newlist_bt.py):
+    ONLY young listings, min_age..249 trading days since listing (before MID 10 / GROWTH 10 can hold them), all sizes.
+    Score = return since day 5 after listing (max 6 months) / volatility since listing. Filters: price >= 50, liquidity floor
+    (default Rs 10 Cr/day), above its 50-day (or since-listing) average, within 25% of the high since listing, not above the
+    regular stocks' 90% volatility cut, return > 0; strong=True also needs close above the listing-day close and within 10%
+    of the high since listing. NSE only."""
+    R = c['rule']; C = F['C']; d = C.index.get_loc(t); floor = p.get('min_turnover_cr', 10)
+    if 'nl_first' not in F:
+        nn = C.notna().to_numpy(); first = nn.argmax(axis=0); first = np.where(nn.any(axis=0), first, len(C))
+        F['nl_first'] = pd.Series(first, index=C.columns)
+        r = C.pct_change(fill_method=None)
+        F['nl_vol'] = r.rolling(252, min_periods=20).std() * math.sqrt(252)
+        F['nl_hi'] = C.rolling(252, min_periods=1).max(); F['nl_ma'] = C.rolling(50, min_periods=15).mean()
+    first = F['nl_first']; age = d - first
+    ct = C.loc[t]; adv = F['adv'].loc[t]; vs = F['nl_vol'].loc[t]
+    el = (first > 5) & (age >= int(p.get('min_age', 21))) & (age < 250) & (ct >= R['min_price']) & (adv >= floor * 1e7) & vs.notna()
+    if not el.any(): return pd.Series(dtype=float)
+    base = (C.loc[t] >= R['min_price']) & (F['n'].loc[t] >= 250) & F['r12m'].loc[t].notna() & (adv >= floor * 1e7)
+    vcut = F['vol'].loc[t][base].quantile(R['max_vol_quantile'])
+    out = {}
+    for s in el[el].index:
+        j = C.columns.get_loc(s); f0 = int(first[s]); k0 = max(min(f0 + 5, d - 15), d - 126)
+        p0 = C.iat[k0, j]; ret = ct[s] / p0 - 1 if p0 and p0 > 0 else np.nan
+        ok = np.isfinite(ret) and ret > 0 and ct[s] > F['nl_ma'].at[t, s] and ct[s] >= R['near_high'] * F['nl_hi'].at[t, s] and vs[s] <= vcut
+        if ok and p.get('strong'): ok = ct[s] > C.iat[f0, j] and ct[s] >= 0.9 * F['nl_hi'].at[t, s]
+        if ok: out[s] = ret / vs[s]
+    return pd.Series(out, dtype=float).sort_values(ascending=False)
+
 def ipo_scores(F, t, c, p, regular):
     """Recent listings (ipo_min_days..249 trading days old) that the 1-year rule can't score yet (29 Nov 2026, PARESH; backtest/ipo_bt.py).
     Score = return since listing (from day 5, max 6 months) / volatility since listing, put on the regular stocks' 6m z scale.
