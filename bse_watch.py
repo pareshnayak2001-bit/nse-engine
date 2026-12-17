@@ -52,26 +52,35 @@ def fetch(c, days=420):
         if os.path.basename(f)[:8] < f'{d0:%Y%m%d}': os.remove(f)
     core.log.info('BSE bhavcopies: %d new', new); return out
 
-def nse_isins():
+def nse_isins(c=None):
+    """ISINs listed on NSE (main board + SME). Cached in data/bse/nse_isins.txt for 20 hours (patterns.py and bse_watch.py both use it)."""
+    cache = os.path.join((c or core.cfg())['data']['path'], 'bse', 'nse_isins.txt')
+    if os.path.exists(cache) and time.time() - os.path.getmtime(cache) < 20 * 3600:
+        return set(open(cache).read().split())
     s = set()
-    for u, col in [('https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv', 'ISIN NUMBER'),
-                   ('https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv', 'ISIN_NUMBER')]:
-        raw = core.http_get(u)
-        if not raw: raise RuntimeError('NSE list not available: ' + u)
-        d = pd.read_csv(io.BytesIO(raw), dtype=str); d.columns = [k.strip() for k in d.columns]
-        s |= set(d[col].str.strip())
+    try:
+        for u, col in [('https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv', 'ISIN NUMBER'),
+                       ('https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv', 'ISIN_NUMBER')]:
+            raw = core.http_get(u)
+            if not raw: raise RuntimeError('NSE list not available: ' + u)
+            d = pd.read_csv(io.BytesIO(raw), dtype=str); d.columns = [k.strip() for k in d.columns]
+            s |= set(d[col].str.strip())
+    except Exception:
+        if os.path.exists(cache): return set(open(cache).read().split())      # keep yesterday's list
+        raise
+    os.makedirs(os.path.dirname(cache), exist_ok=True); open(cache, 'w').write('\n'.join(sorted(x for x in s if isinstance(x, str))))
     return s
 
-def main():
-    c = core.cfg(); core.setup_logging(c, 'bse_watch')
-    folder = fetch(c)
+def panel(c, folder=None):
+    """BSE-only stocks from the stored BSE bhavcopies: (adjusted closes, traded value in Rs, meta) by BSE code, or None if too little data."""
+    folder = folder or os.path.join(c['data']['path'], 'bse')
     files = sorted(glob.glob(os.path.join(folder, '*.csv.gz')))
-    if len(files) < 60: core.log.warning('BSE: only %d days stored; skipping', len(files)); return
-    L = pd.concat([pd.read_csv(f, dtype={'code': str, 'isin': str}).assign(date=pd.Timestamp(os.path.basename(f)[:8])) for f in files], ignore_index=True)
+    if len(files) < 60: core.log.warning('BSE: only %d days stored; skipping', len(files)); return None
+    L = pd.concat([pd.read_csv(f, dtype={'code': str, 'isin': str, 'sym': str}).assign(date=pd.Timestamp(os.path.basename(f)[:8])) for f in files], ignore_index=True)
     L['close'] = pd.to_numeric(L['close'], errors='coerce'); L['value'] = pd.to_numeric(L['value'], errors='coerce')
     L = L.drop_duplicates(['date', 'code'], keep='last')
     meta = L.sort_values('date').groupby('code').last()
-    nse = nse_isins()
+    nse = nse_isins(c)
     only = meta[meta['isin'].notna() & ~meta['isin'].isin(nse) & ~meta['isin'].str.startswith('INF') & ~meta['grp'].isin(['IF', 'IT', 'F', 'G', 'R'])].index
     L = L[L['code'].isin(only)]
     C = L.pivot(index='date', columns='code', values='close').sort_index(); TV = L.pivot(index='date', columns='code', values='value').reindex_like(C)
@@ -80,6 +89,14 @@ def main():
         dd = np.abs(np.log(g) - np.log(core.RATIOS))
         if dd.min() < np.log(1.2): f.at[day, code] = core.RATIOS[dd.argmin()]
     A = C * f.iloc[::-1].cumprod().iloc[::-1].shift(-1).fillna(1.0)
+    return A, TV, meta.loc[[x for x in meta.index if x in C.columns]]
+
+def main():
+    c = core.cfg(); core.setup_logging(c, 'bse_watch')
+    folder = fetch(c)
+    P = panel(c, folder)
+    if P is None: return
+    A, TV, meta = P
     Cf = A.ffill(limit=5); ret = Cf.pct_change(fill_method=None); t = Cf.index[-1]
     adv = TV.rolling(20, min_periods=15).median().loc[t]; px = Cf.loc[t]
     n = Cf.notna().sum(); hist_ok = n >= 250

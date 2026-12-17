@@ -127,6 +127,12 @@ jobs:
         continue-on-error: true
         run: python quality_list.py
 
+      - name: BSE-only watch tab (stocks on BSE but not NSE; runs before the pattern scanner so liquid BSE-only stocks like NSE Ltd join the app's board)
+        id: bse
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python bse_watch.py
+
       - name: Pattern scanner for the live app (info only)
         id: patterns
         if: github.event.schedule != '37 4 * * 6'
@@ -200,12 +206,6 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python quality_score.py
-
-      - name: BSE-only watch tab (stocks on BSE but not NSE)
-        id: bse
-        if: github.event.schedule != '37 4 * * 6'
-        continue-on-error: true
-        run: python bse_watch.py
 
       - name: Whole-wealth plan (💰 tabs, gold crash rule + March band check on Telegram)
         id: wealth

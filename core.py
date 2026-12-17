@@ -433,10 +433,26 @@ def paper_path(name):
     os.makedirs(os.path.join(HERE, 'state'), exist_ok=True); return os.path.join(HERE, 'state', name)
 
 # ───────────────────────── info columns: TTM EPS streak and PE vs 5-year median (Screener chart data) ─────────────────────────
-def _screener_page(c, sym, max_age_days=30):
+_BSE_IDS = None
+def _bse_id(sym):
+    """BSE code of a BSE-only board stock (universe_board.csv bse_code), else None."""
+    global _BSE_IDS
+    if _BSE_IDS is None:
+        _BSE_IDS = {}
+        try:
+            b = pd.read_csv(paper_path('universe_board.csv'), dtype=str)
+            if 'bse_code' in b:
+                _BSE_IDS = {r.symbol: r.bse_code.split('.')[0] for r in b.itertuples() if isinstance(r.bse_code, str) and r.bse_code.strip()}
+        except Exception: pass
+    return _BSE_IDS.get(sym)
+
+def _screener_page(c, sym, max_age_days=30, url_id=None):
+    """url_id: Screener's id when it is not the NSE symbol (BSE-only stocks use their BSE code, e.g. NSE Ltd = 544937; looked up
+    from the board when not given)."""
+    url_id = url_id or _bse_id(sym)
     p = screener_path(c, sym)
     if not os.path.exists(p) or time.time() - os.path.getmtime(p) > max_age_days * 86400:
-        q = urllib.parse.quote(sym, safe='')
+        q = urllib.parse.quote(str(url_id or sym), safe='')
         for url in [f'https://www.screener.in/company/{q}/consolidated/', f'https://www.screener.in/company/{q}/']:
             time.sleep(c['data'].get('screener_gap_seconds', 8))
             try: raw = http_get(url, tries=3, backoff=20)

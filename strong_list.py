@@ -36,10 +36,16 @@ def num(r, k):
     except Exception: return None
     return None if np.isnan(v) else v
 
+def trend(r):
+    """% above the 200-day average; a young listing without one (17 Dec 2026) uses its average since listing instead."""
+    v = num(r, 'vs200')
+    if v is None and num(r, 'vs_list') is not None: return num(r, 'vs_list'), 'vs average since listing (new listing)'
+    return v, 'vs 200-day'
+
 def leader(r):
     fin = bool(r.get('fin'))
     mc, roce, roe, pg3, eps_g = num(r, 'mcap'), num(r, 'roce'), num(r, 'roe'), num(r, 'pg3'), num(r, 'eps_g')
-    de, cfo, prom, vs200 = num(r, 'de'), num(r, 'cfo_np'), num(r, 'prom_chg'), num(r, 'vs200')
+    de, cfo, prom, vs200 = num(r, 'de'), num(r, 'cfo_np'), num(r, 'prom_chg'), trend(r)[0]
     return (mc is not None and mc >= 50000 and max(roce or 0, roe or 0) >= 15 and pg3 is not None and pg3 >= 10 and eps_g is not None and eps_g >= 0
             and (fin or (cfo is not None and cfo >= .6)) and (fin or de is None or de <= 1.5) and (prom is None or prom >= -1) and vs200 is not None and vs200 > 0)
 
@@ -65,7 +71,8 @@ def tests(r):
     T.append(('EPS', eps_g is not None and eps_g >= 20 and (qp_g is None or qp_g >= 0), f'EPS {f(eps_g)}%, last qtr profit {f(qp_g)}%'))
     T.append(('Cash flow', True if fin else (cfo is not None and cfo >= .7), 'finance' if fin else f'cash/profit {f(cfo, 2)}'))
     T.append(('Promoter', prom is None or prom >= -1, f'promoter {f(prom, 1)} pt'))
-    T.append(('Trend', vs200 is not None and vs200 > 0, f'{f(vs200)}% vs 200-day'))
+    vs200, tl = trend(r)
+    T.append(('Trend', vs200 is not None and vs200 > 0, f'{f(vs200)}% {tl}'))
     if med and med > 0: T.append(('Valuation', pe is not None and 0 < pe <= 2 * med, f'P/E {f(pe)} vs median {f(med)}'))
     else: T.append(('Valuation', pe is not None and pe > 0 and peg is not None and peg <= 2.5, f'P/E {f(pe)}, PEG {f(peg, 1)}'))
     return T
@@ -117,7 +124,7 @@ def build():
     B = core.paper_path('universe_board.csv')
     if os.path.exists(B):
         b = pd.read_csv(B).drop_duplicates('symbol').set_index('symbol')
-        for k in ['r30', 'r100']:
+        for k in ['r30', 'r100', 'vs_list']:
             if k in b: F[k] = F['symbol'].map(b[k])
     rows = []
     for r in F.to_dict('records'):
