@@ -119,7 +119,12 @@ def main():
         if s in news: red.append('bad filing: ' + str(news[s])[:80])
         if eg is not None and eg <= -25 and vs50 is not None and vs50 < 0: red.append(f'TTM EPS {eg:.0f}% and below the 50-day average')
         tmpl = None not in (vs50, vs150, vs200, up200) and vs50 > 0 and vs150 > vs50 and vs200 > vs150 and up200 > 0
-        (good if tmpl else miss).append('uptrend (50 > 150 > 200-day, 200 rising)' if tmpl else 'not in a full uptrend')
+        lab = 'uptrend (50 > 150 > 200-day, 200 rising)'
+        vl, ul = n(b, 'vs_list'), n(b, 'up_list')
+        if vs200 is None and None not in (vs50, vl, ul):   # 17 Dec 2026: young listing (no 200-day yet): judge the trend since listing
+            tmpl = vs50 > 0 and vl > vs50 and ul > 0 and (vs150 is None or vs150 > vs50)
+            lab = 'uptrend since listing (above the 50-day and the rising listing average)'
+        (good if tmpl else miss).append(lab if tmpl else 'not in a full uptrend')
         if rs is not None: (good if rs >= 80 else miss).append(f'RS {rs:.0f}' + ('' if rs >= 80 else ' (need 80)'))
         if off is not None: (good if off >= -15 else miss).append(('at the 52-week high' if off > -0.5 else f'{-off:.0f}% off the 52-week high') + ('' if off >= -15 else ' (need within 15%)'))
         stretched = vs50 is not None and vs50 >= 25

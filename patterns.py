@@ -231,10 +231,29 @@ def board(C, V, Cf):
     U = filings_ai.universe()
     syms = [x for x in U if x in C.columns]
     c, v = Cf[syms], V.reindex(columns=syms)
+    # 17 Dec 2026 (PARESH: "why am I not getting stocks like NSE"): liquid BSE-only stocks (NSE Ltd lists only on BSE) join the board,
+    # scored on the same scale. Price >= 50, 20-day median value >= Rs 10 Cr, 20+ days of trading. Info only.
+    bse, isin = {}, {}
+    try:
+        import bse_watch
+        P = bse_watch.panel(core.cfg())
+        if P is not None:
+            A, TV, meta = P
+            A = A.reindex(c.index).ffill(limit=5); TV = TV.reindex(c.index)
+            adv = TV.iloc[-20:].median(); n_ = A.notna().sum(); last = A.iloc[-1]
+            ok_ = (last >= 50) & (adv >= 1e8) & (n_ >= 20) & A.iloc[-3:].notna().all()
+            for code in ok_[ok_.fillna(False)].index:
+                sym = str(meta.at[code, 'sym']).strip() if isinstance(meta.at[code, 'sym'], str) and meta.at[code, 'sym'].strip() else str(code)
+                if sym in c.columns or sym in Cf.columns: sym = f'{sym}-BSE'
+                bse[sym] = code; isin[sym] = str(meta.at[code, 'isin'])
+                c = c.assign(**{sym: A[code]}); v = v.assign(**{sym: TV[code] / A[code]})
+            syms = list(c.columns)
+            core.log.info('universe board: +%d BSE-only stocks (%s)', len(bse), ', '.join(list(bse)[:8]))
+    except Exception as e: core.log.warning('universe board: BSE-only stocks skipped (%s)', e)
     px = c.iloc[-1]
     R = {f'r{k}': 100 * (px / c.iloc[-1 - k] - 1) for k in (1, 2, 5, 10, 30, 100) if len(c) > k}
     s200 = c.rolling(200, min_periods=120).mean().iloc[-1]
-    hi52 = c.rolling(252, min_periods=60).max().iloc[-1]
+    hi52 = c.rolling(252, min_periods=20).max().iloc[-1]          # 20: young listings get "from high" too (since listing)
     v50 = v.iloc[-60:-10].mean()
     rel = v.iloc[-10:] / v50                                     # volume vs the 50 days before
     chg = c.pct_change().iloc[-10:]
@@ -279,10 +298,21 @@ def board(C, V, Cf):
     B['from_low'] = (100 * (px / c.rolling(252, min_periods=60).min().iloc[-1] - 1)).round(1)
     B['dry'] = (v.iloc[-10:].mean() / v.iloc[-60:-10].mean()).round(2)
     B['cr_day'] = ((c * v).iloc[-20:].median() / 1e7).round(1)
+    # 17 Dec 2026: young listings (no 200-day average yet) were marked down on every trend check. age = trading days of prices;
+    # vs_list / up_list = price vs the average since listing and how that average moved in a month: the app's Strength uses
+    # them in place of the 200-day checks until a stock has 200 days.
+    B['age'] = age.astype(int)
+    em = c.expanding(min_periods=20).mean()
+    B['vs_list'] = (100 * (px / em.iloc[-1] - 1)).round(1)
+    B['up_list'] = (100 * (em.iloc[-1] / em.iloc[-22] - 1)).round(2) if len(c) > 22 else np.nan
+    B['exch'] = ['BSE' if s in bse else 'NSE' for s in B.index]
+    B['bse_code'] = [bse.get(s, '') for s in B.index]; B['isin'] = [isin.get(s, '') for s in B.index]   # app: live price via BSE_EQ|isin
     pr = lambda x: x.rank(pct=True).fillna(0)
-    sc = .30 * pr(B.get('r100', B['r30'])) + .25 * pr(B['r30']) + .10 * pr(B['r10']) + .15 * pr(B['vs200']) + .10 * pr(B['off_high']) + .10 * pr(up_vol)
+    r100 = B.get('r100', B['r30']).where(B.get('r100', B['r30']).notna() | (age < 40), 100 * since)   # young: return since listing
+    v200 = B['vs200'].where(B['vs200'].notna(), B['vs_list'])
+    sc = .30 * pr(r100) + .25 * pr(B['r30']) + .10 * pr(B['r10']) + .15 * pr(v200) + .10 * pr(B['off_high']) + .10 * pr(up_vol)
     B['score'] = (100 * sc).round(0).astype(int)
-    B['why'] = [U.get(s, '') for s in B.index]
+    B['why'] = [U.get(s, 'bse-only' if s in bse else '') for s in B.index]
     B['date'] = str(C.index[-1].date())
     B = B.sort_values('score', ascending=False).reset_index()
     B.to_csv(core.paper_path('universe_board.csv'), index=False)
