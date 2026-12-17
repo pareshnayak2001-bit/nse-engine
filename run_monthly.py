@@ -38,6 +38,9 @@ def main():
     for P in c.get('portfolios') or [{'id': 'main', 'name': 'NSE Calm Trend Momentum', 'sheet_tab': c['outputs'].get('sheet_tab')}]:
         try: run_portfolio(c, a, F, I, t, P)
         except Exception as e: core.log.exception('portfolio %s failed: %s', P.get('id'), e)
+    try:
+        import tracking; tracking.write(c, F, I)   # 17 Dec 2026: 🧾 PICKS LOG / 📊 COHORTS / 📓 TRADE JOURNAL tabs
+    except Exception as e: core.log.error('tracking tabs failed: %s', e)
     try: write_live_app(c)
     except Exception as e: core.log.warning('live_app.json not saved: %s', e)
     tabs = [P.get('sheet_tab') for P in (c.get('portfolios') or []) if P.get('sheet_tab')]
@@ -338,7 +341,7 @@ def run_portfolio(c, a, F, I, t, P):
     prev = F['C'].index[-2] if len(F['C'].index) > 1 else t
     k = int(P.get('rebalance_day') or 1)   # k-th trading day of the month (4 Dec 2026: MID 10 half B rebalances on day 11)
     idx = F['C'].index; nth = int(((idx.year == t.year) & (idx.month == t.month) & (idx <= t)).sum())
-    signal_day = (nth == k if k > 1 else t.month != prev.month) or a.force
+    signal_day = (nth == k if k > 1 else t.month != prev.month) or a.force or bool(st.get('held_signal'))   # 17 Dec 2026: a held rebalance retries next day
     # a portfolio with regime_daily re-ranks on the day its market rule changes (as in the backtest)
     regime_change = bool(P.get('regime_daily')) and st.get('start') and not st.get('pending') and core.exposure(F, t, c, P) != st.get('exposure', core.exposure(F, t, c, P))
     if signal_day or regime_change:
@@ -381,13 +384,22 @@ def make_signal(c, F, t, P, st, navp):
             ranked, Q = core.growth_first(c, ranked, t, P)
         fs = core.fscores(c, list(ranked.index[:max(80, 3 * c['rule']['keep_rank'])]), t)
         blocked, reviewed = {}, {}
+        # 17 Dec 2026 (PARESH, GROWTH 10 fixes): data guard. If Screener growth data or the NSE promoter check is missing, the
+        # rebalance is HELD (holdings unchanged), Telegram says why, and it retries each evening; after retry_days it goes ahead.
+        dg = P.get('data_guard') or {}; hold_why, warn, no_promo = [], [], []
+        if dg and P.get('rank') == 'growth_first' and Q is not None and len(Q):
+            miss = [s for s in Q.index if pd.isna(pd.to_numeric(Q.at[s, 'eps_g'], errors='coerce')) and pd.isna(pd.to_numeric(Q.at[s, 'sales_g'], errors='coerce'))]
+            if len(miss) > float(dg.get('max_missing', 0.4)) * len(Q):
+                hold_why.append(f'Screener growth data missing for {len(miss)} of the top {len(Q)} ({", ".join(miss[:8])}{"…" if len(miss) > 8 else ""})')
+            elif miss: warn.append(f'Screener growth data missing for {len(miss)} of the top {len(Q)}: ' + ', '.join(miss[:10]) + ' (they rank as non-growers)')
         pf = P.get('promoter_filter')
         if pf:   # 29 Nov 2026 test: skip NEW buys with a promoter warning, next-ranked comes up (MID 10 22.8%/yr vs 21.1%)
             try:
                 import alerts
                 cand = [s for s in ranked.index[:3 * int(P.get('top_n', 10))] if s not in st['units']]
-                blocked = alerts.promoter_flags(cand, float(pf.get('holding_drop', 1)), float(pf.get('net_sold', 1)))
-            except Exception as e: core.log.error('promoter filter failed (no stock skipped): %s', e)
+                blocked = alerts.promoter_flags(cand, float(pf.get('holding_drop', 1)), float(pf.get('net_sold', 1)), missing=no_promo)
+            except Exception as e:
+                core.log.error('promoter filter failed (no stock skipped): %s', e); hold_why.append(f'NSE promoter check failed ({str(e)[:80]})')
             if blocked and pf.get('ai_review'):   # 6 Dec 2026 (PARESH): share-count check + Gemini scores each flagged stock; a KEEP lifts the skip
                 try:
                     import promoter_ai
@@ -395,11 +407,28 @@ def make_signal(c, F, t, P, st, navp):
                     kept = {s: v for s, v in reviewed.items() if v.get('keep')}
                     blocked = {s: w for s, w in blocked.items() if s not in kept}
                 except Exception as e: core.log.error('promoter AI review failed (plain rule stands): %s', e)
+        if dg and hold_why:
+            h = st.get('held_signal') or {'since': str(t.date()), 'tries': 0}
+            h['tries'] = int(h.get('tries', 0)) + 1; h['why'] = hold_why
+            if h['tries'] <= int(dg.get('retry_days', 3)):
+                st['held_signal'] = h
+                msg = (f"⚠ {P.get('name', P.get('id')).split(' - ')[0]}: rebalance ON HOLD ({t.date()}), holdings unchanged. " + '; '.join(hold_why) +
+                       f". Retrying tomorrow evening (try {h['tries']} of {int(dg.get('retry_days', 3))}); after that it goes ahead with the data it has.")
+                core.log.warning(msg)
+                try: outputs.telegram(c, msg)
+                except Exception as e: core.log.error('telegram failed: %s', e)
+                return
+            warn.append(f"Data was missing on {h['tries'] - 1} evening(s) since {h['since']} (" + '; '.join(hold_why) + '); going ahead with the data available')
+        st.pop('held_signal', None)
         target, ranked_f = core.pick(ranked, list(st['units']), c, fs, P, block=set(blocked))
         expo = core.exposure(F, t, c, P)
         st['stopped'] = []
         held = set(st['units'])
         sells, buys, holds = sorted(held - set(target)), [s for s in target if s not in held], sorted([s for s in target if s in held], key=lambda s: list(ranked_f.index).index(s))
+        try:
+            import tracking; tracking.log_picks(P, t, target, ranked_f, px, buys)   # 17 Dec 2026: append-only 🧾 PICKS LOG
+        except Exception as e: core.log.error('picks log failed: %s', e)
+        if dg and set(no_promo) & set(buys): warn.append('No NSE shareholding data for new buy ' + ', '.join(s for s in buys if s in no_promo) + ' (promoter check not possible; look at Screener before buying)')
         ranks = {s: i + 1 for i, s in enumerate(ranked_f.index)}
         st['pending'] = {'signal_date': str(t.date()), 'target': target, 'exposure': expo, 'ranks': {s: ranks.get(s, '') for s in target},
                          'fscores': {s: (None if pd.isna(fs.get(s, np.nan)) else int(fs[s])) for s in target}, 'last': {s: float(px[s]) for s in set(target) | held if pd.notna(px.get(s))}}
@@ -415,6 +444,7 @@ def make_signal(c, F, t, P, st, navp):
                  f'{len(ranked)} stocks pass the trend rules, {len(ranked_f)} after the filter',
                  f'Each holding: {expo * 100 / max(1, len(target)):.1f}% of capital']
         if pf: lines.append('Promoter filter (new buys): ' + ('; '.join(f'{s} skipped ({w})' for s, w in blocked.items()) or 'no stock skipped'))
+        lines += ['⚠ ' + w_ for w_ in warn]
         if reviewed:
             import promoter_ai
             lines += ['Promoter review (share count + Gemini score of all conditions):'] + ['  ' + promoter_ai.line(s, v) for s, v in reviewed.items()]
