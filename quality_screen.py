@@ -73,7 +73,9 @@ def pledges(syms, budget=None):
                 if num(r.pledge) is not None: C[r.symbol] = (float(r.pledge), str(r.fetched), str(getattr(r, 'shp', '') or ''))
         except Exception: pass
     today = dt.date.today()
-    due = [s for s in syms if s not in C or (today - pd.Timestamp(C[s][1]).date()).days >= 30]
+    # a 0% with no quarter date is not a real answer (the first run on 12 Dec 2026 saved 0 for every company):
+    # check those again after 3 days instead of 30
+    due = [s for s in syms if s not in C or (today - pd.Timestamp(C[s][1]).date()).days >= (30 if C[s][2] not in ('', 'nan', 'None') else 3)]
     due.sort(key=lambda s: s in C)            # never-checked first
     n = ok = 0
     if due and budget > 0:
