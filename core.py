@@ -222,8 +222,36 @@ def exposure(F, t, c, p=None):
         return 1.0 if (pd.isna(v) or v >= 40) else 0.5
     if reg == 'breadth200_twostep':   # 29 Nov 2026 test (with the rest in gold): 22.9%/yr vs 21.1%, same -29% worst fall, better in both halves
         v = F['br200'].loc[t]
-        return 1.0 if (pd.isna(v) or v >= 40) else 0.5 if v >= 25 else 0.0
-    return 1.0
+        e = 1.0 if (pd.isna(v) or v >= 40) else 0.5 if v >= 25 else 0.0
+        return 0.0 if crash_on(F, t, p) else e
+    return 0.0 if crash_on(F, t, p) else 1.0
+
+def crash_on(F, t, p=None):
+    """17 Dec 2026 (PARESH chose; backtest/r17_long.py + combo17_bt.py): crash rule. When NIFTY 50 has fallen >= `fall` (7%) over
+    `days` (5) trading days at any close in the last `out_days` (20) sessions, the book holds no stocks (all in gold).
+    MID 10 2005-now 21.2%/yr vs 20.7, worst fall -29% vs -47% (2008 -7% vs -31%); 50/50 mix 2017-now with the cash-flow skip
+    37.8% vs 35.2%, better in both halves."""
+    cr = (p or {}).get('crash_rule')
+    if not cr: return False
+    n = F['nifty'].loc[:t].dropna()
+    k = int(cr.get('days', 5)); w = int(cr.get('out_days', 20)) + 1
+    if len(n) < k + w: return False
+    f = (n / n.shift(k) - 1).iloc[-w:]
+    return bool((f <= -float(cr.get('fall', 0.07))).any())
+
+def cfo_negative(c, sym, asof):
+    """17 Dec 2026 (PARESH chose; backtest/r17_fund.py): latest annual cash from operations usable on `asof` (year-end + 92 days)
+    is negative. GROWTH 10 does not BUY such a stock: 38.2%/yr vs 36.1, both halves better. None = no data (not skipped)."""
+    from bs4 import BeautifulSoup
+    html = _screener_page(c, sym)
+    if not html: return None
+    cf = _table(BeautifulSoup(html, 'lxml'), 'cash-flow')
+    if cf is None or cf.empty: return None
+    cols = list(cf.columns); v = _row(cf, cols, 'Cash from Operating')
+    avail = pd.Series([pd.Timestamp(int(k[-4:]), MON[k[:3]], 1) + pd.offsets.MonthEnd(0) + pd.Timedelta(days=92) for k in cols], index=cols)
+    v = v[(avail <= pd.Timestamp(asof)).to_numpy() & v.notna().to_numpy()]
+    if v.empty: return None
+    return bool(v.iloc[-1] < 0)
 
 _gold = {}
 def gold_price(t, sym='GOLDBEES'):
