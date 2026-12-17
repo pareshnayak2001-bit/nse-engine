@@ -8,8 +8,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import core
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bt_data')
-RAW = os.path.join(OUT, 'raw'); os.makedirs(RAW, exist_ok=True)
-START = dt.date(2013, 1, 1)
+RAW = os.path.join(OUT, os.environ.get('BT_RAW', 'raw')); os.makedirs(RAW, exist_ok=True)
+START = dt.date.fromisoformat(os.environ.get('BT_START', '2013-01-01'))
+END = dt.date.fromisoformat(os.environ['BT_END']) if os.environ.get('BT_END') else None   # 17 Dec 2026: long-history research (r17_long.py)
 lock = threading.Lock()
 
 def parse(raw, d):
@@ -18,6 +19,7 @@ def parse(raw, d):
     if 'TckrSymb' in x.columns:
         x = x.rename(columns={'TckrSymb': 'SYMBOL', 'SctySrs': 'SERIES', 'OpnPric': 'OPEN', 'ClsPric': 'CLOSE', 'PrvsClsgPric': 'PREVCLOSE',
                               'TtlTrfVal': 'TOTTRDVAL', 'HghPric': 'HIGH', 'LwPric': 'LOW', 'TtlTradgVol': 'TOTTRDQTY'})
+    if 'ISIN' not in x.columns: x['ISIN'] = ''          # bhavcopies before ~2011 have no ISIN column
     x = x[['SYMBOL', 'SERIES', 'OPEN', 'HIGH', 'LOW', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL', 'ISIN']].copy()
     for k in ['SYMBOL', 'SERIES', 'ISIN']: x[k] = x[k].fillna('').str.strip()
     x = x[x['SERIES'].isin(core.SERIES) & ~x['ISIN'].str.startswith('INF') & ~x['SYMBOL'].str.contains(r'-RE\d*$', regex=True)]
@@ -88,7 +90,7 @@ def extra():
     print('extra', {k: int(X[k].notna().sum()) for k in X.columns}, flush=True)
 
 if __name__ == '__main__':
-    today = dt.date.today(); days = []
+    today = END or dt.date.today(); days = []
     d = START
     while d <= today:
         if d.weekday() < 5: days.append(d)
@@ -99,6 +101,7 @@ if __name__ == '__main__':
             n += r
             if i % 250 == 0: print(f'{i}/{len(days)} days checked, {n} new, {time.time()-t0:.0f}s', flush=True)
     print('bhavcopies new:', n, 'stored:', len([f for f in os.listdir(RAW) if f.endswith('.csv.gz')]), flush=True)
+    if END: sys.exit(0)
     index_closes()
     try: extra()
     except Exception as e: print('extra failed', e, flush=True)

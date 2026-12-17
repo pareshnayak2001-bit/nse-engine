@@ -1,0 +1,79 @@
+name: Backtest - 17 Dec research batch (fair value, groups, factors, gaps, 2005+ crash protection) - research only
+
+# Research run on the claude/project-thread-xeqcc6 branch only. Does not touch the live engine, paper portfolios or sheets.
+on:
+  push:
+    branches: [claude/project-thread-xeqcc6]
+    paths: ['.github/workflows/r17-bt.yml', 'backtest/r17_*.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: r17-bt
+  cancel-in-progress: true
+
+jobs:
+  fund:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env: {TZ: Asia/Kolkata}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Restore NSE history + Screener cache
+        uses: actions/cache/restore@v4
+        with: {path: bt_data, key: 'bt-data-v1-${{ github.run_id }}-r17a', restore-keys: bt-data-v1-}
+      - run: python backtest/fetch_history.py
+      - name: Batch A (items 2, 3, 7, 8b-d)
+        run: python backtest/r17_fund.py
+      - name: Job summary
+        if: always()
+        run: if ls backtest/results/r17_fund_summary.md; then cat backtest/results/r17_fund_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest/results/r17_fund* backtest/results/r17_fairvalue* backtest/results/r17_groups* backtest/results/r17_factors* || true
+          git commit -m "r17 batch A results $(date +%Y-%m-%d_%H%M) [skip ci]" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep 15; done
+
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env: {TZ: Asia/Kolkata}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Restore NSE history cache (2013+)
+        uses: actions/cache/restore@v4
+        with: {path: bt_data, key: 'bt-data-v1-${{ github.run_id }}-r17b', restore-keys: bt-data-v1-}
+      - name: Restore 2003-2012 bhavcopy cache
+        uses: actions/cache/restore@v4
+        with: {path: bt_data/raw_long, key: 'bt-long-v1-${{ github.run_id }}', restore-keys: bt-long-v1-}
+      - name: Download NSE bhavcopies 2003-2012 (skips cached days)
+        run: BT_START=2003-01-01 BT_END=2012-12-31 BT_RAW=raw_long python backtest/fetch_history.py
+      - name: Save 2003-2012 cache
+        if: always()
+        uses: actions/cache/save@v4
+        with: {path: bt_data/raw_long, key: 'bt-long-v1-${{ github.run_id }}'}
+      - run: python backtest/fetch_history.py
+      - name: Batch B (items 4, 8a)
+        run: python backtest/r17_long.py
+      - name: Job summary
+        if: always()
+        run: if ls backtest/results/r17_long_summary.md; then cat backtest/results/r17_long_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backtest/results/r17_long* || true
+          git commit -m "r17 batch B results $(date +%Y-%m-%d_%H%M) [skip ci]" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep 15; done
