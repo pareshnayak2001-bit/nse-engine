@@ -46,7 +46,8 @@ with np.errstate(invalid='ignore', divide='ignore'):
         dd = np.abs(np.log(raw[i, j] / core.RATIOS)); k = dd.argmin()
         if dd[k] < np.log(1.2): f_old[i, j] = core.RATIOS[k]
 f_old = pd.DataFrame(f_old, index=C.index, columns=C.columns)
-f = f_new.where(f_new.index >= cut + pd.Timedelta(days=3), f_old)
+newer = f_new.index >= cut + pd.Timedelta(days=3)
+f = f_old.copy(); f.loc[newer] = f_new.loc[newer]
 adj = f.iloc[::-1].cumprod().iloc[::-1].shift(-1).fillna(1.0)
 A = (C * adj).where(C > 0)
 O, H, Lo = [(P[k] * adj).where(P[k] > 0) for k in ['OPEN', 'HIGH', 'LOW']]

@@ -49,6 +49,7 @@ for f in (os.listdir(GD) if os.path.isdir(GD) else []):
         v = j.get(k) or []
         if len(v) >= 2: g[k] = (np.array(pd.to_datetime([x[0] for x in v]).values.astype('datetime64[D]')), np.array([x[1] for x in v], float))
     if g: GS[s] = g
+assert len(GS) >= 300, f'Screener chart data missing ({len(GS)} stocks) - cache not restored'
 LAG = np.timedelta64(7, 'D')
 def yoy(s, k, t):
     g = GS.get(s, {}).get(k)
