@@ -20,8 +20,9 @@ jobs:
     timeout-minutes: 355
     env:
       TZ: Asia/Kolkata
-      SCREENER_GAP: '3'
-      FETCH_MIN: '25'
+      SCREENER_GAP: '2.5'
+      THREADS: '3'
+      FETCH_MIN: '290'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

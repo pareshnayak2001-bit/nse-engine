@@ -41,7 +41,7 @@ r1 = Cf.pct_change(fill_method=None)
 PX = {
     'ret3m': Cf / Cf.shift(63) - 1, 'ret6m': Cf / Cf.shift(126) - 1, 'ret12m': Cf / Cf.shift(252) - 1,
     'off_high': Cf / Cf.rolling(252, min_periods=200).max(), 'off_low': Cf / Cf.rolling(252, min_periods=200).min(),
-    'updown_vol': TVf.where(r1 > 0).rolling(50, min_periods=30).sum() / TVf.where(r1 < 0).rolling(50, min_periods=30).sum(),
+    'updown_vol': (TVf.where(r1 > 0, 0).rolling(50, min_periods=30).sum() / TVf.where(r1 < 0, 0).rolling(50, min_periods=30).sum().replace(0, np.nan)).clip(0, 20),
     'vol_surge': TVf.rolling(20, min_periods=15).mean() / TVf.rolling(120, min_periods=90).mean(),
     'volatility': r1.rolling(60, min_periods=40).std(),
     'vs_200dma': Cf / Cf.rolling(200, min_periods=180).mean(),
@@ -322,6 +322,7 @@ PER = [('2015-17', 2015, 2017), ('2018-19', 2018, 2019), ('2020-21', 2020, 2021)
 STUDY['per'] = ''
 for n, a, b in PER: STUDY.loc[STUDY['yr'].between(a, b), 'per'] = n
 STUDY['vt'] = STUDY.groupby('d')['volatility'].transform(lambda x: pd.qcut(x.rank(method='first'), 3, labels=False) if x.notna().sum() >= 9 else np.nan)
+STUDY['st'] = STUDY.groupby('d')['liquidity'].transform(lambda x: pd.qcut(x.rank(method='first'), 3, labels=False) if x.notna().sum() >= 9 else np.nan)
 
 def quint(df, k):
     r = df.groupby('d')[k].rank(pct=True)
@@ -355,13 +356,17 @@ for k, (lab, grp) in FACT.items():
         if P_['hit'].mean() > 0: vl.append(P_.loc[P_['q'] == top, 'hit'].mean() / P_['hit'].mean())
     o['lift_same_vol'] = np.nanmean(vl) if vl else np.nan
     o['lift_vol_terciles'] = '/'.join(f'{x:.2f}' for x in vl)
+    sl = []
+    for v_, P_ in D[D['st'].notna()].groupby('st'):
+        if P_['hit'].mean() > 0: sl.append(P_.loc[P_['q'] == top, 'hit'].mean() / P_['hit'].mean())
+    o['lift_same_size'] = np.nanmean(sl) if sl else np.nan
     res.append(o)
 R = pd.DataFrame(res)
 pcols = ['lift_' + n for n, _, _ in PER]
 def verdict(r):
     if pd.isna(r.get('lift')): return 'too little data'
     pl = [r[c_] for c_ in pcols if pd.notna(r[c_])]
-    if r['lift'] >= 1.3 and len(pl) >= 3 and min(pl) >= 1.1 and r['lift_same_vol'] >= 1.2 and r['years_frac'] >= 0.75: return 'EDGE'
+    if r['lift'] >= 1.3 and len(pl) >= 3 and min(pl) >= 1.1 and r['lift_same_vol'] >= 1.2 and r['lift_same_size'] >= 1.15 and r['years_frac'] >= 0.75: return 'EDGE'
     if r['lift'] >= 1.2 and len(pl) >= 3 and min(pl) >= 1.0 and r['lift_same_vol'] >= 1.1: return 'weak edge'
     return 'no edge'
 R['verdict'] = R.apply(verdict, axis=1)
@@ -406,14 +411,14 @@ L = [f'# What NSE stocks that doubled in 12 months had in common ({time.strftime
      'quarterly charts about Dec 2015, holdings mostly 2017+ (yearly) and the last 12 quarters.', '',
      '**How to read**: each month stocks are split into fifths by the factor. *best rate* = how often the better fifth doubled; *lift* = that / all stocks. '
      'Lift by period must hold in every period; *same-vol lift* repeats it inside low/mid/high volatility thirds, so "it is just a volatile small stock" '
-     'does not count. EDGE = lift >= 1.3, every period >= 1.1, same-vol >= 1.2, better in >= 75% of years.', '',
-     '| Factor | best end | rows | base | best | lift | ' + ' | '.join(n for n, _, _ in PER) + ' | same-vol | years | fell 40%: best vs all | verdict |',
-     '|' + '---|' * (11 + len(PER) - 1)]
+     'does not count. EDGE = lift >= 1.3, every period >= 1.1, same-vol >= 1.2, same-size (turnover thirds) >= 1.15, better in >= 75% of years.', '',
+     '| Factor | best end | rows | base | best | lift | ' + ' | '.join(n for n, _, _ in PER) + ' | same-vol | same-size | years | fell 40%: best vs all | verdict |',
+     '|' + '---|' * (12 + len(PER) - 1)]
 fmt = lambda x, p='.2f': '' if pd.isna(x) else format(x, p)
 for _, r in R.iterrows():
-    if pd.isna(r.get('lift')): L.append(f'| {r["label"]} | | {int(r["rows"]):,} | | | | ' + ' | ' * len(PER) + f' | | | {r["verdict"]} |'); continue
+    if pd.isna(r.get('lift')): L.append(f'| {r["label"]} | | {int(r["rows"]):,} | | | | ' + ' | ' * len(PER) + f' | | | | {r["verdict"]} |'); continue
     L.append(f'| {r["label"]} | {r["best_end"]} | {int(r["rows"]):,} | {r["base_rate"]:.1%} | {r["best_rate"]:.1%} | **{r["lift"]:.2f}** | '
-             + ' | '.join(fmt(r[c_]) for c_ in pcols) + f' | {fmt(r["lift_same_vol"])} | {r["years_better"]} | {r["best_fall40"]:.0%} vs {r["all_fall40"]:.0%} | {r["verdict"]} |')
+             + ' | '.join(fmt(r[c_]) for c_ in pcols) + f' | {fmt(r["lift_same_vol"])} | {fmt(r["lift_same_size"])} | {r["years_better"]} | {r["best_fall40"]:.0%} vs {r["all_fall40"]:.0%} | {r["verdict"]} |')
 L += ['', '## Winners vs stocks that did not move: median value 6 months before, 3 months before, and at the start', '',
       '| Factor | win -6m | flat -6m | win -3m | flat -3m | win start | flat start |', '|---|---|---|---|---|---|---|']
 for _, r in M.iterrows():
