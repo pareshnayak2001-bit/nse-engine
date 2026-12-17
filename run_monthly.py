@@ -420,7 +420,16 @@ def make_signal(c, F, t, P, st, navp):
                 return
             warn.append(f"Data was missing on {h['tries'] - 1} evening(s) since {h['since']} (" + '; '.join(hold_why) + '); going ahead with the data available')
         st.pop('held_signal', None)
-        target, ranked_f = core.pick(ranked, list(st['units']), c, fs, P, block=set(blocked))
+        # 17 Dec 2026 (backtest/pro_bt.py, PARESH's tax item): a holding that would leave only on rank, 305-365 days after it was
+        # bought, is kept until it turns long-term (LTCG 12.5% vs STCG 20%). MID 10 30.3 vs 30.0%/yr, GROWTH 10 31.8 vs 31.6, both halves.
+        thd = int(P.get('tax_hold_days') or 0); tax_keep = set()
+        if thd:
+            for s, b in (st.get('bought') or {}).items():
+                try: age = (t - pd.Timestamp(b)).days
+                except Exception: continue
+                if s in st['units'] and 365 - thd <= age <= 365: tax_keep.add(s)
+        target, ranked_f = core.pick(ranked, list(st['units']), c, fs, P, block=set(blocked), tax_keep=tax_keep)
+        kept_tax = [s for s in tax_keep if s in target and s not in list(ranked_f.index)[:int(P.get('keep_rank', 20))]]
         expo = core.exposure(F, t, c, P)
         st['stopped'] = []
         held = set(st['units'])
@@ -444,6 +453,7 @@ def make_signal(c, F, t, P, st, navp):
                  f'{len(ranked)} stocks pass the trend rules, {len(ranked_f)} after the filter',
                  f'Each holding: {expo * 100 / max(1, len(target)):.1f}% of capital']
         if pf: lines.append('Promoter filter (new buys): ' + ('; '.join(f'{s} skipped ({w})' for s, w in blocked.items()) or 'no stock skipped'))
+        if kept_tax: lines.append('Kept for long-term tax (12 months near, would have left on rank): ' + ', '.join(kept_tax))
         lines += ['⚠ ' + w_ for w_ in warn]
         if reviewed:
             import promoter_ai
