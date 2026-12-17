@@ -21,8 +21,9 @@ import pandas as pd
 import core
 
 BASE = 'https://integrate.api.nvidia.com/v1'
+# 17 Dec 2026 test: Ultra on the free API drops the connection after ~5 min on a 7k-token prompt, so the fast 30B model goes first.
 # best first; the list is checked against /v1/models so renamed models are skipped instead of failing
-PREF = ['nvidia/nemotron-3-ultra-550b-a55b', 'nvidia/nemotron-3.5-lightning-30b-a3b', 'nvidia/nemotron-3.5-bolt-e4b',
+PREF = ['nvidia/nemotron-3.5-lightning-30b-a3b', 'nvidia/nemotron-3-ultra-550b-a55b', 'nvidia/nemotron-3.5-bolt-e4b',
         'nvidia/nemotron-3-super-120b-a12b', 'nvidia/nemotron-3-nano-30b-a3b']   # 17 Dec 2026: 3-super / 3-nano answer 410 (retired)
 VIEW = core.paper_path('nemotron_view.csv')
 PICKS = core.paper_path('picks_log.csv')
@@ -72,7 +73,9 @@ def ask(messages, max_tokens=4000, think=True, timeout=240, tries=2):
                     u = j.get('usage') or {}
                     log.info('nemotron: %s answered (%s in / %s out tokens)', m, u.get('prompt_tokens'), u.get('completion_tokens'))
                     return txt, m
-                log.warning('nemotron: %s gave an empty answer', m)
+                log.warning('nemotron: %s gave an empty answer (finish %s, reasoning %d chars)', m, (j.get('choices') or [{}])[0].get('finish_reason'),
+                            len(str(msg.get('reasoning_content') or msg.get('reasoning') or '')))
+                if think and kw: think = False   # the reasoning used up the answer room: ask again with thinking off
             except urllib.error.HTTPError as e:
                 log.warning('nemotron: %s HTTP %s %s', m, e.code, e.read()[:200])
                 if e.code == 400 and kw: kw = False; continue   # model without the thinking switch: same call without it
@@ -192,7 +195,7 @@ def run(force=False):
     if not force and last is not None and pd.Timestamp(date) - last < pd.Timedelta(days=6):
         log.info('nemotron view: last ranking %s is under a week old, skipped (weekly at most)', last.date()); return False
     log.info('nemotron view: %d stocks in the prompt (%d chars), data date %s', len(px), len(tab), date)
-    txt, model = ask([{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt(tab, date)}], max_tokens=16000, think=True, timeout=420)
+    txt, model = ask([{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt(tab, date)}], max_tokens=6000, think=False, timeout=300)
     j = _json(txt) if txt else None
     picks, seen = [], set()
     for p in (j or {}).get('picks', []) if isinstance(j, dict) else []:
