@@ -422,6 +422,11 @@ def make_signal(c, F, t, P, st, navp):
                     kept = {s: v for s, v in reviewed.items() if v.get('keep')}
                     blocked = {s: w for s, w in blocked.items() if s not in kept}
                 except Exception as e: core.log.error('promoter AI review failed (plain rule stands): %s', e)
+        if P.get('cfo_filter'):   # 17 Dec 2026 (PARESH chose): don't BUY a stock whose latest annual operating cash flow is negative
+            for s in [x for x in ranked.index[:3 * int(P.get('top_n', 10))] if x not in st['units'] and x not in blocked]:
+                try:
+                    if core.cfo_negative(c, s, t): blocked[s] = 'negative operating cash flow (latest year)'
+                except Exception as e: core.log.warning('cash-flow check %s: %s', s, e)
         if dg and hold_why:
             h = st.get('held_signal') or {'since': str(t.date()), 'tries': 0}
             h['tries'] = int(h.get('tries', 0)) + 1; h['why'] = hold_why
@@ -463,11 +468,12 @@ def make_signal(c, F, t, P, st, navp):
                   if P.get('regime') == 'breadth200_40' else
                   f'Market filter: {F["br200"].loc[t]:.0f}% of the 500 most-traded stocks above their 200-DMA (under 40% → 50% stocks, under 25% → 0%) → invest {int(expo * 100)}% in stocks'
                   + (f', {100 - int(expo * 100)}% in {P["gold"]}' if P.get('gold') and expo < 1 else '')
+                  + (' — CRASH RULE ON: NIFTY 50 fell 7%+ in 5 days within the last 20 sessions → no stocks until it clears' if core.crash_on(F, t, P) else '')
                   if P.get('regime') == 'breadth200_twostep' else f'Market filter: NIFTY 50 {n50:,.0f} vs 200-DMA {d200:,.0f} → invest {int(expo * 100)}% in stocks'),
                  f'Piotroski filter: {"F-score >= " + str(c["rule"]["piotroski_min"]) if c["rule"].get("piotroski_min") else "off"}; '
                  f'{len(ranked)} stocks pass the trend rules, {len(ranked_f)} after the filter',
                  f'Each holding: {expo * 100 / max(1, len(target)):.1f}% of capital']
-        if pf: lines.append('Promoter filter (new buys): ' + ('; '.join(f'{s} skipped ({w})' for s, w in blocked.items()) or 'no stock skipped'))
+        if pf or P.get('cfo_filter'): lines.append(('Promoter + cash-flow filters' if P.get('cfo_filter') else 'Promoter filter') + ' (new buys): ' + ('; '.join(f'{s} skipped ({w})' for s, w in blocked.items()) or 'no stock skipped'))
         if kept_tax: lines.append('Kept for long-term tax (12 months near, would have left on rank): ' + ', '.join(kept_tax))
         lines += ['⚠ ' + w_ for w_ in warn]
         if reviewed:
