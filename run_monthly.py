@@ -130,6 +130,9 @@ def write_live_app(c=None):
                 'start': st.get('start'), 'bench0': st.get('bench0') or {}, 'exposure': float(st.get('exposure') or 1),
                 'gold_units': float(st.get('gold_units') or 0), 'pending': bool(st.get('pending')), 'rows': rows,
                 'targets': list((st.get('pending') or {}).get('target') or []), 'signal_date': (st.get('pending') or {}).get('signal_date'),
+                # 17 Dec 2026 (PARESH, Kite basket): share in stocks after the pending rebalance (rest goes to gold) and the rule exits
+                # since the last rebalance, so the app's 🔁 Rebalance page can size exact sell/buy orders on rebalance and exit days
+                'pend_exposure': num((st.get('pending') or {}).get('exposure')), 'stopped': list(st.get('stopped') or []),
                 'nav': nav[['date', 'paper_value_rs', 'paper_return_%', 'nifty500_return_%']].astype({'date': str}).values.tolist() if len(nav) else []}
     ports = [port('mid10', 'MID 10', 'Mid caps, top 10 · exit: weekly SuperTrend at Friday close · breadth rule with gold'),
              *([port('mid10b', 'MID 10 B', 'Second half of MID 10 · same rule, rebalanced on trading day 11')] if 'mid10b' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['mid10b'], 'holdings.json'))) else []),
