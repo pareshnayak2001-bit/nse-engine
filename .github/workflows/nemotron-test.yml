@@ -1,0 +1,21 @@
+name: nemotron test (temporary)
+on:
+  push:
+    branches: [claude/project-thread-nsfyb6]
+    paths: [nemotron.py, .github/workflows/nemotron-test.yml]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -r requirements.txt
+      - name: CORS check from the app's origin
+        run: |
+          curl -s -o /dev/null -D - -X OPTIONS https://integrate.api.nvidia.com/v1/chat/completions -H "Origin: https://pareshnayak2001-bit.github.io" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: authorization,content-type" | grep -i "^access-control\|^HTTP" || true
+      - run: python nemotron.py --ping
+      - run: python nemotron.py --force && cat state/nemotron_view.csv && cat state/picks_log.csv | head -3
