@@ -22,8 +22,8 @@ import core
 
 BASE = 'https://integrate.api.nvidia.com/v1'
 # best first; the list is checked against /v1/models so renamed models are skipped instead of failing
-PREF = ['nvidia/nemotron-3-super-120b-a12b', 'nvidia/nemotron-3-super', 'nvidia/nemotron-3-nano-30b-a3b', 'nvidia/nemotron-3.5-lightning-30b-a3b',
-        'nvidia/llama-3.3-nemotron-super-49b-v1.5']
+PREF = ['nvidia/nemotron-3-ultra-550b-a55b', 'nvidia/nemotron-3.5-lightning-30b-a3b', 'nvidia/nemotron-3.5-bolt-e4b',
+        'nvidia/nemotron-3-super-120b-a12b', 'nvidia/nemotron-3-nano-30b-a3b']   # 17 Dec 2026: 3-super / 3-nano answer 410 (retired)
 VIEW = core.paper_path('nemotron_view.csv')
 PICKS = core.paper_path('picks_log.csv')
 LIST = 'NEMOTRON 30'
@@ -49,7 +49,7 @@ def models():
     if _MODELS: return list(_MODELS)
     try:
         have = {m.get('id') for m in _req('/models', timeout=30).get('data', [])}
-        ms = [m for m in PREF if m in have] + sorted(m for m in have if 'nemotron' in str(m).lower() and m not in PREF and not re.search(r'embed|rerank|safety|guard|reward|vl|parse|ocr|omni', str(m), re.I))
+        ms = [m for m in PREF if m in have] + sorted(m for m in have if 'nemotron' in str(m).lower() and m not in PREF and not re.search(r'embed|rerank|safety|guard|reward|vl|parse|ocr|omni|decision', str(m), re.I))
     except Exception as e:
         log.warning('nemotron: model list failed (%s), trying the usual names', e); ms = []
     _MODELS.extend(ms or PREF)
@@ -60,9 +60,10 @@ def ask(messages, max_tokens=4000, think=True, timeout=240, tries=2):
     """One chat call, trying the models best first. Returns (answer text without the reasoning, model) or ('', '')."""
     if not _key(): return '', ''
     for m in models():
-        for a in range(tries):
-            body = {'model': m, 'messages': messages, 'max_tokens': max_tokens, 'temperature': 0.6 if think else 0.2, 'top_p': 0.95,
-                    'chat_template_kwargs': {'enable_thinking': bool(think)}}
+        kw = True
+        for a in range(tries + 1):
+            body = {'model': m, 'messages': messages, 'max_tokens': max_tokens, 'temperature': 0.6 if think else 0.2, 'top_p': 0.95}
+            if kw: body['chat_template_kwargs'] = {'enable_thinking': bool(think)}
             try:
                 j = _req('/chat/completions', body, timeout)
                 msg = (j.get('choices') or [{}])[0].get('message') or {}
@@ -74,7 +75,8 @@ def ask(messages, max_tokens=4000, think=True, timeout=240, tries=2):
                 log.warning('nemotron: %s gave an empty answer', m)
             except urllib.error.HTTPError as e:
                 log.warning('nemotron: %s HTTP %s %s', m, e.code, e.read()[:200])
-                if e.code in (400, 403, 404, 422): break      # this model can't take the call (or the key can't): next model
+                if e.code == 400 and kw: kw = False; continue   # model without the thinking switch: same call without it
+                if e.code in (400, 401, 403, 404, 410, 422): break   # this model can't take the call (or the key can't): next model
                 time.sleep(20 * (a + 1))
             except Exception as e:
                 log.warning('nemotron: %s failed: %s', m, e); time.sleep(10)
