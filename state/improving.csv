@@ -56,10 +56,10 @@ BIRLACORPN,YES,2,rs str ma50,RS 23→33 in 5 sessions · Strength 17→28 in 5 s
 JUBLFOOD,YES,2,rs str ma50,RS 17→29 in 5 sessions · Strength 11→25 in 5 sessions · back above the 50-day average (17 Dec),29.0,17.0,16.0,25.0,11.0,11.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-17
 RAYMONDLSL,YES,2,rs str ma50,RS 3→18 in 5 sessions · Strength 7→24 in 5 sessions · back above the 50-day average (15 Dec),18.0,3.0,3.0,24.0,7.0,3.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-17
 ASHOKA,YES,2,rs str ma50,RS 18→26 in 5 sessions · Strength 15→24 in 5 sessions · back above the 50-day average (17 Dec),26.0,18.0,22.0,24.0,15.0,22.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-17
-CROMPTON,YES,2,rs str ma50,RS 11→24 in 5 sessions · Strength 9→22 in 5 sessions · back above the 50-day average (17 Dec),24.0,11.0,12.0,22.0,9.0,10.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-17
 IRCON,YES,2,str ma50,Strength 9→22 in 20 sessions · back above the 50-day average (17 Dec),23.0,16.0,9.0,22.0,19.0,9.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-17
-CESC,YES,2,rs str ma50,RS 12→21 in 5 sessions · Strength 10→20 in 5 sessions · back above the 50-day average (17 Dec),21.0,12.0,8.0,20.0,10.0,7.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-17
+CROMPTON,YES,2,rs str ma50,RS 11→24 in 5 sessions · Strength 9→22 in 5 sessions · back above the 50-day average (17 Dec),24.0,11.0,12.0,22.0,9.0,10.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-17
 SUMICHEM,YES,2,str ma50,Strength 8→20 in 5 sessions · back above the 50-day average (17 Dec),15.0,7.0,5.0,20.0,8.0,2.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,1,2026-12-17
+CESC,YES,2,rs str ma50,RS 12→21 in 5 sessions · Strength 10→20 in 5 sessions · back above the 50-day average (17 Dec),21.0,12.0,8.0,20.0,10.0,7.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-17
 SWIGGY,YES,2,str ma50,Strength 6→15 in 5 sessions · back above the 50-day average (11 Dec),5.0,3.0,3.0,15.0,6.0,1.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-17
 TCC,YES,2,str ma50,Strength 4→14 in 5 sessions · back above the 50-day average (14 Dec),4.0,4.0,3.0,14.0,4.0,3.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-17
 HSCL,EARLY,2,str ma50,Strength 29→46 in 20 sessions · back above the 50-day average (17 Dec),55.0,62.0,46.0,46.0,51.0,29.0,1,0,EARLY,still below the 200-day average: wait for it,0,2026-12-17
@@ -83,8 +83,8 @@ PARAS,EARLY,1,str,Strength 71→94 in 20 sessions,92.0,91.0,88.0,94.0,93.0,71.0,
 SEDEMAC,EARLY,1,str,Strength 72→94 in 20 sessions,94.0,93.0,91.0,94.0,89.0,72.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-17
 CORONA,EARLY,1,str,Strength 79→93 in 20 sessions,89.0,89.0,80.0,93.0,93.0,79.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-17
 CENTUM,EARLY,1,str,Strength 80→93 in 5 sessions,90.0,84.0,93.0,93.0,80.0,85.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-17
-COHANCE,EARLY,1,rs str,RS 54→85 in 20 sessions · Strength 46→92 in 20 sessions,85.0,84.0,54.0,92.0,90.0,46.0,1,1,WATCH,turning up; still TTM EPS -91%,0,2026-12-17
 DALMIASUG,EARLY,1,str,Strength 79→92 in 20 sessions,90.0,90.0,80.0,92.0,94.0,79.0,1,1,WATCH,turning up; still TTM EPS -22%,0,2026-12-17
+COHANCE,EARLY,1,rs str,RS 54→85 in 20 sessions · Strength 46→92 in 20 sessions,85.0,84.0,54.0,92.0,90.0,46.0,1,1,WATCH,turning up; still TTM EPS -91%,0,2026-12-17
 DATAPATTNS,EARLY,1,rs str,RS 73→84 in 5 sessions · Strength 79→92 in 5 sessions,84.0,73.0,74.0,92.0,79.0,60.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-17
 HUBTOWN,EARLY,1,rs str,RS 66→83 in 5 sessions · Strength 64→91 in 5 sessions,83.0,66.0,11.0,91.0,64.0,10.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-17
 CYIENT,EARLY,1,rs str,RS 69→85 in 20 sessions · Strength 60→91 in 20 sessions,85.0,86.0,69.0,91.0,89.0,60.0,1,1,WATCH,turning up; still TTM EPS -35%,0,2026-12-17
@@ -110,8 +110,8 @@ JUBLPHARMA,EARLY,1,rs str,RS 48→72 in 20 sessions · Strength 34→85 in 20 se
 ASTERDM,EARLY,1,rs str,RS 58→73 in 5 sessions · Strength 69→85 in 5 sessions,73.0,58.0,55.0,85.0,69.0,57.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-17
 KNAGRI,EARLY,1,rs str,RS 58→76 in 20 sessions · Strength 68→85 in 20 sessions,76.0,76.0,58.0,85.0,88.0,68.0,1,1,WATCH,turning up; still RS 75 (need 80),0,2026-12-17
 POONAWALLA,EARLY,1,rs str,RS 68→76 in 5 sessions · Strength 73→85 in 20 sessions,76.0,68.0,62.0,85.0,81.0,73.0,1,1,WATCH,turning up; still RS 76 (need 80),0,2026-12-17
-HMAAGRO,EARLY,1,rs str,RS 62→90 in 20 sessions · Strength 63→84 in 20 sessions,90.0,93.0,62.0,84.0,88.0,63.0,1,1,WATCH,turning up; still 17% off the 52-week high (need within 15%),0,2026-12-17
 ARVIND,EARLY,1,str,Strength 68→84 in 20 sessions,80.0,75.0,74.0,84.0,77.0,68.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-17
+HMAAGRO,EARLY,1,rs str,RS 62→90 in 20 sessions · Strength 63→84 in 20 sessions,90.0,93.0,62.0,84.0,88.0,63.0,1,1,WATCH,turning up; still 17% off the 52-week high (need within 15%),0,2026-12-17
 PRIVISCL,EARLY,1,str,Strength 70→83 in 20 sessions,72.0,75.0,63.0,83.0,83.0,70.0,1,1,WATCH,turning up; still RS 72 (need 80),0,2026-12-17
 BEML,EARLY,1,rs,RS 64→80 in 20 sessions,80.0,79.0,64.0,83.0,87.0,73.0,1,1,WATCH,turning up; still TTM EPS -45%,0,2026-12-17
 STARHEALTH,EARLY,1,str,Strength 71→83 in 20 sessions,74.0,72.0,63.0,83.0,82.0,71.0,1,1,WATCH,turning up; still RS 73 (need 80),0,2026-12-17
@@ -132,8 +132,8 @@ LODHA,EARLY,1,rs,RS 65→74 in 5 sessions,74.0,65.0,63.0,81.0,73.0,71.0,1,1,WATC
 SUNSHINE,EARLY,1,str,Strength 55→80 in 20 sessions,93.0,89.0,86.0,80.0,80.0,55.0,1,,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-17
 AZAD,EARLY,1,str,Strength 49→79 in 20 sessions,82.0,78.0,69.0,79.0,77.0,49.0,1,1,BUY ZONE,at a buy point,0,2026-12-17
 PWL,EARLY,1,str,Strength 58→79 in 20 sessions,74.0,81.0,61.0,79.0,85.0,58.0,1,1,WATCH,turning up; still RS 74 (need 80),0,2026-12-17
-MAXHEALTH,EARLY,1,str,Strength 57→78 in 20 sessions,59.0,54.0,49.0,78.0,71.0,57.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-17
 CHALET,EARLY,1,rs str,RS 45→63 in 20 sessions · Strength 68→78 in 5 sessions,63.0,57.0,45.0,78.0,68.0,44.0,1,1,WATCH,turning up; still RS 63 (need 80),0,2026-12-17
+MAXHEALTH,EARLY,1,str,Strength 57→78 in 20 sessions,59.0,54.0,49.0,78.0,71.0,57.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-17
 GRANULES,EARLY,1,str,Strength 61→78 in 20 sessions,73.0,73.0,70.0,78.0,76.0,61.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-17
 GRAPHITE,EARLY,1,ma50,back above the 50-day average (17 Dec),72.0,76.0,72.0,78.0,82.0,74.0,1,1,WATCH,turning up; still RS 72 (need 80),0,2026-12-17
 SAREGAMA,EARLY,1,ma50,back above the 50-day average (17 Dec),85.0,84.0,93.0,78.0,78.0,97.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-17
@@ -193,8 +193,8 @@ BAJAJFINSV,EARLY,1,ma200,back above the 200-day average (10 Dec),46.0,41.0,41.0,
 SBILIFE,EARLY,1,ma200,back above the 200-day average (17 Dec),49.0,44.0,42.0,56.0,48.0,46.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-17
 SKYWAYS,EARLY,1,rs str,RS 33→51 in 5 sessions · Strength 39→55 in 5 sessions,51.0,33.0,56.0,55.0,39.0,41.0,1,,WATCH,turning up; still not in a full uptrend,0,2026-12-17
 ZENSARTECH,EARLY,1,rs,RS 44→63 in 20 sessions,63.0,68.0,44.0,55.0,63.0,45.0,1,1,WATCH,turning up; still not in a full uptrend,1,2026-12-17
-DIXON,EARLY,1,ma50,back above the 50-day average (17 Dec),50.0,46.0,48.0,55.0,49.0,45.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-17
 THYROCARE,EARLY,1,ma50,back above the 50-day average (16 Dec),58.0,51.0,55.0,55.0,50.0,45.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-17
+DIXON,EARLY,1,ma50,back above the 50-day average (17 Dec),50.0,46.0,48.0,55.0,49.0,45.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-17
 KPIL,EARLY,1,ma200,back above the 200-day average (17 Dec),53.0,54.0,56.0,54.0,55.0,55.0,0,1,EARLY,below the 50-day average: wait for it,0,2026-12-17
 KARURVYSYA,EARLY,1,ma200,back above the 200-day average (15 Dec),63.0,64.0,81.0,54.0,61.0,88.0,0,1,EARLY,below the 50-day average: wait for it,0,2026-12-17
 TDPOWERSYS,EARLY,1,ma200,back above the 200-day average (17 Dec),75.0,73.0,69.0,54.0,57.0,49.0,0,1,EARLY,below the 50-day average: wait for it,0,2026-12-17
