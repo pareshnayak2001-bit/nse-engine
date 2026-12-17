@@ -61,7 +61,7 @@ CHECKS = {
     'debtcf': ('bs',   2, 'Debt ≤ 3 years of operating cash flow'),
     'prom':   ('own',  3, 'Promoter holding ≥ 50% (half ≥ 35%)'),
     'promchg': ('own', 3, 'Promoter stake not falling'),
-    'pledge': ('own',  2, 'Promoter pledge < 5% (counts only when a pledge is found)'),
+    'pledge': ('own',  2, 'Promoter pledge < 5% (NSE pledge disclosures)'),
     'inst':   ('own',  2, 'FII + DII hold ≥ 10%'),
     'instchg': ('own', 2, 'Institutions not selling (last quarter)'),
     'moat':   ('biz',  3, 'Lasting moat (brand, cost, network, licence, switching cost)'),
@@ -182,8 +182,8 @@ def number_checks(r, ind_opm, pledge):
         c['prom'] = (tier(pr, 50, 35), fmt(pr, nd=1))
         c['promchg'] = (tier(pc, -1, -3), '' if pc is None else f'{pc:+.1f} pts')
     pl = pledge.get(r['symbol'])
-    # the NSE pledge feed answered 0 for every company so far (unverified), so a 0 is not counted as a pass
-    c['pledge'] = ((0, f'{pl:.1f}% pledged') if pl is not None and pl >= 5 else (None, '' if pl is None else 'none found'))
+    # 17 Dec 2026: the NSE feed works (dated quarters since 14 Dec); only a dated answer is loaded above, so below 5% now passes
+    c['pledge'] = (None, '') if pl is None else ((0, f'{pl:.1f}% pledged') if pl >= 5 else (1, f'{pl:.1f}% pledged' if pl > 0 else 'none pledged'))
     c['inst'] = (tier(inst, 10, 5), fmt(inst, nd=1))
     fc, dc = g('fii_chg'), g('dii_chg')
     ic = None if fc is None and dc is None else (fc or 0) + (dc or 0)
@@ -328,7 +328,8 @@ def main():
     if os.path.exists(core.paper_path('pledge.csv')):
         for r in csv.DictReader(open(core.paper_path('pledge.csv'), encoding='utf-8')):
             v = num(r.get('pledge'))
-            if v is not None: pledge[r['symbol']] = v
+            if v is not None and (v > 0 or str(r.get('shp') or '') not in ('', 'nan', 'None')):   # an undated 0 = no real answer yet
+                pledge[r['symbol']] = v
     tone = {}
     if os.path.exists(core.paper_path('guidance.csv')):
         for r in csv.DictReader(open(core.paper_path('guidance.csv'), encoding='utf-8')):

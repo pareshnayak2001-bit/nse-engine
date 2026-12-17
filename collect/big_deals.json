@@ -1,185 +1,169 @@
 {
- "day": "2026-12-16",
- "fii_net": 1984.41,
- "dii_net": -426.36,
- "foreign_deal_net": 299.9,
+ "day": "2026-12-17",
+ "fii_net": 1472.66,
+ "dii_net": 1350.49,
+ "foreign_deal_net": -2839.1,
  "stocks": [
   {
-   "symbol": "SANSERA",
-   "name": "Sansera Engineering Ltd",
+   "symbol": "HONASA",
+   "name": "Honasa Consumer Limited",
    "kind": "block",
-   "mine": "MID 10",
-   "sell_cr": 2810.3,
-   "buy_cr": 2518.1,
+   "mine": "",
+   "sell_cr": 3271.9,
+   "buy_cr": 2770.9,
    "big": true,
    "sell": [
     {
-     "who": "Fatheraj Singhvi",
-     "tag": "",
-     "cr": 1150.3,
-     "qty": 2130174,
-     "price": 5400.0,
-     "pct": 3.41,
+     "who": "Peak Xv Partners Investments Vi",
+     "tag": "\ud83c\udf0d",
+     "cr": 2654.4,
+     "qty": 51837292,
+     "price": 512.06,
+     "pct": 15.88,
      "funds": 1
     },
     {
-     "who": "Unni Kothenath Rajagopal",
-     "tag": "",
-     "cr": 1150.3,
-     "qty": 2130174,
-     "price": 5400.0,
-     "pct": 3.41,
-     "funds": 1
-    },
-    {
-     "who": "D Namitha",
-     "tag": "",
-     "cr": 165.8,
-     "qty": 306972,
-     "price": 5400.0,
-     "pct": 0.49,
-     "funds": 1
-    },
-    {
-     "who": "D Niveditha",
-     "tag": "",
-     "cr": 158.7,
-     "qty": 293960,
-     "price": 5400.0,
-     "pct": 0.47,
+     "who": "Sequoia Capital Global Growth Fund Iii-U.S./ India Annex Fundl.P.",
+     "tag": "\ud83c\udf0d",
+     "cr": 617.5,
+     "qty": 12060056,
+     "price": 512.06,
+     "pct": 3.69,
      "funds": 1
     }
    ],
    "buy": [
     {
-     "who": "Kotak Mahindra Mutual Fund",
+     "who": "Motilal Oswal Mutual Fund",
      "tag": "\ud83c\udfe6",
-     "cr": 944.9,
-     "qty": 1749875,
-     "price": 5400.0,
-     "pct": 2.8,
+     "cr": 1449.9,
+     "qty": 28314866,
+     "price": 512.06,
+     "pct": 8.67,
+     "funds": 1
+    },
+    {
+     "who": "Mirae Asset Mutual Fund",
+     "tag": "\ud83c\udfe6",
+     "cr": 220.0,
+     "qty": 4296456,
+     "price": 512.06,
+     "pct": 1.32,
+     "funds": 1
+    },
+    {
+     "who": "Morgan Stanley",
+     "tag": "\ud83c\udf0d",
+     "cr": 200.0,
+     "qty": 3905874,
+     "price": 512.06,
+     "pct": 1.2,
      "funds": 1
     },
     {
      "who": "Sbi Mutual Fund",
      "tag": "\ud83c\udfe6",
-     "cr": 858.2,
-     "qty": 1589329,
-     "price": 5400.0,
-     "pct": 2.55,
-     "funds": 1
-    },
-    {
-     "who": "Hdfc Mutual Fund",
-     "tag": "\ud83c\udfe6",
-     "cr": 650.0,
-     "qty": 1203704,
-     "price": 5400.0,
-     "pct": 1.93,
-     "funds": 1
-    },
-    {
-     "who": "Hdfc Life Insurance Company Limited",
-     "tag": "\ud83c\udfe6",
-     "cr": 40.0,
-     "qty": 74000,
-     "price": 5400.0,
-     "pct": 0.12,
+     "cr": 200.0,
+     "qty": 3905870,
+     "price": 512.06,
+     "pct": 1.2,
      "funds": 1
     }
    ]
   },
   {
-   "symbol": "APLAPOLLO",
-   "name": "Apl Apollo Tubes Ltd",
+   "symbol": "FIBE",
+   "name": "Social Worth Tech Limited",
    "kind": "bulk",
    "mine": "",
    "sell_cr": 0.0,
-   "buy_cr": 236.1,
+   "buy_cr": 175.9,
    "big": true,
    "sell": [],
    "buy": [
     {
-     "who": "Bofa Securities Europe Sa",
+     "who": "Vikas Khemani",
+     "tag": "\u2b50",
+     "cr": 92.5,
+     "qty": 5000000,
+     "price": 185.06,
+     "pct": null,
+     "funds": 1
+    },
+    {
+     "who": "Amansa Capital",
      "tag": "\ud83c\udf0d",
-     "cr": 236.1,
-     "qty": 1492453,
-     "price": 1581.66,
-     "pct": 0.54,
+     "cr": 83.4,
+     "qty": 4500000,
+     "price": 185.31,
+     "pct": null,
      "funds": 1
     }
    ]
   },
   {
-   "symbol": "INCRDFIN",
-   "name": "InCred Holdings Limited",
+   "symbol": "GRINFRA",
+   "name": "G R Infraprojects Limited",
    "kind": "bulk",
    "mine": "",
    "sell_cr": 0.0,
-   "buy_cr": 233.7,
-   "big": true,
+   "buy_cr": 60.1,
+   "big": false,
    "sell": [],
    "buy": [
     {
-     "who": "Claypond Capital Partners Private Limited",
-     "tag": "",
-     "cr": 98.6,
-     "qty": 7600000,
-     "price": 129.8,
-     "pct": null,
-     "funds": 1
-    },
-    {
-     "who": "BlackRock / iShares",
-     "tag": "\ud83c\udf0d",
-     "cr": 72.8,
-     "qty": 5609286,
-     "price": 129.8,
-     "pct": null,
-     "funds": 1
-    },
-    {
-     "who": "Raymond Limited",
-     "tag": "",
-     "cr": 62.3,
-     "qty": 4427442,
-     "price": 140.65,
+     "who": "Icici Prudential Mutual Fund",
+     "tag": "\ud83c\udfe6",
+     "cr": 60.1,
+     "qty": 838642,
+     "price": 716.5,
      "pct": null,
      "funds": 1
     }
    ]
   },
   {
-   "symbol": "GRMOVER",
-   "name": "GRM Overseas Limited",
+   "symbol": "XPROINDIA",
+   "name": "Xpro India Limited",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 9.0,
-   "buy_cr": 8.3,
+   "sell_cr": 19.6,
+   "buy_cr": 0.0,
    "big": false,
    "sell": [
     {
-     "who": "The Raavi Samriddhi Trust",
-     "tag": "\ud83c\udf0d",
-     "cr": 9.0,
-     "qty": 1200000,
-     "price": 75.08,
+     "who": "Porinju Veliyath",
+     "tag": "\u2b50",
+     "cr": 19.6,
+     "qty": 143535,
+     "price": 1364.25,
      "pct": null,
      "funds": 1
     }
    ],
-   "buy": [
+   "buy": []
+  },
+  {
+   "symbol": "MOLDTKPAC",
+   "name": "Mold-Tek Packaging Ltd",
+   "kind": "bulk",
+   "mine": "",
+   "sell_cr": 12.3,
+   "buy_cr": 0.0,
+   "big": false,
+   "sell": [
     {
-     "who": "Prasoon Pankaj",
-     "tag": "",
-     "cr": 8.3,
-     "qty": 1107000,
-     "price": 75.01,
+     "who": "Amicorp Capital (Mauritius) Limited",
+     "tag": "\ud83c\udf0d",
+     "cr": 12.3,
+     "qty": 410124,
+     "price": 300.25,
      "pct": null,
      "funds": 1
     }
-   ]
+   ],
+   "buy": []
   }
  ],
- "built": "2026-12-17T15:47"
+ "built": "2026-12-17T23:36"
 }
