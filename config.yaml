@@ -187,6 +187,23 @@ portfolios:                      # each runs as its own paper portfolio with its
     seed_signal: '2026-12-14'    # 15 Dec 2026 (PARESH: "run as per 14 dec close"): list from the 14 Dec data, bought at the 14 Dec close
     seed_fill_same_day: true
     sheet_tab: "🌱 GROWTH 30"
+  - id: new10                    # 17 Dec 2026 (PARESH: "NSE Ltd gave me 45%... test it and get it in our final list"): PAPER ONLY until backtest/newlist_bt.py says go
+    name: NEW LISTINGS 10 - only stocks listed 1-12 months ago, all sizes, top 10 by return since listing / risk, weekly SuperTrend exit
+    rank: new_listings
+    min_age: 21                  # trading days since listing (skip the first month's listing swings)
+    min_turnover_cr: 10
+    top_n: 10
+    keep_rank: 20
+    promoter_filter:             # same protections as live MID 10
+      holding_drop: 1
+      net_sold: 1
+    exit: supertrend_weekly
+    regime: breadth200_twostep
+    gold: GOLDBEES
+    regime_daily: true
+    seed_signal: '2026-12-17'    # first list from the 17 Dec close, bought at that close
+    seed_fill_same_day: true
+    sheet_tab: "🆕 NEW LISTINGS 10"
 prices:                          # separate Google Sheet with 300 days of NSE closes for the Sheet's Apps Script
   sheet_id: 17anK7IWM34QHgNxDmHqE4Cec6VqxOu2_f5fAG4kggMY
   days: 300
