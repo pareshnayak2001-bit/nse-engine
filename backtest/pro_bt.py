@@ -263,7 +263,8 @@ for a, b in [('if cash_rate and d > start and cash > 0: cash *= (1 + cash_rate) 
              ('if goal > cur * 1.02 + 1:', 'if goal > cur * 1.25 + 1:'),
              ('target = (kept + [j for j in r if j not in kept])[:N]', 'target = SEL(d, kept, r, N)'),
              ('goal = value * w; px = Cx[d, j]', 'goal = value * w * WT(d, j, target); px = Cx[d, j]'),
-             ('(1 - COST)', '(1 - CST(d, j))')]:
+             ('(1 - COST)', '(1 - CST(d, j))'),
+             ('kept = [j for j in held if j in zone]', 'kept = [j for j in held if j in zone] + [j for j in held if j not in zone and KEEPX(d, j, pos)]')]:
     assert a in src, a; src = src.replace(a, b)
 VOLA = F['vol'].to_numpy(); ADV = F['adv'].to_numpy()
 def sel_plain(d, kept, r, N): return (kept + [j for j in r if j not in kept])[:N]
@@ -290,8 +291,14 @@ def cst_tier(d, j):    # liquidity tiers: cost + slippage per side by the stock'
     a_ = ADV[d - 1, j] if d > 0 else np.nan
     if not (a_ > 0): return 0.008
     return 0.003 + (0.005 if a_ < 1e8 else 0.002 if a_ < 2.5e8 else 0.0005)
-def make(keep, sel=sel_plain, wt=wt_eq, cst=cst_flat(0.003)):
-    ns = dict(sb.__dict__); ns.update(GROW=GROW, STDOWN=STDOWN, KEEP=keep, SEL=sel, WT=wt, CST=cst); exec(src, ns); return ns['simulate']
+def kx_none(d, j, pos): return False
+def kx_tax(win):   # 17 Dec 2026 (PARESH, via the pro-practice thread): a holding that would leave only on rank, within `win` days of 12 months, is kept until it turns long-term
+    def f(d, j, pos):
+        h = (dates[d] - dates[pos[j]['entry_day']]).days
+        return 365 - win <= h <= 365
+    return f
+def make(keep, sel=sel_plain, wt=wt_eq, cst=cst_flat(0.003), kx=kx_none):
+    ns = dict(sb.__dict__); ns.update(GROW=GROW, STDOWN=STDOWN, KEEP=keep, SEL=sel, WT=wt, CST=cst, KEEPX=kx); exec(src, ns); return ns['simulate']
 Cx = A.to_numpy(); Ox = O.to_numpy(); Hx = H.to_numpy(); Lx = Lo.to_numpy()
 
 def part(nav, a, b):
@@ -325,6 +332,8 @@ for lab, key, sel0 in (('MID 10', 'mid', sel_promo), ('GROWTH 10', 'g10q', sel_p
     run(g, '+ costs 0.6%/side', key, 10, 20, sel=sel0, cst=cst_flat(0.006))
     run(g, '+ costs by liquidity (0.35-0.8%/side)', key, 10, 20, sel=sel0, cst=cst_tier)
     run(g, 'quarterly rebalance (after tax)', key, 10, 20, sig='Q', sel=sel0)
+    run(g, 'tax hold: rank exit within 30 days of 12 months waits for LTCG', key, 10, 20, sel=sel0, kx=kx_tax(30))
+    run(g, 'tax hold: rank exit within 60 days of 12 months waits for LTCG', key, 10, 20, sel=sel0, kx=kx_tax(60))
     run(g, 'volatility sizing (inverse vol, max 2x)', key, 10, 20, sel=sel0, wt=wt_vol)
     sp = lambda m: (lambda d, kept, r, N: sel_cap(m)(d, kept, [j for j in r if j in kept or j not in BLK.get(d, set())], N))
     run(g, 'sector cap: max 3 of 10 (30%)', key, 10, 20, sel=sp(3))
