@@ -116,6 +116,12 @@ jobs:
         continue-on-error: true
         run: python crash_risk.py
 
+      - name: Live-vs-backtest drift check for the live app Risk tab (info only)
+        id: drift
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        run: python drift.py
+
       - name: Watchlists (IPO tracker, VCP breakouts info tab, NSE Ltd on BSE)
         id: watch
         if: github.event.schedule != '37 4 * * 6'

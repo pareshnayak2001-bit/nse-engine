@@ -1,0 +1,465 @@
+{
+"built": "2026-12-17",
+"from": "2015-01-01",
+"to": "2026-12-16",
+"stats": {
+"mid10": {
+"cagr": 0.265,
+"maxdd": -0.2685,
+"worst_year": -0.1701
+},
+"growth10": {
+"cagr": 0.2969,
+"maxdd": -0.3061,
+"worst_year": -0.1945
+},
+"split": {
+"cagr": 0.282,
+"maxdd": -0.2757,
+"worst_year": -0.1719
+},
+"nifty500": {
+"cagr": 0.1114,
+"maxdd": -0.383,
+"worst_year": -0.0338
+}
+},
+"episodes": [
+{
+"start": "2015-03-03",
+"bottom": "2016-02-25",
+"nifty500": -0.2082,
+"mid10": -0.1877,
+"mid10_same": -0.1568,
+"mid10_back_days": 119,
+"growth10": -0.1823,
+"growth10_same": -0.1513,
+"growth10_back_days": 98,
+"split": -0.185,
+"split_same": -0.1541,
+"split_back_days": 98,
+"nifty500_back_days": 162,
+"gold_share_at_bottom": 1.0
+},
+{
+"start": "2016-09-08",
+"bottom": "2016-12-26",
+"nifty500": -0.1201,
+"mid10": -0.253,
+"mid10_same": -0.1732,
+"mid10_back_days": 234,
+"growth10": -0.2499,
+"growth10_same": -0.179,
+"growth10_back_days": 189,
+"split": -0.2515,
+"split_same": -0.1761,
+"split_back_days": 199,
+"nifty500_back_days": 56,
+"gold_share_at_bottom": 0.0
+},
+{
+"start": "2018-01-23",
+"bottom": "2018-03-23",
+"nifty500": -0.109,
+"mid10": -0.1688,
+"mid10_same": -0.1652,
+"mid10_back_days": 823,
+"growth10": -0.2028,
+"growth10_same": -0.1544,
+"growth10_back_days": 759,
+"split": -0.1827,
+"split_same": -0.1598,
+"split_back_days": 757,
+"nifty500_back_days": 157,
+"gold_share_at_bottom": 0.0
+},
+{
+"start": "2018-08-31",
+"bottom": "2018-10-26",
+"nifty500": -0.1576,
+"mid10": -0.2189,
+"mid10_same": -0.0632,
+"mid10_back_days": 573,
+"growth10": -0.2749,
+"growth10_same": -0.0678,
+"growth10_back_days": 582,
+"split": -0.2474,
+"split_same": -0.0655,
+"split_back_days": 581,
+"nifty500_back_days": 444,
+"gold_share_at_bottom": 1.0
+},
+{
+"start": "2020-01-17",
+"bottom": "2020-03-23",
+"nifty500": -0.383,
+"mid10": -0.2171,
+"mid10_same": -0.1015,
+"mid10_back_days": 98,
+"growth10": -0.2375,
+"growth10_same": -0.0678,
+"growth10_back_days": 108,
+"split": -0.2275,
+"split_same": -0.0848,
+"split_back_days": 106,
+"nifty500_back_days": 231,
+"gold_share_at_bottom": 1.0
+},
+{
+"start": "2021-10-18",
+"bottom": "2022-06-20",
+"nifty500": -0.1848,
+"mid10": -0.2057,
+"mid10_same": -0.1916,
+"mid10_back_days": 77,
+"growth10": -0.1962,
+"growth10_same": -0.1891,
+"growth10_back_days": 75,
+"split": -0.2006,
+"split_same": -0.1903,
+"split_back_days": 76,
+"nifty500_back_days": 163,
+"gold_share_at_bottom": 1.0
+},
+{
+"start": "2022-12-01",
+"bottom": "2023-03-28",
+"nifty500": -0.112,
+"mid10": -0.2147,
+"mid10_same": -0.1232,
+"mid10_back_days": 70,
+"growth10": -0.3061,
+"growth10_same": -0.1399,
+"growth10_back_days": 134,
+"split": -0.2529,
+"split_same": -0.1317,
+"split_back_days": 97,
+"nifty500_back_days": 71,
+"gold_share_at_bottom": 0.5
+},
+{
+"start": "2024-09-26",
+"bottom": "2025-02-28",
+"nifty500": -0.1884,
+"mid10": -0.1876,
+"mid10_same": -0.1323,
+"mid10_back_days": 266,
+"growth10": -0.1586,
+"growth10_same": -0.1027,
+"growth10_back_days": 97,
+"split": -0.1666,
+"split_same": -0.116,
+"split_back_days": 133,
+"nifty500_back_days": null,
+"gold_share_at_bottom": 1.0
+}
+],
+"own_falls": [
+{
+"start": "2015-04-09",
+"bottom": "2015-05-07",
+"back": "2015-07-07",
+"depth": -0.1529
+},
+{
+"start": "2015-07-17",
+"bottom": "2016-05-24",
+"back": "2016-10-24",
+"depth": -0.2628
+},
+{
+"start": "2016-10-25",
+"bottom": "2016-12-26",
+"back": "2017-08-07",
+"depth": -0.2585
+},
+{
+"start": "2018-01-08",
+"bottom": "2018-11-28",
+"back": "2020-07-01",
+"depth": -0.2474
+},
+{
+"start": "2020-09-16",
+"bottom": "2020-09-24",
+"back": "2020-11-13",
+"depth": -0.1029
+},
+{
+"start": "2021-10-18",
+"bottom": "2021-11-29",
+"back": "2021-12-28",
+"depth": -0.1105
+},
+{
+"start": "2022-01-20",
+"bottom": "2022-06-30",
+"back": "2023-07-03",
+"depth": -0.2757
+},
+{
+"start": "2024-02-08",
+"bottom": "2024-03-13",
+"back": "2024-06-12",
+"depth": -0.1489
+},
+{
+"start": "2025-01-03",
+"bottom": "2025-04-08",
+"back": "2025-12-22",
+"depth": -0.2099
+},
+{
+"start": "2026-01-01",
+"bottom": "2026-03-23",
+"back": "2026-05-25",
+"depth": -0.2153
+},
+{
+"start": "2026-10-07",
+"bottom": "2026-10-23",
+"back": "2026-12-08",
+"depth": -0.1036
+}
+],
+"old": [
+{
+"name": "2008 global crash",
+"midcap": -0.7412,
+"proxy": -0.4933,
+"est_split": -0.48
+},
+{
+"name": "2011 slide",
+"midcap": -0.5664,
+"proxy": -0.2107,
+"est_split": -0.205
+}
+],
+"old_ratio": 0.97,
+"dd_levels": [
+{
+"level": -0.1,
+"times": 11,
+"dates": "2015-04-24, 2015-08-24, 2016-11-09, 2018-02-02, 2020-09-24, 2021-11-29, 2022-02-14, 2024-03-13, 2025-01-13, 2026-01-21, 2026-10-23",
+"worst_after": -0.2757,
+"median_back_days": 124.0,
+"never_back": 0,
+"f6": 0.0202,
+"f12": 0.0678
+},
+{
+"level": -0.15,
+"times": 7,
+"dates": "2015-05-07, 2015-08-24, 2016-11-11, 2018-02-06, 2022-02-24, 2025-01-27, 2026-03-16",
+"worst_after": -0.2757,
+"median_back_days": 329.0,
+"never_back": 0,
+"f6": 0.0635,
+"f12": 0.0132
+},
+{
+"level": -0.2,
+"times": 6,
+"dates": "2016-01-18, 2016-11-15, 2018-09-19, 2022-05-09, 2025-04-07, 2026-03-23",
+"worst_after": -0.2757,
+"median_back_days": 272.5,
+"never_back": 0,
+"f6": 0.121,
+"f12": 0.1045
+},
+{
+"level": -0.25,
+"times": 3,
+"dates": "2016-05-23, 2016-12-26, 2022-05-11",
+"worst_after": -0.2757,
+"median_back_days": 224.0,
+"never_back": 0,
+"f6": 0.127,
+"f12": 0.1742
+},
+{
+"level": -0.3,
+"times": 0,
+"dates": "",
+"worst_after": null,
+"median_back_days": null,
+"never_back": 0,
+"f6": null,
+"f12": null
+}
+],
+"dd_rules": [
+{
+"rule": "hold (no rule)",
+"cagr": 0.282,
+"a": 0.2135,
+"b": 0.354,
+"maxdd": -0.2757,
+"worst_year": -0.1719,
+"verdict": "base"
+},
+{
+"rule": "at -15.0% keep 50%, back at -7.5%",
+"cagr": 0.2412,
+"a": 0.1557,
+"b": 0.3327,
+"maxdd": -0.2708,
+"worst_year": -0.1563,
+"verdict": "no"
+},
+{
+"rule": "at -15.0% keep 50%, back at -5.0%",
+"cagr": 0.2536,
+"a": 0.185,
+"b": 0.3257,
+"maxdd": -0.2339,
+"worst_year": -0.1192,
+"verdict": "safer, costs return"
+},
+{
+"rule": "at -15.0% keep 50%, back after 3 months",
+"cagr": 0.2226,
+"a": 0.1347,
+"b": 0.3172,
+"maxdd": -0.3082,
+"worst_year": -0.1972,
+"verdict": "no"
+},
+{
+"rule": "at -15.0% keep 0%, back at -7.5%",
+"cagr": 0.1968,
+"a": 0.0955,
+"b": 0.3074,
+"maxdd": -0.394,
+"worst_year": -0.1487,
+"verdict": "no"
+},
+{
+"rule": "at -15.0% keep 0%, back at -5.0%",
+"cagr": 0.2202,
+"a": 0.1509,
+"b": 0.2933,
+"maxdd": -0.275,
+"worst_year": -0.1053,
+"verdict": "no"
+},
+{
+"rule": "at -15.0% keep 0%, back after 3 months",
+"cagr": 0.161,
+"a": 0.0553,
+"b": 0.2772,
+"maxdd": -0.4697,
+"worst_year": -0.2298,
+"verdict": "no"
+},
+{
+"rule": "at -20.0% keep 50%, back at -10.0%",
+"cagr": 0.231,
+"a": 0.1721,
+"b": 0.2924,
+"maxdd": -0.2899,
+"worst_year": -0.2088,
+"verdict": "no"
+},
+{
+"rule": "at -20.0% keep 50%, back at -5.0%",
+"cagr": 0.2348,
+"a": 0.1727,
+"b": 0.2997,
+"maxdd": -0.2877,
+"worst_year": -0.2234,
+"verdict": "no"
+},
+{
+"rule": "at -20.0% keep 50%, back after 3 months",
+"cagr": 0.2304,
+"a": 0.1811,
+"b": 0.2812,
+"maxdd": -0.2646,
+"worst_year": -0.1982,
+"verdict": "no"
+},
+{
+"rule": "at -20.0% keep 0%, back at -10.0%",
+"cagr": 0.1797,
+"a": 0.1293,
+"b": 0.2319,
+"maxdd": -0.3475,
+"worst_year": -0.2886,
+"verdict": "no"
+},
+{
+"rule": "at -20.0% keep 0%, back at -5.0%",
+"cagr": 0.1859,
+"a": 0.1294,
+"b": 0.2447,
+"maxdd": -0.3404,
+"worst_year": -0.2777,
+"verdict": "no"
+},
+{
+"rule": "at -20.0% keep 0%, back after 3 months",
+"cagr": 0.1785,
+"a": 0.1468,
+"b": 0.2104,
+"maxdd": -0.3078,
+"worst_year": -0.2282,
+"verdict": "no"
+},
+{
+"rule": "at -25.0% keep 50%, back at -12.5%",
+"cagr": 0.2492,
+"a": 0.1822,
+"b": 0.3196,
+"maxdd": -0.3072,
+"worst_year": -0.2453,
+"verdict": "no"
+},
+{
+"rule": "at -25.0% keep 50%, back at -5.0%",
+"cagr": 0.2493,
+"a": 0.1693,
+"b": 0.3343,
+"maxdd": -0.3296,
+"worst_year": -0.2702,
+"verdict": "no"
+},
+{
+"rule": "at -25.0% keep 50%, back after 3 months",
+"cagr": 0.2502,
+"a": 0.1819,
+"b": 0.3222,
+"maxdd": -0.3138,
+"worst_year": -0.253,
+"verdict": "no"
+},
+{
+"rule": "at -25.0% keep 0%, back at -12.5%",
+"cagr": 0.2166,
+"a": 0.1512,
+"b": 0.2853,
+"maxdd": -0.3899,
+"worst_year": -0.3138,
+"verdict": "no"
+},
+{
+"rule": "at -25.0% keep 0%, back at -5.0%",
+"cagr": 0.2156,
+"a": 0.1254,
+"b": 0.3128,
+"maxdd": -0.4155,
+"worst_year": -0.3599,
+"verdict": "no"
+},
+{
+"rule": "at -25.0% keep 0%, back after 3 months",
+"cagr": 0.2186,
+"a": 0.1504,
+"b": 0.2904,
+"maxdd": -0.3926,
+"worst_year": -0.3283,
+"verdict": "no"
+}
+]
+}

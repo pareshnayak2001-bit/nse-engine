@@ -238,7 +238,7 @@ def gold_price(t, sym='GOLDBEES'):
     y = _gold[sym]; y = y[y.index <= pd.Timestamp(t)]
     return float(y.iloc[-1]) if len(y) else None
 
-def pick(ranked, held, c, fscore=None, p=None, block=()):
+def pick(ranked, held, c, fscore=None, p=None, block=(), tax_keep=()):
     """Apply the optional Piotroski filter (only where fundamentals exist), then top-N with the keep-rank buffer.
     A portfolio entry may set its own top_n / keep_rank. `block`: stocks not to BUY (holdings are kept); the next-ranked comes up."""
     R = dict(c['rule']); R.update({k: v for k, v in (p or {}).items() if k in ('top_n', 'keep_rank')})
@@ -246,7 +246,7 @@ def pick(ranked, held, c, fscore=None, p=None, block=()):
         f = fscore.reindex(ranked.index)
         ranked = ranked[f.isna() | (f >= R['piotroski_min'])]
     names = list(ranked.index); zone = set(names[:R['keep_rank']])
-    keep = [s for s in held if s in zone]
+    keep = [s for s in held if s in zone] + [s for s in held if s not in zone and s in tax_keep]   # tax_keep: see run_monthly tax_hold_days
     return (keep + [s for s in names if s not in keep and s not in block])[:R['top_n']], ranked
 
 # ───────────────────────── Quality blend (quality10 backtest, variant E) ─────────────────────────
