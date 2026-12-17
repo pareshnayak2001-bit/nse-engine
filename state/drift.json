@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-17",
+ "status": "early",
+ "head": "Too early to judge: the live books are less than a month old.",
+ "books": [
+  {
+   "key": "mid10",
+   "name": "MID 10 (half A)",
+   "start": "2026-12-02",
+   "days": 12,
+   "ret": 0.0639,
+   "nifty500": -0.001,
+   "excess": 0.0649,
+   "fall": -0.0094,
+   "status": "early",
+   "text": "Too early: 12 trading days live, the check starts after 21 (about a month)."
+  },
+  {
+   "key": "mid10b",
+   "name": "MID 10 (half B)",
+   "start": "2026-12-16",
+   "days": 2,
+   "ret": 0.0154,
+   "nifty500": 0.0012,
+   "excess": 0.0142,
+   "fall": 0.0,
+   "status": "early",
+   "text": "Too early: 2 trading days live, the check starts after 21 (about a month)."
+  },
+  {
+   "key": "growth10",
+   "name": "GROWTH 10",
+   "start": "2026-12-07",
+   "days": 9,
+   "ret": 0.0448,
+   "nifty500": -0.0086,
+   "excess": 0.0534,
+   "fall": -0.0006,
+   "status": "early",
+   "text": "Too early: 9 trading days live, the check starts after 21 (about a month)."
+  }
+ ],
+ "ref": "backtest 2015-01-01 to 2026-12-16, same rules, after tax",
+ "note": "Info only. Compares live paper returns with the backtest over the same number of days; it does not change any holding."
+}

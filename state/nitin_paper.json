@@ -13,10 +13,10 @@
    "qty0": 211,
    "cost": 105023.8785,
    "peak": 518.9,
-   "days": 11,
+   "days": 12,
    "be": false,
    "added": false,
-   "last": 485.3,
+   "last": 485.95,
    "stale": 0
   },
   "SAILIFE": {
@@ -29,11 +29,11 @@
    "qty": 105,
    "qty0": 70,
    "cost": 204503.691,
-   "peak": 2100.0,
-   "days": 10,
+   "peak": 2168.7,
+   "days": 11,
    "be": true,
    "added": true,
-   "last": 2068.8,
+   "last": 2157.0,
    "stale": 0
   },
   "APLLTD": {
@@ -46,11 +46,11 @@
    "qty": 164,
    "qty0": 164,
    "cost": 172577.2656,
-   "peak": 1123.9,
-   "days": 10,
+   "peak": 1131.9,
+   "days": 11,
    "be": true,
    "added": false,
-   "last": 1085.2,
+   "last": 1125.7,
    "stale": 0
   },
   "ATHERENERG": {
@@ -63,11 +63,11 @@
    "qty": 59,
    "qty0": 59,
    "cost": 120180.98220000001,
-   "peak": 2092.0,
-   "days": 6,
+   "peak": 2175.0,
+   "days": 7,
    "be": false,
    "added": false,
-   "last": 2050.1,
+   "last": 2175.0,
    "stale": 0
   },
   "CPPLUS": {
@@ -81,10 +81,10 @@
    "qty0": 18,
    "cost": 81605.6856,
    "peak": 4681.8,
-   "days": 6,
+   "days": 7,
    "be": false,
    "added": false,
-   "last": 4351.5,
+   "last": 4414.7,
    "stale": 0
   },
   "MOTILALOFS": {
@@ -98,10 +98,10 @@
    "qty0": 92,
    "cost": 117949.428,
    "peak": 1330.0,
-   "days": 5,
+   "days": 6,
    "be": false,
    "added": false,
-   "last": 1257.1,
+   "last": 1286.7,
    "stale": 0
   },
   "PVRINOX": {
@@ -114,11 +114,12 @@
    "qty": 80,
    "qty0": 80,
    "cost": 138027.504,
-   "peak": 1725.1,
-   "days": 0,
+   "peak": 1752.4,
+   "days": 1,
    "be": false,
    "added": false,
-   "last": 1721.9
+   "last": 1740.1,
+   "stale": 0
   },
   "LENSKART": {
    "date": "2026-12-16",
@@ -130,11 +131,12 @@
    "qty": 22,
    "qty0": 22,
    "cost": 16086.146075999999,
-   "peak": 733.0,
-   "days": 0,
+   "peak": 733.25,
+   "days": 1,
    "be": false,
    "added": false,
-   "last": 720.55
+   "last": 727.5,
+   "stale": 0
   }
  },
  "closed": [
@@ -224,7 +226,7 @@
   "KRISHANA": "2026-12-14"
  },
  "gains": -43837.941406159924,
- "done": "2026-12-16",
+ "done": "2026-12-17",
  "events": [
   [
    "2026-12-01",
@@ -402,8 +404,8 @@
   "tstop": 20,
   "cool": 10
  },
- "equity": 966343,
- "as_of": "2026-12-16",
+ "equity": 995222,
+ "as_of": "2026-12-17",
  "open_view": [
   {
    "symbol": "SMSPHARMA",
@@ -416,9 +418,9 @@
    "qty": 211,
    "added": false,
    "be": false,
-   "last": 485.3,
-   "r_now": -0.32,
-   "pnl_pct": -2.3
+   "last": 485.95,
+   "r_now": -0.3,
+   "pnl_pct": -2.2
   },
   {
    "symbol": "SAILIFE",
@@ -431,9 +433,9 @@
    "qty": 105,
    "added": true,
    "be": true,
-   "last": 2068.8,
-   "r_now": 1.83,
-   "pnl_pct": 10.2
+   "last": 2157.0,
+   "r_now": 2.68,
+   "pnl_pct": 14.9
   },
   {
    "symbol": "APLLTD",
@@ -446,9 +448,9 @@
    "qty": 164,
    "added": false,
    "be": true,
-   "last": 1085.2,
-   "r_now": 0.78,
-   "pnl_pct": 3.3
+   "last": 1125.7,
+   "r_now": 1.68,
+   "pnl_pct": 7.2
   },
   {
    "symbol": "ATHERENERG",
@@ -461,9 +463,9 @@
    "qty": 59,
    "added": false,
    "be": false,
-   "last": 2050.1,
-   "r_now": 0.14,
-   "pnl_pct": 0.8
+   "last": 2175.0,
+   "r_now": 1.14,
+   "pnl_pct": 7.0
   },
   {
    "symbol": "CPPLUS",
@@ -476,9 +478,9 @@
    "qty": 18,
    "added": false,
    "be": false,
-   "last": 4351.5,
-   "r_now": -0.43,
-   "pnl_pct": -3.8
+   "last": 4414.7,
+   "r_now": -0.27,
+   "pnl_pct": -2.4
   },
   {
    "symbol": "MOTILALOFS",
@@ -491,9 +493,9 @@
    "qty": 92,
    "added": false,
    "be": false,
-   "last": 1257.1,
-   "r_now": -0.28,
-   "pnl_pct": -1.8
+   "last": 1286.7,
+   "r_now": 0.09,
+   "pnl_pct": 0.6
   },
   {
    "symbol": "PVRINOX",
@@ -506,9 +508,9 @@
    "qty": 80,
    "added": false,
    "be": false,
-   "last": 1721.9,
-   "r_now": 0.0,
-   "pnl_pct": 0.0
+   "last": 1740.1,
+   "r_now": 0.2,
+   "pnl_pct": 1.1
   },
   {
    "symbol": "LENSKART",
@@ -521,12 +523,12 @@
    "qty": 22,
    "added": false,
    "be": false,
-   "last": 720.55,
-   "r_now": -0.35,
-   "pnl_pct": -1.3
+   "last": 727.5,
+   "r_now": -0.09,
+   "pnl_pct": -0.3
   }
  ],
- "alerted": "2026-12-16",
+ "alerted": "2026-12-17",
  "bench0": {
   "NIFTY500": 24389.8
  },
@@ -566,6 +568,12 @@
    966343,
    -3.37,
    -1.59
+  ],
+  [
+   "2026-12-17",
+   995222,
+   -0.48,
+   -1.48
   ]
  ]
 }
