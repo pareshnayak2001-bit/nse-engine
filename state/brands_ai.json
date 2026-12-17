@@ -48,6 +48,13 @@
 "everyday": true,
 "found": "2026-12-11"
 },
+"AAYUSHBULL": {
+"brands": "",
+"cat": "Clothes, shoes, jewellery",
+"checked": "2026-12-18",
+"everyday": false,
+"found": ""
+},
 "ABCAPITAL": {
 "brands": "Aditya Birla Capital, Aditya Birla Health Insurance, Aditya Birla Sun Life",
 "cat": "Money",
@@ -902,6 +909,13 @@
 "everyday": false,
 "found": ""
 },
+"FIBE": {
+"brands": "Fibe, EarlySalary",
+"cat": "Money",
+"checked": "2026-12-18",
+"everyday": true,
+"found": "2026-12-18"
+},
 "FIEMIND": {
 "brands": "",
 "cat": "Cars & bikes",
@@ -1686,6 +1700,13 @@
 "everyday": true,
 "found": "2026-12-10"
 },
+"LALBABA": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-18",
+"everyday": false,
+"found": ""
+},
 "LALITHAA": {
 "brands": "Lalithaa Jewellery",
 "cat": "Clothes, shoes, jewellery",
@@ -2110,6 +2131,20 @@
 "brands": "",
 "cat": "Building",
 "checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"NSDL": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-18",
+"everyday": false,
+"found": ""
+},
+"NSE": {
+"brands": "",
+"cat": "Money",
+"checked": "2026-12-18",
 "everyday": false,
 "found": ""
 },
@@ -2665,6 +2700,13 @@
 "checked": "2026-12-10",
 "everyday": true,
 "found": "2026-12-10"
+},
+"SCAGRO": {
+"brands": "",
+"cat": "Food & drinks",
+"checked": "2026-12-18",
+"everyday": false,
+"found": ""
 },
 "SCHAEFFLER": {
 "brands": "Schaeffler, LuK, INA, FAG",
