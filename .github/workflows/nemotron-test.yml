@@ -6,7 +6,7 @@ on:
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
     steps:
@@ -14,5 +14,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12', cache: pip}
       - run: pip install -r requirements.txt
-      - run: python nemotron.py --ping
+      - name: which chat models this key can reach (no key printed)
+        run: |
+          K=$(printf '%s' "$NVIDIA_API_KEY" | tr -d '[:space:]'); echo "length ${#K}"
+          for m in $(curl -s https://integrate.api.nvidia.com/v1/models | python3 -c "import json,sys; print(' '.join(m['id'] for m in json.load(sys.stdin)['data'] if 'nemotron' in m['id'] and not any(x in m['id'] for x in ('embed','guard','safety','vl','omni','parse','rerank')))") meta/llama-3.3-70b-instruct; do
+            printf '%s ' "$m"; curl -s -o /tmp/o -w '[%{http_code}] ' https://integrate.api.nvidia.com/v1/chat/completions -H "Authorization: Bearer $K" -H "Content-Type: application/json" -d "{\"model\":\"$m\",\"messages\":[{\"role\":\"user\",\"content\":\"Say OK\"}],\"max_tokens\":200}"; head -c 160 /tmp/o; echo
+          done
       - run: python nemotron.py --force && cat state/nemotron_view.csv
