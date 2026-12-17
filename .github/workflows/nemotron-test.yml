@@ -10,12 +10,10 @@ jobs:
     env:
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12', cache: pip}
-      - run: pip install -r requirements.txt
-      - name: CORS check from the app's origin
+      - name: key shape and model access (no key printed)
         run: |
-          curl -s -o /dev/null -D - -X OPTIONS https://integrate.api.nvidia.com/v1/chat/completions -H "Origin: https://pareshnayak2001-bit.github.io" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: authorization,content-type" | grep -i "^access-control\|^HTTP" || true
-      - run: python nemotron.py --ping
-      - run: python nemotron.py --force && cat state/nemotron_view.csv && cat state/picks_log.csv | head -3
+          K="$NVIDIA_API_KEY"; echo "length ${#K}, starts nvapi-: $([ "${K#nvapi-}" != "$K" ] && echo yes || echo no), has space/newline: $(printf '%s' "$K" | grep -c '[[:space:]]')"
+          curl -s https://integrate.api.nvidia.com/v1/models | python3 -c "import json,sys; print([m['id'] for m in json.load(sys.stdin)['data'] if 'nemotron' in m['id']])"
+          for m in nvidia/nemotron-3-nano-30b-a3b nvidia/nemotron-3-super-120b-a12b nvidia/nemotron-3.5-lightning-30b-a3b meta/llama-3.1-8b-instruct; do
+            echo "== $m"; curl -s -w ' [%{http_code}]\n' https://integrate.api.nvidia.com/v1/chat/completions -H "Authorization: Bearer $(printf '%s' "$K" | tr -d '[:space:]')" -H "Content-Type: application/json" -d "{\"model\":\"$m\",\"messages\":[{\"role\":\"user\",\"content\":\"Say OK\"}],\"max_tokens\":20}" | cut -c1-300
+          done

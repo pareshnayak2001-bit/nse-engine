@@ -74,7 +74,7 @@ def ask(messages, max_tokens=4000, think=True, timeout=240, tries=2):
                 log.warning('nemotron: %s gave an empty answer', m)
             except urllib.error.HTTPError as e:
                 log.warning('nemotron: %s HTTP %s %s', m, e.code, e.read()[:200])
-                if e.code in (400, 404, 422): break           # this model can't take the call: next model
+                if e.code in (400, 403, 404, 422): break      # this model can't take the call (or the key can't): next model
                 time.sleep(20 * (a + 1))
             except Exception as e:
                 log.warning('nemotron: %s failed: %s', m, e); time.sleep(10)
