@@ -126,7 +126,17 @@ def write_live_app(c=None):
             d, px = ent.get(s, ((st.get('bought') or {}).get(s) or '', None))
             rows.append({'sym': s, 'key': keys.get(s), 'units': float(u), 'entry': px, 'since': d,
                          'exit': num((st.get('exit_level') or {}).get(s)), 'peak': num((st.get('peak') or {}).get(s))})
-        return {'id': pid, 'title': title, 'rule': rule, 'final': bool(P.get('final')), 'capital': cap, 'cash': float(st.get('cash') or 0),
+        # 17 Dec 2026 (PARESH, pro-practice gaps): the real-money books' own fills of the last 120 days, so the app can compare
+        # PARESH's Zerodha prices with the price the system assumed (🎯 Fills check). [exec date, symbol, BUY/SELL, price]
+        fills = []
+        lp = os.path.join(core.HERE, core.paper_file(P, 'paper_log.csv'))
+        if pid in ('mid10', 'mid10b', 'growth10') and os.path.exists(lp):
+            try:
+                lg = pd.read_csv(lp); lg = lg[pd.to_datetime(lg['exec_date'], errors='coerce') >= pd.Timestamp.now() - pd.Timedelta(days=120)]
+                fills = [[str(r.exec_date), str(r.symbol), 'S' if 'SELL' in str(r.action).upper() else 'B', float(r.exec_price)]
+                         for r in lg.itertuples() if str(r.action).upper().startswith(('BUY', 'SELL')) and r.exec_price == r.exec_price]
+            except Exception as e: core.log.warning('fills %s: %s', pid, e)
+        return {'id': pid, 'title': title, 'rule': rule, 'final': bool(P.get('final')), 'capital': cap, 'cash': float(st.get('cash') or 0), 'fills': fills,
                 'start': st.get('start'), 'bench0': st.get('bench0') or {}, 'exposure': float(st.get('exposure') or 1),
                 'gold_units': float(st.get('gold_units') or 0), 'pending': bool(st.get('pending')), 'rows': rows,
                 'targets': list((st.get('pending') or {}).get('target') or []), 'signal_date': (st.get('pending') or {}).get('signal_date'),
