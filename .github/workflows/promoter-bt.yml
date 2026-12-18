@@ -46,7 +46,10 @@ jobs:
           path: bt_data
           key: bt-data-v1-${{ github.run_id }}-h
       - name: Promoter buying test
-        run: python backtest/promoter_bt.py
+        shell: bash
+        run: |
+          set -o pipefail
+          python backtest/promoter_bt.py 2>&1 | tee backtest/results/promoter_log.txt
       - name: Save cache with Screener pages + growth data
         if: always()
         uses: actions/cache/save@v4
