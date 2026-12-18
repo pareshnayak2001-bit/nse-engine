@@ -620,7 +620,11 @@ def weekly_supertrend(c, period=10, mult=3.0):
     (the current week counts once its Friday close is in; after a Friday holiday the week counts from the next run).
     Returns {symbol: {'up': bool, 'level': SuperTrend line, 'week_end': date of that week's last close}}."""
     X = build_ohlv(c, cal_days=int(c['data'].get('history_days', 600)))
-    C, Hh, Ll = X['Close'].ffill(limit=5), X['High'].ffill(limit=5), X['Low'].ffill(limit=5)
+    return weekly_supertrend_frames(X['Close'], X['High'], X['Low'], period, mult)
+
+def weekly_supertrend_frames(C, Hh, Ll, period=10, mult=3.0):
+    """weekly_supertrend on daily Close/High/Low frames already loaded (same rules, same output)."""
+    C, Hh, Ll = C.ffill(limit=5), Hh.ffill(limit=5), Ll.ffill(limit=5)
     d = C.index; wk = d.to_period('W-FRI'); last = pd.Series(d, index=d).groupby(wk).max()
     Wc, Wh, Wl = C.groupby(wk).last(), Hh.groupby(wk).max(), Ll.groupby(wk).min()
     if d[-1].weekday() != 4: Wc, Wh, Wl, last = Wc.iloc[:-1], Wh.iloc[:-1], Wl.iloc[:-1], last.iloc[:-1]

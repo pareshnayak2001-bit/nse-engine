@@ -30,6 +30,7 @@ import json, numpy as np, pandas as pd
 import core
 
 OUT = core.paper_path('improving.csv')
+ST_OUT = core.paper_path('weekly_st.csv')   # every NSE stock's weekly SuperTrend line (for the 8:30 AM Kite holdings check)
 
 
 def rs_at(c, i):
@@ -143,6 +144,23 @@ def verdict_for(row, v):
     return 'EARLY', 'below the 50-day average: wait for it'
 
 
+def write_weekly_st(C, H, L):
+    """state/weekly_st.csv: weekly SuperTrend(10,3) direction + line, last close and 200-day average (rising or not) for EVERY
+    NSE stock with enough history. Public market data only; the 8:30 AM Kite morning check reads it for PARESH's own holdings."""
+    st = core.weekly_supertrend_frames(C, H.reindex_like(C), L.reindex_like(C))
+    Cf = C.ffill(limit=5); m200 = Cf.rolling(200, min_periods=120).mean(); last = Cf.iloc[-1]
+    rows = []
+    for s, v in st.items():
+        px = last.get(s)
+        if pd.isna(px): continue
+        a, a20 = m200[s].iloc[-1], m200[s].iloc[-21] if len(m200) > 21 else np.nan
+        rows.append(dict(symbol=s, st_up=int(v['up']), st_level=round(v['level'], 2), week_end=str(v['week_end']),
+                         close=round(float(px), 2), ma200=round(float(a), 2) if pd.notna(a) else '',
+                         ma200_rising=int(a > a20) if pd.notna(a) and pd.notna(a20) else '', date=str(C.index[-1].date())))
+    pd.DataFrame(rows).to_csv(ST_OUT, index=False)
+    core.log.info('weekly_st: %d stocks', len(rows))
+
+
 def main():
     c = core.cfg(); core.setup_logging(c, 'improving')
     try: B = pd.read_csv(core.paper_path('universe_board.csv'))
@@ -151,6 +169,8 @@ def main():
     C, H, L = O['Close'], O['High'], O['Low']
     if len(C) < 210: core.log.warning('improving: only %d days of data', len(C)); return
     syms = [s for s in B['symbol'].astype(str) if s in C.columns]
+    try: write_weekly_st(C, H, L)
+    except Exception as e: core.log.warning('improving: weekly_st.csv failed: %s', e)
     S = signals(C, H, L, syms)
     if S.empty: S = pd.DataFrame(columns=['symbol', 'level', 'signs', 'sig', 'why', 'rs', 'rs5', 'rs20', 'str', 'str5', 'str20', 'above50', 'above200'])
     try: V = pd.read_csv(core.paper_path('verdicts.csv')).drop_duplicates('symbol').set_index('symbol').to_dict('index')
