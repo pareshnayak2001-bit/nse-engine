@@ -35,8 +35,21 @@ def main():
     except Exception as e: core.log.warning('live_ref.csv not saved: %s', e)
     try: outputs.price_history(c, A, TV)
     except Exception as e: core.log.error('price-history sheet failed: %s', e)
+    Fb = None
     for P in c.get('portfolios') or [{'id': 'main', 'name': 'NSE Calm Trend Momentum', 'sheet_tab': c['outputs'].get('sheet_tab')}]:
-        try: run_portfolio(c, a, F, I, t, P)
+        FP = F
+        if P.get('include_bse'):   # 18 Dec 2026 (PARESH chose): this book also sees young BSE-only listings (NSE Ltd); other books never do
+            if Fb is None:
+                Fb = F
+                try:
+                    X = core.bse_young(c, A.index)
+                    if X is not None:
+                        Cb, Tb, _ = X; Cb = Cb.drop(columns=[s for s in Cb.columns if s in A.columns]); Tb = Tb[Cb.columns]
+                        Fb = core.features(pd.concat([A, Cb], axis=1), pd.concat([TV, Tb], axis=1), I)
+                        core.log.info('[%s] + %d young BSE-only stocks: %s', P.get('id'), Cb.shape[1], ', '.join(Cb.columns[:10]))
+                except Exception as e: core.log.warning('BSE-only stocks not added (book runs NSE-only): %s', e)
+            FP = Fb
+        try: run_portfolio(c, a, FP, I, t, P)
         except Exception as e: core.log.exception('portfolio %s failed: %s', P.get('id'), e)
     try:
         import tracking; tracking.write(c, F, I)   # 17 Dec 2026: 🧾 PICKS LOG / 📊 COHORTS / 📓 TRADE JOURNAL tabs
@@ -113,6 +126,8 @@ def write_live_app(c=None):
             core.log.info('nse_symbols.json: + %d BSE-only stocks', nb)
         except Exception as e: core.log.warning('BSE list not added: %s', e)
         json.dump(allsym, open(core.paper_path('nse_symbols.json'), 'w'), separators=(',', ':'))
+        for s_, v_ in allsym.items():   # BSE-only holdings (NEW LISTINGS 10 can hold NSE Ltd) get their BSE Upstox key
+            if len(v_) > 2 and s_ not in keys: keys[s_] = v_[0]
         core.log.info('nse_symbols.json: %d stocks (NSE + BSE-only)', len(allsym))
     except Exception as e: core.log.warning('nse_symbols.json not saved: %s', e)
     ref = pd.read_csv(core.paper_path('live_ref.csv'))
@@ -282,6 +297,8 @@ def run_portfolio(c, a, F, I, t, P):
         ts = None
         try:
             STW = core.weekly_supertrend(c); stops = []
+            miss = [s for s in st['units'] if s not in STW and s in F['C'].columns]   # BSE-only holdings: SuperTrend from closes
+            if miss and P.get('include_bse'): STW.update(core.weekly_supertrend_close(F['C'][miss]))
             st['exit_level'] = {s: round(STW[s]['level'], 2) for s in st['units'] if s in STW}
             for s in list(st['units']):
                 w = STW.get(s); cl = px.get(s)
