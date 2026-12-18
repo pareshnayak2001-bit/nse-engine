@@ -364,18 +364,18 @@
 "at": "2026-12-19",
 "capad": "U",
 "capal": "U",
-"conc": "U",
-"cycle": "U",
+"conc": "N",
+"cycle": "N",
 "fund": "U",
 "gov": "U",
-"moat": "U",
+"moat": "P",
 "model": "gemini-3.5-flash-lite",
-"pricing": "U",
-"reg": "U",
+"pricing": "P",
+"reg": "Y",
 "rpt": "U",
-"runway": "U",
-"tech": "U",
-"why": "Unsure about detailed financials and governance due to lack of deep coverage."
+"runway": "P",
+"tech": "P",
+"why": "Niche component maker with high customer concentration and cyclical auto exposure limiting visibility."
 },
 "ADVENZYMES": {
 "asset": "U",
@@ -920,20 +920,20 @@
 "ARCIL": {
 "asset": "P",
 "at": "2026-12-19",
-"capad": "Y",
-"capal": "Y",
-"conc": "P",
-"cycle": "Y",
-"fund": "P",
-"gov": "Y",
-"moat": "Y",
-"model": "gemini-3.5-flash-lite",
+"capad": "U",
+"capal": "U",
+"conc": "N",
+"cycle": "P",
+"fund": "U",
+"gov": "U",
+"moat": "P",
+"model": "gemini-3.1-flash-lite",
 "pricing": "U",
-"reg": "Y",
-"rpt": "Y",
-"runway": "Y",
+"reg": "P",
+"rpt": "U",
+"runway": "P",
 "tech": "Y",
-"why": "Pioneer in bad loan resolution with good industry tailwinds, but resolution timelines remain unpredictable and lumpy."
+"why": "Niche player in stressed asset resolution, but business is highly cyclical and dependent on bank NPA cycles."
 },
 "ARDEE": {
 "asset": "U",
@@ -1265,17 +1265,17 @@
 "capad": "U",
 "capal": "Y",
 "conc": "Y",
-"cycle": "Y",
+"cycle": "N",
 "fund": "U",
 "gov": "Y",
-"moat": "Y",
+"moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
 "reg": "P",
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Diversified specialty chemical portfolio, but near-term earnings remain vulnerable to global chemical price cycles and Chinese dumping."
+"why": "Diversified specialty chemicals portfolio with good long-term runway, but cyclical chemical demand hurts earnings."
 },
 "AUBANK": {
 "asset": "P",
@@ -1317,19 +1317,19 @@
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
-"capal": "Y",
+"capal": "U",
 "conc": "P",
 "cycle": "Y",
 "fund": "U",
-"gov": "Y",
+"gov": "U",
 "moat": "P",
-"model": "gemini-3.5-flash-lite",
+"model": "gemini-3.1-flash-lite",
 "pricing": "P",
 "reg": "Y",
-"rpt": "Y",
+"rpt": "U",
 "runway": "Y",
-"tech": "Y",
-"why": "Niche leadership in transit ticketing and transaction banking software, but executes project-based contracts vulnerable to execution delays."
+"tech": "P",
+"why": "Strong niche in banking software, but faces execution risks and potential obsolescence in rapidly evolving fintech markets."
 },
 "AUROPHARMA": {
 "asset": "U",
@@ -1469,11 +1469,11 @@
 "moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
-"reg": "Y",
+"reg": "P",
 "rpt": "U",
 "runway": "Y",
 "tech": "Y",
-"why": "Benefits from rising defense and aerospace engineering outsourcing, but customer concentration and execution risks persist."
+"why": "Defense and aerospace engineering capabilities, but lumpy order inflows and execution delays affect earnings consistency."
 },
 "AZAD": {
 "asset": "U",
@@ -1630,12 +1630,12 @@
 "gov": "Y",
 "moat": "P",
 "model": "gemini-3.5-flash-lite",
-"pricing": "N",
+"pricing": "P",
 "reg": "N",
 "rpt": "Y",
 "runway": "P",
 "tech": "Y",
-"why": "Efficient integration and ethanol push are strengths, but heavy government sugar pricing and cane regulations worry."
+"why": "Efficient sugar miller with aggressive distillery expansion for ethanol, but government control over sugar pricing remains a risk."
 },
 "BALUFORGE": {
 "asset": "U",
@@ -1674,14 +1674,14 @@
 "why": "Strong market position in engine cooling systems globally, though auto sector EV transition poses long-term threats."
 },
 "BANDHANBNK": {
-"asset": "N",
+"asset": "P",
 "at": "2026-12-19",
-"capad": "P",
+"capad": "Y",
 "capal": "Y",
 "conc": "Y",
 "cycle": "P",
 "fund": "P",
-"gov": "P",
+"gov": "Y",
 "moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "Y",
@@ -1689,7 +1689,7 @@
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Strong reach in underbanked microfinance is a strength, but persistent high asset quality stress and volatility worry."
+"why": "Strong microfinance franchise expanding geographically, but high portfolio concentration in MFI leads to periodic credit shocks."
 },
 "BANKBARODA": {
 "asset": "P",
@@ -1750,18 +1750,18 @@
 "at": "2026-12-19",
 "capad": "U",
 "capal": "U",
-"conc": "U",
+"conc": "N",
 "cycle": "N",
 "fund": "U",
 "gov": "U",
 "moat": "N",
-"model": "gemini-3.5-flash-lite",
+"model": "gemini-3.1-flash-lite",
 "pricing": "N",
-"reg": "P",
+"reg": "Y",
 "rpt": "U",
 "runway": "P",
 "tech": "Y",
-"why": "Micro-cap steel processor with low pricing power and heavy commodity price vulnerability; main worry is lack of moat."
+"why": "Commodity-linked steel processing business with low pricing power and high dependence on raw material price stability."
 },
 "BDL": {
 "asset": "U",
@@ -2273,17 +2273,17 @@
 "capad": "U",
 "capal": "U",
 "conc": "Y",
-"cycle": "N",
+"cycle": "P",
 "fund": "U",
 "gov": "U",
-"moat": "N",
-"model": "gemini-3.5-flash-lite",
-"pricing": "N",
-"reg": "P",
+"moat": "P",
+"model": "gemini-3.1-flash-lite",
+"pricing": "P",
+"reg": "Y",
 "rpt": "U",
-"runway": "P",
+"runway": "Y",
 "tech": "Y",
-"why": "Regional home improvement retailer facing intense local competition and cyclical real estate demand risks."
+"why": "Strong regional footprint in home improvement, but faces intense competition from e-commerce and unorganized local players."
 },
 "CAMPUS": {
 "asset": "U",
@@ -2339,30 +2339,12 @@
 "tech": "P",
 "why": "Extensive branch network and strong deposit base, offset by PSU governance and lower profitability."
 },
-"CANFINHOME": {
-"asset": "Y",
-"at": "2026-12-19",
-"capad": "Y",
-"capal": "Y",
-"conc": "Y",
-"cycle": "Y",
-"fund": "Y",
-"gov": "Y",
-"moat": "P",
-"model": "gemini-3.5-flash-lite",
-"pricing": "P",
-"reg": "P",
-"rpt": "Y",
-"runway": "Y",
-"tech": "Y",
-"why": "Prudent housing finance company with Canara Bank backing, but faces stiff competition from larger banks in retail mortgages."
-},
 "CAPILLARY": {
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
 "capal": "U",
-"conc": "U",
+"conc": "P",
 "cycle": "Y",
 "fund": "U",
 "gov": "U",
@@ -2373,7 +2355,7 @@
 "rpt": "U",
 "runway": "Y",
 "tech": "Y",
-"why": "Niche leadership in loyalty SaaS is a strength, but intense global competition and profitability worries remain."
+"why": "Global SaaS presence in loyalty solutions provides runway, though tech spending cycles create revenue lumpiness."
 },
 "CAPLIPOINT": {
 "asset": "U",
@@ -2600,14 +2582,14 @@
 "cycle": "P",
 "fund": "U",
 "gov": "Y",
-"moat": "P",
+"moat": "Y",
 "model": "gemini-3.5-flash-lite",
-"pricing": "P",
+"pricing": "Y",
 "reg": "Y",
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Strong distribution network is a strength, but rising competition in sanitaryware from large tile players worries."
+"why": "Strong brand equity and distribution in sanitaryware drive pricing power, though real estate cycles affect demand."
 },
 "CGCL": {
 "asset": "P",
@@ -2777,7 +2759,7 @@
 "capad": "U",
 "capal": "U",
 "conc": "P",
-"cycle": "Y",
+"cycle": "P",
 "fund": "U",
 "gov": "U",
 "moat": "P",
@@ -2787,7 +2769,7 @@
 "rpt": "U",
 "runway": "Y",
 "tech": "Y",
-"why": "Early mover in C&I renewable energy is a strength, but regulatory policy changes for open access worry."
+"why": "Large C&I renewable energy portfolio with long-term PPAs, but capital-intensive nature requires continuous debt funding."
 },
 "CMLL": {
 "asset": "U",
@@ -2975,7 +2957,7 @@
 "capad": "U",
 "capal": "Y",
 "conc": "P",
-"cycle": "Y",
+"cycle": "P",
 "fund": "U",
 "gov": "Y",
 "moat": "Y",
@@ -2985,7 +2967,7 @@
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Niche fermentation-based API leader with strong margins, though exposed to global pharma pricing pressure and regulatory audits."
+"why": "Niche leadership in complex fermentation-based APIs, but regulatory compliance risks for export markets remain."
 },
 "CORDELIA": {
 "asset": "U",
@@ -3676,18 +3658,18 @@
 "at": "2026-12-19",
 "capad": "P",
 "capal": "P",
-"conc": "U",
-"cycle": "Y",
+"conc": "Y",
+"cycle": "P",
 "fund": "P",
 "gov": "P",
 "moat": "P",
-"model": "gemini-3.5-flash-lite",
+"model": "gemini-3.1-flash-lite",
 "pricing": "P",
 "reg": "P",
 "rpt": "P",
 "runway": "P",
 "tech": "Y",
-"why": "Well-diversified financial services group undergoing business restructuring, but burdened by past wholesale lending legacy issues."
+"why": "Diversified financial services platform, but legacy issues and complex group structure remain key investor concerns."
 },
 "EICHERMOT": {
 "asset": "U",
@@ -3713,17 +3695,17 @@
 "capad": "U",
 "capal": "U",
 "conc": "N",
-"cycle": "N",
+"cycle": "P",
 "fund": "U",
 "gov": "U",
-"moat": "N",
+"moat": "P",
 "model": "gemini-3.5-flash-lite",
-"pricing": "N",
+"pricing": "P",
 "reg": "P",
 "rpt": "U",
 "runway": "Y",
 "tech": "Y",
-"why": "Benefits from India's water infrastructure push, but heavy dependence on government orders creates working capital risk."
+"why": "Benefits from massive government water infrastructure push, but dependent on municipal execution and working capital."
 },
 "EIHOTEL": {
 "asset": "U",
@@ -3748,18 +3730,18 @@
 "at": "2026-12-19",
 "capad": "U",
 "capal": "Y",
-"conc": "Y",
+"conc": "P",
 "cycle": "P",
 "fund": "U",
 "gov": "Y",
-"moat": "Y",
+"moat": "P",
 "model": "gemini-3.5-flash-lite",
-"pricing": "Y",
+"pricing": "P",
 "reg": "Y",
 "rpt": "Y",
 "runway": "Y",
-"tech": "Y",
-"why": "Dominant player in industrial gearboxes with strong industrial capex tailwinds, though dependent on core manufacturing cycles."
+"tech": "P",
+"why": "Strong industrial gear demand drives runway, but cyclical capex exposure remains a key risk."
 },
 "ELEVATE": {
 "asset": "U",
@@ -3802,18 +3784,18 @@
 "at": "2026-12-19",
 "capad": "U",
 "capal": "U",
-"conc": "P",
-"cycle": "N",
+"conc": "Y",
+"cycle": "P",
 "fund": "U",
 "gov": "U",
 "moat": "P",
-"model": "gemini-3.5-flash-lite",
+"model": "gemini-3.1-flash-lite",
 "pricing": "P",
-"reg": "P",
+"reg": "Y",
 "rpt": "U",
 "runway": "P",
 "tech": "Y",
-"why": "Established regional industrial gas supplier with steady demand, but limited geographic moat beyond eastern and southern hubs."
+"why": "Stable industrial gas supplier, but growth is limited by regional demand and high capital intensity."
 },
 "EMAMILTD": {
 "asset": "U",
@@ -4158,7 +4140,7 @@
 "why": "Prudent asset quality and steady retail deposit franchise, but regional concentration in southern states limits broader dominance."
 },
 "FEDFINA": {
-"asset": "P",
+"asset": "Y",
 "at": "2026-12-19",
 "capad": "Y",
 "capal": "Y",
@@ -4169,11 +4151,11 @@
 "moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
-"reg": "P",
+"reg": "N",
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Backed by Federal Bank with strong gold and mortgage loan focus, but faces intense competition in retail lending."
+"why": "Backed by Federal Bank with solid gold and mortgage loan growth, but vulnerable to regulatory shifts in NBFC sector."
 },
 "FIEMIND": {
 "asset": "U",
@@ -4246,6 +4228,24 @@
 "runway": "Y",
 "tech": "Y",
 "why": "Dominant global market position in oleochemical additives and pristine balance sheet offset by vegetable oil input price volatility."
+},
+"FINPIPE": {
+"asset": "U",
+"at": "2026-12-19",
+"capad": "U",
+"capal": "Y",
+"conc": "Y",
+"cycle": "N",
+"fund": "U",
+"gov": "Y",
+"moat": "P",
+"model": "gemini-3.5-flash-lite",
+"pricing": "P",
+"reg": "Y",
+"rpt": "Y",
+"runway": "Y",
+"tech": "Y",
+"why": "Strong brand in PVC pipes with integrated resin production, but inventory losses during PVC price drops hurt."
 },
 "FIVESTAR": {
 "asset": "Y",
@@ -4443,7 +4443,7 @@
 "rpt": "U",
 "runway": "U",
 "tech": "U",
-"why": "Insufficient public data available to form a definitive analytical view on this small-cap financial entity."
+"why": "Unfamiliar with this specific asset management entity; lacks sufficient public liquidity and coverage for detailed assessment."
 },
 "GALAPREC": {
 "asset": "U",
@@ -4521,19 +4521,19 @@
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
-"capal": "Y",
-"conc": "P",
-"cycle": "Y",
+"capal": "P",
+"conc": "N",
+"cycle": "P",
 "fund": "U",
-"gov": "Y",
-"moat": "Y",
+"gov": "P",
+"moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
 "reg": "P",
-"rpt": "Y",
+"rpt": "U",
 "runway": "Y",
 "tech": "Y",
-"why": "Massive order book from India's smart metering rollout, but high customer concentration in state utilities and working capital intensity."
+"why": "Strong smart meter order book, but client concentration and execution risks remain."
 },
 "GERMAN": {
 "asset": "U",
@@ -4773,9 +4773,9 @@
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
-"capal": "N",
+"capal": "P",
 "conc": "Y",
-"cycle": "P",
+"cycle": "Y",
 "fund": "U",
 "gov": "P",
 "moat": "Y",
@@ -4785,17 +4785,17 @@
 "rpt": "P",
 "runway": "Y",
 "tech": "Y",
-"why": "Monopoly airport assets are a strength, but high debt load and strict tariff regulations worry."
+"why": "Monopoly airport assets offer massive runway, offset by high debt leverage and regulatory tariff controls."
 },
 "GODFRYPHLP": {
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
-"capal": "P",
+"capal": "Y",
 "conc": "Y",
-"cycle": "Y",
+"cycle": "P",
 "fund": "U",
-"gov": "P",
+"gov": "Y",
 "moat": "Y",
 "model": "gemini-3.5-flash-lite",
 "pricing": "Y",
@@ -4803,7 +4803,7 @@
 "rpt": "P",
 "runway": "P",
 "tech": "Y",
-"why": "Strong cigarette brands and robust cash flows, offset by severe regulatory headwinds and taxation risks."
+"why": "Strong pricing power in tobacco and Marlboro distribution, but heavy regulatory and health risks overhang."
 },
 "GODREJAGRO": {
 "asset": "U",
@@ -4847,17 +4847,17 @@
 "capad": "U",
 "capal": "Y",
 "conc": "Y",
-"cycle": "N",
+"cycle": "P",
 "fund": "U",
 "gov": "Y",
 "moat": "Y",
 "model": "gemini-3.5-flash-lite",
 "pricing": "Y",
-"reg": "P",
+"reg": "Y",
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Strong brand and execution scale are strengths, but real estate cyclicality and high land costs remain key worries."
+"why": "Trusted brand driving massive residential pre-sales, though cyclical real estate downturns remain a risk."
 },
 "GOKEX": {
 "asset": "U",
@@ -4917,19 +4917,19 @@
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
-"capal": "Y",
-"conc": "Y",
+"capal": "P",
+"conc": "P",
 "cycle": "N",
 "fund": "U",
-"gov": "Y",
-"moat": "Y",
+"gov": "P",
+"moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "N",
 "reg": "P",
-"rpt": "Y",
+"rpt": "P",
 "runway": "P",
 "tech": "Y",
-"why": "Backward integration offers strong margins, but cyclical steel and iron ore prices dictate top-line volatility."
+"why": "Integrated steel and captive power provide cost efficiency, but earnings are tied to commodity cycles."
 },
 "GPPL": {
 "asset": "U",
@@ -4991,7 +4991,7 @@
 "capad": "U",
 "capal": "P",
 "conc": "Y",
-"cycle": "P",
+"cycle": "N",
 "fund": "U",
 "gov": "Y",
 "moat": "Y",
@@ -5001,7 +5001,7 @@
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Aditya Birla backing and strong cash flows are strengths, but heavy capex in paints and fierce competition worry."
+"why": "Dominant VSF and cement player expanding into paints, but heavy ongoing capex cycle weighs on near-term returns."
 },
 "GRAVITA": {
 "asset": "U",
@@ -5055,7 +5055,7 @@
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Saint-Gobain backing and niche abrasives leadership are strengths, while industrial demand cyclicality is a worry."
+"why": "Saint-Gobain backing brings high abrasion technology and steady moat, though industrial cycle sensitivity persists."
 },
 "GROWW": {
 "asset": "U",
@@ -5414,8 +5414,8 @@
 "reg": "Y",
 "rpt": "U",
 "runway": "Y",
-"tech": "P",
-"why": "Strong engineering capability in powertrains, but vulnerable to automotive cyclicality and EV disruption risks."
+"tech": "Y",
+"why": "Specialized automotive powertrain solutions, but exposed to cyclical automotive demand and EV transition risks."
 },
 "HEXAGON": {
 "asset": "U",
@@ -5646,10 +5646,10 @@
 "model": "gemini-3.5-flash-lite",
 "pricing": "Y",
 "reg": "Y",
-"rpt": "P",
+"rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Robust automation technology and parent backing, but high royalty payouts to parent company constrain earnings retention."
+"why": "Strong parent tech and automation leader, but premium valuations and slow revenue growth are worries."
 },
 "HSCL": {
 "asset": "U",
@@ -5752,12 +5752,12 @@
 "gov": "N",
 "moat": "N",
 "model": "gemini-3.5-flash-lite",
-"pricing": "U",
+"pricing": "N",
 "reg": "N",
 "rpt": "N",
 "runway": "U",
 "tech": "U",
-"why": "Significant legacy governance issues, complex restructuring, and historical related-party concerns overshadow business prospects."
+"why": "Legacy governance concerns and complex restructuring create high uncertainty."
 },
 "ICICIAMC": {
 "asset": "U",
@@ -5819,7 +5819,7 @@
 "capad": "Y",
 "capal": "Y",
 "conc": "Y",
-"cycle": "Y",
+"cycle": "P",
 "fund": "Y",
 "gov": "Y",
 "moat": "Y",
@@ -5829,7 +5829,7 @@
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Strong ICICI brand and distribution network, though margins and growth are vulnerable to regulatory and capital market shifts."
+"why": "Strong bancassurance brand with high protection mix, but margins face pressure from evolving regulatory changes on surrender values."
 },
 "ICIL": {
 "asset": "U",
@@ -6203,11 +6203,11 @@
 "moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
-"reg": "P",
+"reg": "Y",
 "rpt": "U",
 "runway": "Y",
 "tech": "Y",
-"why": "Benefits from expanding renewable energy O&M market, but historical financial leverage and execution risks warrant caution."
+"why": "Niche wind O&M player with long-term contracts, but highly dependent on the parent group's turbine execution."
 },
 "INOXINDIA": {
 "asset": "U",
@@ -6560,14 +6560,14 @@
 "cycle": "N",
 "fund": "U",
 "gov": "P",
-"moat": "Y",
-"model": "gemini-3.5-flash-lite",
+"moat": "P",
+"model": "gemini-3.1-flash-lite",
 "pricing": "N",
 "reg": "P",
 "rpt": "P",
 "runway": "P",
 "tech": "Y",
-"why": "Efficient cost structure and captive raw material integration, but highly cyclical steel demand and historical governance overhang."
+"why": "Efficient steel producer with strong mining integration, but highly vulnerable to global commodity price cycles and regulatory policy shifts."
 },
 "JKCEMENT": {
 "asset": "U",
@@ -6629,17 +6629,17 @@
 "capad": "U",
 "capal": "P",
 "conc": "Y",
-"cycle": "Y",
+"cycle": "P",
 "fund": "U",
 "gov": "Y",
 "moat": "Y",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
 "reg": "P",
-"rpt": "P",
+"rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Dominant telecom network scale, but high capital expenditure requirements and related-party group leverage remain key structural concerns."
+"why": "Unrivaled telecom and digital scale in India, though high capital intensity is a constant watch."
 },
 "JSIPL": {
 "asset": "U",
@@ -6753,9 +6753,9 @@
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
-"capal": "Y",
+"capal": "P",
 "conc": "Y",
-"cycle": "Y",
+"cycle": "P",
 "fund": "U",
 "gov": "Y",
 "moat": "Y",
@@ -6765,7 +6765,7 @@
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Unmatched QSR supply chain and brand scale, but aggressive store expansion tests return on capital and same-store sales growth."
+"why": "Dominant QSR scale and delivery network, but high competitive intensity pressures margins."
 },
 "JUBLPHARMA": {
 "asset": "U",
@@ -7353,13 +7353,13 @@
 "fund": "U",
 "gov": "Y",
 "moat": "P",
-"model": "gemini-3.5-flash-lite",
+"model": "gemini-3.1-flash-lite",
 "pricing": "P",
 "reg": "P",
-"rpt": "Y",
+"rpt": "P",
 "runway": "P",
 "tech": "Y",
-"why": "Strong seed brand and good cash generation, but growth depends heavily on monsoon outcomes and crop cycles."
+"why": "Strong R&D in hybrid seeds, but business is highly dependent on monsoon patterns and government seed pricing policies."
 },
 "KSHINTL": {
 "asset": "U",
@@ -8572,18 +8572,18 @@
 "at": "2026-12-19",
 "capad": "U",
 "capal": "U",
-"conc": "P",
-"cycle": "N",
+"conc": "Y",
+"cycle": "Y",
 "fund": "U",
 "gov": "U",
 "moat": "P",
-"model": "gemini-3.5-flash-lite",
+"model": "gemini-3.1-flash-lite",
 "pricing": "P",
-"reg": "N",
+"reg": "P",
 "rpt": "U",
 "runway": "Y",
 "tech": "Y",
-"why": "Digital lending aggregator with rapid growth potential, but highly vulnerable to regulatory tightening on unsecured credit."
+"why": "Scalable fintech lending model, but faces significant regulatory scrutiny and credit risk in the unsecured loan segment."
 },
 "MOREPENLAB": {
 "asset": "U",
@@ -9126,22 +9126,22 @@
 "why": "Micro-cap company with opaque business metrics and negligible institutional coverage, making quality assessment difficult."
 },
 "NIVABUPA": {
-"asset": "P",
+"asset": "U",
 "at": "2026-12-19",
-"capad": "P",
+"capad": "U",
 "capal": "U",
 "conc": "Y",
 "cycle": "Y",
-"fund": "P",
+"fund": "U",
 "gov": "U",
 "moat": "P",
-"model": "gemini-3.5-flash-lite",
+"model": "gemini-3.1-flash-lite",
 "pricing": "P",
 "reg": "P",
 "rpt": "U",
 "runway": "Y",
 "tech": "Y",
-"why": "High-growth standalone health insurer benefiting from structural retail demand, but currently constrained by high claim ratios and tech costs."
+"why": "Strong growth in health insurance segment, but faces intense competition and high customer acquisition costs."
 },
 "NMDC": {
 "asset": "U",
@@ -9907,7 +9907,7 @@
 "conc": "Y",
 "cycle": "P",
 "fund": "P",
-"gov": "P",
+"gov": "Y",
 "moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
@@ -9915,7 +9915,7 @@
 "rpt": "P",
 "runway": "Y",
 "tech": "Y",
-"why": "Transitioning from wholesale to retail lending brings growth, but retail asset quality and legacy wholesale book risks remain."
+"why": "Aggressive retail loan pivot underway, but legacy wholesale book resolutions remain slow and drag overall profitability."
 },
 "PNB": {
 "asset": "P",
@@ -10084,18 +10084,18 @@
 "at": "2026-12-19",
 "capad": "U",
 "capal": "Y",
-"conc": "Y",
+"conc": "P",
 "cycle": "Y",
 "fund": "U",
 "gov": "Y",
 "moat": "Y",
-"model": "gemini-3.5-flash-lite",
-"pricing": "Y",
-"reg": "P",
+"model": "gemini-3.1-flash-lite",
+"pricing": "P",
+"reg": "N",
 "rpt": "Y",
-"runway": "Y",
+"runway": "P",
 "tech": "Y",
-"why": "Near-monopoly in power transmission infrastructure with high dividend yields, but growth is capped by regulated return-on-equity formulas."
+"why": "Monopoly in power transmission with stable regulated returns, but growth is capped by government-mandated capital expenditure and tariff regulations."
 },
 "POWERICA": {
 "asset": "U",
@@ -10191,8 +10191,8 @@
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
-"capal": "U",
-"conc": "Y",
+"capal": "Y",
+"conc": "P",
 "cycle": "N",
 "fund": "U",
 "gov": "U",
@@ -10203,7 +10203,7 @@
 "rpt": "U",
 "runway": "Y",
 "tech": "Y",
-"why": "Strong manufacturing scale in winding wires, but margins fluctuate with copper price volatility and intense competition."
+"why": "Established winder maker benefiting from EV/industrial demand, but vulnerable to volatile copper price cycles and low margins."
 },
 "PREMIERENE": {
 "asset": "U",
@@ -10211,17 +10211,17 @@
 "capad": "U",
 "capal": "U",
 "conc": "P",
-"cycle": "N",
+"cycle": "Y",
 "fund": "U",
 "gov": "U",
 "moat": "P",
-"model": "gemini-3.5-flash-lite",
+"model": "gemini-3.1-flash-lite",
 "pricing": "P",
 "reg": "P",
 "rpt": "U",
 "runway": "Y",
-"tech": "Y",
-"why": "Capitalizes on India's massive solar capacity expansion, but faces intense competition and margin volatility in solar manufacturing."
+"tech": "P",
+"why": "Beneficiary of solar energy transition, but faces intense price competition and rapid technological obsolescence in cell manufacturing."
 },
 "PRESTIGE": {
 "asset": "U",
@@ -10475,6 +10475,24 @@
 "tech": "Y",
 "why": "Leading premium spirits brand portfolio with steady demand, but vulnerable to strict state regulatory and pricing controls."
 },
+"RAILTEL": {
+"asset": "U",
+"at": "2026-12-19",
+"capad": "U",
+"capal": "Y",
+"conc": "P",
+"cycle": "Y",
+"fund": "U",
+"gov": "Y",
+"moat": "Y",
+"model": "gemini-3.1-flash-lite",
+"pricing": "P",
+"reg": "P",
+"rpt": "Y",
+"runway": "Y",
+"tech": "Y",
+"why": "Exclusive access to railway infrastructure for fiber, but growth is constrained by government-led project execution and competitive telecom pricing."
+},
 "RAINBOW": {
 "asset": "U",
 "at": "2026-12-18",
@@ -10569,19 +10587,19 @@
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
-"capal": "U",
+"capal": "Y",
 "conc": "Y",
 "cycle": "P",
 "fund": "U",
-"gov": "U",
+"gov": "P",
 "moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
 "reg": "Y",
-"rpt": "U",
+"rpt": "P",
 "runway": "Y",
 "tech": "Y",
-"why": "Strong legacy brand heritage is a strength, but discretionary consumption slowdown remains a worry."
+"why": "Strong branded textile portfolio and retail reach, but consumer discretionary demand fluctuations impact earnings."
 },
 "RAYMONDREL": {
 "asset": "U",
@@ -10692,22 +10710,22 @@
 "why": "Strong IT distribution scale and reach, but operating in a low-margin thin business."
 },
 "RELIGARE": {
-"asset": "P",
+"asset": "N",
 "at": "2026-12-19",
 "capad": "P",
 "capal": "N",
 "conc": "U",
-"cycle": "Y",
-"fund": "P",
+"cycle": "U",
+"fund": "N",
 "gov": "N",
 "moat": "N",
 "model": "gemini-3.5-flash-lite",
 "pricing": "U",
 "reg": "N",
 "rpt": "N",
-"runway": "P",
-"tech": "Y",
-"why": "Diversified financial player marred by historical promoter disputes, regulatory scrutiny, and corporate governance overhang."
+"runway": "U",
+"tech": "U",
+"why": "Plagued by prolonged promoter disputes, legacy legal issues, and corporate governance controversies."
 },
 "RENTOMOJO": {
 "asset": "U",
@@ -10731,19 +10749,19 @@
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
-"capal": "N",
-"conc": "Y",
+"capal": "P",
+"conc": "P",
 "cycle": "N",
 "fund": "U",
-"gov": "P",
+"gov": "Y",
 "moat": "P",
 "model": "gemini-3.5-flash-lite",
-"pricing": "N",
+"pricing": "P",
 "reg": "N",
 "rpt": "P",
 "runway": "P",
 "tech": "Y",
-"why": "Wilmar backing is a strength, but high debt load and sugar price volatility are major worries."
+"why": "Backed by Wilmar with integrated sugar and ethanol assets, but high leverage and heavy government regulation limit upside."
 },
 "RITES": {
 "asset": "U",
@@ -10754,14 +10772,14 @@
 "cycle": "Y",
 "fund": "U",
 "gov": "Y",
-"moat": "P",
-"model": "gemini-3.5-flash-lite",
+"moat": "Y",
+"model": "gemini-3.1-flash-lite",
 "pricing": "P",
-"reg": "P",
+"reg": "Y",
 "rpt": "Y",
 "runway": "P",
 "tech": "Y",
-"why": "Asset-light transport consultancy with strong PSU backing, but growth depends on government railway and infrastructure outlays."
+"why": "Strong consultancy moat in railway infrastructure, but heavily dependent on government project timelines and spending."
 },
 "RKFORGE": {
 "asset": "U",
@@ -10829,11 +10847,11 @@
 "moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
-"reg": "Y",
+"reg": "P",
 "rpt": "Y",
 "runway": "Y",
 "tech": "P",
-"why": "Strong CPaaS global positioning is a strength, but low margins and risk of tech substitution worry."
+"why": "Strong global CPaaS positioning and enterprise reach, but intense pricing pressure from big tech and aggregators."
 },
 "RPEL": {
 "asset": "U",
@@ -11415,19 +11433,19 @@
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
-"capal": "Y",
+"capal": "U",
 "conc": "Y",
 "cycle": "Y",
 "fund": "U",
-"gov": "Y",
-"moat": "Y",
-"model": "gemini-3.5-flash-lite",
+"gov": "U",
+"moat": "P",
+"model": "gemini-3.1-flash-lite",
 "pricing": "P",
 "reg": "Y",
-"rpt": "Y",
+"rpt": "U",
 "runway": "Y",
 "tech": "Y",
-"why": "Strong regional brand equity with organized retail tailwinds, but thin operating margins and high gold inventory working capital."
+"why": "Strong brand presence in East India, but faces high working capital requirements and gold price volatility risks."
 },
 "SENORES": {
 "asset": "U",
@@ -12442,8 +12460,8 @@
 "at": "2026-12-19",
 "capad": "U",
 "capal": "Y",
-"conc": "Y",
-"cycle": "N",
+"conc": "P",
+"cycle": "P",
 "fund": "U",
 "gov": "Y",
 "moat": "Y",
@@ -12453,7 +12471,7 @@
 "rpt": "Y",
 "runway": "Y",
 "tech": "P",
-"why": "Part of TVS group with deep OEM relationships, though exposed to auto industry cyclicality and EV tech shifts."
+"why": "TVS group pedigree ensures precision manufacturing moat, though EV transition poses long-term component risks."
 },
 "SUNFLAG": {
 "asset": "U",
@@ -12464,14 +12482,14 @@
 "cycle": "N",
 "fund": "U",
 "gov": "U",
-"moat": "P",
+"moat": "N",
 "model": "gemini-3.5-flash-lite",
 "pricing": "N",
-"reg": "Y",
+"reg": "P",
 "rpt": "U",
 "runway": "P",
 "tech": "Y",
-"why": "Specialty steel producer benefiting from industrial demand, but cyclicality and raw material volatility weigh on margins."
+"why": "Specialty and alloy steel maker benefiting from domestic infra, but heavily exposed to cyclical steel pricing."
 },
 "SUNPHARMA": {
 "asset": "U",
@@ -12718,12 +12736,12 @@
 "gov": "Y",
 "moat": "Y",
 "model": "gemini-3.5-flash-lite",
-"pricing": "P",
-"reg": "Y",
+"pricing": "Y",
+"reg": "P",
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Biocon backing and marquee global clients are strengths, but biotech funding slowdowns globally worry."
+"why": "Leading CRO with high-end infrastructure, but biopharma R&D funding slowdowns can cause growth volatility."
 },
 "SYRMA": {
 "asset": "U",
@@ -13433,7 +13451,7 @@
 "capad": "U",
 "capal": "Y",
 "conc": "Y",
-"cycle": "Y",
+"cycle": "P",
 "fund": "U",
 "gov": "Y",
 "moat": "Y",
@@ -13443,7 +13461,7 @@
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Strong brand heritage and kitchenware market share, but facing intense margin pressure from unorganized competition and changing consumer trends."
+"why": "Trusted kitchenware brand with strong distribution, but sluggish demand impacts short-term growth."
 },
 "TVSMOTOR": {
 "asset": "U",
@@ -13467,7 +13485,7 @@
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
-"capal": "U",
+"capal": "P",
 "conc": "P",
 "cycle": "P",
 "fund": "U",
@@ -13476,10 +13494,10 @@
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
 "reg": "Y",
-"rpt": "Y",
+"rpt": "P",
 "runway": "Y",
 "tech": "Y",
-"why": "Global supply chain network strength, but thin operating margins and complex international operations remain key challenges."
+"why": "Global logistics network backed by TVS group, but thin operating margins and complex international operations hurt returns."
 },
 "UBL": {
 "asset": "U",
@@ -13487,17 +13505,17 @@
 "capad": "U",
 "capal": "Y",
 "conc": "Y",
-"cycle": "Y",
+"cycle": "P",
 "fund": "U",
 "gov": "Y",
 "moat": "Y",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
 "reg": "N",
-"rpt": "P",
+"rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Monopolistic beer market share in India, but state-controlled pricing regulations and high taxation constrain profitability."
+"why": "Dominant beer market share in India, but state-controlled pricing and taxation constrain profitability."
 },
 "UCOBANK": {
 "asset": "P",
@@ -13778,14 +13796,14 @@
 "cycle": "N",
 "fund": "U",
 "gov": "Y",
-"moat": "Y",
+"moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
 "reg": "Y",
 "rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Niche market leader in flow control refractories for steel, but tied to cyclical steel industry production volumes."
+"why": "Solid refractory market leader benefiting from steel growth, but heavily tied to cyclical steel sector."
 },
 "VGUARD": {
 "asset": "U",
@@ -13810,7 +13828,7 @@
 "at": "2026-12-19",
 "capad": "U",
 "capal": "U",
-"conc": "P",
+"conc": "U",
 "cycle": "N",
 "fund": "U",
 "gov": "U",
@@ -13821,7 +13839,7 @@
 "rpt": "U",
 "runway": "P",
 "tech": "Y",
-"why": "Established manufacturing is a strength, but commodity copper price exposure and thin margins worry."
+"why": "Commodity winding wire maker with little pricing power and heavy reliance on base metal price movements."
 },
 "VIJAYA": {
 "asset": "U",
@@ -13958,14 +13976,14 @@
 "cycle": "N",
 "fund": "U",
 "gov": "Y",
-"moat": "Y",
+"moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
 "reg": "Y",
 "rpt": "Y",
-"runway": "Y",
+"runway": "P",
 "tech": "Y",
-"why": "Industry leader with scale and strong balance sheet, but highly susceptible to global textile and cotton price cycles."
+"why": "Top-tier yarn and textile manufacturer with solid balance sheet, but margins fluctuate with global cotton cycles."
 },
 "WAAREEENER": {
 "asset": "U",
@@ -14241,11 +14259,11 @@
 "asset": "U",
 "at": "2026-12-19",
 "capad": "U",
-"capal": "U",
+"capal": "Y",
 "conc": "P",
 "cycle": "Y",
 "fund": "U",
-"gov": "U",
+"gov": "P",
 "moat": "P",
 "model": "gemini-3.5-flash-lite",
 "pricing": "P",
@@ -14253,7 +14271,7 @@
 "rpt": "U",
 "runway": "Y",
 "tech": "Y",
-"why": "Innovative SaaS expense management platform with high growth runway, but faces regulatory risks in fintech and competition."
+"why": "Rapid growth in corporate expense SaaS, but intense fintech competition and customer concentration remain concerns."
 },
 "ZENSARTECH": {
 "asset": "U",
@@ -14314,18 +14332,18 @@
 "at": "2026-12-19",
 "capad": "U",
 "capal": "Y",
-"conc": "Y",
-"cycle": "Y",
+"conc": "P",
+"cycle": "N",
 "fund": "U",
 "gov": "Y",
 "moat": "Y",
 "model": "gemini-3.5-flash-lite",
-"pricing": "Y",
+"pricing": "P",
 "reg": "Y",
-"rpt": "P",
+"rpt": "Y",
 "runway": "Y",
 "tech": "Y",
-"why": "Market leader in commercial vehicle braking systems with strong technological moat, but tied to cyclical commercial vehicle sales."
+"why": "Market leader in advanced commercial vehicle braking systems, but tied to cyclical CV industry volumes."
 },
 "ZYDUSLIFE": {
 "asset": "U",
