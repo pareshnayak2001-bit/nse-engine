@@ -119,6 +119,14 @@ for s in U | UW:
         if len(v) >= 2: g[k] = (np.array(pd.to_datetime([x[0] for x in v]).values.astype('datetime64[D]')), np.array([x[1] for x in v]))
     if g: GS[s] = g
 LAG = np.timedelta64(7, 'D')
+def yoy(s, k, t):
+    g = GS.get(s, {}).get(k)
+    if g is None: return np.nan
+    dts, v = g; i = np.searchsorted(dts, np.datetime64(t, 'D') - LAG, side='right') - 1
+    if i < 0 or (np.datetime64(t, 'D') - dts[i]) > np.timedelta64(200, 'D'): return np.nan
+    j = np.searchsorted(dts, dts[i] - np.timedelta64(330, 'D'), side='right') - 1
+    if j < 0 or (dts[i] - dts[j]) > np.timedelta64(420, 'D') or v[j] <= 0: return np.nan
+    return v[i] / v[j] - 1
 
 TVf = TV.reindex_like(A).fillna(0.0); ret1 = Cf / Cf.shift(1) - 1
 upv = TVf.where(ret1 > 0, 0.0).rolling(50, min_periods=40).sum(); dnv = TVf.where(ret1 < 0, 0.0).rolling(50, min_periods=40).sum()
