@@ -1,0 +1,50 @@
+{
+ "at": "2026-12-18T06:02:19+00:00",
+ "syms": [
+  "SKYGOLD",
+  "BANCOINDIA",
+  "SBC",
+  "RPEL"
+ ],
+ "date": "2026-12-17",
+ "missing": [],
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "a": {
+  "winner": "SBC",
+  "summary": "SBC wins with the strongest momentum (RS 98, 5m +98%) and highest 5yr profit CAGR (69%), trading at 52-week high. BANCOINDIA ranks 2nd for excellent quality (88 score, ROCE 31%) and stable cash conversion. SKYGOLD 3rd: rapid growth but thin margins and high working capital. RPEL 4th: expensive (P/E 139) despite quality.",
+  "ranking": [
+   {
+    "symbol": "SBC",
+    "rank": 1,
+    "verdict": "BUY",
+    "score": 92,
+    "why": "RS 98, 5m +98%, 5yr profit CAGR 69%, at 52-week high",
+    "risk": "Low-margin fragmented market, no moat"
+   },
+   {
+    "symbol": "BANCOINDIA",
+    "rank": 2,
+    "verdict": "WATCH",
+    "score": 85,
+    "why": "Excellent quality (88), ROCE 31%, cash conversion 0.88, stable",
+    "risk": "EV transition threat in auto components"
+   },
+   {
+    "symbol": "SKYGOLD",
+    "rank": 3,
+    "verdict": "WATCH",
+    "score": 78,
+    "why": "TTM EPS +107%, QoQ profit +93%, RS 95, rapid market share gain",
+    "risk": "Paper-thin margins, high working capital intensity"
+   },
+   {
+    "symbol": "RPEL",
+    "rank": 4,
+    "verdict": "AVOID",
+    "score": 62,
+    "why": "P/E 139, PEG 4.96 expensive vs growth; quality excellent but valuation prohibitive",
+    "risk": "High P/E despite strong ROCE 30%"
+   }
+  ]
+ }
+}

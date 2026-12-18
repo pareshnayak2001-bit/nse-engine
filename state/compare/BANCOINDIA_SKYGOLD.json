@@ -1,0 +1,32 @@
+{
+ "at": "2026-12-18T06:02:16+00:00",
+ "syms": [
+  "SKYGOLD",
+  "BANCOINDIA"
+ ],
+ "date": "2026-12-17",
+ "missing": [],
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "a": {
+  "winner": "BANCOINDIA",
+  "summary": "BANCOINDIA wins on superior business quality (88 vs 69), stronger cash conversion (0.88 vs -1.04), and healthier balance sheet (0.28 vs 0.69 D/E). SKYGOLD offers faster growth (107% EPS) but suffers from negative cash flow and thin margins.",
+  "ranking": [
+   {
+    "symbol": "BANCOINDIA",
+    "rank": 1,
+    "verdict": "BUY",
+    "score": 85,
+    "why": "Excellent quality (88), ROCE 31%, cash positive, low debt.",
+    "risk": "Auto sector EV transition threat."
+   },
+   {
+    "symbol": "SKYGOLD",
+    "rank": 2,
+    "verdict": "WATCH",
+    "score": 62,
+    "why": "High growth (107% EPS) but negative cash flow, thin margins.",
+    "risk": "High working capital intensity and debt."
+   }
+  ]
+ }
+}
