@@ -182,6 +182,50 @@ def momentum_scores(F, t, c, p=None):
         s = pd.concat([s, ipo_scores(F, t, c, p, base & (F['adv'].loc[t] >= floor * 1e7))])
     return s.sort_values(ascending=False)
 
+def bse_young(c, index):
+    """18 Dec 2026 (PARESH chose: NSE Ltd + other BSE-only stocks in the NEW LISTINGS 10 paper book): young BSE-only listings from the
+    stored BSE bhavcopies (bse_watch.py), as extra columns for the NSE panel. Only stocks first traded after the BSE store's 5th
+    day (so they really are new listings), price >= 50, >= Rs 10 Cr/day median. Returns (closes, traded value Rs, {symbol: isin})
+    on `index`, or None. A symbol that clashes with an NSE one gets '-BSE'."""
+    import bse_watch
+    try: bse_watch.fetch(c)          # today's BSE bhavcopy (the BSE-only tab step runs later in the evening job)
+    except Exception as e: log.warning('BSE fetch failed, using stored days: %s', e)
+    P = bse_watch.panel(c)
+    if P is None: return None
+    Ab, TVb, meta = P
+    first = Ab.apply(lambda x: x.first_valid_index())
+    young = first[first > Ab.index[min(5, len(Ab) - 1)]].index
+    adv = TVb[young].iloc[-20:].median(); last = Ab[young].ffill(limit=5).iloc[-1]
+    ok = [k for k in young if last.get(k, 0) >= 50 and adv.get(k, 0) >= 1e8]
+    if not ok: return None
+    names = {}
+    for k in ok:
+        sym = meta.at[k, 'sym'] if isinstance(meta.at[k, 'sym'], str) and meta.at[k, 'sym'].strip() else str(k)
+        names[k] = sym.strip()
+    Cb = Ab[ok].rename(columns=names).reindex(index); Tb = TVb[ok].rename(columns=names).reindex(index)
+    return Cb, Tb, {names[k]: str(meta.at[k, 'isin']) for k in ok}
+
+def weekly_supertrend_close(C, period=10, mult=3.0):
+    """Weekly SuperTrend from closes only (BSE-only stocks: the BSE store keeps no daily high/low), same rules as weekly_supertrend."""
+    C = C.ffill(limit=5); d = C.index; wk = d.to_period('W-FRI'); last = pd.Series(d, index=d).groupby(wk).max()
+    Wc = C.groupby(wk).last(); Wh = C.groupby(wk).max(); Wl = C.groupby(wk).min()
+    if d[-1].weekday() != 4: Wc, Wh, Wl, last = Wc.iloc[:-1], Wh.iloc[:-1], Wl.iloc[:-1], last.iloc[:-1]
+    pc = Wc.shift(1)
+    tr = np.fmax(np.fmax((Wh - Wl).to_numpy(), (Wh - pc).abs().to_numpy()), (Wl - pc).abs().to_numpy())
+    atr = pd.DataFrame(tr, index=Wc.index, columns=Wc.columns).ewm(alpha=1 / period, adjust=False, min_periods=period).mean().to_numpy()
+    hl2 = ((Wh + Wl) / 2).to_numpy(); wc = Wc.to_numpy(); ub0, lb0 = hl2 + mult * atr, hl2 - mult * atr
+    n, m = wc.shape
+    if n == 0: return {}
+    fu, fl = ub0[0].copy(), lb0[0].copy(); up = np.ones(m, bool)
+    for w in range(1, n):
+        pcw = wc[w - 1]
+        fu = np.where(np.isnan(fu) | (ub0[w] < fu) | (pcw > fu), ub0[w], fu)
+        fl = np.where(np.isnan(fl) | (lb0[w] > fl) | (pcw < fl), lb0[w], fl)
+        nu = np.where(up, ~(wc[w] < fl), wc[w] > fu)
+        up = np.where(np.isnan(wc[w]) | np.isnan(atr[w]), up, nu)
+    we = last.iloc[-1].date()
+    return {s: {'up': bool(up[i]), 'level': float(fl[i] if up[i] else fu[i]), 'week_end': we} for i, s in enumerate(Wc.columns) if not np.isnan(atr[-1][i])}
+
 def new_listing_scores(F, t, c, p):
     """🆕 NEW LISTINGS 10 (17 Dec 2026, PARESH: "NSE Ltd gave me 45%, get such shares in our logic"; backtest/newlist_bt.py):
     ONLY young listings, min_age..249 trading days since listing (before MID 10 / GROWTH 10 can hold them), all sizes.

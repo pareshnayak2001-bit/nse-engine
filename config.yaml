@@ -194,6 +194,7 @@ portfolios:                      # each runs as its own paper portfolio with its
   - id: new10                    # 17 Dec 2026 (PARESH: "NSE Ltd gave me 45%... test it and get it in our final list"): PAPER ONLY. backtest/newlist_bt.py: alone 20.7%/yr (worst fall -22%) but a 10-15% slice next to the 50/50 core lowered returns in both halves (27.4-27.7 vs 28.3%/yr) -> no real money
     name: NEW LISTINGS 10 - only stocks listed 1-12 months ago, all sizes, top 10 by return since listing / risk, weekly SuperTrend exit
     rank: new_listings
+    include_bse: true            # 18 Dec 2026 (PARESH chose): young BSE-only listings (NSE Ltd) too, from BSE prices; exits from weekly closes (no BSE high/low)
     min_age: 21                  # trading days since listing (skip the first month's listing swings)
     min_turnover_cr: 10
     top_n: 10
