@@ -128,8 +128,8 @@ for s in U:
     try: j = json.load(open(p))
     except Exception: continue
     g = {}
-    e = series(j.get('EPS'))
-    if e: g['eps'] = e
+    ee = series(j.get('EPS'))
+    if ee: g['eps'] = ee
     v = j.get('Sales') or next((j[k] for k in j if 'Sales' in k and 'Median' not in k and 'Cap' not in k and k != 'Quarter Sales'), None)
     sr = series(v)
     if sr: g['sales'] = sr
