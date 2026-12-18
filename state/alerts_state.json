@@ -69,7 +69,12 @@
   "deal|16-DEC-2026|SANSERA|Sansera Engineering Ltd|D NIVEDITHA|SELL|293960|5400.00|block": "2026-12-17",
   "deal|16-DEC-2026|SANSERA|Sansera Engineering Ltd|D NAMITHA|SELL|306972|5400.00|block": "2026-12-17",
   "deal|16-DEC-2026|SANSERA|Sansera Engineering Ltd|D DEVARAJ (HUF)|SELL|242968|5400.00|block": "2026-12-17",
-  "deal|16-DEC-2026|SANSERA|Sansera Engineering Ltd|BHAGYALAKSHMI DEVARAJ|SELL|100000|5400.00|block": "2026-12-17"
+  "deal|16-DEC-2026|SANSERA|Sansera Engineering Ltd|BHAGYALAKSHMI DEVARAJ|SELL|100000|5400.00|block": "2026-12-17",
+  "deal|18-DEC-2026|SAMBHV|Sambhv Steel Tubes Ltd|MAHINDRA  MANULIFE MUTUAL FUND SMALL CAP FUND|BUY|1500000|184.00|-|bulk": "2026-12-18",
+  "deal|18-DEC-2026|SAMBHV|Sambhv Steel Tubes Ltd|ARCHANA GOYAL|SELL|1500000|184.00|-|bulk": "2026-12-18",
+  "deal|18-DEC-2026|SAMBHV|Sambhv Steel Tubes Ltd|MAHINDRA  MANULIFE MUTUAL FUND SMALL CAP FUND|BUY|1500000|184.00|block": "2026-12-18",
+  "deal|18-DEC-2026|SAMBHV|Sambhv Steel Tubes Ltd|ARCHANA GOYAL|SELL|1500000|184.00|block": "2026-12-18",
+  "it|https://nsearchives.nseindia.in/corporate/SHILPAMED_18122026143156_PIT_disclosure.pdf": "2026-12-18"
  },
  "stop_zone": {
   "SAILIFE": 0,
@@ -92,5 +97,5 @@
   "SSWL": 0,
   "RUBICON": 0
  },
- "daily_sent": "2026-12-17"
+ "daily_sent": "2026-12-18"
 }

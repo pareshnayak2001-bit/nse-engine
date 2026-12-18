@@ -13,10 +13,10 @@
    "qty0": 211,
    "cost": 105023.8785,
    "peak": 518.9,
-   "days": 12,
+   "days": 13,
    "be": false,
    "added": false,
-   "last": 485.95,
+   "last": 492.2,
    "stale": 0
   },
   "SAILIFE": {
@@ -29,11 +29,11 @@
    "qty": 105,
    "qty0": 70,
    "cost": 204503.691,
-   "peak": 2168.7,
-   "days": 11,
+   "peak": 2184.0,
+   "days": 12,
    "be": true,
    "added": true,
-   "last": 2157.0,
+   "last": 2112.3,
    "stale": 0
   },
   "APLLTD": {
@@ -46,28 +46,28 @@
    "qty": 164,
    "qty0": 164,
    "cost": 172577.2656,
-   "peak": 1131.9,
-   "days": 11,
+   "peak": 1132.8,
+   "days": 12,
    "be": true,
    "added": false,
-   "last": 1125.7,
+   "last": 1121.0,
    "stale": 0
   },
   "ATHERENERG": {
    "date": "2026-12-08",
    "type": "TIGHT",
    "entry": 2032.9,
-   "stop": 1908.6894,
+   "stop": 2041.0316,
    "stop0": 1908.6894,
    "r": 124.21060000000011,
    "qty": 59,
    "qty0": 59,
    "cost": 120180.98220000001,
-   "peak": 2175.0,
-   "days": 7,
-   "be": false,
+   "peak": 2253.7,
+   "days": 8,
+   "be": true,
    "added": false,
-   "last": 2175.0,
+   "last": 2200.1,
    "stale": 0
   },
   "CPPLUS": {
@@ -81,10 +81,10 @@
    "qty0": 18,
    "cost": 81605.6856,
    "peak": 4681.8,
-   "days": 7,
+   "days": 8,
    "be": false,
    "added": false,
-   "last": 4414.7,
+   "last": 4435.8,
    "stale": 0
   },
   "MOTILALOFS": {
@@ -98,10 +98,10 @@
    "qty0": 92,
    "cost": 117949.428,
    "peak": 1330.0,
-   "days": 6,
+   "days": 7,
    "be": false,
    "added": false,
-   "last": 1286.7,
+   "last": 1316.7,
    "stale": 0
   },
   "PVRINOX": {
@@ -114,11 +114,11 @@
    "qty": 80,
    "qty0": 80,
    "cost": 138027.504,
-   "peak": 1752.4,
-   "days": 1,
+   "peak": 1755.0,
+   "days": 2,
    "be": false,
    "added": false,
-   "last": 1740.1,
+   "last": 1712.7,
    "stale": 0
   },
   "LENSKART": {
@@ -131,11 +131,11 @@
    "qty": 22,
    "qty0": 22,
    "cost": 16086.146075999999,
-   "peak": 733.25,
-   "days": 1,
+   "peak": 736.2,
+   "days": 2,
    "be": false,
    "added": false,
-   "last": 727.5,
+   "last": 729.3,
    "stale": 0
   }
  },
@@ -226,7 +226,7 @@
   "KRISHANA": "2026-12-14"
  },
  "gains": -43837.941406159924,
- "done": "2026-12-17",
+ "done": "2026-12-18",
  "events": [
   [
    "2026-12-01",
@@ -388,6 +388,13 @@
    "BUY",
    729.73,
    "TIGHT, stop \u20b9703.80 (3.6% risk), 22 shares"
+  ],
+  [
+   "2026-12-18",
+   "ATHERENERG",
+   "STOP\u2192BE",
+   2041.03,
+   "+1.5R reached"
   ]
  ],
  "params": {
@@ -404,8 +411,8 @@
   "tstop": 20,
   "cool": 10
  },
- "equity": 995222,
- "as_of": "2026-12-17",
+ "equity": 993544,
+ "as_of": "2026-12-18",
  "open_view": [
   {
    "symbol": "SMSPHARMA",
@@ -418,9 +425,9 @@
    "qty": 211,
    "added": false,
    "be": false,
-   "last": 485.95,
-   "r_now": -0.3,
-   "pnl_pct": -2.2
+   "last": 492.2,
+   "r_now": -0.13,
+   "pnl_pct": -0.9
   },
   {
    "symbol": "SAILIFE",
@@ -433,9 +440,9 @@
    "qty": 105,
    "added": true,
    "be": true,
-   "last": 2157.0,
-   "r_now": 2.68,
-   "pnl_pct": 14.9
+   "last": 2112.3,
+   "r_now": 2.25,
+   "pnl_pct": 12.5
   },
   {
    "symbol": "APLLTD",
@@ -448,24 +455,24 @@
    "qty": 164,
    "added": false,
    "be": true,
-   "last": 1125.7,
-   "r_now": 1.68,
-   "pnl_pct": 7.2
+   "last": 1121.0,
+   "r_now": 1.57,
+   "pnl_pct": 6.7
   },
   {
    "symbol": "ATHERENERG",
    "type": "TIGHT",
    "in": "2026-12-08",
    "entry": 2032.9,
-   "stop": 1908.69,
+   "stop": 2041.03,
    "stop0": 1908.69,
    "r_rs": 124.21,
    "qty": 59,
    "added": false,
-   "be": false,
-   "last": 2175.0,
-   "r_now": 1.14,
-   "pnl_pct": 7.0
+   "be": true,
+   "last": 2200.1,
+   "r_now": 1.35,
+   "pnl_pct": 8.2
   },
   {
    "symbol": "CPPLUS",
@@ -478,9 +485,9 @@
    "qty": 18,
    "added": false,
    "be": false,
-   "last": 4414.7,
-   "r_now": -0.27,
-   "pnl_pct": -2.4
+   "last": 4435.8,
+   "r_now": -0.22,
+   "pnl_pct": -2.0
   },
   {
    "symbol": "MOTILALOFS",
@@ -493,9 +500,9 @@
    "qty": 92,
    "added": false,
    "be": false,
-   "last": 1286.7,
-   "r_now": 0.09,
-   "pnl_pct": 0.6
+   "last": 1316.7,
+   "r_now": 0.46,
+   "pnl_pct": 2.9
   },
   {
    "symbol": "PVRINOX",
@@ -508,9 +515,9 @@
    "qty": 80,
    "added": false,
    "be": false,
-   "last": 1740.1,
-   "r_now": 0.2,
-   "pnl_pct": 1.1
+   "last": 1712.7,
+   "r_now": -0.1,
+   "pnl_pct": -0.5
   },
   {
    "symbol": "LENSKART",
@@ -523,12 +530,12 @@
    "qty": 22,
    "added": false,
    "be": false,
-   "last": 727.5,
-   "r_now": -0.09,
-   "pnl_pct": -0.3
+   "last": 729.3,
+   "r_now": -0.02,
+   "pnl_pct": -0.1
   }
  ],
- "alerted": "2026-12-17",
+ "alerted": "2026-12-18",
  "bench0": {
   "NIFTY500": 24389.8
  },
@@ -574,6 +581,12 @@
    995222,
    -0.48,
    -1.48
+  ],
+  [
+   "2026-12-18",
+   993544,
+   -0.65,
+   -1.1
   ]
  ]
 }
