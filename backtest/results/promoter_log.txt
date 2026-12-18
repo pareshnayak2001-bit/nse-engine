@@ -1,0 +1,20 @@
+07:03:18 rows 5916164 days 3443
+07:07:42 mid+small list symbols 1148 to download 0
+07:07:42 still missing 0
+07:09:05 promoter history for 1117 of 1148 | growth charts 1000
+07:09:05 ranked 2017-11-30 353s
+07:09:06 ranked 2018-12-14 355s
+07:09:08 ranked 2019-11-29 356s
+07:09:10 ranked 2020-11-17 358s
+07:09:11 ranked 2021-11-26 360s
+07:09:13 ranked 2022-10-31 362s
+07:09:15 ranked 2023-10-10 363s
+07:09:17 ranked 2024-10-11 365s
+07:09:18 ranked 2025-10-01 367s
+07:09:20 ranked 2026-09-08 369s
+Traceback (most recent call last):
+  File "/home/runner/work/nse-engine/nse-engine/backtest/promoter_bt.py", line 226, in <module>
+    out = {k: sim(dates, Cx, Ox, Hx, Lx, None, RKS[key], e, SIG[k], 10, ('trail', .20), False, True, cash_rate=0.06) for k in sb.OFFSETS}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 96, in simulate
+IndexError: tuple index out of range
