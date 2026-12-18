@@ -1,0 +1,23 @@
+NEW LISTINGS 10 - only stocks listed 1-12 months ago, all sizes, top 10 by return since listing / risk, weekly SuperTrend exit — signal 2026-12-17 (trade at the next trading day's close)
+Market filter: 62% of the 500 most-traded stocks above their 200-DMA (under 40% → 50% stocks, under 25% → 0%) → invest 100% in stocks
+Piotroski filter: off; 18 stocks pass the trend rules, 18 after the filter
+Each holding: 10.0% of capital
+Promoter filter (new buys): no stock skipped
+
+SELL (0): —
+BUY (10): AEROPLANE, NSE, CORONA, TECHNOCRAF, INDOMIM, SHADOWFAX, TIMEX, SEDEMAC, ARMEE, BONFIG
+HOLD (0): —
+
+Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
+1  AEROPLANE  285.05  119.0  nan  nan  4  21.0  EPS4:No (3)  PE:22 vs 18 (+27%)
+2  NSE  2613.7  nan  nan  nan  5  1224.0  EPS4:No (0)  PE:68 vs 50 (+37%)
+3  CORONA  2743.8  57.0  nan  36.0  5  21.0  EPS4:Yes (5)  PE:75 vs 59 (+29%)
+4  TECHNOCRAF  574.5  nan  nan  nan  5  32.0  EPS4:No (0)  PE:52 vs 44 (+18%)
+5  INDOMIM  1550.4  nan  nan  nan  7  102.0  EPS4:No (0)  PE:121 vs 99 (+22%)
+6  SHADOWFAX  332.25  54.0  nan  47.0  6  83.0  EPS4:No (3)  PE:86 vs 107 (-20%)
+7  TIMEX  759.8  56.0  nan  nan  8  21.0  EPS4:  PE:n/a (loss/no data)
+8  SEDEMAC  3584.6  29.0  nan  nan  6  27.0  EPS4:  PE:n/a (loss/no data)
+9  ARMEE  330.5  nan  nan  nan  4  11.0  EPS4:No (0)  PE:23 vs 20 (+16%)
+10  BONFIG  764.6  nan  nan  nan  6  35.0  EPS4:  PE:n/a (loss/no data)
+
+Mechanical output of a backtested rule for paper trading — not investment advice.
