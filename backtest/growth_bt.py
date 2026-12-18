@@ -235,11 +235,18 @@ if PROTECT:   # exits aimed at failing growers (checked daily, sell at the next 
                 if gi is not None and gi < 0.2 and (prevg is None or prevg >= 0.2): fade20[dl, j] = True
                 if gi is not None and gi < 0 and (prevg is None or prevg >= 0): fade0[dl, j] = True
                 if i > 0 and v[i] < v[i - 1]: miss[dl, j] = True                  # TTM EPS fell vs the previous quarter
-            for q in range(dr, min(dr + 3, nD)):
+            first_reaction = dr + int(dr < nD and dv[dr] == dts[i])  # treat a matching results date as after-close
+            for q in range(first_reaction, min(first_reaction + 3, nD)):
                 if ret1[q, j] <= -0.07: gap7[q, j] = True
                 if ret1[q, j] <= -0.05: gap5[q, j] = True
             if gi is not None: prevg = gi
-    EXS = {'none': NOEX, 'fade20': fade20, 'fade0': fade0, 'miss': miss, 'gap7': gap7, 'gap5': gap5, 'fade20+gap7': fade20 | gap7, 'miss+gap7': miss | gap7}
+    raw_exits = {'none': NOEX, 'fade20': fade20, 'fade0': fade0, 'miss': miss, 'gap7': gap7, 'gap5': gap5, 'fade20+gap7': fade20 | gap7, 'miss+gap7': miss | gap7}
+    # A close-based trigger cannot fill at that same close. Delay the sell signal one trading session.
+    EXS = {}
+    for name, signal in raw_exits.items():
+        delayed = np.zeros_like(signal)
+        delayed[1:] = signal[:-1]
+        EXS[name] = delayed
     sb.log('exit events', {k: int(x.sum()) for k, x in EXS.items()})
     LAB = {'none': 'no extra exit', 'fade20': 'sell when EPS growth drops below +20%', 'fade0': 'sell when EPS growth turns negative', 'miss': 'sell when TTM EPS falls vs last quarter',
            'gap7': 'sell on a 7%+ fall within 3 days of results', 'gap5': 'sell on a 5%+ fall within 3 days of results', 'fade20+gap7': 'EPS growth < +20% OR 7% results fall', 'miss+gap7': 'EPS falls OR 7% results fall'}
@@ -273,7 +280,8 @@ S = R.groupby('v', sort=False).agg(cagr=('cagr', 'mean'), cmin=('cagr', 'min'), 
         exits=('exits', 'mean'), tax=('tax', 'mean')).reset_index()
 bench = I['NIFTY500'].dropna(); bench = bench[bench.index >= sb.TRADE_FROM]; bst, _ = sb.stats(bench)
 p = lambda x: '' if pd.isna(x) else f'{100*x:.1f}'
-L = [f'# Fast growers + uptrend vs live MID 10 ({sb.TRADE_FROM.date()} to {dates[-1].date()}; two half-portfolios, 25% band, SuperTrend exit, two-step gold; after tax)', '',
+L = [f'# Fast growers + uptrend vs live MID 10 ({sb.TRADE_FROM.date()} to {dates[-1].date()}; two half-portfolios, 25% band, SuperTrend exit, two-step gold; after tax)',
+     'Exit timing audit: results price window starts on the first session after the report date; new fundamental/results exits execute at the next close. Existing SuperTrend/trailing fills retain the simulator convention.', '',
      f"NIFTY 500 index: {p(bst['cagr'])}%/yr, worst fall {p(bst['maxdd'])}%. Growth data for {len(GS)} of {len(U)} stocks; on a typical day {np.nanmean(cover):.0%} of the mid+small uptrend list had growth data. Sales growth used: {SALES_OK}. Run took {time.time()-t0:.0f}s.", '',
      '| Variant | %/yr | worst start | 2018-20 | 2021-now | worst fall avg / worst | worst year | Sharpe | win rate | avg losing trade | worst single trade | trades | avg stocks held at signal | exits |',
      '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
