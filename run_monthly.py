@@ -115,7 +115,12 @@ def write_live_app(c=None):
         ix = {}
         for m in re.finditer(r'\{[^{}]*"segment"\s*:\s*"NSE_INDEX"[^{}]*\}', txt):
             r = json.loads(m.group(0)); n = re.sub(r'\s+', ' ', str(r.get('trading_symbol') or r.get('name') or '').upper()).strip()
-            if n and r.get('instrument_key'): ix.setdefault(n, r['instrument_key'])
+            k = r.get('instrument_key')
+            if not k: continue
+            # the app looks indices up by their long name ("NIFTY 50", "NIFTY FIN SERVICE"), which is the key's own suffix, and the short symbol
+            for nm in (n, r.get('name'), k.split('|', 1)[-1]):
+                nm = re.sub(r'\s+', ' ', str(nm or '').upper()).strip()
+                if nm: ix.setdefault(nm, k)
         if len(ix) > 20:
             json.dump(dict(sorted(ix.items())), open(core.paper_path('nse_indices.json'), 'w'), separators=(',', ':'))
             core.log.info('nse_indices.json: %d NSE indices', len(ix))
