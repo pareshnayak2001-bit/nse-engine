@@ -1,0 +1,53 @@
+{
+ "at": "2026-12-19T13:20:51+00:00",
+ "syms": [
+  "SHAILY",
+  "IGIL",
+  "QUALITY",
+  "SJS",
+  "HONASA"
+ ],
+ "date": "2026-12-18",
+ "missing": [
+  "QUALITY"
+ ],
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "a": {
+  "winner": "IGIL",
+  "summary": "IGIL wins with the highest ROCE (69.2%), strongest cash conversion (OCF/profit 0.90), and dominant global moat. SHAILY is a close second on quality but slower growth. SJS and HONASA rank lower due to cyclicality and margin pressure respectively.",
+  "ranking": [
+   {
+    "symbol": "IGIL",
+    "rank": 1,
+    "verdict": "BUY",
+    "score": 95,
+    "why": "ROCE 69.2%, OCF/profit 0.90, 3-yr profit growth 33%, dominant lab-grown diamond certification moat.",
+    "risk": "Diamond market downturns and volatile gold prices affecting natural jewelry buyers."
+   },
+   {
+    "symbol": "SHAILY",
+    "rank": 2,
+    "verdict": "BUY",
+    "score": 90,
+    "why": "ROCE 29.3%, 3-yr profit growth 69%, OCF/profit 1.34, premium plastic engineering, at 52-week high.",
+    "risk": "Key client concentration risk limiting upside."
+   },
+   {
+    "symbol": "SJS",
+    "rank": 3,
+    "verdict": "WATCH",
+    "score": 70,
+    "why": "ROCE 28.6%, 3-yr profit growth 38%, OCF/profit 1.32, but -15.5% below 52-week high and cyclical OEM dependence.",
+    "risk": "Cyclical auto volumes and screen-based interior disruption."
+   },
+   {
+    "symbol": "HONASA",
+    "rank": 4,
+    "verdict": "AVOID",
+    "score": 65,
+    "why": "Lowest ROCE (19.2%), OCF/profit 1.24, 4 of 5 years free cash flow negative, despite 114% EPS growth.",
+    "risk": "Low entry barriers, high marketing spends, and crude oil cost pressures on gross margins."
+   }
+  ]
+ }
+}
