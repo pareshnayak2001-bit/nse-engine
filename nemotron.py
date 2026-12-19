@@ -15,7 +15,7 @@ Usage:  python nemotron.py            weekly run (skips if a ranking newer than 
         python nemotron.py --force    run now anyway
         python nemotron.py --log      only (re)append the latest view to picks_log.csv (used by the workflow before each push)
         python nemotron.py --ping     one tiny call per AI: lists the models the key can use
-        python nemotron.py qwen ...   only that AI (nemotron / qwen)
+        python nemotron.py qwen ...   only that AI (nemotron / qwen / gemini)
 19 Dec 2026: a second AI, Alibaba's Qwen (same free NVIDIA key), ranks the same table on its own → state/qwen_view.csv, logged as
 "QWEN 30", so the two can be compared on real forward results.
 ask() is a small helper other scripts can use as a free fallback when Gemini's daily limit is used up."""
@@ -35,6 +35,9 @@ FAMILIES = {
     'nemotron': {'label': 'Nemotron', 'pref': PREF, 'match': r'nemotron', 'list': 'NEMOTRON 30', 'view': 'nemotron_view.csv', 'tab': '🤖 NEMOTRON VIEW'},
     'qwen': {'label': 'Qwen', 'pref': ['qwen/qwen4-35b-a3b', 'qwen/qwen3.5-397b-a17b', 'qwen/qwen3.5-122b-a10b'], 'match': r'qwen',
              'list': 'QWEN 30', 'view': 'qwen_view.csv', 'tab': '🐉 QWEN VIEW'},
+    # 19 Dec 2026 (PARESH: "Add Gemini, Groq in AI picks too"): Google Gemini via the engine's own free GEMINI_API_KEY (one call a week).
+    # Groq is NOT added: its free tier allows ~8k tokens a minute and this prompt is ~15k tokens, so it can't take the 200-stock table.
+    'gemini': {'label': 'Gemini', 'pref': [], 'match': r'^$', 'list': 'GEMINI 30', 'view': 'gemini_view.csv', 'tab': '🔷 GEMINI VIEW', 'google': True},
 }
 SKIP = r'embed|rerank|safety|guard|reward|vl|parse|ocr|omni|decision|coder|math'
 VIEW = core.paper_path('nemotron_view.csv')
@@ -70,9 +73,42 @@ def models(fam='nemotron'):
     return list(_MODELS[fam])
 
 
+def ask_google(messages, max_tokens=6000, timeout=240):
+    """One Gemini call (free GEMINI_API_KEY), newest Flash first. Returns (answer text, model) or ('', '')."""
+    key = os.environ.get('GEMINI_API_KEY', '').strip()
+    if not key: log.info('gemini: no GEMINI_API_KEY, skipped'); return '', ''
+    try:
+        from news_email import gemini_models
+        ms = gemini_models(key)
+    except Exception:
+        ms = ['gemini-flash-latest', 'gemini-flash-lite-latest']
+    sysm = '\n'.join(m['content'] for m in messages if m['role'] == 'system')
+    body = {'contents': [{'role': 'user', 'parts': [{'text': '\n'.join(m['content'] for m in messages if m['role'] != 'system')}]}],
+            'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2, 'maxOutputTokens': max(max_tokens, 8192)}}
+    if sysm: body['systemInstruction'] = {'parts': [{'text': sysm}]}
+    for m in ms:
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent',
+                                       data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=timeout)
+            j = json.loads(r.read()); cand = (j.get('candidates') or [{}])[0]
+            txt = ''.join(p.get('text', '') for p in (cand.get('content') or {}).get('parts', []) if not p.get('thought'))
+            if txt.strip():
+                u = j.get('usageMetadata') or {}
+                log.info('ai: %s answered (%s in / %s out tokens)', m, u.get('promptTokenCount'), u.get('candidatesTokenCount'))
+                return txt.strip(), m
+            log.warning('ai: %s gave an empty answer (%s)', m, cand.get('finishReason'))
+        except urllib.error.HTTPError as e:
+            log.warning('ai: %s HTTP %s %s', m, e.code, e.read()[:160])
+        except Exception as e:
+            log.warning('ai: %s failed: %s', m, e)
+        time.sleep(5)
+    return '', ''
+
+
 def ask(messages, max_tokens=4000, think=True, timeout=240, tries=2, fam='nemotron', fallback=False):
     """One chat call, trying the family's models best first (then Nemotron's, if fallback and fam isn't nemotron).
     Returns (answer text without the reasoning, model) or ('', '')."""
+    if FAMILIES.get(fam, {}).get('google'): return ask_google(messages, max_tokens, timeout)
     if not _key(): return '', ''
     ms = models(fam) + ([m for m in models('nemotron') if m not in models(fam)] if fallback and fam != 'nemotron' else [])
     think0 = think
@@ -223,11 +259,11 @@ def rank(fam, tab, px, date):
 
 
 def run(force=False, fams=None):
-    if not _key(): log.info('ai view: no NVIDIA_API_KEY, skipped'); return False
     on = universe(); tab, px, date = table(on)
     done = False
     for fam in fams or list(FAMILIES):
         F = FAMILIES[fam]; last = _last_date(fam)
+        if not F.get('google') and not _key(): log.info('%s view: no NVIDIA_API_KEY, skipped', fam); continue
         if not force and last is not None and pd.Timestamp(date) - last < pd.Timedelta(days=6):
             log.info('%s view: last ranking %s is under a week old, skipped (weekly at most)', fam, last.date()); continue
         log.info('%s view: %d stocks in the prompt (%d chars), data date %s', fam, len(px), len(tab), date)
@@ -256,7 +292,7 @@ def main():
     fams = [f for f in FAMILIES if f in a] or None   # e.g. "python nemotron.py qwen --force" ranks with Qwen only
     if '--ping' in a:
         for f in fams or FAMILIES:
-            print(f, 'models:', models(f)); t, m = ask([{'role': 'user', 'content': 'Reply with the single word OK.'}], max_tokens=50, think=False, timeout=60, fam=f); print(m, repr(t))
+            print(f, 'models:', 'Gemini Flash' if FAMILIES[f].get('google') else models(f)); t, m = ask([{'role': 'user', 'content': 'Reply with the single word OK.'}], max_tokens=50, think=False, timeout=60, fam=f); print(m, repr(t))
         return
     if '--log' in a:
         for f in fams or FAMILIES: log_picks(f)
