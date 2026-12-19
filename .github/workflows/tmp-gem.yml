@@ -1,0 +1,17 @@
+name: tmp Gemini AI picks test (remove before merge)
+on:
+  push:
+    branches: [claude/project-thread-79bww6]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Kolkata
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python -u nemotron.py gemini --force && head -12 state/gemini_view.csv && grep -c "GEMINI 30" state/picks_log.csv
