@@ -1,0 +1,15 @@
+# Tables that one evening run rebuilds whole (one row per stock). When two runs overlap, git must keep the newest run's
+# file as it is: mixing them line by line left broken and duplicate rows (fund_app.csv, 18 and 19 Dec 2026).
+# With "git rebase -X theirs", merge=binary takes the whole file of the run being saved.
+# Do NOT add append-only logs here (picks_log, alerts_log, quality_screen_log, ...): they need the normal line merge.
+state/fund_app.csv merge=binary
+state/minis.csv merge=binary
+state/quality_score.csv merge=binary
+state/quality_screen.csv merge=binary
+state/rerating.csv merge=binary
+state/growth_list.csv merge=binary
+state/universe_board.csv merge=binary
+state/verdicts.csv merge=binary
+state/strong_list.csv merge=binary
+state/eps_pe.csv merge=binary
+state/weekly_st.csv merge=binary
