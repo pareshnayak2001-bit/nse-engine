@@ -3,7 +3,7 @@
 
  🧾 PICKS LOG       append-only record of every list the engine produced: MID 10 (both halves), GROWTH 10, and a "MID 30" (the top 30
                     of the MID 10 ranking on each MID 10 signal day). One row per stock per signal: date, list, rank, symbol, price,
-                    action. Rows are never rewritten, so the record can't be tidied up after the fact.  -> state/picks_log.csv
+                    action. Also NEMOTRON 30 (nemotron.py, weekly) and RERATING 15 (rerating.py, new re-rating signals by day). Rows are never rewritten, so the record can't be tidied up after the fact.  -> state/picks_log.csv
  📊 COHORTS         every signal date's list followed as a group: equal-weight return since the signal close vs NIFTY 500 over the
                     same days, % of stocks beating it, and the 1 / 3 / 6-month marks once reached.  -> state/cohorts.csv
  📓 TRADE JOURNAL   every real-money paper trade (MID 10 A + B, GROWTH 10) as a round trip: bought, sold, why, days held, return %
@@ -46,7 +46,9 @@ def cohorts(C, n5):
     for (d, lst), g in L.groupby(['signal_date', 'list'], sort=False):
         d0 = pd.Timestamp(d)
         if d0 not in C.index: continue
-        i0 = C.index.get_loc(d0); row = {'signal_date': d, 'list': lst, 'stocks': len(g)}
+        i0 = C.index.get_loc(d0)
+        if lst == 'RERATING 15': g = g.assign(price=[C.iat[i0, C.columns.get_loc(s)] if s in C.columns else np.nan for s in g['symbol']])   # its price is that day's close: take it split-adjusted
+        row = {'signal_date': d, 'list': lst, 'stocks': len(g)}
         def ret(i):
             r = [C.iat[i, C.columns.get_loc(s)] / p - 1 for s, p in zip(g['symbol'], g['price']) if s in C.columns and p > 0 and pd.notna(C.iat[i, C.columns.get_loc(s)])]
             b = n5.iloc[i] / n5.iloc[i0] - 1
@@ -96,11 +98,13 @@ def write(c, F, I):
         if os.path.exists(core.paper_path(PICKS)):
             L = pd.read_csv(core.paper_path(PICKS), dtype=str).fillna('').iloc[::-1].head(1500)
             outputs.sheet(c, COLS, L.values.tolist(), ['🧾 PICKS LOG — every list the engine produced, newest first. Append-only (state/picks_log.csv); rows are never edited.',
-                          'MID 30 = top 30 of the MID 10 ranking on each MID 10 day-1 signal (tracking only, not a portfolio).'], tab='🧾 PICKS LOG')
+                          'MID 30 = top 30 of the MID 10 ranking on each MID 10 day-1 signal; RERATING 15 = new re-rating signals (P/E +15% in a month after EPS growth, above the 200-day average). Tracking only, not portfolios.'], tab='🧾 PICKS LOG')
         if len(R):
             hdr = ['signal_date', 'list', 'stocks', 'days', 'return_%', 'nifty500_%', 'excess_%', 'beat_%', '1M excess_%', '3M excess_%', '6M excess_%']
             R2 = R.reindex(columns=hdr).iloc[::-1]
-            summ = R.groupby('list').agg(n=('excess_%', 'size'), ex=('excess_%', 'mean'), beat=('beat_%', 'mean'))
+            def avg(g, k):   # weighted by stocks: RERATING 15 has days with 1 signal and days with 5; the other lists have equal sizes
+                g = g[g[k].notna()]; return np.average(g[k], weights=g['stocks']) if len(g) else np.nan
+            summ = pd.DataFrame({l: {'n': len(g), 'ex': avg(g, 'excess_%'), 'beat': avg(g, 'beat_%')} for l, g in R.groupby('list')}).T
             outputs.sheet(c, hdr, [[f(x) for x in r] for r in R2.values.tolist()],
                           ['📊 COHORTS — each signal date\'s list followed as a group (equal weight, from the signal-day close, no costs) vs NIFTY 500.',
                            'So far: ' + '; '.join(f"{k}: {int(v.n)} cohorts, avg {v.ex:+.1f} pts vs NIFTY 500, {v.beat:.0f}% of stocks beat it" for k, v in summ.iterrows())], tab='📊 COHORTS')
