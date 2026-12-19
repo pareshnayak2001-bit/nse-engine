@@ -31,7 +31,7 @@ def _table(html, sec_id):
     if i < 0: return {}, []
     j = html.find('<table', i); k = html.find('</table>', j)
     t = html[j:k]
-    heads = [re.sub(r'<[^>]+>', '', h).strip() for h in re.findall(r'<th[^>]*>([\s\S]*?)</th>', t)]
+    heads = [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h)).strip() for h in re.findall(r'<th[^>]*>([\s\S]*?)</th>', t)]
     rows = {}
     for row in re.findall(r'<tr[^>]*>([\s\S]*?)</tr>', t):
         cells = [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', x).replace('&nbsp;', ' ')).strip() for x in re.findall(r'<td[^>]*>([\s\S]*?)</td>', row)]
