@@ -223,7 +223,7 @@ HEGAM,EARLY,1,rs str,RS 43→59 in 5 sessions · Strength 11→44 in 20 sessions
 NATCOPHARM,EARLY,1,rs str,RS 32→48 in 5 sessions · Strength 25→43 in 5 sessions,48.0,32.0,32.0,43.0,25.0,25.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-18
 EMIL,EARLY,1,ma200,back above the 200-day average (17 Dec),61.0,58.0,50.0,42.0,35.0,35.0,0,1,EARLY,below the 50-day average: wait for it,0,2026-12-18
 MIDHANI,EARLY,1,rs,RS 44→53 in 5 sessions,53.0,44.0,46.0,42.0,40.0,43.0,0,0,EARLY,still below the 200-day average: wait for it,0,2026-12-18
-AUBANK,EARLY,1,ma50,back above the 50-day average (18 Dec),41.0,39.0,48.0,41.0,35.0,44.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,1,2026-12-18
+AUBANK,EARLY,1,ma50,back above the 50-day average (18 Dec),41.0,39.0,48.0,41.0,35.0,44.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-18
 JINDALSTEL,EARLY,1,ma50,back above the 50-day average (16 Dec),45.0,47.0,46.0,41.0,44.0,49.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-18
 HDFIRE,EARLY,1,ma50,back above the 50-day average (17 Dec),52.0,,,39.0,,,1,,WATCH,turning up; still not in a full uptrend,0,2026-12-18
 ERIS,EARLY,1,rs str,RS 28→37 in 5 sessions · Strength 26→37 in 5 sessions,37.0,28.0,39.0,37.0,26.0,36.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-18
