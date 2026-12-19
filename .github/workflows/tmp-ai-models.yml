@@ -1,0 +1,28 @@
+name: tmp AI model list (remove before merge)
+on:
+  push:
+    branches: [claude/project-thread-79bww6]
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, time
+          K = os.environ['NVIDIA_API_KEY'].strip()
+          def req(p, b=None, t=60):
+              h = {'Authorization': 'Bearer ' + K, 'Accept': 'application/json', 'Content-Type': 'application/json'}
+              return json.loads(urllib.request.urlopen(urllib.request.Request('https://integrate.api.nvidia.com/v1' + p, data=json.dumps(b).encode() if b else None, headers=h), timeout=t).read())
+          ids = sorted(m['id'] for m in req('/models')['data'])
+          print(len(ids), 'models'); print('\n'.join(i for i in ids if any(x in i.lower() for x in ('qwen','deepseek','kimi','moonshot','glm','minimax','gpt-oss','mistral','llama-4','nemotron'))))
+          for m in [i for i in ids if 'qwen' in i.lower() and not any(x in i.lower() for x in ('embed','rerank','vl','coder','guard'))] + [i for i in ids if any(x in i.lower() for x in ('deepseek-v','kimi-k','glm-','gpt-oss-120'))]:
+              t = time.time()
+              try:
+                  j = req('/chat/completions', {'model': m, 'messages': [{'role': 'user', 'content': 'Which is larger, 9.11 or 9.9? Answer with the number only.'}], 'max_tokens': 400, 'temperature': 0.2, 'chat_template_kwargs': {'enable_thinking': False}}, 90)
+                  print('OK ', m, round(time.time()-t,1), 's', repr(str(j['choices'][0]['message'].get('content'))[:80]))
+              except urllib.error.HTTPError as e: print('ERR', m, e.code, e.read()[:120])
+              except Exception as e: print('ERR', m, e)
+          PY
