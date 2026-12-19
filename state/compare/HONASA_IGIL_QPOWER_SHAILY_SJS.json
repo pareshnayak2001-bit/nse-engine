@@ -1,0 +1,106 @@
+{
+ "at": "2026-12-19T14:32:22+00:00",
+ "syms": [
+  "IGIL",
+  "QPOWER",
+  "HONASA",
+  "SHAILY",
+  "SJS"
+ ],
+ "date": "2026-12-18",
+ "missing": [],
+ "a": {
+  "winner": "IGIL",
+  "summary": "IGIL wins with the highest ROCE (69.2%), fastest 3-yr profit growth (33%/yr), and dominant global moat. QPOWER is best for aggressive growth investors despite high valuation. HONASA and SHAILY offer quality D2C exposure. SJS is a structural play with cyclical risks.",
+  "ranking": [
+   {
+    "symbol": "IGIL",
+    "rank": 1,
+    "verdict": "BUY",
+    "score": 96,
+    "why": "ROCE 69.2%, 3-yr profit CAGR 33%, PEG 0.98, dominant lab-grown diamond certification moat.",
+    "risk": "Diamond market downturns, volatile gold prices."
+   },
+   {
+    "symbol": "QPOWER",
+    "rank": 2,
+    "verdict": "BUY",
+    "score": 91,
+    "why": "EPS growth 83%/yr, RS 93, 1% off 52-week high, energy transition tailwinds.",
+    "risk": "High P/E 94.9, working capital intensity, supply chain constraints."
+   },
+   {
+    "symbol": "HONASA",
+    "rank": 3,
+    "verdict": "BUY",
+    "score": 88,
+    "why": "EPS growth 114%/yr, RS 91, at 52-week high, strong D2C brand ecosystem.",
+    "risk": "Low entry barriers, high marketing spends, crude oil cost pressures."
+   },
+   {
+    "symbol": "SHAILY",
+    "rank": 4,
+    "verdict": "BUY",
+    "score": 85,
+    "why": "Business quality 91, ROCE 29.3%, PEG 1.23, precision plastic engineering into healthcare.",
+    "risk": "Key client concentration risks."
+   },
+   {
+    "symbol": "SJS",
+    "rank": 5,
+    "verdict": "WATCH",
+    "score": 62,
+    "why": "EPS growth 59%/yr, ROCE 28.6%, but -15.5% below 52-week high, heavy OEM cyclicality.",
+    "risk": "Cyclical OEM volumes, geopolitical/macro demand risks."
+   }
+  ]
+ },
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "q": {
+  "winner": "IGIL",
+  "summary": "IGIL wins on quality (94/100), 69% ROCE, 0.90 cash conversion, and 32.5 P/E with 30% EPS growth. QPOWER has faster growth but 95 P/E and 0.55 cash conversion. HONASA is cheapest on PEG but weakest returns. SJS is fundamentally solid but lacks price momentum.",
+  "ranking": [
+   {
+    "symbol": "IGIL",
+    "rank": 1,
+    "verdict": "BUY",
+    "score": 82,
+    "why": "Quality 94/100, ROCE 69%, P/E 32.5, PEG 0.98, profit +43% YoY, cash conversion 0.90, STRONG 8/8, RS 85",
+    "risk": "Diamond market downturn; gold price volatility dampening natural diamond demand"
+   },
+   {
+    "symbol": "QPOWER",
+    "rank": 2,
+    "verdict": "BUY",
+    "score": 74,
+    "why": "EPS +83%, sales CAGR 55%, RS 93, near 52-week high, margin expansion 18→23%, but P/E 94.9 and FCF negative 5/5 years",
+    "risk": "Extreme valuation at 95x; persistent negative free cash flow; supply chain constraints"
+   },
+   {
+    "symbol": "SJS",
+    "rank": 3,
+    "verdict": "WATCH",
+    "score": 70,
+    "why": "Quality 91, PEG 0.86, P/E 32.6, EPS +59%, cash conversion 1.32, but RS 60, 15.5% below high, promoter 20% declining",
+    "risk": "Cyclical OEM volumes; low promoter holding; weak price trend and momentum"
+   },
+   {
+    "symbol": "HONASA",
+    "rank": 4,
+    "verdict": "WATCH",
+    "score": 65,
+    "why": "PEG 0.51 cheapest, EPS +114%, at 52-week high, but ROCE 19%, FCF negative 4/5 years, quality 76, low promoter 35.5%",
+    "risk": "Low entry barriers; high marketing spend; weakest ROCE and cash generation"
+   },
+   {
+    "symbol": "SHAILY",
+    "rank": 5,
+    "verdict": "WATCH",
+    "score": 63,
+    "why": "Quality 91, STRONG 8/8, cash conversion 1.34, but P/E 84.8, PEG 1.23, profit growth only 19.6% YoY, margin declining 31→30%",
+    "risk": "Client concentration; highest PEG ratio; decelerating profit growth and margin compression"
+   }
+  ]
+ },
+ "qmodel": "qwen/qwen4-35b-a3b"
+}
