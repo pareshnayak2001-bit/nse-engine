@@ -1,4 +1,4 @@
-name: ⚖️ Compare stocks (Nemotron, from the app)
+name: ⚖️ Compare stocks (Nemotron + Qwen, from the app)
 
 # Started by the live app's Lists → ⚖️ Compare tab (or Actions → this workflow → Run workflow, type 2-5 NSE symbols).
 # NVIDIA Nemotron compares the stocks head to head from the evening run's numbers only and writes state/compare/<A_B_C>.json

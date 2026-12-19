@@ -14,7 +14,10 @@ ranked top 30 with a one-line reason each. It is not told which list or portfoli
 Usage:  python nemotron.py            weekly run (skips if a ranking newer than 6 days exists)
         python nemotron.py --force    run now anyway
         python nemotron.py --log      only (re)append the latest view to picks_log.csv (used by the workflow before each push)
-        python nemotron.py --ping     one tiny call: lists the Nemotron models the key can use
+        python nemotron.py --ping     one tiny call per AI: lists the models the key can use
+        python nemotron.py qwen ...   only that AI (nemotron / qwen)
+19 Dec 2026: a second AI, Alibaba's Qwen (same free NVIDIA key), ranks the same table on its own → state/qwen_view.csv, logged as
+"QWEN 30", so the two can be compared on real forward results.
 ask() is a small helper other scripts can use as a free fallback when Gemini's daily limit is used up."""
 import os, re, sys, json, time, glob, datetime as dt, urllib.request, urllib.error
 import pandas as pd
@@ -25,6 +28,15 @@ BASE = 'https://integrate.api.nvidia.com/v1'
 # best first; the list is checked against /v1/models so renamed models are skipped instead of failing
 PREF = ['nvidia/nemotron-3.5-lightning-30b-a3b', 'nvidia/nemotron-3-ultra-550b-a55b', 'nvidia/nemotron-3.5-bolt-e4b',
         'nvidia/nemotron-3-super-120b-a12b', 'nvidia/nemotron-3-nano-30b-a3b']   # 17 Dec 2026: 3-super / 3-nano answer 410 (retired)
+# 19 Dec 2026 (PARESH: "Nemotron is not performing that good. Can we use alibaba qwen or some better AI in addition to nemotron"):
+# a second, independent AI from the same free NVIDIA key. Each family ranks on its own and is logged as its own list, so the
+# 📊 COHORTS tab shows over the months which one (if any) is worth listening to. Nemotron is the fallback if the family's models fail.
+FAMILIES = {
+    'nemotron': {'label': 'Nemotron', 'pref': PREF, 'match': r'nemotron', 'list': 'NEMOTRON 30', 'view': 'nemotron_view.csv', 'tab': '🤖 NEMOTRON VIEW'},
+    'qwen': {'label': 'Qwen', 'pref': ['qwen/qwen4-35b-a3b', 'qwen/qwen3.5-397b-a17b', 'qwen/qwen3.5-122b-a10b'], 'match': r'qwen',
+             'list': 'QWEN 30', 'view': 'qwen_view.csv', 'tab': '🐉 QWEN VIEW'},
+}
+SKIP = r'embed|rerank|safety|guard|reward|vl|parse|ocr|omni|decision|coder|math'
 VIEW = core.paper_path('nemotron_view.csv')
 PICKS = core.paper_path('picks_log.csv')
 LIST = 'NEMOTRON 30'
@@ -44,23 +56,28 @@ def _req(path, body=None, timeout=60):
     return json.loads(r.read())
 
 
-_MODELS = []
-def models():
-    """Nemotron models this key can call, best first."""
-    if _MODELS: return list(_MODELS)
+_MODELS = {}
+def models(fam='nemotron'):
+    """Models of this family (nemotron / qwen) the key can call, best first."""
+    if fam in _MODELS: return list(_MODELS[fam])
+    F = FAMILIES[fam]
     try:
         have = {m.get('id') for m in _req('/models', timeout=30).get('data', [])}
-        ms = [m for m in PREF if m in have] + sorted(m for m in have if 'nemotron' in str(m).lower() and m not in PREF and not re.search(r'embed|rerank|safety|guard|reward|vl|parse|ocr|omni|decision', str(m), re.I))
+        ms = [m for m in F['pref'] if m in have] + sorted(m for m in have if re.search(F['match'], str(m), re.I) and m not in F['pref'] and not re.search(SKIP, str(m), re.I))
     except Exception as e:
-        log.warning('nemotron: model list failed (%s), trying the usual names', e); ms = []
-    _MODELS.extend(ms or PREF)
-    return list(_MODELS)
+        log.warning('%s: model list failed (%s), trying the usual names', fam, e); ms = []
+    _MODELS[fam] = ms or list(F['pref'])
+    return list(_MODELS[fam])
 
 
-def ask(messages, max_tokens=4000, think=True, timeout=240, tries=2):
-    """One chat call, trying the models best first. Returns (answer text without the reasoning, model) or ('', '')."""
+def ask(messages, max_tokens=4000, think=True, timeout=240, tries=2, fam='nemotron', fallback=False):
+    """One chat call, trying the family's models best first (then Nemotron's, if fallback and fam isn't nemotron).
+    Returns (answer text without the reasoning, model) or ('', '')."""
     if not _key(): return '', ''
-    for m in models():
+    ms = models(fam) + ([m for m in models('nemotron') if m not in models(fam)] if fallback and fam != 'nemotron' else [])
+    think0 = think
+    for m in ms:
+        think = think0
         kw = True
         for a in range(tries + 1):
             body = {'model': m, 'messages': messages, 'max_tokens': max_tokens, 'temperature': 0.6 if think else 0.2, 'top_p': 0.95}
@@ -71,18 +88,18 @@ def ask(messages, max_tokens=4000, think=True, timeout=240, tries=2):
                 txt = re.sub(r'<think>.*?</think>', '', str(msg.get('content') or ''), flags=re.S).strip()
                 if txt:
                     u = j.get('usage') or {}
-                    log.info('nemotron: %s answered (%s in / %s out tokens)', m, u.get('prompt_tokens'), u.get('completion_tokens'))
+                    log.info('ai: %s answered (%s in / %s out tokens)', m, u.get('prompt_tokens'), u.get('completion_tokens'))
                     return txt, m
-                log.warning('nemotron: %s gave an empty answer (finish %s, reasoning %d chars)', m, (j.get('choices') or [{}])[0].get('finish_reason'),
+                log.warning('ai: %s gave an empty answer (finish %s, reasoning %d chars)', m, (j.get('choices') or [{}])[0].get('finish_reason'),
                             len(str(msg.get('reasoning_content') or msg.get('reasoning') or '')))
                 if think and kw: think = False   # the reasoning used up the answer room: ask again with thinking off
             except urllib.error.HTTPError as e:
-                log.warning('nemotron: %s HTTP %s %s', m, e.code, e.read()[:200])
+                log.warning('ai: %s HTTP %s %s', m, e.code, e.read()[:200])
                 if e.code == 400 and kw: kw = False; continue   # model without the thinking switch: same call without it
                 if e.code in (400, 401, 403, 404, 410, 422): break   # this model can't take the call (or the key can't): next model
                 time.sleep(20 * (a + 1))
             except Exception as e:
-                log.warning('nemotron: %s failed: %s', m, e); time.sleep(10)
+                log.warning('ai: %s failed: %s', m, e); time.sleep(10)
     return '', ''
 
 
@@ -167,67 +184,84 @@ def prompt(tab, date):
             'Return exactly: {"picks":[{"rank":1,"symbol":"SYMBOL","why":"..."}]}')
 
 
-def _last_date():
-    if not os.path.exists(VIEW): return None
-    try: return pd.to_datetime(pd.read_csv(VIEW, dtype=str)['date'].max())
+def _view(fam): return core.paper_path(FAMILIES[fam]['view'])
+
+
+def _last_date(fam='nemotron'):
+    v = _view(fam)
+    if not os.path.exists(v): return None
+    try: return pd.to_datetime(pd.read_csv(v, dtype=str)['date'].max())
     except Exception: return None
 
 
-def log_picks():
-    """Append the latest view to picks_log.csv once (same date + list is never written twice; rows are never edited)."""
-    if not os.path.exists(VIEW): return 0
-    V = pd.read_csv(VIEW, dtype=str).fillna('')
+def log_picks(fam='nemotron'):
+    """Append the family's latest view to picks_log.csv once (same date + list is never written twice; rows are never edited)."""
+    v, lst = _view(fam), FAMILIES[fam]['list']
+    if not os.path.exists(v): return 0
+    V = pd.read_csv(v, dtype=str).fillna('')
     if not len(V): return 0
     d = V['date'].iloc[0]
     old = pd.read_csv(PICKS, dtype=str) if os.path.exists(PICKS) else pd.DataFrame(columns=PCOLS)
-    if ((old.get('signal_date') == d) & (old.get('list') == LIST)).any(): return 0
+    if ((old.get('signal_date') == d) & (old.get('list') == lst)).any(): return 0
     now = pd.Timestamp.now(tz='Asia/Kolkata').strftime('%Y-%m-%d %H:%M')
-    rows = pd.DataFrame([[d, LIST, r['rank'], r['symbol'], r['price'], '', now] for _, r in V.iterrows()], columns=PCOLS)
+    rows = pd.DataFrame([[d, lst, r['rank'], r['symbol'], r['price'], '', now] for _, r in V.iterrows()], columns=PCOLS)
     rows.to_csv(PICKS, mode='a', header=not os.path.exists(PICKS), index=False)
-    log.info('nemotron: +%d rows in picks_log.csv (%s)', len(rows), d)
+    log.info('%s: +%d rows in picks_log.csv (%s)', fam, len(rows), d)
     return len(rows)
 
 
-def run(force=False):
-    if not _key(): log.info('nemotron view: no NVIDIA_API_KEY, skipped'); return False
-    on = universe(); tab, px, date = table(on)
-    last = _last_date()
-    if not force and last is not None and pd.Timestamp(date) - last < pd.Timedelta(days=6):
-        log.info('nemotron view: last ranking %s is under a week old, skipped (weekly at most)', last.date()); return False
-    log.info('nemotron view: %d stocks in the prompt (%d chars), data date %s', len(px), len(tab), date)
-    txt, model = ask([{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt(tab, date)}], max_tokens=6000, think=False, timeout=300)
+def rank(fam, tab, px, date):
+    """One family's ranked picks [(symbol, why)], or ([], model, answer length) if it gave no usable answer."""
+    txt, model = ask([{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt(tab, date)}], max_tokens=6000, think=False, timeout=300, fam=fam)
     j = _json(txt) if txt else None
     picks, seen = [], set()
     for p in (j or {}).get('picks', []) if isinstance(j, dict) else []:
         s = str(p.get('symbol', '')).strip().upper()
         if s in px and s not in seen:
             seen.add(s); picks.append((s, re.sub(r'\s+', ' ', str(p.get('why', ''))).strip()[:200]))
-    if len(picks) < 20:
-        log.error('nemotron view: only %d usable picks (answer %d chars), nothing saved', len(picks), len(txt or '')); return False
-    picks = picks[:N_PICKS]
-    out = pd.DataFrame([{'date': date, 'rank': i + 1, 'symbol': s, 'why': w, 'price': px.get(s, ''), 'model': model,
-                         'on': ' · '.join(sorted(on.get(s, [])))} for i, (s, w) in enumerate(picks)])
-    out.to_csv(VIEW, index=False)
-    log.info('nemotron view: %d picks by %s → %s', len(out), model, VIEW)
-    log_picks()
-    try:
-        import outputs
-        c = core.cfg()
-        outputs.sheet(c, list(out.columns), out.fillna('').values.tolist(),
-                      [f'🤖 NEMOTRON VIEW — {date}: NVIDIA Nemotron\'s own top {len(out)} from the stocks on the app\'s lists and paper portfolios ({model}).',
-                       'SECOND OPINION ONLY: not part of any buy/sell rule. Each ranking is logged as "NEMOTRON 30" in 🧾 PICKS LOG and followed in 📊 COHORTS vs NIFTY 500, MID 10 and MID 30.'],
-                      tab='🤖 NEMOTRON VIEW')
-    except Exception as e: log.warning('nemotron view: sheet tab not written: %s', e)
-    return True
+    return picks[:N_PICKS], model, len(txt or '')
+
+
+def run(force=False, fams=None):
+    if not _key(): log.info('ai view: no NVIDIA_API_KEY, skipped'); return False
+    on = universe(); tab, px, date = table(on)
+    done = False
+    for fam in fams or list(FAMILIES):
+        F = FAMILIES[fam]; last = _last_date(fam)
+        if not force and last is not None and pd.Timestamp(date) - last < pd.Timedelta(days=6):
+            log.info('%s view: last ranking %s is under a week old, skipped (weekly at most)', fam, last.date()); continue
+        log.info('%s view: %d stocks in the prompt (%d chars), data date %s', fam, len(px), len(tab), date)
+        picks, model, n = rank(fam, tab, px, date)
+        if len(picks) < 20:
+            log.error('%s view: only %d usable picks (answer %d chars), nothing saved', fam, len(picks), n); continue
+        out = pd.DataFrame([{'date': date, 'rank': i + 1, 'symbol': s, 'why': w, 'price': px.get(s, ''), 'model': model,
+                             'on': ' · '.join(sorted(on.get(s, [])))} for i, (s, w) in enumerate(picks)])
+        out.to_csv(_view(fam), index=False)
+        log.info('%s view: %d picks by %s → %s', fam, len(out), model, _view(fam))
+        log_picks(fam); done = True
+        try:
+            import outputs
+            c = core.cfg()
+            outputs.sheet(c, list(out.columns), out.fillna('').values.tolist(),
+                          [f'{F["tab"]} — {date}: {F["label"]}\'s own top {len(out)} from the stocks on the app\'s lists and paper portfolios ({model}).',
+                           f'SECOND OPINION ONLY: not part of any buy/sell rule. Each ranking is logged as "{F["list"]}" in 🧾 PICKS LOG and followed in 📊 COHORTS vs NIFTY 500, MID 10 and MID 30.'],
+                          tab=F['tab'])
+        except Exception as e: log.warning('%s view: sheet tab not written: %s', fam, e)
+    return done
 
 
 def main():
     c = core.cfg(); core.setup_logging(c, 'nemotron')
     a = sys.argv[1:]
+    fams = [f for f in FAMILIES if f in a] or None   # e.g. "python nemotron.py qwen --force" ranks with Qwen only
     if '--ping' in a:
-        print('models:', models()); t, m = ask([{'role': 'user', 'content': 'Reply with the single word OK.'}], max_tokens=50, think=False, timeout=60); print(m, repr(t)); return
-    if '--log' in a: log_picks(); return
-    run(force='--force' in a)
+        for f in fams or FAMILIES:
+            print(f, 'models:', models(f)); t, m = ask([{'role': 'user', 'content': 'Reply with the single word OK.'}], max_tokens=50, think=False, timeout=60, fam=f); print(m, repr(t))
+        return
+    if '--log' in a:
+        for f in fams or FAMILIES: log_picks(f)
+        return
+    run(force='--force' in a, fams=fams)
 
 
 if __name__ == '__main__':
