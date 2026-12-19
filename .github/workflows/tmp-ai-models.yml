@@ -3,26 +3,34 @@ on:
   push:
     branches: [claude/project-thread-79bww6]
 jobs:
-  list:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     env:
+      TZ: Asia/Kolkata
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
     steps:
-      - run: |
-          python3 - <<'PY'
-          import os, json, urllib.request, time
-          K = os.environ['NVIDIA_API_KEY'].strip()
-          def req(p, b=None, t=60):
-              h = {'Authorization': 'Bearer ' + K, 'Accept': 'application/json', 'Content-Type': 'application/json'}
-              return json.loads(urllib.request.urlopen(urllib.request.Request('https://integrate.api.nvidia.com/v1' + p, data=json.dumps(b).encode() if b else None, headers=h), timeout=t).read())
-          ids = sorted(m['id'] for m in req('/models')['data'])
-          print(len(ids), 'models'); print('\n'.join(i for i in ids if any(x in i.lower() for x in ('qwen','deepseek','kimi','moonshot','glm','minimax','gpt-oss','mistral','llama-4','nemotron'))))
-          for m in [i for i in ids if 'qwen' in i.lower() and not any(x in i.lower() for x in ('embed','rerank','vl','coder','guard'))] + [i for i in ids if any(x in i.lower() for x in ('deepseek-v','kimi-k','glm-','gpt-oss-120'))]:
-              t = time.time()
-              try:
-                  j = req('/chat/completions', {'model': m, 'messages': [{'role': 'user', 'content': 'Which is larger, 9.11 or 9.9? Answer with the number only.'}], 'max_tokens': 400, 'temperature': 0.2, 'chat_template_kwargs': {'enable_thinking': False}}, 90)
-                  print('OK ', m, round(time.time()-t,1), 's', repr(str(j['choices'][0]['message'].get('content'))[:80]))
-              except urllib.error.HTTPError as e: print('ERR', m, e.code, e.read()[:120])
-              except Exception as e: print('ERR', m, e)
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Same ranking prompt to each candidate model
+        run: |
+          python - <<'PY'
+          import time, nemotron as N, core
+          core.setup_logging(core.cfg(), 'tmp')
+          on = N.universe(); tab, px, date = N.table(on)
+          print('prompt chars', len(tab), 'stocks', len(px))
+          N.FAMILIES['kimi'] = {'label': 'Kimi', 'pref': ['moonshotai/kimi-k3.1-pro'], 'match': r'^$', 'list': 'X', 'view': 'x.csv', 'tab': 'x'}
+          N.FAMILIES['glm'] = {'label': 'GLM', 'pref': ['z-ai/glm-5.3-flash'], 'match': r'^$', 'list': 'X', 'view': 'x.csv', 'tab': 'x'}
+          N.FAMILIES['minimax'] = {'label': 'MiniMax', 'pref': ['minimaxai/minimax-m3.1-flash'], 'match': r'^$', 'list': 'X', 'view': 'x.csv', 'tab': 'x'}
+          rows = {l.split('|')[0]: l for l in tab.split('\n')}
+          for fam in ['qwen', 'nemotron', 'kimi', 'glm', 'minimax']:
+              N._MODELS[fam] = N.FAMILIES[fam]['pref'][:1]
+              t = time.time(); picks, model, n = N.rank(fam, tab, px, date)
+              print(f'\n===== {fam} {model} {time.time()-t:.0f}s picks={len(picks)} answer={n} chars')
+              for s, w in picks[:6]: print(' ', s, '|', w); print('     row:', rows.get(s, '')[:230])
+          print('\nHEADER:', tab.split('\n')[0])
           PY
+      - name: Compare test
+        run: python compare_ai.py SKYGOLD BANCOINDIA RPEL && cat state/compare/BANCOINDIA_RPEL_SKYGOLD.json | head -80

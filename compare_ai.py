@@ -7,7 +7,8 @@ The app can't call NVIDIA from the browser (no CORS headers), so this runs on Gi
 (fundamentals, cash flow, quality score, momentum, guidance tone), not which portfolio holds a stock, so its verdict is an
 independent second opinion next to Gemini's (which the app asks itself).
 
-  state/compare/<A_B_C>.json   symbols sorted A-Z and joined by "_": {at, date, syms, model, a: {winner, summary, ranking[]}, err}
+  state/compare/<A_B_C>.json   symbols sorted A-Z and joined by "_": {at, date, syms, model, a: {winner, summary, ranking[]}, err,
+                               qmodel, q: {...same, from Qwen}, qerr}  (19 Dec 2026: Qwen added next to Nemotron)
 
 Usage:  python compare_ai.py SKYGOLD BANCOINDIA [...]"""
 import os, re, sys, json, datetime as dt
@@ -91,6 +92,25 @@ def prompt(text, date, syms):
             '"risk":"biggest risk, at most 15 words"}]}  with every stock ranked once.')
 
 
+def one(fam, text, date, have):
+    """One AI's head-to-head answer {winner, summary, ranking[]} (or None) and its model."""
+    txt, model = N.ask([{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt(text, date, have)}],
+                       max_tokens=3000, think=False, timeout=240, fam=fam)
+    j = N._json(txt) if txt else None
+    rk = []
+    for r in (j or {}).get('ranking', []) if isinstance(j, dict) else []:
+        s = str(r.get('symbol', '')).strip().upper()
+        if s in have and s not in [x['symbol'] for x in rk]:
+            v = str(r.get('verdict', '')).upper()
+            try: sc = max(0, min(100, int(float(r.get('score')))))
+            except Exception: sc = None
+            rk.append({'symbol': s, 'rank': len(rk) + 1, 'verdict': v if v in ('BUY', 'WATCH', 'AVOID') else 'WATCH', 'score': sc,
+                       'why': str(r.get('why', ''))[:300], 'risk': str(r.get('risk', ''))[:160]})
+    if len(rk) < 2: return None, model
+    w = str(j.get('winner', '')).strip().upper()
+    return {'winner': w if w in have else rk[0]['symbol'], 'summary': str(j.get('summary', ''))[:600], 'ranking': rk}, model
+
+
 def run(syms):
     syms = [s for s in dict.fromkeys(re.sub(r'[^A-Z0-9&_-]', '', s.upper()) for s in syms) if s][:MAX]
     os.makedirs(OUT, exist_ok=True)
@@ -105,22 +125,11 @@ def run(syms):
         if len(have) < 2: res['err'] = f'no data for {", ".join(missing)} (not in the evening run; open it in the app once so 🔍 Analyse fetches it)'
         else:
             log.info('compare: %s, prompt %d chars', have, len(text))
-            txt, model = N.ask([{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt(text, date, have)}],
-                               max_tokens=3000, think=False, timeout=240)
-            j = N._json(txt) if txt else None
-            rk = []
-            for r in (j or {}).get('ranking', []) if isinstance(j, dict) else []:
-                s = str(r.get('symbol', '')).strip().upper()
-                if s in have and s not in [x['symbol'] for x in rk]:
-                    v = str(r.get('verdict', '')).upper()
-                    try: sc = max(0, min(100, int(float(r.get('score')))))
-                    except Exception: sc = None
-                    rk.append({'symbol': s, 'rank': len(rk) + 1, 'verdict': v if v in ('BUY', 'WATCH', 'AVOID') else 'WATCH', 'score': sc,
-                               'why': str(r.get('why', ''))[:300], 'risk': str(r.get('risk', ''))[:160]})
-            if len(rk) < 2: res['err'] = 'Nemotron gave no usable answer; try again in a few minutes'
-            else:
-                w = str(j.get('winner', '')).strip().upper()
-                res.update(model=model, a={'winner': w if w in have else rk[0]['symbol'], 'summary': str(j.get('summary', ''))[:600], 'ranking': rk})
+            # 19 Dec 2026: Qwen (Alibaba, same free NVIDIA key) gives its own verdict next to Nemotron's: res['a'] = Nemotron, res['q'] = Qwen
+            for fam, slot, mk in (('nemotron', 'a', 'model'), ('qwen', 'q', 'qmodel')):
+                out, model = one(fam, text, date, have)
+                if out: res[slot] = out; res[mk] = model
+                else: res['err' if fam == 'nemotron' else 'qerr'] = f'{N.FAMILIES[fam]["label"]} gave no usable answer; try again in a few minutes'
     json.dump(res, open(path, 'w'), indent=1, ensure_ascii=False)
     log.info('compare: wrote %s (%s)', path, res.get('err') or res.get('model'))
     return res
