@@ -827,6 +827,24 @@
 "tech": "Y",
 "why": "Largest domestic pharma CDMO with massive manufacturing scale, but constantly exposed to stringent regulatory compliance risks."
 },
+"ALEMBICLTD": {
+"asset": "U",
+"at": "2026-12-23",
+"capad": "U",
+"capal": "U",
+"conc": "Y",
+"cycle": "P",
+"fund": "U",
+"gov": "P",
+"moat": "P",
+"model": "gemini-3.5-flash-lite",
+"pricing": "P",
+"reg": "P",
+"rpt": "U",
+"runway": "Y",
+"tech": "Y",
+"why": "Strength is long operating history and real estate land bank; worry is complex diversified asset mix."
+},
 "ALIVUS": {
 "asset": "U",
 "at": "2026-12-16",
@@ -6155,6 +6173,24 @@
 "tech": "P",
 "why": "Strong technological capabilities in heavy forgings for commercial vehicles, but cyclical and customer concentration risks."
 },
+"HARSHA": {
+"asset": "U",
+"at": "2026-12-23",
+"capad": "U",
+"capal": "P",
+"conc": "P",
+"cycle": "P",
+"fund": "U",
+"gov": "P",
+"moat": "Y",
+"model": "gemini-3.5-flash-lite",
+"pricing": "P",
+"reg": "Y",
+"rpt": "P",
+"runway": "Y",
+"tech": "Y",
+"why": "Strength is global leadership in bearing cages; worry is cyclical demand from the auto and industrial sectors."
+},
 "HAVELLS": {
 "asset": "U",
 "at": "2026-12-17",
@@ -6604,6 +6640,24 @@
 "runway": "P",
 "tech": "Y",
 "why": "Strong cost leadership in mining, but high dividend payouts and related-party transactions with Vedanta remain significant governance concerns."
+},
+"HITECHCORP": {
+"asset": "U",
+"at": "2026-12-23",
+"capad": "U",
+"capal": "U",
+"conc": "P",
+"cycle": "N",
+"fund": "U",
+"gov": "P",
+"moat": "P",
+"model": "gemini-3.5-flash-lite",
+"pricing": "P",
+"reg": "P",
+"rpt": "U",
+"runway": "Y",
+"tech": "Y",
+"why": "Strength is specialized rigid plastic packaging; worry is raw material price volatility affecting margins."
 },
 "HMAAGRO": {
 "asset": "U",
@@ -10277,6 +10331,24 @@
 "tech": "P",
 "why": "Expanding digital credit and payments platform, but faces intense competition from UPI giants and strict RBI fintech regulations."
 },
+"MODIS": {
+"asset": "U",
+"at": "2026-12-23",
+"capad": "U",
+"capal": "U",
+"conc": "Y",
+"cycle": "N",
+"fund": "U",
+"gov": "U",
+"moat": "N",
+"model": "gemini-3.5-flash-lite",
+"pricing": "P",
+"reg": "P",
+"rpt": "U",
+"runway": "Y",
+"tech": "Y",
+"why": "Strength is long-term real estate demand runway; worry is high cyclicality and execution risks."
+},
 "MOIL": {
 "asset": "U",
 "at": "2026-12-18",
@@ -11554,6 +11626,24 @@
 "runway": "Y",
 "tech": "Y",
 "why": "Deep rural reach and co-lending model provide runway, but asset quality volatility in micro-lending is a worry."
+},
+"PANACHE": {
+"asset": "U",
+"at": "2026-12-23",
+"capad": "U",
+"capal": "U",
+"conc": "N",
+"cycle": "N",
+"fund": "U",
+"gov": "U",
+"moat": "N",
+"model": "gemini-3.5-flash-lite",
+"pricing": "N",
+"reg": "P",
+"rpt": "U",
+"runway": "Y",
+"tech": "P",
+"why": "Strength is potential in electronics manufacturing growth; worry is low margins and high customer concentration."
 },
 "PARADEEP": {
 "asset": "U",
@@ -14597,6 +14687,24 @@
 "tech": "N",
 "why": "Struggling commercial vehicle player with low market share and persistent volume pressures."
 },
+"SMSPHARMA": {
+"asset": "U",
+"at": "2026-12-23",
+"capad": "U",
+"capal": "U",
+"conc": "P",
+"cycle": "P",
+"fund": "U",
+"gov": "P",
+"moat": "P",
+"model": "gemini-3.5-flash-lite",
+"pricing": "P",
+"reg": "N",
+"rpt": "U",
+"runway": "Y",
+"tech": "Y",
+"why": "Strength is established API manufacturing base; worry is regulatory inspection risks and margin pressures."
+},
 "SMT": {
 "asset": "U",
 "at": "2026-12-19",
@@ -14632,6 +14740,24 @@
 "runway": "Y",
 "tech": "Y",
 "why": "Best-in-class in-house construction quality and strong South Indian brand, but inherently exposed to cyclical real estate dynamics and regulatory approvals."
+},
+"SOLARA": {
+"asset": "U",
+"at": "2026-12-23",
+"capad": "U",
+"capal": "N",
+"conc": "P",
+"cycle": "N",
+"fund": "U",
+"gov": "N",
+"moat": "P",
+"model": "gemini-3.5-flash-lite",
+"pricing": "N",
+"reg": "N",
+"rpt": "N",
+"runway": "Y",
+"tech": "Y",
+"why": "Strength is niche API portfolio; worry is past governance issues, financial stress, and regulatory headwinds."
 },
 "SOLARINDS": {
 "asset": "U",
