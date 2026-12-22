@@ -19,3 +19,4 @@ signal_date,exec_date,symbol,action,exec_price,weight_%,value_rs,rank,fscore
 2026-12-04,2026-12-07,SUDEEPPHRM,BUY,1450.2,5.0,49850.0,18,3
 2026-12-04,2026-12-07,TFCILTD,BUY,175.82,5.0,49850.0,16,6
 2026-12-04,2026-12-07,WELCORP,BUY,2391.4,5.0,49850.0,22,4
+,2026-12-22,GCSL,EXIT-SELL (fell 8.0% after results),842.5,0,47634.0,,

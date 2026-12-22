@@ -29,3 +29,4 @@ signal_date,exec_date,symbol,action,exec_price,weight_%,value_rs,rank,fscore
 2026-12-14,2026-12-14,TFCILTD,BUY,166.2,3.33,33233.0,15,6
 2026-12-14,2026-12-14,THELEELA,BUY,750.45,3.33,33233.0,17,7
 2026-12-14,2026-12-14,WELCORP,BUY,2159.2,3.33,33233.0,27,4
+,2026-12-22,GCSL,EXIT-SELL (fell 8.0% after results),842.5,0,31063.0,,
