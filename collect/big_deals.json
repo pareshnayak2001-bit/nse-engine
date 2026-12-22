@@ -1,92 +1,128 @@
 {
- "day": "2026-12-21",
- "fii_net": -9429.67,
- "dii_net": 7654.64,
- "foreign_deal_net": -6715.3,
+ "day": "2026-12-22",
+ "fii_net": -2534.31,
+ "dii_net": 3331.44,
+ "foreign_deal_net": -17.0,
  "stocks": [
   {
-   "symbol": "ADANIENT",
-   "name": "Adani Enterprises Limited",
-   "kind": "bulk",
+   "symbol": "SYRMA",
+   "name": "Syrma SGS Technology Ltd",
+   "kind": "block",
    "mine": "",
-   "sell_cr": 6702.2,
-   "buy_cr": 0.0,
+   "sell_cr": 1015.2,
+   "buy_cr": 1421.3,
    "big": true,
    "sell": [
     {
-     "who": "GQG Partners",
-     "tag": "\ud83c\udf0d",
-     "cr": 6702.2,
-     "qty": 30693571,
-     "price": 2183.57,
-     "pct": 2.27,
-     "funds": 2
+     "who": "Modern Die Casting Llp",
+     "tag": "",
+     "cr": 609.1,
+     "qty": 3774000,
+     "price": 1614.0,
+     "pct": 1.96,
+     "funds": 1
+    },
+    {
+     "who": "Jasbir Singh Gujral",
+     "tag": "",
+     "cr": 101.5,
+     "qty": 629000,
+     "price": 1614.0,
+     "pct": 0.33,
+     "funds": 1
+    },
+    {
+     "who": "Krishna Kumar Pant",
+     "tag": "",
+     "cr": 101.5,
+     "qty": 629000,
+     "price": 1614.0,
+     "pct": 0.33,
+     "funds": 1
+    },
+    {
+     "who": "Ranjeet Singh Lonial",
+     "tag": "",
+     "cr": 101.5,
+     "qty": 629000,
+     "price": 1614.0,
+     "pct": 0.33,
+     "funds": 1
     }
    ],
-   "buy": []
+   "buy": [
+    {
+     "who": "Sbi Mutual Fund",
+     "tag": "\ud83c\udfe6",
+     "cr": 1421.3,
+     "qty": 8806000,
+     "price": 1614.0,
+     "pct": 4.57,
+     "funds": 1
+    }
+   ]
   },
   {
    "symbol": "JSIPL",
    "name": "Jindal Supreme (India) L",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 7.8,
-   "buy_cr": 5.4,
+   "sell_cr": 14.1,
+   "buy_cr": 11.0,
    "big": false,
    "sell": [
     {
-     "who": "Craft Emerging Market Fund Pcc-Citadel Capital Fund",
+     "who": "Craft Emerging Market Fund Pcc-Arbitrage Strategy Fund",
      "tag": "\ud83c\udf0d",
-     "cr": 7.8,
-     "qty": 500000,
-     "price": 155.0,
+     "cr": 10.1,
+     "qty": 670052,
+     "price": 150.0,
+     "pct": null,
+     "funds": 1
+    },
+    {
+     "who": "Craft Emerging Market Fund Pcc- Elite Capital Fund",
+     "tag": "\ud83c\udf0d",
+     "cr": 4.0,
+     "qty": 268830,
+     "price": 150.0,
      "pct": null,
      "funds": 1
     }
    ],
    "buy": [
     {
-     "who": "Neomile Growth Fund - Series I",
+     "who": "Kirtan Maneklal Rupareliya",
      "tag": "",
-     "cr": 5.4,
-     "qty": 350000,
-     "price": 155.0,
+     "cr": 10.9,
+     "qty": 730000,
+     "price": 150.0,
      "pct": null,
      "funds": 1
     }
    ]
   },
   {
-   "symbol": "MEHTAHITEC",
-   "name": "Mehta Hitech Industries L",
+   "symbol": "SHALPAINTS",
+   "name": "Shalimar Paints Ltd",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 6.8,
-   "buy_cr": 7.6,
+   "sell_cr": 10.0,
+   "buy_cr": 0.0,
    "big": false,
    "sell": [
     {
-     "who": "Sunrise Investment Opportunities Fund",
+     "who": "Rigel Global Fund",
      "tag": "\ud83c\udf0d",
-     "cr": 6.8,
-     "qty": 293047,
-     "price": 230.75,
-     "pct": null,
+     "cr": 10.0,
+     "qty": 800000,
+     "price": 125.31,
+     "pct": 0.15,
      "funds": 1
     }
    ],
-   "buy": [
-    {
-     "who": "Goldendunes Land Developers Private Limited",
-     "tag": "",
-     "cr": 7.6,
-     "qty": 330000,
-     "price": 230.75,
-     "pct": null,
-     "funds": 1
-    }
-   ]
+   "buy": []
   }
  ],
- "built": "2026-12-22T16:10"
+ "built": "2026-12-23T00:59"
 }
