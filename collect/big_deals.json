@@ -1,170 +1,92 @@
 {
- "day": "2026-12-18",
- "fii_net": 4126.17,
- "dii_net": -150.79,
- "foreign_deal_net": -1189.1,
+ "day": "2026-12-21",
+ "fii_net": -9429.67,
+ "dii_net": 7654.64,
+ "foreign_deal_net": -6715.3,
  "stocks": [
   {
-   "symbol": "LENSKART",
-   "name": "Lenskart Solutions Ltd",
-   "kind": "block",
-   "mine": "",
-   "sell_cr": 1719.5,
-   "buy_cr": 901.5,
-   "big": true,
-   "sell": [
-    {
-     "who": "Steadview Capital Mauritius Limited",
-     "tag": "\ud83c\udf0d",
-     "cr": 1635.9,
-     "qty": 23040444,
-     "price": 710.0,
-     "pct": 1.32,
-     "funds": 1
-    },
-    {
-     "who": "Ltr Focus Fund",
-     "tag": "",
-     "cr": 83.6,
-     "qty": 1177480,
-     "price": 710.0,
-     "pct": 0.07,
-     "funds": 1
-    }
-   ],
-   "buy": [
-    {
-     "who": "Morgan Stanley",
-     "tag": "\ud83c\udf0d",
-     "cr": 159.6,
-     "qty": 2247702,
-     "price": 710.0,
-     "pct": 0.13,
-     "funds": 1
-    },
-    {
-     "who": "Societe Generale",
-     "tag": "\ud83c\udf0d",
-     "cr": 142.0,
-     "qty": 2000000,
-     "price": 710.0,
-     "pct": 0.11,
-     "funds": 1
-    },
-    {
-     "who": "Axis Mutual Fund",
-     "tag": "\ud83c\udfe6",
-     "cr": 92.3,
-     "qty": 1300000,
-     "price": 710.0,
-     "pct": 0.07,
-     "funds": 1
-    },
-    {
-     "who": "Max Life Insurance Company Limited",
-     "tag": "\ud83c\udfe6",
-     "cr": 92.3,
-     "qty": 1300000,
-     "price": 710.0,
-     "pct": 0.07,
-     "funds": 1
-    }
-   ]
-  },
-  {
-   "symbol": "ATOMBERG",
-   "name": "Atomberg Technologies Ltd",
+   "symbol": "ADANIENT",
+   "name": "Adani Enterprises Limited",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 0.0,
-   "buy_cr": 141.5,
-   "big": true,
-   "sell": [],
-   "buy": [
-    {
-     "who": "Fidelity",
-     "tag": "\ud83c\udf0d",
-     "cr": 141.5,
-     "qty": 8139148,
-     "price": 173.83,
-     "pct": null,
-     "funds": 1
-    }
-   ]
-  },
-  {
-   "symbol": "SAMBHV",
-   "name": "Sambhv Steel Tubes Ltd",
-   "kind": "bulk",
-   "mine": "GROWTH 10",
-   "sell_cr": 55.2,
-   "buy_cr": 55.2,
-   "big": false,
-   "sell": [
-    {
-     "who": "Archana Goyal",
-     "tag": "",
-     "cr": 55.2,
-     "qty": 3000000,
-     "price": 184.0,
-     "pct": 1.02,
-     "funds": 1
-    }
-   ],
-   "buy": [
-    {
-     "who": "Mahindra Manulife Mutual Fund Small Cap Fund",
-     "tag": "\ud83c\udfe6",
-     "cr": 55.2,
-     "qty": 3000000,
-     "price": 184.0,
-     "pct": 1.02,
-     "funds": 1
-    }
-   ]
-  },
-  {
-   "symbol": "KRSNAA",
-   "name": "Krsnaa Diagnostics Ltd",
-   "kind": "bulk",
-   "mine": "",
-   "sell_cr": 10.5,
+   "sell_cr": 6702.2,
    "buy_cr": 0.0,
-   "big": false,
+   "big": true,
    "sell": [
     {
-     "who": "Hdfc Life Insurance Company Limited",
-     "tag": "\ud83c\udfe6",
-     "cr": 10.5,
-     "qty": 184477,
-     "price": 570.37,
-     "pct": null,
-     "funds": 1
+     "who": "GQG Partners",
+     "tag": "\ud83c\udf0d",
+     "cr": 6702.2,
+     "qty": 30693571,
+     "price": 2183.57,
+     "pct": 2.27,
+     "funds": 2
     }
    ],
    "buy": []
   },
   {
-   "symbol": "HTEL",
-   "name": "Hy-Tech Engineers Limited",
+   "symbol": "JSIPL",
+   "name": "Jindal Supreme (India) L",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 0.0,
-   "buy_cr": 5.3,
+   "sell_cr": 7.8,
+   "buy_cr": 5.4,
    "big": false,
-   "sell": [],
+   "sell": [
+    {
+     "who": "Craft Emerging Market Fund Pcc-Citadel Capital Fund",
+     "tag": "\ud83c\udf0d",
+     "cr": 7.8,
+     "qty": 500000,
+     "price": 155.0,
+     "pct": null,
+     "funds": 1
+    }
+   ],
    "buy": [
     {
-     "who": "Ark Global Emerging Companies Lp",
+     "who": "Neomile Growth Fund - Series I",
+     "tag": "",
+     "cr": 5.4,
+     "qty": 350000,
+     "price": 155.0,
+     "pct": null,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "MEHTAHITEC",
+   "name": "Mehta Hitech Industries L",
+   "kind": "bulk",
+   "mine": "",
+   "sell_cr": 6.8,
+   "buy_cr": 7.6,
+   "big": false,
+   "sell": [
+    {
+     "who": "Sunrise Investment Opportunities Fund",
      "tag": "\ud83c\udf0d",
-     "cr": 5.3,
-     "qty": 659300,
-     "price": 79.89,
-     "pct": 0.7,
+     "cr": 6.8,
+     "qty": 293047,
+     "price": 230.75,
+     "pct": null,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "Goldendunes Land Developers Private Limited",
+     "tag": "",
+     "cr": 7.6,
+     "qty": 330000,
+     "price": 230.75,
+     "pct": null,
      "funds": 1
     }
    ]
   }
  ],
- "built": "2026-12-22T02:43"
+ "built": "2026-12-22T08:16"
 }
