@@ -10,7 +10,7 @@ AATMAJ,LT-ASM I,,,,,,2026-12-23
 ABMINTLLTD,,band raised 5→10% (21 Dec),,,,,2026-12-23
 ACETEC,,,,,,deals ₹2 Cr bought / ₹2 Cr sold (15 Dec),2026-12-23
 ACOL,,,,,,deals ₹6 Cr bought / ₹1 Cr sold (21 Dec),2026-12-23
-ACSTECH,,band cut 10→5% (22 Dec),,,,deals ₹0 Cr bought / ₹3 Cr sold (17 Dec),2026-12-23
+ACSTECH,ST-ASM I,band cut 10→5% (22 Dec),,,,deals ₹0 Cr bought / ₹3 Cr sold (17 Dec),2026-12-23
 ADANIENT,,,,,,"deals ₹0 Cr bought / ₹6,702 Cr sold (21 Dec)",2026-12-23
 ADD,,,,,,deals ₹8 Cr bought / ₹2 Cr sold (22 Dec),2026-12-23
 ADFFOODS,,,,,,deals ₹48 Cr bought / ₹48 Cr sold (14 Dec),2026-12-23
@@ -132,7 +132,7 @@ DEEP,,band raised 5→20% (21 Dec),,,,,2026-12-23
 DELHIVERY,,,,,,deals ₹0 Cr bought / ₹254 Cr sold (14 Dec),2026-12-23
 DEVX,LT-ASM I,,,,,,2026-12-23
 DHARAN,,band cut 5→2% (15 Dec),,,,,2026-12-23
-DHRUV,,band cut 20→10% (22 Dec),,promoter bought (18 Dec),,,2026-12-23
+DHRUV,ST-ASM I,band cut 20→10% (22 Dec),,promoter bought (18 Dec),,,2026-12-23
 DHTL,LT-ASM I,,,,,,2026-12-23
 DIFFNKG,,,,,insider filing 22 Dec,,2026-12-23
 DIVYADHAN,ST-ASM I,,,,,,2026-12-23
@@ -218,7 +218,7 @@ HLEGLAS,ST-ASM I,band cut 10→5% (18 Dec),,,,,2026-12-23
 HMAAGRO,LT-ASM I,,,,,,2026-12-23
 HOMESFY,LT-ASM I,,,,,,2026-12-23
 HONASA,,,,,,"deals ₹2,771 Cr bought / ₹3,272 Cr sold (17 Dec)",2026-12-23
-HPL,ST-ASM I,,,,,deals ₹683 Cr bought / ₹679 Cr sold (16 Dec),2026-12-23
+HPL,,,,,,deals ₹683 Cr bought / ₹679 Cr sold (16 Dec),2026-12-23
 HTEL,,,,,,deals ₹44 Cr bought / ₹39 Cr sold (18 Dec),2026-12-23
 HUBTOWN,LT-ASM I,,,,,deals ₹575 Cr bought / ₹538 Cr sold (22 Dec),2026-12-23
 HYBRIDFIN,,,,,insider filing 21 Dec,,2026-12-23
@@ -321,7 +321,6 @@ MANCREDIT,,,,promoter bought (09 Dec),insider filing 22 Dec,,2026-12-23
 MANILAM,LT-ASM I,,,,,deals ₹2 Cr bought / ₹2 Cr sold (10 Dec),2026-12-23
 MANINDS,LT-ASM I,,,,,,2026-12-23
 MANOMAY,,,,,,deals ₹10 Cr bought / ₹10 Cr sold (18 Dec),2026-12-23
-MARINETRAN,ST-ASM I,,,,,,2026-12-23
 MARKOLINES,,,,,,deals ₹26 Cr bought / ₹21 Cr sold (22 Dec),2026-12-23
 MARSONS,,,,,,deals ₹39 Cr bought / ₹39 Cr sold (17 Dec),2026-12-23
 MARUTI,,,,promoter sold (02 Dec),,,2026-12-23
@@ -381,6 +380,7 @@ NBIFIN,,,,,insider filing 17 Dec,,2026-12-23
 NCC,,,,,,deals ₹0 Cr bought / ₹47 Cr sold (09 Dec),2026-12-23
 NCLIND,,,,promoter sold + bought (10 Dec),,,2026-12-23
 NECCLTD,,,,promoter sold (17 Dec),insider filing 21 Dec,deals ₹2 Cr bought / ₹6 Cr sold (18 Dec),2026-12-23
+NEELAM,ST-ASM I,,,,,,2026-12-23
 NELCAST,ST-ASM I,,,,insider filing 21 Dec,deals ₹118 Cr bought / ₹120 Cr sold (15 Dec),2026-12-23
 NELCO,,,,,insider filing 16 Dec,,2026-12-23
 NEOGEN,LT-ASM I,,,,,,2026-12-23
@@ -426,6 +426,7 @@ PIIND,,,,,,deals ₹132 Cr bought / ₹137 Cr sold (11 Dec),2026-12-23
 PKTEA,,band raised 2→5% (21 Dec),,,,,2026-12-23
 PNBGILTS,,,,,insider filing 21 Dec,,2026-12-23
 POCL,,,,,insider filing 16 Dec,,2026-12-23
+POLYSIL,ST-ASM I,,,,,,2026-12-23
 POONAWALLA,,,,,,deals ₹252 Cr bought / ₹505 Cr sold (14 Dec),2026-12-23
 POWERGRID,,,,,insider filing 22 Dec,,2026-12-23
 PPLPHARMA,,,,promoter sold (18 Dec),,,2026-12-23
@@ -460,7 +461,7 @@ RETAIL,,band cut 5→2% (23 Dec),,promoter bought (08 Dec),,,2026-12-23
 RHETAN,LT-ASM I,,,,,,2026-12-23
 RICOAUTO,,,,,insider filing 21 Dec,deals ₹248 Cr bought / ₹245 Cr sold (16 Dec),2026-12-23
 RITEZONE,ST-ASM I,,,,,,2026-12-23
-RKFAL,ST-ASM II,,,,,,2026-12-23
+RKFAL,ST-ASM I,,,,,,2026-12-23
 RKFORGE,,,,promoter bought (07 Dec),,,2026-12-23
 ROLLT,,band raised 2→5% (21 Dec),,,,,2026-12-23
 ROTO,,,,,,deals ₹114 Cr bought / ₹111 Cr sold (14 Dec),2026-12-23
@@ -635,7 +636,6 @@ VIVIANA,,,,promoter bought (02 Dec),insider filing 10 Dec,,2026-12-23
 VIVIMEDLAB,,,results 28 Dec,,,,2026-12-23
 VMART,,,,,insider filing 21 Dec,,2026-12-23
 VOLTAMP,,,,,insider filing 22 Dec,,2026-12-23
-VPFL,ST-ASM I,,,,,,2026-12-23
 VSTL,,,,,insider filing 18 Dec,,2026-12-23
 VTMLTD,,band cut 5→2% (15 Dec),,,insider filing 19 Dec,,2026-12-23
 WALPAR,ST-ASM I,,,,,,2026-12-23
