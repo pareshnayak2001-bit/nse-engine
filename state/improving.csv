@@ -138,8 +138,8 @@ TI,EARLY,1,ma50,back above the 50-day average (23 Dec),63.0,71.0,69.0,70.0,79.0,
 OBEROIRLTY,EARLY,1,ma50,back above the 50-day average (23 Dec),62.0,65.0,63.0,70.0,75.0,75.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-23
 DELHIVERY,EARLY,1,st,weekly SuperTrend turned up (week to 11 Dec),61.0,63.0,60.0,69.0,73.0,70.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-23
 FSL,EARLY,1,str,Strength 54→69 in 20 sessions,70.0,71.0,56.0,69.0,65.0,54.0,1,1,WATCH,turning up; still RS 70 (need 80),0,2026-12-23
-JAYNECOIND,EARLY,1,rs str,RS 48→70 in 20 sessions · Strength 36→69 in 20 sessions,70.0,70.0,48.0,69.0,68.0,36.0,1,1,WATCH,turning up; still RS 70 (need 80),0,2026-12-23
 INDIGOPNTS,EARLY,1,rs str,RS 29→60 in 20 sessions · Strength 21→69 in 20 sessions,60.0,57.0,29.0,69.0,70.0,21.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-23
+JAYNECOIND,EARLY,1,rs str,RS 48→70 in 20 sessions · Strength 36→69 in 20 sessions,70.0,70.0,48.0,69.0,68.0,36.0,1,1,WATCH,turning up; still RS 70 (need 80),0,2026-12-23
 KITEX,EARLY,1,rs str,RS 15→73 in 20 sessions · Strength 18→67 in 20 sessions,73.0,74.0,15.0,67.0,72.0,18.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-23
 PARADEEP,EARLY,1,str,Strength 39→67 in 20 sessions,59.0,64.0,46.0,67.0,73.0,39.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-23
 SWARAJ,EARLY,1,rs str,RS 45→74 in 20 sessions · Strength 47→67 in 20 sessions,74.0,73.0,45.0,67.0,68.0,47.0,1,,WATCH,turning up; still RS 74 (need 80),0,2026-12-23
@@ -221,8 +221,8 @@ GRSE,EARLY,1,rs str,RS 12→31 in 20 sessions · Strength 10→25 in 20 sessions
 ESDS,EARLY,1,rs str,RS 17→42 in 5 sessions · Strength 9→24 in 5 sessions,42.0,17.0,73.0,24.0,9.0,37.0,0,,EARLY,below the 50-day average: wait for it,0,2026-12-23
 CELLO,EARLY,1,rs,RS 29→39 in 5 sessions,39.0,29.0,30.0,23.0,18.0,30.0,0,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-23
 MOIL,EARLY,1,rs str,RS 8→25 in 20 sessions · Strength 6→23 in 20 sessions,25.0,21.0,8.0,23.0,21.0,6.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-23
-YESBANK,EARLY,1,rs str,RS 12→21 in 5 sessions · Strength 9→23 in 20 sessions,21.0,12.0,15.0,23.0,18.0,9.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-23
 SUBROS,EARLY,1,ma50,back above the 50-day average (18 Dec),25.0,25.0,19.0,23.0,23.0,13.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-23
+YESBANK,EARLY,1,rs str,RS 12→21 in 5 sessions · Strength 9→23 in 20 sessions,21.0,12.0,15.0,23.0,18.0,9.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-23
 MASTEK,EARLY,1,rs str,RS 17→38 in 20 sessions · Strength 10→23 in 20 sessions,38.0,39.0,17.0,23.0,32.0,10.0,0,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-23
 MRPL,EARLY,1,rs,RS 25→35 in 5 sessions,35.0,25.0,44.0,21.0,14.0,37.0,0,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-23
 WEBELSOLAR,EARLY,1,rs str,RS 6→25 in 20 sessions · Strength 6→20 in 20 sessions,25.0,25.0,6.0,20.0,17.0,6.0,0,0,AVOID,bounce in a weak stock: weak RS 24,0,2026-12-23
