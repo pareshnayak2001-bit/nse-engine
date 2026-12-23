@@ -1,128 +1,243 @@
 {
- "day": "2026-12-22",
- "fii_net": -2534.31,
- "dii_net": 3331.44,
- "foreign_deal_net": -17.0,
+ "day": "2026-12-23",
+ "fii_net": 14.33,
+ "dii_net": 160.5,
+ "foreign_deal_net": 117.4,
  "stocks": [
   {
-   "symbol": "SYRMA",
-   "name": "Syrma SGS Technology Ltd",
-   "kind": "block",
+   "symbol": "NETWORK18",
+   "name": "Network18 Media & Inv Ltd",
+   "kind": "bulk",
    "mine": "",
-   "sell_cr": 1015.2,
-   "buy_cr": 1421.3,
+   "sell_cr": 3558.6,
+   "buy_cr": 3558.6,
    "big": true,
    "sell": [
     {
-     "who": "Modern Die Casting Llp",
+     "who": "Rb Mediasoft Private Limited",
      "tag": "",
-     "cr": 609.1,
-     "qty": 3774000,
-     "price": 1614.0,
-     "pct": 1.96,
+     "cr": 646.5,
+     "qty": 285412032,
+     "price": 22.65,
+     "pct": 18.49,
      "funds": 1
     },
     {
-     "who": "Jasbir Singh Gujral",
+     "who": "Rb Media Holdings Private Limited",
      "tag": "",
-     "cr": 101.5,
-     "qty": 629000,
-     "price": 1614.0,
-     "pct": 0.33,
+     "cr": 605.1,
+     "qty": 267173652,
+     "price": 22.65,
+     "pct": 17.31,
      "funds": 1
     },
     {
-     "who": "Krishna Kumar Pant",
+     "who": "Colorful Media Private Limited",
      "tag": "",
-     "cr": 101.5,
-     "qty": 629000,
-     "price": 1614.0,
-     "pct": 0.33,
+     "cr": 605.1,
+     "qty": 267173054,
+     "price": 22.65,
+     "pct": 17.31,
      "funds": 1
     },
     {
-     "who": "Ranjeet Singh Lonial",
+     "who": "Adventure Marketing Private Limited",
      "tag": "",
-     "cr": 101.5,
-     "qty": 629000,
-     "price": 1614.0,
-     "pct": 0.33,
+     "cr": 605.1,
+     "qty": 267173054,
+     "price": 22.65,
+     "pct": 17.31,
      "funds": 1
     }
    ],
    "buy": [
     {
-     "who": "Sbi Mutual Fund",
-     "tag": "\ud83c\udfe6",
-     "cr": 1421.3,
-     "qty": 8806000,
-     "price": 1614.0,
-     "pct": 4.57,
+     "who": "Reliance Industries Limited",
+     "tag": "",
+     "cr": 3558.6,
+     "qty": 1571137838,
+     "price": 22.65,
+     "pct": 101.8,
      "funds": 1
     }
    ]
   },
   {
-   "symbol": "JSIPL",
-   "name": "Jindal Supreme (India) L",
+   "symbol": "RPEL",
+   "name": "Raghav Productivity Enh L",
    "kind": "bulk",
-   "mine": "",
-   "sell_cr": 14.1,
-   "buy_cr": 11.0,
-   "big": false,
+   "mine": "GROWTH 10",
+   "sell_cr": 400.0,
+   "buy_cr": 361.9,
+   "big": true,
    "sell": [
     {
-     "who": "Craft Emerging Market Fund Pcc-Arbitrage Strategy Fund",
-     "tag": "\ud83c\udf0d",
-     "cr": 10.1,
-     "qty": 670052,
-     "price": 150.0,
-     "pct": null,
+     "who": "Rajesh Kabra",
+     "tag": "",
+     "cr": 150.0,
+     "qty": 872094,
+     "price": 1720.0,
+     "pct": 1.9,
      "funds": 1
     },
     {
-     "who": "Craft Emerging Market Fund Pcc- Elite Capital Fund",
-     "tag": "\ud83c\udf0d",
-     "cr": 4.0,
-     "qty": 268830,
-     "price": 150.0,
-     "pct": null,
+     "who": "Sanjay Kabra",
+     "tag": "",
+     "cr": 140.0,
+     "qty": 813954,
+     "price": 1720.0,
+     "pct": 1.77,
+     "funds": 1
+    },
+    {
+     "who": "Sanjay Kabra Huf",
+     "tag": "",
+     "cr": 35.0,
+     "qty": 203488,
+     "price": 1720.0,
+     "pct": 0.44,
+     "funds": 1
+    },
+    {
+     "who": "Rajesh Kabra Huf",
+     "tag": "",
+     "cr": 25.0,
+     "qty": 145350,
+     "price": 1720.0,
+     "pct": 0.32,
      "funds": 1
     }
    ],
    "buy": [
     {
-     "who": "Kirtan Maneklal Rupareliya",
+     "who": "Tata Aia Life Insurance Company Limited",
+     "tag": "\ud83c\udfe6",
+     "cr": 186.7,
+     "qty": 1085397,
+     "price": 1720.0,
+     "pct": 2.36,
+     "funds": 1
+    },
+    {
+     "who": "Abu Dhabi Investment Authority",
+     "tag": "\ud83c\udf0d",
+     "cr": 80.4,
+     "qty": 467654,
+     "price": 1720.0,
+     "pct": 1.02,
+     "funds": 1
+    },
+    {
+     "who": "Ashoka Whiteoak Icav - Ashoka Whiteoak India Opportunities Fund",
+     "tag": "\ud83c\udf0d",
+     "cr": 36.4,
+     "qty": 211723,
+     "price": 1720.0,
+     "pct": 0.46,
+     "funds": 1
+    },
+    {
+     "who": "Whiteoak Capital Mutual Fund",
+     "tag": "\ud83c\udfe6",
+     "cr": 35.0,
+     "qty": 203488,
+     "price": 1720.0,
+     "pct": 0.44,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "DALMIASUG",
+   "name": "Dalmia Bharat Sug In Ltd",
+   "kind": "bulk",
+   "mine": "",
+   "sell_cr": 350.0,
+   "buy_cr": 350.0,
+   "big": true,
+   "sell": [
+    {
+     "who": "Dalmia Bharat Limited",
      "tag": "",
-     "cr": 10.9,
-     "qty": 730000,
-     "price": 150.0,
+     "cr": 350.0,
+     "qty": 6680000,
+     "price": 523.9,
+     "pct": 8.25,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "Dalmia Power Limited",
+     "tag": "",
+     "cr": 350.0,
+     "qty": 6680000,
+     "price": 523.9,
+     "pct": 8.25,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "SVATANTRA",
+   "name": "Svatantra Microfin Ltd",
+   "kind": "bulk",
+   "mine": "",
+   "sell_cr": 0.0,
+   "buy_cr": 225.7,
+   "big": true,
+   "sell": [],
+   "buy": [
+    {
+     "who": "Hn Safal Infra Developers Private Limited",
+     "tag": "",
+     "cr": 100.8,
+     "qty": 9000000,
+     "price": 112.0,
+     "pct": null,
+     "funds": 1
+    },
+    {
+     "who": "Prescient Wealth Management Private Limited",
+     "tag": "",
+     "cr": 67.0,
+     "qty": 6000000,
+     "price": 111.71,
+     "pct": null,
+     "funds": 1
+    },
+    {
+     "who": "Authum Investment & Infrastructure Limited",
+     "tag": "",
+     "cr": 57.9,
+     "qty": 5150000,
+     "price": 112.44,
      "pct": null,
      "funds": 1
     }
    ]
   },
   {
-   "symbol": "SHALPAINTS",
-   "name": "Shalimar Paints Ltd",
+   "symbol": "MOLDTKPAC",
+   "name": "Mold-Tek Packaging Ltd",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 10.0,
+   "sell_cr": 17.3,
    "buy_cr": 0.0,
    "big": false,
    "sell": [
     {
-     "who": "Rigel Global Fund",
+     "who": "Amicorp Capital (Mauritius) Limited",
      "tag": "\ud83c\udf0d",
-     "cr": 10.0,
-     "qty": 800000,
-     "price": 125.31,
-     "pct": 0.15,
+     "cr": 17.3,
+     "qty": 558486,
+     "price": 310.12,
+     "pct": null,
      "funds": 1
     }
    ],
    "buy": []
   }
  ],
- "built": "2026-12-23T16:09"
+ "built": "2026-12-24T00:40"
 }
