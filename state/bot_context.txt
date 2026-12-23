@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 23 Dec 2026 22:20 IST from the nse-engine; prices are NSE closing prices of Wed 23 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 24 Dec 2026 01:52 IST from the nse-engine; prices are NSE closing prices of Wed 23 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -35,7 +35,7 @@ Breadth trend, last 10 trading days (date, above_20dma_%, above_50dma_%, above_2
   2026-12-21, 45.4, 58.6, 62.0, 15, 45, 26, 26, 25562.55
   2026-12-22, 35.4, 54.2, 57.8, 6, 40, 20, 30, 25465.2
   2026-12-23, 39.4, 54.0, 57.6, 29, 7, 25, 14, 25526.0
-Crash engine (latest): date = 2026-12-23; NIFTY 500 = 23878.25; 200 DMA = 4.43; 500 DMA = 4.90; DMA chg 4d = -0.57; SIGNAL = -; VIX = 13.07; VIX change % = -4.00; TREND (dist. days 25d) = 0.00; Dollar/INR = -0.78; Dollar index = 2.79; Bond yield = 0.58; Gold = -6.90; Crude = -9.31; GSR risk = 🔴 EXTREME FEAR
+Crash engine (latest): date = 2026-12-21; NIFTY 500 = 23916.50; 200 DMA = 4.60; 500 DMA = 5.07; DMA chg 4d = -1.28; SIGNAL = -; VIX = 13.62; VIX change % = 1.70; TREND (dist. days 25d) = 0.00; Dollar/INR = -1.48; Dollar index = 2.61; Bond yield = 0.21; Gold = -6.34; Crude = -7.73; GSR risk = 🔴 EXTREME FEAR
 Last crash-engine BUY/SELL signal (500-DMA 4-day change beyond ±1.7): SELL on 2026-12-04
 Sector strength (n stocks, average return % over 1 month = r1, 3 months = r3), strongest first:
   Textiles, 12, 6.79, 18.88
@@ -125,7 +125,7 @@ MID 10 stock checks (from NSE filings; promoter_% = latest quarter, *_net_90d_% 
   CPPLUS, , 71.8, 71.8, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 34.5
   DIACABS, , 74.03, 74.03, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 30.8
   GREAVESCOT, , 55.77, 55.77, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 4, 4, 40.9
-  RPEL, , 62.89, 62.89, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 10, 8, 29.8
+  RPEL, , 62.89, 62.89, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 20, 16, 29.8
   RUBICON, , 51.25, 59.76, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 30.0
   SAILIFE, , 34.5, 34.53, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 33.1
   SAMBHV, , 56.11, 56.11, Oct 2026, 0.0, 0, 0.0, 0, 0, 0, 2, 2, 31.3
@@ -238,6 +238,24 @@ MID 10 alerts sent in the last 30 days (date, symbol, kind, text):
   2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, RAJESH KABRA HUF SELL 145,350 sh @ ₹1720.00 (₹25.0 Cr)
   2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, RAJESH KABRA SELL 436,047 sh @ ₹1720.00 (₹75.0 Cr)
   2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, SANJAY KABRA SELL 406,977 sh @ ₹1720.00 (₹70.0 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: bulk deal 23 Dec, ABU DHABI INVESTMENT AUTHORITY - WAY BUY 233,827 sh @ ₹1720.0 (₹40.2 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: bulk deal 23 Dec, TATA AIA LIFE INSURANCE COMPANY LIMITED BUY 387,720 sh @ ₹1720.0 (₹66.7 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: bulk deal 23 Dec, SANJAY KABRA SELL 406,977 sh @ ₹1720.0 (₹70.0 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: bulk deal 23 Dec, RAJESH KABRA SELL 436,047 sh @ ₹1720.0 (₹75.0 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, TATA AIA LIFE INSURANCE COMPANY LIMITED BUY 697,677 sh @ ₹1720.0 (₹120.0 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, INDIA ACORN FUND LTD BUY 36,707 sh @ ₹1720.0 (₹6.3 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, ASHOKA WHITEOAK ICAV - ASHOKA WHITEOAK INDIA OPPOR BUY 211,723 sh @ ₹1720.0 (₹36.4 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, INDIA  ACORN ICAV ASHOKA INDIA ESG FUND BUY 4,900 sh @ ₹1720.0 (₹0.8 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, FACTORY MUTUAL INSURANCE COMPANY BUY 9,890 sh @ ₹1720.0 (₹1.7 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, ABU DHABI INVESTMENT AUTHORITY - WAY BUY 233,827 sh @ ₹1720.0 (₹40.2 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, ASHOKA INDIA EQUITY INVESTMENT TRUST PLC BUY 84,350 sh @ ₹1720.0 (₹14.5 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, WHITEOAK CAPITAL MUTUAL FUND BUY 203,488 sh @ ₹1720.0 (₹35.0 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, SAVITA KABRA SELL 145,350 sh @ ₹1720.0 (₹25.0 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, SANJAY KABRA HUF SELL 203,488 sh @ ₹1720.0 (₹35.0 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, RASHMI KABRA SELL 145,350 sh @ ₹1720.0 (₹25.0 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, RAJESH KABRA HUF SELL 145,350 sh @ ₹1720.0 (₹25.0 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, RAJESH KABRA SELL 436,047 sh @ ₹1720.0 (₹75.0 Cr)
+  2026-12-23, RPEL, deal, 💰 RPEL: block deal 23 Dec, SANJAY KABRA SELL 406,977 sh @ ₹1720.0 (₹70.0 Cr)
 
 === PAPER ===
 Paper portfolios (latest row: date, value Rs, return %, NIFTY 500 return % over the same time, Momentum 30 return %, holdings):

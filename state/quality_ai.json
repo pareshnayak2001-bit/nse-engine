@@ -4445,6 +4445,24 @@
 "tech": "Y",
 "why": "Premium brand equity and asset quality, but high operating leverage and sensitivity to economic cycles."
 },
+"EIMCOELECO": {
+"asset": "U",
+"at": "2026-12-24",
+"capad": "U",
+"capal": "P",
+"conc": "N",
+"cycle": "N",
+"fund": "U",
+"gov": "Y",
+"moat": "P",
+"model": "gemini-flash-latest",
+"pricing": "P",
+"reg": "P",
+"rpt": "P",
+"runway": "P",
+"tech": "P",
+"why": "Niche equipment manufacturer for underground mining, but high customer concentration on Coal India and coal transition risks cloud visibility."
+},
 "ELECON": {
 "asset": "U",
 "at": "2026-12-19",
@@ -15641,6 +15659,24 @@
 "tech": "Y",
 "why": "High growth in domestic EMS and PLI tailwinds, offset by low margin structure and intense market competition."
 },
+"TALBROAUTO": {
+"asset": "U",
+"at": "2026-12-24",
+"capad": "U",
+"capal": "P",
+"conc": "P",
+"cycle": "P",
+"fund": "U",
+"gov": "Y",
+"moat": "P",
+"model": "gemini-flash-latest",
+"pricing": "P",
+"reg": "Y",
+"rpt": "P",
+"runway": "P",
+"tech": "P",
+"why": "Strong international JVs and diversified auto components portfolio, but business faces auto cyclicality and EV disruption risks on gaskets."
+},
 "TANLA": {
 "asset": "U",
 "at": "2026-12-17",
@@ -16919,6 +16955,24 @@
 "tech": "Y",
 "why": "Tapping value retail in tier-II/III cities well, but thin margins and intense regional competition are worries."
 },
+"VADILALIND": {
+"asset": "U",
+"at": "2026-12-24",
+"capad": "U",
+"capal": "P",
+"conc": "Y",
+"cycle": "P",
+"fund": "U",
+"gov": "N",
+"moat": "P",
+"model": "gemini-flash-latest",
+"pricing": "P",
+"reg": "Y",
+"rpt": "N",
+"runway": "Y",
+"tech": "Y",
+"why": "Strong legacy ice cream brand with export presence, but marred by chronic promoter family disputes and seasonal raw material price volatility."
+},
 "VAIBHAVGBL": {
 "asset": "U",
 "at": "2026-12-19",
@@ -17296,6 +17350,24 @@
 "runway": "Y",
 "tech": "Y",
 "why": "Strong brand and extensive network in road logistics, but faces rising competition from organized players and high fuel price sensitivity."
+},
+"VSSL": {
+"asset": "U",
+"at": "2026-12-24",
+"capad": "U",
+"capal": "Y",
+"conc": "P",
+"cycle": "N",
+"fund": "U",
+"gov": "Y",
+"moat": "P",
+"model": "gemini-flash-latest",
+"pricing": "P",
+"reg": "Y",
+"rpt": "P",
+"runway": "P",
+"tech": "Y",
+"why": "Aichi Steel partnership boosts quality and export access, but earnings are tied to cyclical automotive demand and volatile raw material spreads."
 },
 "VTL": {
 "asset": "U",
