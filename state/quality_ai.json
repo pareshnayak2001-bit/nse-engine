@@ -11159,6 +11159,24 @@
 "tech": "Y",
 "why": "Unique retail lending platform and diverse fintech partnerships are strengths; credit risk in partner book is a worry."
 },
+"NRAIL": {
+"asset": "U",
+"at": "2026-12-25",
+"capad": "U",
+"capal": "P",
+"conc": "P",
+"cycle": "N",
+"fund": "U",
+"gov": "P",
+"moat": "N",
+"model": "gemini-3.8-flash",
+"pricing": "N",
+"reg": "P",
+"rpt": "P",
+"runway": "P",
+"tech": "P",
+"why": "Packaging board demand is healthy, but earnings are deeply cyclical and hostage to volatile waste paper and pulp prices."
+},
 "NRL": {
 "asset": "U",
 "at": "2026-12-15",
@@ -16091,6 +16109,24 @@
 "tech": "N",
 "why": "Strong technical parentage in clean air, but faces obsolescence risk as internal combustion engines are phased out."
 },
+"TEXINFRA": {
+"asset": "U",
+"at": "2026-12-25",
+"capad": "U",
+"capal": "P",
+"conc": "P",
+"cycle": "N",
+"fund": "U",
+"gov": "P",
+"moat": "N",
+"model": "gemini-3.8-flash",
+"pricing": "N",
+"reg": "P",
+"rpt": "P",
+"runway": "P",
+"tech": "Y",
+"why": "Valuable land parcels provide asset backing, but persistent holding company discount and weak operating cash flows remain key concerns."
+},
 "TEXRAIL": {
 "asset": "U",
 "at": "2026-12-17",
@@ -17818,6 +17854,24 @@
 "runway": "Y",
 "tech": "Y",
 "why": "Market leader in advanced commercial vehicle braking systems, but tied to cyclical CV industry volumes."
+},
+"ZIMLAB": {
+"asset": "U",
+"at": "2026-12-25",
+"capad": "U",
+"capal": "P",
+"conc": "P",
+"cycle": "Y",
+"fund": "U",
+"gov": "P",
+"moat": "P",
+"model": "gemini-3.8-flash",
+"pricing": "P",
+"reg": "P",
+"rpt": "P",
+"runway": "Y",
+"tech": "Y",
+"why": "Specialised drug delivery systems like oral thin films provide a niche, but small scale and export market compliance are risks."
 },
 "ZYDUSLIFE": {
 "asset": "U",
