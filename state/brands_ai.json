@@ -230,6 +230,13 @@
 "everyday": false,
 "found": ""
 },
+"APPLCONTNR": {
+"brands": "",
+"cat": "Building",
+"checked": "2026-12-24",
+"everyday": false,
+"found": ""
+},
 "APTUS": {
 "brands": "",
 "cat": "Money",
@@ -544,6 +551,13 @@
 "checked": "2026-12-11",
 "everyday": false,
 "found": ""
+},
+"CARLINDIA": {
+"brands": "Tuborg, Carlsberg",
+"cat": "Food & drinks",
+"checked": "2026-12-24",
+"everyday": true,
+"found": "2026-12-24"
 },
 "CARTRADE": {
 "brands": "CarWale, BikeWale, CarTrade, OLX",
@@ -1258,6 +1272,13 @@
 "checked": "2026-12-10",
 "everyday": false,
 "found": ""
+},
+"HOTELPOLO": {
+"brands": "Hotel Polo Towers, Polo Orchid",
+"cat": "Phone, TV, travel",
+"checked": "2026-12-24",
+"everyday": true,
+"found": "2026-12-24"
 },
 "HTEL": {
 "brands": "",
@@ -3293,6 +3314,13 @@
 "brands": "",
 "cat": "Building",
 "checked": "2026-12-11",
+"everyday": false,
+"found": ""
+},
+"UJINPHARMA": {
+"brands": "",
+"cat": "Health",
+"checked": "2026-12-24",
 "everyday": false,
 "found": ""
 },
