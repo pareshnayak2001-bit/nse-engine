@@ -1,237 +1,289 @@
 {
- "day": "2026-12-23",
- "fii_net": 14.33,
- "dii_net": 160.5,
- "foreign_deal_net": 117.4,
+ "day": "2026-12-24",
+ "fii_net": -1855.15,
+ "dii_net": 2211.2,
+ "foreign_deal_net": -174.3,
  "stocks": [
   {
-   "symbol": "NETWORK18",
-   "name": "Network18 Media & Inv Ltd",
+   "symbol": "TVSSCS",
+   "name": "TVS Supply Chain Sol L",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 3558.6,
-   "buy_cr": 3558.6,
+   "sell_cr": 186.3,
+   "buy_cr": 30.1,
    "big": true,
    "sell": [
     {
-     "who": "Rb Mediasoft Private Limited",
-     "tag": "",
-     "cr": 646.5,
-     "qty": 285412032,
-     "price": 22.65,
-     "pct": 18.49,
-     "funds": 1
-    },
-    {
-     "who": "Rb Media Holdings Private Limited",
-     "tag": "",
-     "cr": 605.1,
-     "qty": 267173652,
-     "price": 22.65,
-     "pct": 17.31,
-     "funds": 1
-    },
-    {
-     "who": "Colorful Media Private Limited",
-     "tag": "",
-     "cr": 605.1,
-     "qty": 267173054,
-     "price": 22.65,
-     "pct": 17.31,
-     "funds": 1
-    },
-    {
-     "who": "Adventure Marketing Private Limited",
-     "tag": "",
-     "cr": 605.1,
-     "qty": 267173054,
-     "price": 22.65,
-     "pct": 17.31,
+     "who": "Mahogany Singapore Company Pte. Limited",
+     "tag": "\ud83c\udf0d",
+     "cr": 186.3,
+     "qty": 18114625,
+     "price": 102.82,
+     "pct": 4.12,
      "funds": 1
     }
    ],
    "buy": [
     {
-     "who": "Reliance Industries Limited",
+     "who": "Pelican Portfolio Services Private Limited",
      "tag": "",
-     "cr": 3558.6,
-     "qty": 1571137838,
-     "price": 22.65,
-     "pct": 101.8,
+     "cr": 30.1,
+     "qty": 2901000,
+     "price": 103.81,
+     "pct": 0.66,
      "funds": 1
     }
    ]
   },
   {
-   "symbol": "RPEL",
-   "name": "Raghav Productivity Enh L",
-   "kind": "bulk",
-   "mine": "GROWTH 10",
-   "sell_cr": 400.0,
-   "buy_cr": 361.9,
-   "big": true,
-   "sell": [
-    {
-     "who": "Rajesh Kabra",
-     "tag": "",
-     "cr": 150.0,
-     "qty": 872094,
-     "price": 1720.0,
-     "pct": 1.9,
-     "funds": 1
-    },
-    {
-     "who": "Sanjay Kabra",
-     "tag": "",
-     "cr": 140.0,
-     "qty": 813954,
-     "price": 1720.0,
-     "pct": 1.77,
-     "funds": 1
-    },
-    {
-     "who": "Sanjay Kabra Huf",
-     "tag": "",
-     "cr": 35.0,
-     "qty": 203488,
-     "price": 1720.0,
-     "pct": 0.44,
-     "funds": 1
-    },
-    {
-     "who": "Rajesh Kabra Huf",
-     "tag": "",
-     "cr": 25.0,
-     "qty": 145350,
-     "price": 1720.0,
-     "pct": 0.32,
-     "funds": 1
-    }
-   ],
-   "buy": [
-    {
-     "who": "Tata Aia Life Insurance Company Limited",
-     "tag": "\ud83c\udfe6",
-     "cr": 186.7,
-     "qty": 1085397,
-     "price": 1720.0,
-     "pct": 2.36,
-     "funds": 1
-    },
-    {
-     "who": "Abu Dhabi Investment Authority",
-     "tag": "\ud83c\udf0d",
-     "cr": 80.4,
-     "qty": 467654,
-     "price": 1720.0,
-     "pct": 1.02,
-     "funds": 1
-    },
-    {
-     "who": "Ashoka Whiteoak Icav - Ashoka Whiteoak India Opportunities Fund",
-     "tag": "\ud83c\udf0d",
-     "cr": 36.4,
-     "qty": 211723,
-     "price": 1720.0,
-     "pct": 0.46,
-     "funds": 1
-    },
-    {
-     "who": "Whiteoak Capital Mutual Fund",
-     "tag": "\ud83c\udfe6",
-     "cr": 35.0,
-     "qty": 203488,
-     "price": 1720.0,
-     "pct": 0.44,
-     "funds": 1
-    }
-   ]
-  },
-  {
-   "symbol": "DALMIASUG",
-   "name": "Dalmia Bharat Sug In Ltd",
+   "symbol": "ZOTA",
+   "name": "Zota Health Care Limited",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 350.0,
-   "buy_cr": 350.0,
+   "sell_cr": 134.3,
+   "buy_cr": 134.3,
    "big": true,
    "sell": [
     {
-     "who": "Dalmia Bharat Limited",
-     "tag": "",
-     "cr": 350.0,
-     "qty": 6680000,
-     "price": 523.9,
-     "pct": 8.25,
+     "who": "Valiant Mauritius Partners Limited",
+     "tag": "\ud83c\udf0d",
+     "cr": 134.3,
+     "qty": 979142,
+     "price": 1371.6,
+     "pct": null,
      "funds": 1
     }
    ],
    "buy": [
     {
-     "who": "Dalmia Power Limited",
-     "tag": "",
-     "cr": 350.0,
-     "qty": 6680000,
-     "price": 523.9,
-     "pct": 8.25,
+     "who": "Valiant Capital Master Fund L P",
+     "tag": "\ud83c\udf0d",
+     "cr": 134.3,
+     "qty": 979142,
+     "price": 1371.6,
+     "pct": null,
      "funds": 1
     }
    ]
   },
   {
-   "symbol": "SVATANTRA",
-   "name": "Svatantra Microfin Ltd",
+   "symbol": "DIVISLAB",
+   "name": "Divi's Laboratories Limit",
+   "kind": "block",
+   "mine": "",
+   "sell_cr": 87.7,
+   "buy_cr": 87.7,
+   "big": false,
+   "sell": [
+    {
+     "who": "Valiant Mauritius Partners Limited",
+     "tag": "\ud83c\udf0d",
+     "cr": 87.7,
+     "qty": 68025,
+     "price": 12888.0,
+     "pct": 0.03,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "Valiant Capital Master Fund L P",
+     "tag": "\ud83c\udf0d",
+     "cr": 87.7,
+     "qty": 68025,
+     "price": 12888.0,
+     "pct": 0.03,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "TITAN",
+   "name": "Titan Company Limited",
+   "kind": "block",
+   "mine": "",
+   "sell_cr": 52.3,
+   "buy_cr": 52.3,
+   "big": false,
+   "sell": [
+    {
+     "who": "Valiant Mauritius Partners Limited",
+     "tag": "\ud83c\udf0d",
+     "cr": 52.3,
+     "qty": 108905,
+     "price": 4802.9,
+     "pct": 0.01,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "Valiant Capital Master Fund L P",
+     "tag": "\ud83c\udf0d",
+     "cr": 52.3,
+     "qty": 108905,
+     "price": 4802.9,
+     "pct": 0.01,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "RELIANCE",
+   "name": "Reliance Industries Ltd",
+   "kind": "block",
+   "mine": "",
+   "sell_cr": 41.4,
+   "buy_cr": 41.4,
+   "big": false,
+   "sell": [
+    {
+     "who": "Valiant Mauritius Partners Limited",
+     "tag": "\ud83c\udf0d",
+     "cr": 41.4,
+     "qty": 337692,
+     "price": 1225.2,
+     "pct": 0.0,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "Valiant Capital Master Fund L P",
+     "tag": "\ud83c\udf0d",
+     "cr": 41.4,
+     "qty": 337692,
+     "price": 1225.2,
+     "pct": 0.0,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "HARITIND",
+   "name": "Harit Industries Limited",
    "kind": "bulk",
    "mine": "",
    "sell_cr": 0.0,
-   "buy_cr": 225.7,
-   "big": true,
+   "buy_cr": 39.1,
+   "big": false,
    "sell": [],
    "buy": [
     {
-     "who": "Hn Safal Infra Developers Private Limited",
-     "tag": "",
-     "cr": 100.8,
-     "qty": 9000000,
-     "price": 112.0,
+     "who": "Zeal Global Opportunities Fund",
+     "tag": "\ud83c\udf0d",
+     "cr": 13.9,
+     "qty": 1216800,
+     "price": 114.0,
      "pct": null,
      "funds": 1
     },
     {
-     "who": "Prescient Wealth Management Private Limited",
+     "who": "Genz Investment Advisors Private Limited",
      "tag": "",
-     "cr": 67.0,
-     "qty": 6000000,
-     "price": 111.71,
+     "cr": 9.4,
+     "qty": 832800,
+     "price": 112.6,
      "pct": null,
      "funds": 1
     },
     {
-     "who": "Authum Investment & Infrastructure Limited",
-     "tag": "",
-     "cr": 57.9,
-     "qty": 5150000,
-     "price": 112.44,
+     "who": "Nova Global Opportunities Fund Pcc - Touchstone",
+     "tag": "\ud83c\udf0d",
+     "cr": 6.9,
+     "qty": 608400,
+     "price": 114.0,
+     "pct": null,
+     "funds": 1
+    },
+    {
+     "who": "M7 Global Fund Pcc - Cell Dewcap Fund",
+     "tag": "\ud83c\udf0d",
+     "cr": 3.8,
+     "qty": 332400,
+     "price": 114.0,
      "pct": null,
      "funds": 1
     }
    ]
   },
   {
-   "symbol": "MOLDTKPAC",
-   "name": "Mold-Tek Packaging Ltd",
+   "symbol": "M&MFIN",
+   "name": "Mahindra & Mahindra Finan",
+   "kind": "block",
+   "mine": "",
+   "sell_cr": 32.4,
+   "buy_cr": 32.4,
+   "big": false,
+   "sell": [
+    {
+     "who": "Valiant Mauritius Partners Limited",
+     "tag": "\ud83c\udf0d",
+     "cr": 32.4,
+     "qty": 1273502,
+     "price": 254.05,
+     "pct": 0.09,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "Valiant Capital Master Fund L P",
+     "tag": "\ud83c\udf0d",
+     "cr": 32.4,
+     "qty": 1273502,
+     "price": 254.05,
+     "pct": 0.09,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "DMART",
+   "name": "Avenue Supermarts Limited",
+   "kind": "block",
+   "mine": "",
+   "sell_cr": 31.2,
+   "buy_cr": 31.2,
+   "big": false,
+   "sell": [
+    {
+     "who": "Valiant Mauritius Partners Limited",
+     "tag": "\ud83c\udf0d",
+     "cr": 31.2,
+     "qty": 91382,
+     "price": 3414.0,
+     "pct": 0.01,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "Valiant Capital Master Fund L P",
+     "tag": "\ud83c\udf0d",
+     "cr": 31.2,
+     "qty": 91382,
+     "price": 3414.0,
+     "pct": 0.01,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "MUFIN",
+   "name": "Mufin Green Finance Ltd",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 17.3,
+   "sell_cr": 12.3,
    "buy_cr": 0.0,
    "big": false,
    "sell": [
     {
-     "who": "Amicorp Capital (Mauritius) Limited",
+     "who": "Veloce Opportunities Fund - Ii",
      "tag": "\ud83c\udf0d",
-     "cr": 17.3,
-     "qty": 558486,
-     "price": 310.12,
+     "cr": 12.3,
+     "qty": 1023451,
+     "price": 120.08,
      "pct": null,
      "funds": 1
     }
@@ -239,5 +291,5 @@
    "buy": []
   }
  ],
- "built": "2026-12-25T00:30"
+ "built": "2026-12-25T07:00"
 }
