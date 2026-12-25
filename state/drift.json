@@ -7,37 +7,37 @@
    "key": "mid10",
    "name": "MID 10 (half A)",
    "start": "2026-12-02",
-   "days": 18,
+   "days": 19,
    "ret": -0.0437,
    "nifty500": -0.0162,
    "excess": -0.0275,
    "fall": -0.1011,
    "status": "early",
-   "text": "Too early: 18 trading days live, the check starts after 21 (about a month)."
+   "text": "Too early: 19 trading days live, the check starts after 21 (about a month)."
   },
   {
    "key": "mid10b",
    "name": "MID 10 (half B)",
    "start": "2026-12-16",
-   "days": 8,
+   "days": 9,
    "ret": -0.0894,
    "nifty500": -0.0141,
    "excess": -0.0753,
    "fall": -0.1031,
    "status": "early",
-   "text": "Too early: 8 trading days live, the check starts after 21 (about a month)."
+   "text": "Too early: 9 trading days live, the check starts after 21 (about a month)."
   },
   {
    "key": "growth10",
    "name": "GROWTH 10",
    "start": "2026-12-07",
-   "days": 15,
+   "days": 16,
    "ret": 0.0337,
    "nifty500": -0.0236,
    "excess": 0.0573,
    "fall": -0.0378,
    "status": "early",
-   "text": "Too early: 15 trading days live, the check starts after 21 (about a month)."
+   "text": "Too early: 16 trading days live, the check starts after 21 (about a month)."
   }
  ],
  "ref": "backtest 2015-01-01 to 2026-12-16, same rules, after tax",

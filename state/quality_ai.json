@@ -8945,6 +8945,24 @@
 "tech": "Y",
 "why": "Strong presence in regional fertilizer distribution, but heavily exposed to strict government pricing regulations and input cost cycles."
 },
+"KRISHNADEF": {
+"asset": "U",
+"at": "2026-12-26",
+"capad": "U",
+"capal": "P",
+"conc": "N",
+"cycle": "P",
+"fund": "U",
+"gov": "P",
+"moat": "P",
+"model": "gemini-3.8-flash",
+"pricing": "P",
+"reg": "P",
+"rpt": "P",
+"runway": "Y",
+"tech": "Y",
+"why": "Strong growth runway from naval indigenisation tailwinds; key risks are heavy customer concentration on defense shipyards and working capital intensity."
+},
 "KRN": {
 "asset": "U",
 "at": "2026-12-18",
