@@ -130,6 +130,7 @@ def gemini(blocks, deadline):
         from news_email import gemini_models
         models = gemini_models(key)
     except Exception: models = ['gemini-flash-latest', 'gemini-flash-lite-latest']
+    models = [m for m in models if 'lite' in m] + [m for m in models if 'lite' not in m]   # 6 Dec run: big Flash models timed out, Flash-Lite answered in seconds
     body = json.dumps({'contents': [{'parts': [{'text': PROMPT + '\n\n'.join(blocks)}]}],
                        'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.1, 'maxOutputTokens': 8192}}).encode()
     for rnd in range(2):
@@ -137,7 +138,7 @@ def gemini(blocks, deadline):
             if time.time() > deadline: return {}
             try:
                 r = urllib.request.urlopen(urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent', data=body,
-                                                                  headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=120)
+                                                                  headers={'Content-Type': 'application/json', 'x-goog-api-key': key}), timeout=75)
                 t = json.loads(r.read())['candidates'][0]['content']['parts'][0]['text']
                 j = json.loads(re.sub(r'^```(json)?|```$', '', t.strip()))
                 return {str(k).upper(): dict(v, model=m) for k, v in j.items() if isinstance(v, dict)}
