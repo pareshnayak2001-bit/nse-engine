@@ -1,5 +1,5 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-27",
  "q_now": "2026-09-30",
  "filings": 4690,
  "parsed": 4690,
@@ -10465,6 +10465,30 @@
  ],
  "deals": [
   {
+   "date": "2026-12-23",
+   "symbol": "RPEL",
+   "who": "Abu Dhabi Investment Authority",
+   "client": "ABU DHABI INVESTMENT AUTHORITY - WAY",
+   "side": "BUY",
+   "kind": "bulk",
+   "broker": false,
+   "cr": 40.22,
+   "price": 1720.0,
+   "in": "\ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20"
+  },
+  {
+   "date": "2026-12-23",
+   "symbol": "RPEL",
+   "who": "Abu Dhabi Investment Authority",
+   "client": "ABU DHABI INVESTMENT AUTHORITY - WAY",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 40.22,
+   "price": 1720.0,
+   "in": "\ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20"
+  },
+  {
    "date": "2026-12-17",
    "symbol": "HONASA",
    "who": "Morgan Stanley",
@@ -10609,16 +10633,52 @@
    "in": "QUALITY 30"
   },
   {
-   "date": "2026-11-20",
-   "symbol": "LOTUSDEV",
-   "who": "Capital Group",
-   "broker": false,
-   "client": "SMALLCAP World Fund, Inc.",
+   "date": "2026-12-23",
+   "symbol": "RPEL",
+   "who": "Mutual fund",
+   "client": "WHITEOAK CAPITAL MUTUAL FUND",
    "side": "BUY",
-   "kind": "SAST 0.49% \u2192 5.46%",
-   "cr": null,
-   "price": null,
-   "in": "QUALITY 30"
+   "kind": "block",
+   "broker": false,
+   "cr": 35.0,
+   "price": 1720.0,
+   "in": "\ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20"
+  },
+  {
+   "date": "2026-12-23",
+   "symbol": "RPEL",
+   "who": "Mutual fund",
+   "client": "WHITEOAK CAPITAL MUTUAL FUND",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 35.0,
+   "price": 1720.0,
+   "in": "\ud83c\udf31 GROWTH 10, \ud83c\udf31 GROWTH 20"
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "SYRMA",
+   "who": "Mutual fund",
+   "client": "SBI MUTUAL FUND",
+   "side": "BUY",
+   "kind": "bulk",
+   "broker": false,
+   "cr": 710.64,
+   "price": 1614.0,
+   "in": "MID 20, QUALITY 30, \ud83c\udf31 GROWTH 30"
+  },
+  {
+   "date": "2026-12-22",
+   "symbol": "SYRMA",
+   "who": "Mutual fund",
+   "client": "SBI MUTUAL FUND",
+   "side": "BUY",
+   "kind": "block",
+   "broker": false,
+   "cr": 710.64,
+   "price": 1614.0,
+   "in": "MID 20, QUALITY 30, \ud83c\udf31 GROWTH 30"
   },
   {
    "date": "2026-12-18",
@@ -10993,6 +11053,30 @@
    "in": "\ud83c\udf31 GROWTH 30, \ud83c\udd95 NEW LISTINGS 10"
   },
   {
+   "date": "2026-12-21",
+   "symbol": "ADANIENT",
+   "who": "GQG Partners",
+   "client": "GQG PARTNERS EMERGING MARKETS EQUITY FUND",
+   "side": "SELL",
+   "kind": "bulk",
+   "broker": false,
+   "cr": 1864.61,
+   "price": 2183.57,
+   "in": ""
+  },
+  {
+   "date": "2026-12-21",
+   "symbol": "ADANIENT",
+   "who": "GQG Partners",
+   "client": "GOLDMAN SACHS TRUST II GOLDMAN SACHS GQG PARTNERS ",
+   "side": "SELL",
+   "kind": "bulk",
+   "broker": true,
+   "cr": 4837.55,
+   "price": 2183.57,
+   "in": ""
+  },
+  {
    "date": "2026-12-18",
    "symbol": "ATOMBERG",
    "who": "Fidelity",
@@ -11098,90 +11182,6 @@
    "broker": false,
    "cr": 92.53,
    "price": 185.06,
-   "in": ""
-  },
-  {
-   "date": "2026-12-17",
-   "symbol": "FIBE",
-   "who": "Amansa Capital",
-   "client": "AMANSA HOLDING PRIVATE LTD.",
-   "side": "BUY",
-   "kind": "bulk",
-   "broker": false,
-   "cr": 83.39,
-   "price": 185.31,
-   "in": ""
-  },
-  {
-   "date": "2026-12-17",
-   "symbol": "XPROINDIA",
-   "who": "Porinju Veliyath",
-   "client": "EQUITY INTELLIGENCE INDIA PRIVATE LIMITED",
-   "side": "SELL",
-   "kind": "bulk",
-   "broker": false,
-   "cr": 19.58,
-   "price": 1364.25,
-   "in": ""
-  },
-  {
-   "date": "2026-12-16",
-   "symbol": "INCRDFIN",
-   "who": "BlackRock / iShares",
-   "client": "BLACKROCK GLOBAL FUNDS ASIAN DRAGON FUND",
-   "side": "BUY",
-   "kind": "bulk",
-   "broker": false,
-   "cr": 72.81,
-   "price": 129.8,
-   "in": ""
-  },
-  {
-   "date": "2026-12-15",
-   "symbol": "BAJAJHCARE",
-   "who": "Vijay Kedia",
-   "client": "KEDIA SECURITIES PRIVATE LIMITED",
-   "side": "BUY",
-   "kind": "bulk",
-   "broker": false,
-   "cr": 7.0,
-   "price": 390.24,
-   "in": ""
-  },
-  {
-   "date": "2026-12-15",
-   "symbol": "BAJAJHCARE",
-   "who": "Vijay Kedia",
-   "client": "VIJAY KISHANLAL KEDIA",
-   "side": "BUY",
-   "kind": "bulk",
-   "broker": false,
-   "cr": 31.51,
-   "price": 393.86,
-   "in": ""
-  },
-  {
-   "date": "2026-12-15",
-   "symbol": "TAC",
-   "who": "Vijay Kedia",
-   "client": "ANKIT VIJAY KEDIA",
-   "side": "SELL",
-   "kind": "bulk",
-   "broker": false,
-   "cr": 15.49,
-   "price": 316.03,
-   "in": ""
-  },
-  {
-   "date": "2026-12-15",
-   "symbol": "TAC",
-   "who": "Vijay Kedia",
-   "client": "VIJAY KISHANLAL KEDIA",
-   "side": "SELL",
-   "kind": "bulk",
-   "broker": false,
-   "cr": 5.5,
-   "price": 329.5,
    "in": ""
   }
  ],
@@ -11604,7 +11604,7 @@
   },
   {
    "symbol": "GCSL",
-   "in": "MOMENTUM 20, MID+SMALL 20, QUALITY 30, \ud83c\udf31 GROWTH 20, \ud83c\udf31 GROWTH 30",
+   "in": "MOMENTUM 20, MID+SMALL 20, QUALITY 30",
    "qtr": "2026-09-30",
    "mf": 0.0,
    "mf_chg": 0.0,
@@ -11952,7 +11952,7 @@
     0
    ],
    "big": "",
-   "deals": ""
+   "deals": "Abu Dhabi Investment Authority BUY; Mutual fund BUY"
   },
   {
    "symbol": "RUBICON",
@@ -12128,7 +12128,7 @@
     3
    ],
    "big": "",
-   "deals": ""
+   "deals": "Mutual fund BUY"
   },
   {
    "symbol": "TECHNOCRAF",
