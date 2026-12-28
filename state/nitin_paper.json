@@ -13,11 +13,11 @@
    "qty0": 211,
    "cost": 105023.8785,
    "peak": 525.65,
-   "days": 17,
+   "days": 18,
    "be": false,
    "added": false,
-   "last": 505.7,
-   "stale": 1
+   "last": 498.9,
+   "stale": 0
   },
   "SAILIFE": {
    "date": "2026-12-02",
@@ -30,11 +30,11 @@
    "qty0": 70,
    "cost": 204503.691,
    "peak": 2258.0,
-   "days": 16,
+   "days": 17,
    "be": true,
    "added": true,
-   "last": 2250.6,
-   "stale": 1
+   "last": 2218.0,
+   "stale": 0
   },
   "APLLTD": {
    "date": "2026-12-02",
@@ -47,11 +47,11 @@
    "qty0": 164,
    "cost": 186992.83920000002,
    "peak": 1205.0,
-   "days": 16,
+   "days": 17,
    "be": true,
    "added": true,
    "last": 1176.0,
-   "stale": 1
+   "stale": 0
   },
   "ATHERENERG": {
    "date": "2026-12-08",
@@ -64,11 +64,11 @@
    "qty0": 59,
    "cost": 120180.98220000001,
    "peak": 2253.7,
-   "days": 12,
+   "days": 13,
    "be": true,
    "added": false,
-   "last": 2160.6,
-   "stale": 1
+   "last": 2160.0,
+   "stale": 0
   },
   "CPPLUS": {
    "date": "2026-12-08",
@@ -81,11 +81,11 @@
    "qty0": 18,
    "cost": 81605.6856,
    "peak": 4681.8,
-   "days": 12,
+   "days": 13,
    "be": false,
    "added": false,
-   "last": 4393.8,
-   "stale": 1
+   "last": 4413.4,
+   "stale": 0
   },
   "MOTILALOFS": {
    "date": "2026-12-09",
@@ -98,11 +98,11 @@
    "qty0": 92,
    "cost": 117949.428,
    "peak": 1330.0,
-   "days": 11,
+   "days": 12,
    "be": false,
    "added": false,
-   "last": 1289.4,
-   "stale": 1
+   "last": 1295.5,
+   "stale": 0
   },
   "MBAPL": {
    "date": "2026-12-21",
@@ -115,11 +115,11 @@
    "qty0": 1,
    "cost": 197.07336,
    "peak": 197.0,
-   "days": 3,
+   "days": 4,
    "be": false,
    "added": false,
-   "last": 192.28,
-   "stale": 1
+   "last": 194.21,
+   "stale": 0
   }
  },
  "closed": [
@@ -237,7 +237,7 @@
   "PVRINOX": "2026-12-24"
  },
  "gains": -53349.873484159914,
- "done": "2026-12-25",
+ "done": "2026-12-28",
  "events": [
   [
    "2026-12-01",
@@ -450,8 +450,8 @@
   "tstop": 20,
   "cool": 10
  },
- "equity": 1005569,
- "as_of": "2026-12-24",
+ "equity": 1001592,
+ "as_of": "2026-12-28",
  "open_view": [
   {
    "symbol": "SMSPHARMA",
@@ -464,9 +464,9 @@
    "qty": 211,
    "added": false,
    "be": false,
-   "last": 505.7,
-   "r_now": 0.25,
-   "pnl_pct": 1.8
+   "last": 498.9,
+   "r_now": 0.06,
+   "pnl_pct": 0.4
   },
   {
    "symbol": "SAILIFE",
@@ -479,9 +479,9 @@
    "qty": 105,
    "added": true,
    "be": true,
-   "last": 2250.6,
-   "r_now": 3.58,
-   "pnl_pct": 19.9
+   "last": 2218.0,
+   "r_now": 3.27,
+   "pnl_pct": 18.1
   },
   {
    "symbol": "APLLTD",
@@ -509,8 +509,8 @@
    "qty": 59,
    "added": false,
    "be": true,
-   "last": 2160.6,
-   "r_now": 1.03,
+   "last": 2160.0,
+   "r_now": 1.02,
    "pnl_pct": 6.3
   },
   {
@@ -524,9 +524,9 @@
    "qty": 18,
    "added": false,
    "be": false,
-   "last": 4393.8,
-   "r_now": -0.32,
-   "pnl_pct": -2.9
+   "last": 4413.4,
+   "r_now": -0.27,
+   "pnl_pct": -2.5
   },
   {
    "symbol": "MOTILALOFS",
@@ -539,9 +539,9 @@
    "qty": 92,
    "added": false,
    "be": false,
-   "last": 1289.4,
-   "r_now": 0.12,
-   "pnl_pct": 0.8
+   "last": 1295.5,
+   "r_now": 0.2,
+   "pnl_pct": 1.3
   },
   {
    "symbol": "MBAPL",
@@ -554,12 +554,12 @@
    "qty": 1,
    "added": false,
    "be": false,
-   "last": 192.28,
-   "r_now": -0.54,
-   "pnl_pct": -2.2
+   "last": 194.21,
+   "r_now": -0.3,
+   "pnl_pct": -1.3
   }
  ],
- "alerted": "2026-12-24",
+ "alerted": "2026-12-28",
  "bench0": {
   "NIFTY500": 24389.8
  },
@@ -641,6 +641,12 @@
    1005569,
    0.56,
    -2.98
+  ],
+  [
+   "2026-12-28",
+   1001592,
+   0.16,
+   -2.68
   ]
  ]
 }

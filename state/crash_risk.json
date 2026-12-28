@@ -1,38 +1,38 @@
 {
- "date": "2026-12-24",
- "score": 46.0,
- "level": "NORMAL",
+ "date": "2026-12-28",
+ "score": 45.4,
+ "level": "LOW",
  "raw_level": "LOW",
- "meaning": "Usual ups and downs. 2007-2026: a 10% fall within a month followed ~6% of such days. No action.",
+ "meaning": "Calm. 2007-2026: a 10% NIFTY fall within a month followed only ~2% of such days (5% on an average day).",
  "drivers": [
   {
    "name": "Emerging markets vs 200-day average",
-   "risk_pct": 88.0,
-   "value": "Emerging markets -10.1% vs 200-day average"
-  },
-  {
-   "name": "NIFTY vs its 200-day average",
-   "risk_pct": 48.0,
-   "value": "NIFTY +5.3% vs 200-day average"
-  },
-  {
-   "name": "NIFTY daily swings (20-day)",
-   "risk_pct": 35.0,
-   "value": "13% yearly swing size"
+   "risk_pct": 90.0,
+   "value": "Emerging markets -11.3% vs 200-day average"
   },
   {
    "name": "US VIX (global fear)",
-   "risk_pct": 35.0,
-   "value": "US VIX 14.8"
+   "risk_pct": 47.0,
+   "value": "US VIX 16.4"
+  },
+  {
+   "name": "NIFTY vs its 200-day average",
+   "risk_pct": 46.0,
+   "value": "NIFTY +5.7% vs 200-day average"
+  },
+  {
+   "name": "NIFTY daily swings (20-day)",
+   "risk_pct": 32.0,
+   "value": "12% yearly swing size"
   },
   {
    "name": "Rupee move vs dollar (3 months)",
-   "risk_pct": 10.0,
-   "value": "Rupee stronger by 3.0% in 3 months"
+   "risk_pct": 15.0,
+   "value": "Rupee stronger by 2.3% in 3 months"
   }
  ],
  "early_warning": false,
- "breadth200": 55.0,
+ "breadth200": 56.2,
  "early_warning_text": "Off: rally is broad (or NIFTY is not near its high).",
  "levels": {
   "LOW": "<50",
@@ -41,10 +41,6 @@
   "HIGH": "80+"
  },
  "history": [
-  [
-   "2025-12-04",
-   36.5
-  ],
   [
    "2025-12-05",
    36.3
@@ -1080,15 +1076,19 @@
   [
    "2026-12-24",
    46.0
+  ],
+  [
+   "2026-12-28",
+   45.4
   ]
  ],
  "note": "Info only. Backtest 2007-2026: this score describes stress now; no free input reliably predicts a 10% fall in advance. MID 10 keeps its breadth/gold rule.",
  "vix_rule": {
   "state": "IN",
-  "vix": 12.66,
+  "vix": 12.94,
   "peak": null,
   "since": null,
-  "text": "IN: no sudden VIX jump. Exit signal if India VIX rises 5+ points in 2 days (now 12.7). Info only.",
+  "text": "IN: no sudden VIX jump. Exit signal if India VIX rises 5+ points in 2 days (now 12.9). Info only.",
   "last_events": [
    [
     "2022-01-24",
