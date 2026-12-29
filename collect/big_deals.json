@@ -1,8 +1,40 @@
 {
- "day": "2026-12-28",
- "fii_net": 1297.94,
- "dii_net": -441.85,
- "foreign_deal_net": 0.0,
- "stocks": [],
- "built": "2026-12-29T12:57"
+ "day": "2026-12-29",
+ "fii_net": 4731.02,
+ "dii_net": -2094.09,
+ "foreign_deal_net": 7.0,
+ "stocks": [
+  {
+   "symbol": "TAC",
+   "name": "TAC Infosec Limited",
+   "kind": "bulk",
+   "mine": "",
+   "sell_cr": 5.2,
+   "buy_cr": 5.9,
+   "big": false,
+   "sell": [
+    {
+     "who": "Minerva Ventures Fund",
+     "tag": "",
+     "cr": 5.2,
+     "qty": 163800,
+     "price": 315.01,
+     "pct": null,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "Birchwood Multi Stgy Fnd Openended Pcc Ltd - Birchwood Global Alpha Fund",
+     "tag": "\ud83c\udf0d",
+     "cr": 5.9,
+     "qty": 187000,
+     "price": 315.08,
+     "pct": null,
+     "funds": 1
+    }
+   ]
+  }
+ ],
+ "built": "2026-12-29T23:07"
 }
