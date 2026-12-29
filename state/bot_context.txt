@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 30 Dec 2026 01:07 IST from the nse-engine; prices are NSE closing prices of Tue 29 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 30 Dec 2026 01:48 IST from the nse-engine; prices are NSE closing prices of Tue 29 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -25,11 +25,11 @@ Warnings: Hindenburg Omen in the last 30 days
 Breadth numbers: % of top-500 above 10-DMA = 29.6; % above 20-DMA = 32.2; % above 50-DMA = 49.2; % above 200-DMA = 54.0; stocks up 4%+ today = 11.0; stocks down 4%+ today = 12.0; 5-day up/down ratio = 0.66; 10-day up/down ratio = 0.85; 52-week new highs = 21.0; 52-week new lows = 27.0; NIFTY 50 = 25274.85; NIFTY 50 200-DMA = 24023.83; NIFTY 50 % from its high = -4.0; NIFTY 50-DMA below 200-DMA = False; Hindenburg omen in last 30 days = True; Zweig breadth thrust in last 60 days = False; % of ALL NSE stocks above 200-DMA = 34.37; % of ALL NSE stocks above 50-DMA = 30.48; Market breadth momentum net % = -0.16
 MID 10 market-rule input today (2026-12-29): 54.0% of the 500 most-traded stocks above their 200-day average.
 Breadth trend, last 10 trading days (date, above_20dma_%, above_50dma_%, above_200dma_%, up_4%, down_4%, new_highs, new_lows, nifty50):
-  2026-12-15, 48.2, 61.4, 62.4, 13, 19, 37, 11, 25900.6
-  2026-12-16, 45.2, 59.4, 61.6, 10, 14, 15, 16, 25666.7
-  2026-12-17, 47.8, 60.8, 62.0, 26, 6, 38, 14, 25660.25
-  2026-12-18, 50.4, 62.6, 63.0, 35, 9, 50, 15, 25728.55
-  2026-12-21, 45.4, 58.6, 62.0, 15, 45, 26, 26, 25562.55
+  2026-12-15, 48.2, 61.4, 62.6, 13, 19, 37, 11, 25900.6
+  2026-12-16, 45.2, 59.4, 61.6, 10, 14, 15, 15, 25666.7
+  2026-12-17, 47.8, 60.8, 62.0, 26, 6, 38, 13, 25660.25
+  2026-12-18, 50.4, 62.6, 63.2, 35, 9, 50, 15, 25728.55
+  2026-12-21, 45.4, 58.6, 62.2, 15, 45, 26, 25, 25562.55
   2026-12-22, 35.4, 54.2, 57.8, 6, 40, 20, 30, 25465.2
   2026-12-23, 39.4, 54.0, 57.6, 29, 7, 25, 14, 25526.0
   2026-12-24, 33.8, 49.4, 55.0, 10, 17, 14, 22, 25280.4
@@ -84,10 +84,10 @@ Weekly sector map (latest week; sector, n, r1, r3, r1w, date, rank, rank_week_ag
   Utilities, 4, -7.27, -30.32, -2.37, 2026-12-29, 20, 20.0
 
 === MID10 ===
-MID 10 holdings after the 2026-12-29 close (paper value Rs 948,622, cash Rs 9, stocks share 100%):
+MID 10 holdings after the 2026-12-29 close (paper value Rs 1,047,192, cash Rs 9, stocks share 100%):
   symbol, bought on, buy price, close, P&L %, highest close since buy, stop level, % above stop, value Rs, today's MID 10 rank
   ACUTAAS, 2026-12-02, 4135.00, 4468.30, 8.1, 4540.00, -, -, 107736, 12
-  BOSCHLTD, 2026-12-02, 53810.00, 2800.00, -94.8, 59100.00, -, -, 5188, not ranked today (fails a rule or outside the mid-cap list)
+  BOSCHLTD, 2026-12-02, 2690.50, 2800.00, 4.1, 2955.00, -, -, 103758, not ranked today (fails a rule or outside the mid-cap list)
   CPPLUS, 2026-12-02, 4274.30, 4401.00, 3.0, 4528.50, -, -, 102655, not ranked today (fails a rule or outside the mid-cap list)
   GREAVESCOT, 2026-12-02, 346.30, 354.45, 2.4, 380.00, -, -, 102046, 17
   SAILIFE, 2026-12-02, 1877.50, 2240.00, 19.3, 2250.60, -, -, 118950, 2
@@ -261,12 +261,12 @@ MID 10 alerts sent in the last 30 days (date, symbol, kind, text):
 === PAPER ===
 Paper portfolios (latest row: date, value Rs, return %, NIFTY 500 return % over the same time, Momentum 30 return %, holdings):
   🚀 MOMENTUM 20: 2026-12-29, Rs 1039577, 3.96%, NIFTY 500 -0.38%, Momentum 30 1.22%, 20 holdings (since 2026-11-25)
-  🚀 MID 20: 2026-12-29, Rs 975676, -2.43%, NIFTY 500 -0.38%, Momentum 30 1.22%, 20 holdings (since 2026-11-25)
+  🚀 MID 20: 2026-12-29, Rs 1026228, 2.62%, NIFTY 500 -0.38%, Momentum 30 1.22%, 20 holdings (since 2026-11-25)
   🚀 MID+SMALL 20: 2026-12-29, Rs 1044320, 4.43%, NIFTY 500 -0.38%, Momentum 30 1.22%, 20 holdings (since 2026-11-25)
   🚀 QUALITY 10: 2026-12-29, Rs 1087314, 8.73%, NIFTY 500 -1.78%, Momentum 30 0.11%, 10 holdings (since 2026-11-26)
-  🚀 QUALITY 30: 2026-12-29, Rs 974382, -2.56%, NIFTY 500 -2.34%, Momentum 30 -1.14%, 30 holdings (since 2026-12-14)
-  🚀 MID 10: 2026-12-29, Rs 948622, -5.14%, NIFTY 500 -1.65%, Momentum 30 -1.30%, 10 holdings (since 2026-12-02)
-  🚀 MID 10 B: 2026-12-29, Rs 903006, -9.70%, NIFTY 500 -1.44%, Momentum 30 -0.60%, 10 holdings (since 2026-12-16)
+  🚀 QUALITY 30: 2026-12-29, Rs 1005023, 0.50%, NIFTY 500 -2.34%, Momentum 30 -1.14%, 30 holdings (since 2026-12-14)
+  🚀 MID 10: 2026-12-29, Rs 1047192, 4.72%, NIFTY 500 -1.65%, Momentum 30 -1.30%, 10 holdings (since 2026-12-02)
+  🚀 MID 10 B: 2026-12-29, Rs 994298, -0.57%, NIFTY 500 -1.44%, Momentum 30 -0.60%, 10 holdings (since 2026-12-16)
   🌱 GROWTH 10: 2026-12-29, Rs 1032440, 3.24%, NIFTY 500 -2.39%, Momentum 30 -1.90%, 10 holdings (since 2026-12-07)
   🌱 GROWTH 20: 2026-12-29, Rs 1021327, 2.13%, NIFTY 500 -2.39%, Momentum 30 -1.90%, 19 holdings (since 2026-12-07)
   🌱 GROWTH 30: 2026-12-29, Rs 1014128, 1.41%, NIFTY 500 -2.34%, Momentum 30 -1.14%, 29 holdings (since 2026-12-14)
@@ -433,7 +433,7 @@ HDFCAMC | Financial Services | 2671.00 | 0.9 | -2.1 | -1.3 | 1 | 5 | 33 | 137 | 
 LTM | Information Technology | 4066.20 | -1.1 | -2.9 | -5.9 | 8 | -35 | 35 | 135 | 152 | -4.0 | yes | 63 | not eligible: below its 200-DMA; more than 25% below its 52-week high
 BPCL | Oil Gas & Consumable Fuels | 293.30 | 0.2 | -1.2 | -4.9 | -5 | -20 | 30 | 134 | 153 | -3.5 | no | 76 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
 DLF | Realty | 780.00 | 0.0 | -1.4 | -3.2 | 26 | 14 | 31 | 132 | 154 | 19.2 | yes | 96 | MID 10 rank 39 (score 0.40)
-CUB | Financial Services | 193.30 | -2.4 | 0.2 | -17.1 | -3 | -30 | 46 | 131 | 155 | -16.1 | no | 64 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
+CUB | Financial Services | 193.30 | -2.4 | 0.2 | -17.1 | -3 | -6 | 41 | 131 | 155 | -8.0 | yes | 78 | not eligible: below its 200-DMA
 MANAPPURAM | Financial Services | 250.25 | -2.2 | 1.4 | -10.1 | -21 | -13 | 37 | 130 | 156 | -18.4 | no | 67 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
 MOTILALOFS | Financial Services | 1325.00 | 2.3 | 1.2 | 8.4 | 40 | 59 | 40 | 128 | 157 | 38.1 | yes | 100 | MID 10 rank 23 (score 0.84)
 WIPRO | Information Technology | 183.18 | -0.0 | -3.4 | -4.6 | 5 | -30 | 28 | 128 | 158 | -1.7 | yes | 67 | not eligible: below its 200-DMA; more than 25% below its 52-week high
@@ -482,8 +482,8 @@ SANSERA | Automobile and Auto Components | 5266.30 | -1.6 | -0.1 | 11.1 | 67 | 2
 DMART | Consumer Services | 3409.50 | -0.7 | -3.7 | -3.7 | -21 | -11 | 26 | 96 | 201 | -12.4 | no | 74 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
 CYIENT | Information Technology | 1392.40 | -0.5 | -4.9 | 20.4 | 57 | 22 | 38 | 94 | 202 | 38.3 | yes | 91 | MID 10 rank 22 (score 0.88)
 SYNCOMF | - | 32.21 | 12.5 | 10.3 | 34.2 | 132 | 120 | 56 | 94 | - | 82.2 | yes | 100 | not eligible: price under Rs 50
-MANKIND | Healthcare | 2828.00 | -0.5 | 1.1 | 5.2 | 15 | 34 | 29 | 94 | 203 | 16.6 | yes | 100 | MID 10 rank 38 (score 0.43)
-360ONE | Financial Services | 1295.00 | 2.0 | 2.1 | 5.3 | 19 | 15 | 30 | 93 | 204 | 16.6 | yes | 100 | MID 10 rank 44 (score 0.29)
+MANKIND | Healthcare | 2828.00 | -0.5 | 1.1 | 5.2 | 15 | 34 | 29 | 94 | 203 | 16.6 | yes | 100 | MID 10 rank 38 (score 0.42)
+360ONE | Financial Services | 1295.00 | 2.0 | 2.1 | 5.3 | 19 | 15 | 30 | 93 | 204 | 16.6 | yes | 100 | MID 10 rank 44 (score 0.28)
 RVNL | Construction | 179.80 | -1.6 | -1.2 | -5.7 | -25 | -41 | 36 | 91 | 205 | -21.6 | no | 46 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
 PVRINOX | Media Entertainment & Publication | 1577.50 | -1.0 | -5.6 | -6.1 | 60 | 48 | 33 | 90 | 206 | 30.5 | yes | 91 | MID 10 rank 13 (score 1.37)
 ZENTEC | Capital Goods | 1826.90 | -1.8 | -4.7 | 1.9 | 3 | 34 | 40 | 89 | 207 | 7.4 | yes | 90 | MID 10 rank 52 (score 0.03)
@@ -494,7 +494,7 @@ VOLTAS | Consumer Durables | 1146.70 | 0.7 | -2.5 | -3.4 | -12 | -17 | 34 | 86 |
 PFOCUS | Media Entertainment & Publication | 243.65 | -0.4 | -3.0 | 2.5 | 16 | 19 | 55 | 86 | 212 | -12.2 | no | 68 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high; too volatile (top 10% of mid caps)
 CAMS | Financial Services | 704.50 | -0.7 | -5.3 | -4.8 | -12 | -4 | 31 | 84 | 213 | -4.3 | no | 84 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
 ASTRAMICRO | Capital Goods | 1822.00 | -3.6 | -0.3 | 9.3 | 6 | 104 | 41 | 83 | 214 | 20.9 | yes | 96 | MID 10 rank 31 (score 0.63)
-ASTERDM | Healthcare | 867.00 | -0.2 | 1.5 | 14.6 | 13 | 42 | 31 | 83 | 215 | 15.7 | yes | 99 | MID 10 rank 37 (score 0.44)
+ASTERDM | Healthcare | 867.00 | -0.2 | 1.5 | 14.6 | 13 | 42 | 31 | 83 | 215 | 15.7 | yes | 99 | MID 10 rank 37 (score 0.43)
 AMBER | Consumer Durables | 6320.00 | -1.1 | -1.6 | -6.6 | -17 | -4 | 43 | 82 | 216 | -11.8 | no | 71 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
 SKYGOLD | Consumer Durables | 907.60 | 0.7 | 0.3 | 8.2 | 82 | 184 | 52 | 81 | 217 | 34.6 | yes | 86 | not eligible: too volatile (top 10% of mid caps)
 MFSL | Financial Services | 1406.00 | 0.3 | -1.4 | -1.3 | -13 | -15 | 30 | 81 | 218 | -7.2 | no | 75 | not eligible: below its 200-DMA; 50-DMA below 200-DMA
@@ -531,7 +531,7 @@ SHILPAMED | Healthcare | 985.25 | -0.4 | 2.0 | 16.4 | 72 | 204 | 45 | 68 | 245 |
 DELHIVERY | Services | 459.70 | 0.6 | -1.1 | 0.2 | -1 | 15 | 29 | 67 | 246 | 2.2 | no | 88 | not eligible: 50-DMA below 200-DMA
 IRFC | Financial Services | 75.42 | -1.8 | -1.3 | -8.3 | -18 | -32 | 30 | 67 | 247 | -14.8 | no | 56 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
 SHADOWFAX | Services | 322.25 | 3.1 | -1.2 | 3.0 | 46 | - | 47 | 66 | - | 39.6 | yes | 97 | MID 10 rank 14 (score 1.32)
-POONAWALLA | Financial Services | 518.40 | -0.9 | -3.6 | 4.7 | 18 | 17 | 37 | 66 | 248 | 15.1 | yes | 96 | MID 10 rank 49 (score 0.17)
+POONAWALLA | Financial Services | 518.40 | -0.9 | -3.6 | 4.7 | 18 | 17 | 37 | 66 | 248 | 15.1 | yes | 96 | MID 10 rank 49 (score 0.16)
 COHANCE | Healthcare | 590.40 | -1.6 | 6.3 | 18.7 | 29 | 12 | 51 | 65 | 249 | 34.6 | yes | 98 | MID 10 rank 50 (score 0.15)
 RECLTD | Financial Services | 279.50 | -0.5 | 0.1 | -5.3 | -23 | -16 | 29 | 65 | 250 | -14.9 | no | 73 | not eligible: below its 200-DMA; 50-DMA below 200-DMA; more than 25% below its 52-week high
 PARAGMILK | - | 352.10 | 1.8 | -7.1 | 9.5 | 51 | 16 | 52 | 64 | 251 | 38.9 | yes | 90 | not eligible: not a mid cap (size rank 251; small cap)
