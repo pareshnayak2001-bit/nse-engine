@@ -152,6 +152,7 @@ def paper(C, H, L, Op, S, t):
     kind = B.get('exit', EXIT)
     Cf = C.ffill(limit=5); H = H.reindex_like(C).fillna(Cf); L = L.reindex_like(C).fillna(Cf); Op = Op.reindex_like(C).fillna(Cf.shift(1))
     days = [d for d in C.index if d > pd.Timestamp(B['start']) and (B['done'] is None or d > pd.Timestamp(B['done']))]
+    for s, ps in B['open'].items(): core.adjust_position(ps, s, t)
     for d in days:
         i = C.index.get_loc(d)
         # 1) manage open positions

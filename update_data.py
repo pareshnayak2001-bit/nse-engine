@@ -42,6 +42,9 @@ def yf_fallback(c, d):
             for t in cl.columns:
                 v = cl[t].dropna()
                 if len(v): rows.append((pd.Timestamp(d), t[:-3], float(v.iloc[-1]), float(A[t[:-3]].dropna().iloc[-1]), float(v.iloc[-1] * vo[t].fillna(0).iloc[-1])))
+        # 30 Dec 2026: on a market holiday (25 Dec) Yahoo repeats the last close; that made a fake trading day in the books
+        if rows and sum(abs(r[2] - r[3]) < 1e-3 * r[3] for r in rows) > 0.7 * len(rows):
+            core.log.warning('%s: yfinance only repeats the last closes (market holiday); no stand-in made', d); return
         if rows:
             pd.DataFrame(rows, columns=['date', 'SYMBOL', 'CLOSE', 'PREVCLOSE', 'TOTTRDVAL']).to_csv(core.raw_path(c, d).replace('.csv.gz', '.yf.csv.gz'), index=False)
             core.log.warning('used yfinance fallback for %s (%d stocks); will be replaced by the bhavcopy when published', d, len(rows))
@@ -77,6 +80,19 @@ def update_prices(c):
         elif d < today or dt.datetime.now().hour >= 22:
             yf_fallback(c, d)
     core.log.info('prices: %d new day(s); last stored %s', n, last_stored(c))
+
+def update_splits(c, days=7):
+    """state/splits.csv: every NSE split and bonus with its ex-date, from the exchange's daily PR file (lists the coming week too)."""
+    dp = core.state_path(c, 'splits_done.txt'); done = set(open(dp).read().split()) if os.path.exists(dp) else set()
+    S = core.load_splits(); n0 = len(S); today = dt.date.today()
+    for d in weekdays(today - dt.timedelta(days=days), today):
+        if str(d) in done: continue
+        try: raw = core.http_get(f'https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR{d:%d%m%y}.zip'); B = core.parse_bc(raw) if raw else None
+        except Exception as e: core.log.warning('split list %s: %s', d, e); continue
+        if B is None: continue
+        S = core.merge_bc(S, B, d); done.add(str(d)); time.sleep(0.5)
+    core.save_splits(S); open(dp, 'w').write('\n'.join(sorted(done)[-30:]))
+    core.log.info('splits / bonuses: %d on file (%+d)', len(S), len(S) - n0)
 
 def update_index(c):
     I = core.load_index(c); today = dt.date.today()
@@ -128,5 +144,8 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--fundamentals', action='store_true'); ap.add_argument('--seed-bhav')
     a = ap.parse_args(); c = core.cfg(); core.setup_logging(c, 'update_data')
     if a.seed_bhav: seed(c, a.seed_bhav)
-    update_prices(c); update_index(c); prune(c)
+    update_prices(c)
+    try: update_splits(c)
+    except Exception as e: core.log.error('split list failed (the price-gap check still runs): %s', e)
+    update_index(c); prune(c)
     if a.fundamentals: update_fundamentals(c)

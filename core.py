@@ -121,10 +121,92 @@ def corporate_factors(c, C):
         known = pd.concat([known, pd.DataFrame(rows, columns=known.columns)], ignore_index=True)
         known.to_csv(cp, index=False)
         log.info('corporate actions: checked %d new gap(s)', len(rows))
-    f = pd.DataFrame(1.0, index=C.index, columns=C.columns)
+    f = pd.DataFrame(1.0, index=C.index, columns=C.columns); ev = {}
     for _, k in known[known['factor'] != 1.0].iterrows():
-        if k['date'] in f.index and k['symbol'] in f.columns: f.at[k['date'], k['symbol']] = k['factor']
+        if k['date'] in f.index and k['symbol'] in f.columns:
+            f.at[k['date'], k['symbol']] = k['factor']
+            if k['source'] != 'ratio': ev[(k['symbol'], k['date'])] = float(k['factor'])   # a guessed ratio is good enough for a chart, not for a book's share count
+    # 30 Dec 2026: NSE's own split / bonus list (state/splits.csv) beats the price-gap guess, and catches small bonuses (1:4, 1:5) that never look like a gap
+    for k in load_splits(c).itertuples():
+        if k.symbol not in C.columns or str(k.purpose).startswith(PRICE_CHECK): continue
+        x = C[k.symbol]; after = x.index[(x.index >= k.ex_date) & x.notna()]; before = x[x.index < k.ex_date].dropna()
+        if not len(after) or not len(before): continue
+        d = after[0]; left = float(x[d]) / float(before.iloc[-1]) / k.factor        # the day's real move once the split is taken out
+        if not 0.65 < left < 1.5:
+            log.warning('%s: NSE lists "%s" for %s but the price does not fit (%.2f -> %.2f); ignored', k.symbol, k.purpose, k.ex_date.date(), before.iloc[-1], x[d]); BAD.add((k.symbol, k.ex_date)); continue
+        f.at[d, k.symbol] = k.factor; ev[(k.symbol, d)] = float(k.factor)
+    EVENTS.clear(); AS_OF['day'] = C.index[-1]
+    for (s, d), v in sorted(ev.items()): EVENTS.setdefault(s, []).append((d, v))
     return f
+
+# ───────────────────────── splits and bonuses (30 Dec 2026: BOSCHLTD 1 share -> 20 left the books with the old share count) ─────────────────────────
+EVENTS = {}                       # {symbol: [(first trading day on the new price, price factor)]}, filled by corporate_factors
+BAD = set()                       # listed by NSE but the price never moved (withdrawn, wrong entry): nobody uses these
+PRICE_CHECK = 'price check'       # purpose text of an event NSE's list did not have but the price history shows (Yahoo)
+EQUITY_SERIES = {'EQ', 'BE', 'BZ', 'SM', 'ST', 'SZ'}
+
+def split_factor_of(purpose):
+    """Price factor of an NSE corporate-action text: 'BONUS 3:1' -> 0.25, 'FVSPLT FRM RS 10 TO RS 2' -> 0.2, anything else -> None."""
+    p = re.sub(r'\s+', ' ', str(purpose).upper()); out = 1.0
+    if re.search(r'NCRPS|PREF|DEB|NCD|DVR', p): return None         # a bonus of another security leaves the share count alone
+    for a, b in re.findall(r'BONUS[^0-9]{0,12}(\d+)\s*:\s*(\d+)', p): out *= int(b) / (int(a) + int(b))
+    m = re.search(r'(?:FV ?SPL|SPLIT)\D*(\d+(?:\.\d+)?)\D+?TO\D*(\d+(?:\.\d+)?)', p)
+    if m and float(m[1]) > 0 and float(m[2]) > 0: out *= float(m[2]) / float(m[1])
+    return out if abs(out - 1) > 1e-9 else None
+
+def parse_bc(raw):
+    """Splits and bonuses in one day's NSE 'PR' zip (its bc*.csv lists that day's and the next week's ex-dates)."""
+    z = zipfile.ZipFile(io.BytesIO(raw)); n = [x for x in z.namelist() if re.match(r'bc\d+\.csv$', os.path.basename(x), re.I)]
+    if not n: return None
+    x = pd.read_csv(io.BytesIO(z.read(n[0])), dtype=str).fillna(''); x.columns = [k.strip().upper() for k in x.columns]
+    for k in x: x[k] = x[k].str.strip()
+    x = x[x['SERIES'].isin(EQUITY_SERIES)].drop_duplicates(['SYMBOL', 'EX_DT', 'PURPOSE'])
+    iso = pd.to_datetime(x['EX_DT'], format='%Y-%m-%d', errors='coerce')           # NSE wrote dd/mm/yyyy until mid-2026
+    x = x.assign(factor=x['PURPOSE'].map(split_factor_of), ex_date=iso.fillna(pd.to_datetime(x['EX_DT'], format='%d/%m/%Y', errors='coerce'))).dropna(subset=['factor', 'ex_date'])
+    return pd.DataFrame([{'symbol': s, 'ex_date': d, 'factor': g['factor'].prod(), 'purpose': ' + '.join(sorted(g['PURPOSE']))}
+                         for (s, d), g in x.groupby(['SYMBOL', 'ex_date'])], columns=SPLIT_COLS)
+
+SPLIT_COLS = ['symbol', 'ex_date', 'factor', 'purpose']
+def load_splits(c=None):
+    p = paper_path('splits.csv')
+    S = pd.read_csv(p, parse_dates=['ex_date']) if os.path.exists(p) else pd.DataFrame(columns=SPLIT_COLS)
+    if c is not None and len(S):                                     # follow renamed symbols, like the price files
+        for _, r in symbol_changes(c).iterrows():
+            m = (S['symbol'] == r['old']) & (S['ex_date'] < r['eff'])
+            if m.any(): S.loc[m, 'symbol'] = r['new']
+    return S
+
+def save_splits(S):
+    S = S.drop_duplicates(['symbol', 'ex_date'], keep='last').sort_values(['ex_date', 'symbol'])
+    S.assign(ex_date=pd.to_datetime(S['ex_date']).dt.strftime('%Y-%m-%d'), factor=S['factor'].astype(float).round(8)).to_csv(paper_path('splits.csv'), index=False)
+
+def merge_bc(S, B, d):
+    """Add day d's list to the store. Dates after d are taken from this newest list only, so a postponed split does not stay behind."""
+    return pd.concat([S[pd.to_datetime(S['ex_date']) <= pd.Timestamp(d)], B], ignore_index=True).drop_duplicates(['symbol', 'ex_date'], keep='last')
+
+def adj_price(sym, since, price, until=None):
+    """A price paid on day `since`, restated for the splits / bonuses that came after it (up to day `until`), so it compares with today's price."""
+    if price is None or pd.isna(price): return price
+    p = paper_path('splits.csv'); k = os.path.getmtime(p) if os.path.exists(p) else None
+    if _ADJ.get('at') != k: _ADJ.update(at=k, m={s: list(zip(g['ex_date'], g['factor'])) for s, g in load_splits().groupby('symbol')})
+    a = pd.to_datetime(since, errors='coerce'); b = pd.Timestamp(until) if until is not None else AS_OF.get('day', pd.Timestamp.now())
+    if pd.isna(a): return price
+    for d, v in _ADJ['m'].get(sym, []):
+        if a < d <= b and (sym, d) not in BAD: price = float(price) * v
+    return price
+_ADJ = {}
+AS_OF = {}                        # {'day': last day of the loaded prices}: a split that starts tomorrow does not touch today's numbers
+
+def adjust_position(ps, sym, t):
+    """Swing paper books (tight setups, NITIN 9): restate one open position for splits since it was bought. Each event is applied once."""
+    for d, v in EVENTS.get(sym, []):
+        ds = str(d.date())
+        if not str(ps['date']) < ds <= str(pd.Timestamp(t).date()) or ds in ps.get('splits', []): continue
+        for k in ('qty', 'qty0'):
+            if k in ps: ps[k] = int(round(ps[k] / v))
+        for k in ('entry', 'stop', 'stop0', 'r', 'peak', 'last'):
+            if ps.get(k) is not None: ps[k] = ps[k] * v
+        ps.setdefault('splits', []).append(ds); log.info('%s: %s split / bonus applied to the open position', sym, ds)
 
 # ───────────────────────── NSE daily index closes ─────────────────────────
 IDX = {'nifty 50': 'NIFTY50', 'nifty 500': 'NIFTY500', 'nifty200 momentum 30': 'MOM30'}
@@ -335,7 +417,7 @@ def gold_price(t, sym='GOLDBEES'):
             y = yf.download(sym + '.NS', period='3mo', auto_adjust=False, progress=False)['Close'].squeeze().dropna()
             y.index = pd.to_datetime(y.index).tz_localize(None); _gold[sym] = y
         except Exception as e:
-            log.warning('gold price %s failed: %s', sym, e); _gold[sym] = pd.Series(dtype=float)
+            log.warning('gold price %s failed: %s', sym, e); _gold[sym] = pd.Series(dtype=float, index=pd.DatetimeIndex([]))   # an empty list with dates, so a Yahoo outage can't stop a rebalance
     y = _gold[sym]; y = y[y.index <= pd.Timestamp(t)]
     return float(y.iloc[-1]) if len(y) else None
 

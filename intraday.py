@@ -4,7 +4,7 @@ Live price (Yahoo, ~15 min delayed): down >= 12% vs yesterday's close, or >= 20%
 Today's NSE announcements with red-flag words (same list as alerts.py) -> Telegram.
 Never sells: the weekly SuperTrend exit stays the rule. Each alert is sent once (state/intraday_sent.json)."""
 import os, json, datetime as dt
-import pandas as pd
+import numpy as np, pandas as pd
 import core, outputs, alerts
 
 def main():
@@ -20,13 +20,16 @@ def main():
     import yfinance as yf
     tick = {s: s + '.NS' for s in syms}
     y = yf.download(list(tick.values()), period='10d', interval='1d', auto_adjust=False, progress=False, group_by='ticker', threads=True)
-    live_day = None
+    live_day = None; SPL = {s: list(zip(g['ex_date'], g['factor'])) for s, g in core.load_splits().groupby('symbol')}
     for s, tk in tick.items():
         try:
             cl = (y[tk]['Close'] if isinstance(y.columns, pd.MultiIndex) else y['Close']).dropna()
             if len(cl) < 5: continue
             if cl.index[-1].date() != today: continue          # market closed / no live bar yet
             live_day = today
+            for d0, v in SPL.get(s, []):          # split / bonus in these days and Yahoo has not restated the older closes yet: not a crash
+                k = next((i for i in range(1, len(cl)) if cl.index[i].tz_localize(None).normalize() >= d0 > cl.index[i - 1].tz_localize(None).normalize()), None)
+                if k and abs(np.log(cl.iloc[k] / cl.iloc[k - 1] / v)) < abs(np.log(cl.iloc[k] / cl.iloc[k - 1])): cl = pd.concat([cl.iloc[:k] * v, cl.iloc[k:]])
             now, prev, p3 = float(cl.iloc[-1]), float(cl.iloc[-2]), float(cl.iloc[-4])
             r1, r3 = now / prev - 1, now / p3 - 1
             core.log.info('%s %.2f (%+.1f%% today, %+.1f%% 3d)', s, now, 100 * r1, 100 * r3)

@@ -167,7 +167,7 @@ def daily_summary(c, P, st, syms, A, t, dist, new, name='MID 10'):
         for lp in st.get('logs') or [os.path.join(core.HERE, core.paper_file(P, 'paper_log.csv'))]:
             if os.path.exists(lp):
                 g = pd.read_csv(lp); g = g[g['action'].astype(str).str.upper() == 'BUY']
-                cost.update(g.groupby('symbol')['exec_price'].last().to_dict())
+                cost.update({r.symbol: core.adj_price(r.symbol, r.exec_date, r.exec_price) for r in g.itertuples()})
         val = float(st.get('cash', 0)) + float(st.get('gold_units', 0) or 0) * float(st.get('gold_px') or 0)
         rows = []
         for s_ in sorted(units, key=lambda x: dist.get(x, (9, 0))[0]):

@@ -137,8 +137,8 @@ def mid10_text(c, F, t, P):
         ranked = core.momentum_scores(F, t, c, P); rk = {s: i + 1 for i, s in enumerate(ranked.index)}
         for s, u in sorted(units.items()):
             cl = price(s); pk = (st.get('peak') or {}).get(s)
-            buy = log[(log['symbol'] == s) & (log['action'] == 'BUY')]['exec_price'].tail(1) if len(log) else []
-            bp = float(buy.iloc[-1]) if len(buy) else None
+            buy = log[(log['symbol'] == s) & (log['action'] == 'BUY')].tail(1) if len(log) else []
+            bp = float(core.adj_price(s, buy['exec_date'].iloc[-1], float(buy['exec_price'].iloc[-1]))) if len(buy) else None
             lvl = pk * (1 - ts) if (pk and ts and s != gold) else None
             L.append('  ' + ', '.join([s, (st.get('bought') or {}).get(s, '-') or '-', f(bp, 2), f(cl, 2), f((cl / bp - 1) if cl and bp else None, 1, True),
                                        f(pk, 2), f(lvl, 2), f((cl / lvl - 1) if cl and lvl else None, 1, True), f(u * cl if cl else None, 0),
