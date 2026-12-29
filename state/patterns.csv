@@ -1,688 +1,674 @@
 symbol,pattern,close,pivot,to_pivot,detail,r6,cr_day,date,tight,days,hits
-SETL,3 weeks tight,556.95,580.0,4.1,last 3 weekly closes within 1.4%,148.4,30.2,2026-12-28,1.38,,5
-JSWSTEEL,3 weeks tight,1309.9,1360.6,3.9,last 3 weekly closes within 1.2%,6.4,170.9,2026-12-28,1.21,,5
-APOLLOTYRE,3 weeks tight,437.3,464.75,6.3,last 3 weekly closes within 0.7%,3.7,31.3,2026-12-28,0.73,,5
-SAMBHV,3 weeks tight,182.29,190.68,4.6,last 3 weekly closes within 0.9%,61.6,20.4,2026-12-28,0.88,,4
-GLAND,3 weeks tight,3338.6,3531.0,5.8,last 3 weekly closes within 0.7%,43.5,80.4,2026-12-28,0.7,,4
-CRAFTSMAN,3 weeks tight,13375.0,13830.0,3.4,last 3 weekly closes within 0.9%,42.5,35.3,2026-12-28,0.87,,4
-MEESHO,3 weeks tight,268.4,278.45,3.7,last 3 weekly closes within 1.2%,42.5,284.7,2026-12-28,1.17,,4
-HONASA,3 weeks tight,574.3,584.2,1.7,last 3 weekly closes within 0.5%,38.1,68.7,2026-12-28,0.53,,4
-INOXINDIA,3 weeks tight,2678.8,2783.9,3.9,last 3 weekly closes within 0.4%,34.7,52.1,2026-12-28,0.42,,4
-HINDOILEXP,3 weeks tight,210.6,242.8,15.3,last 3 weekly closes within 0.5%,31.2,9.0,2026-12-28,0.48,,4
-IGIL,3 weeks tight,458.95,507.35,10.5,last 3 weekly closes within 1.3%,30.3,57.0,2026-12-28,1.31,,4
-CPPLUS,3 weeks tight,4413.4,4681.8,6.1,last 3 weekly closes within 0.9%,22.0,62.4,2026-12-28,0.95,,4
-FSL,3 weeks tight,294.55,310.15,5.3,last 3 weekly closes within 1.0%,20.7,19.3,2026-12-28,1.03,,4
-JUBLPHARMA,3 weeks tight,1170.35,1214.65,3.8,last 3 weekly closes within 1.3%,20.3,17.2,2026-12-28,1.32,,4
-AGARWALEYE,3 weeks tight,581.8,591.95,1.7,last 3 weekly closes within 0.6%,20.2,12.8,2026-12-28,0.58,,4
-ASTERDM,3 weeks tight,869.1,901.3,3.7,last 3 weekly closes within 1.2%,12.9,87.9,2026-12-28,1.24,,4
-BHEL,3 weeks tight,453.4,459.9,1.4,last 3 weekly closes within 0.7%,12.5,329.5,2026-12-28,0.69,,4
-ABB,3 weeks tight,7550.0,7808.0,3.4,last 3 weekly closes within 0.8%,8.4,163.6,2026-12-28,0.83,,4
-IOC,3 weeks tight,146.98,149.7,1.9,last 3 weekly closes within 1.3%,0.5,161.2,2026-12-28,1.35,,4
-TRENT,3 weeks tight,3211.0,3373.3,5.1,last 3 weekly closes within 0.5%,-1.1,253.6,2026-12-28,0.47,,4
-HINDPETRO,3 weeks tight,393.95,400.05,1.5,last 3 weekly closes within 0.2%,-4.6,123.3,2026-12-28,0.24,,4
-FORTIS,3 weeks tight,918.0,931.95,1.5,last 3 weekly closes within 1.1%,-5.9,107.4,2026-12-28,1.13,,4
-MBAPL,3 weeks tight,194.21,197.12,1.5,last 3 weekly closes within 1.2%,69.6,9.7,2026-12-28,1.24,,3
-GLENMARK,3 weeks tight,3271.3,3355.2,2.6,last 3 weekly closes within 1.4%,50.0,258.8,2026-12-28,1.41,,3
-INDGN,3 weeks tight,711.05,726.5,2.2,last 3 weekly closes within 1.3%,34.9,32.8,2026-12-28,1.34,,3
-AUROPHARMA,3 weeks tight,1931.1,1978.0,2.4,last 3 weekly closes within 0.1%,26.2,208.1,2026-12-28,0.13,,3
-MANKIND,3 weeks tight,2840.8,2864.7,0.8,last 3 weekly closes within 1.1%,14.4,99.4,2026-12-28,1.08,,3
-CEMPRO,3 weeks tight,1383.4,1431.8,3.5,last 3 weekly closes within 0.7%,13.9,21.6,2026-12-28,0.67,,3
-M&M,3 weeks tight,3452.0,3542.0,2.6,last 3 weekly closes within 0.6%,12.6,561.8,2026-12-28,0.58,,3
-PRESTIGE,3 weeks tight,1674.9,1825.3,9.0,last 3 weekly closes within 1.1%,8.7,107.8,2026-12-28,1.15,,3
-GOKEX,3 weeks tight,921.75,985.0,6.9,last 3 weekly closes within 1.4%,7.3,89.4,2026-12-28,1.36,,3
-ABBOTINDIA,3 weeks tight,26740.0,27990.0,4.7,last 3 weekly closes within 1.4%,4.5,10.2,2026-12-28,1.4,,3
-MRF,3 weeks tight,131390.0,132500.0,0.8,last 3 weekly closes within 1.0%,1.0,34.5,2026-12-28,1.02,,3
-PIDILITIND,3 weeks tight,1595.2,1653.0,3.6,last 3 weekly closes within 1.3%,1.0,112.9,2026-12-28,1.33,,3
-CHOLAFIN,3 weeks tight,1753.0,1811.9,3.4,last 3 weekly closes within 1.0%,-2.2,227.3,2026-12-28,0.99,,3
-MANIPALHOS,3 weeks tight,795.5,840.9,5.7,last 3 weekly closes within 1.3%,,49.1,2026-12-28,1.35,,2
-ETERNAL,3 weeks tight,412.15,414.0,0.4,last 3 weekly closes within 1.2%,60.8,800.2,2026-12-28,1.21,,2
-ANTHEM,3 weeks tight,1067.9,1109.0,3.8,last 3 weekly closes within 1.3%,38.9,53.2,2026-12-28,1.34,,2
-LTTS,3 weeks tight,4497.5,4768.1,6.0,last 3 weekly closes within 1.0%,35.4,40.5,2026-12-28,1.02,,2
-PETRONET,3 weeks tight,344.8,353.4,2.5,last 3 weekly closes within 1.4%,19.8,84.7,2026-12-28,1.42,,2
-ALEMBICLTD,3 weeks tight,110.14,115.34,4.7,last 3 weekly closes within 0.9%,19.3,6.7,2026-12-28,0.94,,2
-LMW,3 weeks tight,18428.0,19475.0,5.7,last 3 weekly closes within 1.1%,15.1,8.7,2026-12-28,1.08,,2
-MOTHERSON,3 weeks tight,166.12,174.98,5.3,last 3 weekly closes within 1.3%,14.9,291.6,2026-12-28,1.31,,2
-EICHERMOT,3 weeks tight,8439.5,8530.0,1.1,last 3 weekly closes within 1.2%,11.5,303.4,2026-12-28,1.24,,2
-BAJFINANCE,3 weeks tight,1089.7,1112.9,2.1,last 3 weekly closes within 1.3%,10.0,639.4,2026-12-28,1.35,,2
-INDUSINDBK,3 weeks tight,1010.0,1029.65,1.9,last 3 weekly closes within 0.5%,8.9,233.8,2026-12-28,0.54,,2
-NHPC,3 weeks tight,77.26,79.75,3.2,last 3 weekly closes within 1.4%,-2.6,50.8,2026-12-28,1.37,,2
-MGL,3 weeks tight,1118.8,1128.0,0.8,last 3 weekly closes within 0.2%,-6.5,11.7,2026-12-28,0.2,,2
-POLICYBZR,3 weeks tight,1239.0,1268.4,2.4,last 3 weekly closes within 1.0%,-24.3,262.0,2026-12-28,1.0,,2
-PPLPHARMA,3 weeks tight,270.03,276.4,2.4,last 3 weekly closes within 1.4%,56.6,110.6,2026-12-28,1.37,,1
-BEML,3 weeks tight,2411.7,2607.0,8.1,last 3 weekly closes within 1.4%,37.6,125.6,2026-12-28,1.41,,1
-ICICIBANK,3 weeks tight,1646.0,1683.0,2.2,last 3 weekly closes within 1.0%,19.8,1696.9,2026-12-28,0.97,,1
-SURAKSHA,3 weeks tight,315.1,320.95,1.9,last 3 weekly closes within 1.4%,15.9,7.1,2026-12-28,1.38,,1
-AXISBANK,3 weeks tight,1394.0,1481.0,6.2,last 3 weekly closes within 0.9%,0.7,726.6,2026-12-28,0.86,,1
-SYNGENE,3 weeks tight,445.65,472.0,5.9,last 3 weekly closes within 0.9%,0.6,24.6,2026-12-28,0.89,,1
-GRASIM,3 weeks tight,3126.9,3230.0,3.3,last 3 weekly closes within 0.4%,-0.0,187.8,2026-12-28,0.43,,1
-HINDALCO,3 weeks tight,918.0,939.95,2.4,last 3 weekly closes within 0.8%,-6.0,420.5,2026-12-28,0.82,,1
-YATRA,3 weeks tight,102.01,104.85,2.8,last 3 weekly closes within 0.5%,-7.1,13.2,2026-12-28,0.45,,1
-POWERGRID,3 weeks tight,269.7,271.0,0.5,last 3 weekly closes within 1.2%,-7.3,199.6,2026-12-28,1.22,,1
-RAINBOW,3 weeks tight,1313.1,1379.8,5.1,last 3 weekly closes within 1.4%,-8.4,23.7,2026-12-28,1.45,,1
-ICICIGI,3 weeks tight,1665.9,1722.4,3.4,last 3 weekly closes within 1.0%,-8.5,84.4,2026-12-28,0.95,,1
-ICICILIFE,3 weeks tight,450.0,479.5,6.6,last 3 weekly closes within 1.0%,-9.3,39.8,2026-12-28,1.03,,1
-AUBANK,3 weeks tight,960.5,990.0,3.1,last 3 weekly closes within 0.9%,-10.0,177.7,2026-12-28,0.88,,1
-ERIS,3 weeks tight,1305.0,1345.0,3.1,last 3 weekly closes within 1.0%,-11.0,5.9,2026-12-28,0.98,,1
-SCHAEFFLER,3 weeks tight,3707.4,3830.9,3.3,last 3 weekly closes within 0.4%,-11.4,28.8,2026-12-28,0.43,,1
-MFSL,3 weeks tight,1402.3,1455.0,3.8,last 3 weekly closes within 1.2%,-15.6,86.3,2026-12-28,1.25,,1
-BAYERCROP,3 weeks tight,3439.6,3500.0,1.8,last 3 weekly closes within 0.2%,-18.1,8.4,2026-12-28,0.16,,1
-BDL,3 weeks tight,1104.0,1184.0,7.2,last 3 weekly closes within 1.4%,-20.2,110.1,2026-12-28,1.41,,1
-PACEDIGITK,3 weeks tight,168.49,176.9,5.0,last 3 weekly closes within 1.2%,-20.8,10.4,2026-12-28,1.17,,1
-CROMPTON,3 weeks tight,214.41,228.72,6.7,last 3 weekly closes within 1.3%,-22.1,163.5,2026-12-28,1.34,,1
-ASTRAZEN,3 weeks tight,6228.0,6340.5,1.8,last 3 weekly closes within 1.5%,-26.2,9.4,2026-12-28,1.48,,1
-JSWSTEEL,Accumulation,1309.9,1360.6,3.9,"up-day volume 1.5x down-day volume over 50 days, base 6% deep",6.4,170.9,2026-12-28,1.51,,5
-APOLLOTYRE,Accumulation,437.3,464.75,6.3,"up-day volume 1.7x down-day volume over 50 days, base 12% deep",3.7,31.3,2026-12-28,1.68,,5
-KALYANKJIL,Accumulation,713.9,734.0,2.8,"up-day volume 2.3x down-day volume over 50 days, base 16% deep",89.8,645.0,2026-12-28,2.32,,4
-SAMBHV,Accumulation,182.29,190.68,4.6,"up-day volume 1.5x down-day volume over 50 days, base 18% deep",61.6,20.4,2026-12-28,1.54,,4
-GLAND,Accumulation,3338.6,3533.9,5.8,"up-day volume 1.7x down-day volume over 50 days, base 9% deep",43.5,80.4,2026-12-28,1.65,,4
-CRAFTSMAN,Accumulation,13375.0,13830.0,3.4,"up-day volume 1.8x down-day volume over 50 days, base 18% deep",42.5,35.3,2026-12-28,1.83,,4
-MEESHO,Accumulation,268.4,278.45,3.7,"up-day volume 2.1x down-day volume over 50 days, base 11% deep",42.5,284.7,2026-12-28,2.12,,4
-HONASA,Accumulation,574.3,584.2,1.7,"up-day volume 2.9x down-day volume over 50 days, base 13% deep",38.1,68.7,2026-12-28,2.85,,4
-ASAHIINDIA,Accumulation,1146.0,1249.8,9.1,"up-day volume 2.5x down-day volume over 50 days, base 10% deep",33.6,10.8,2026-12-28,2.49,,4
-HINDOILEXP,Accumulation,210.6,242.8,15.3,"up-day volume 4.5x down-day volume over 50 days, base 19% deep",31.2,9.0,2026-12-28,4.5,,4
-IGIL,Accumulation,458.95,507.35,10.5,"up-day volume 3.8x down-day volume over 50 days, base 19% deep",30.3,57.0,2026-12-28,3.84,,4
-DLF,Accumulation,780.0,816.0,4.6,"up-day volume 1.6x down-day volume over 50 days, base 7% deep",26.2,138.9,2026-12-28,1.63,,4
-MINDACORP,Accumulation,820.15,835.1,1.8,"up-day volume 3.1x down-day volume over 50 days, base 17% deep",22.7,22.5,2026-12-28,3.11,,4
-FSL,Accumulation,294.55,310.15,5.3,"up-day volume 1.8x down-day volume over 50 days, base 12% deep",20.7,19.3,2026-12-28,1.84,,4
-MEDANTA,Accumulation,1591.5,1620.0,1.8,"up-day volume 1.6x down-day volume over 50 days, base 13% deep",20.7,42.3,2026-12-28,1.57,,4
-METROPOLIS,Accumulation,662.05,673.95,1.8,"up-day volume 2.0x down-day volume over 50 days, base 17% deep",19.7,21.2,2026-12-28,2.04,,4
-ASTERDM,Accumulation,869.1,901.3,3.7,"up-day volume 2.1x down-day volume over 50 days, base 20% deep",12.9,87.9,2026-12-28,2.07,,4
-PWL,Accumulation,140.44,150.77,7.4,"up-day volume 2.5x down-day volume over 50 days, base 13% deep",12.2,62.2,2026-12-28,2.52,,4
-KPRMILL,Accumulation,1235.0,1277.0,3.4,"up-day volume 1.6x down-day volume over 50 days, base 9% deep",1.4,42.1,2026-12-28,1.57,,4
-IOC,Accumulation,146.98,151.84,3.3,"up-day volume 2.2x down-day volume over 50 days, base 7% deep",0.5,161.2,2026-12-28,2.17,,4
-HINDPETRO,Accumulation,393.95,400.05,1.5,"up-day volume 1.8x down-day volume over 50 days, base 8% deep",-4.6,123.3,2026-12-28,1.8,,4
-DELHIVERY,Accumulation,457.0,481.0,5.3,"up-day volume 2.0x down-day volume over 50 days, base 6% deep",-5.0,70.3,2026-12-28,1.99,,4
-FORTIS,Accumulation,918.0,931.95,1.5,"up-day volume 1.8x down-day volume over 50 days, base 14% deep",-5.9,107.4,2026-12-28,1.81,,4
-LUMAXTECH,Accumulation,2719.0,2774.7,2.0,"up-day volume 2.3x down-day volume over 50 days, base 19% deep",80.7,27.9,2026-12-28,2.33,,3
-SANSERA,Accumulation,5349.8,5500.0,2.8,"up-day volume 2.1x down-day volume over 50 days, base 17% deep",70.0,96.8,2026-12-28,2.06,,3
-KMEW,Accumulation,741.9,769.0,3.7,"up-day volume 1.7x down-day volume over 50 days, base 12% deep",60.1,24.3,2026-12-28,1.73,,3
-WELSPUNLIV,Accumulation,265.0,302.85,14.3,"up-day volume 4.6x down-day volume over 50 days, base 18% deep",56.0,72.7,2026-12-28,4.65,,3
-JYOTICNC,Accumulation,1183.5,1222.9,3.3,"up-day volume 2.4x down-day volume over 50 days, base 17% deep",52.2,51.3,2026-12-28,2.44,,3
-APLLTD,Accumulation,1176.0,1205.0,2.5,"up-day volume 2.2x down-day volume over 50 days, base 17% deep",50.6,34.3,2026-12-28,2.23,,3
-FLUOROCHEM,Accumulation,5519.9,5750.0,4.2,"up-day volume 1.9x down-day volume over 50 days, base 18% deep",41.2,66.5,2026-12-28,1.95,,3
-LENSKART,Accumulation,717.25,752.0,4.8,"up-day volume 2.4x down-day volume over 50 days, base 7% deep",38.9,227.5,2026-12-28,2.42,,3
-KDDL,Accumulation,4467.4,4895.5,9.6,"up-day volume 1.8x down-day volume over 50 days, base 12% deep",38.5,17.0,2026-12-28,1.8,,3
-INDGN,Accumulation,711.05,726.5,2.2,"up-day volume 1.7x down-day volume over 50 days, base 12% deep",34.9,32.8,2026-12-28,1.73,,3
-PNB,Accumulation,144.4,156.29,8.2,"up-day volume 2.4x down-day volume over 50 days, base 12% deep",34.1,367.5,2026-12-28,2.41,,3
-ACE,Accumulation,1324.5,1407.0,6.2,"up-day volume 2.0x down-day volume over 50 days, base 17% deep",32.0,26.7,2026-12-28,2.03,,3
-SMSPHARMA,Accumulation,498.9,525.65,5.4,"up-day volume 2.4x down-day volume over 50 days, base 12% deep",31.8,8.9,2026-12-28,2.37,,3
-NAZARA,Accumulation,375.65,422.7,12.5,"up-day volume 2.2x down-day volume over 50 days, base 15% deep",28.5,25.5,2026-12-28,2.25,,3
-AUROPHARMA,Accumulation,1931.1,1978.0,2.4,"up-day volume 1.5x down-day volume over 50 days, base 10% deep",26.2,208.1,2026-12-28,1.55,,3
-INDHOTEL,Accumulation,900.25,934.1,3.8,"up-day volume 1.9x down-day volume over 50 days, base 12% deep",24.1,250.7,2026-12-28,1.86,,3
-POONAWALLA,Accumulation,523.15,548.7,4.9,"up-day volume 2.0x down-day volume over 50 days, base 11% deep",22.2,72.2,2026-12-28,1.98,,3
-GROWW,Accumulation,240.2,247.64,3.1,"up-day volume 1.6x down-day volume over 50 days, base 13% deep",20.3,454.3,2026-12-28,1.62,,3
-VIJAYA,Accumulation,1568.8,1663.2,6.0,"up-day volume 1.8x down-day volume over 50 days, base 10% deep",19.5,13.8,2026-12-28,1.76,,3
-BECTORFOOD,Accumulation,225.52,248.5,10.2,"up-day volume 1.7x down-day volume over 50 days, base 15% deep",19.0,12.9,2026-12-28,1.74,,3
-PRIVISCL,Accumulation,4181.0,4214.0,0.8,"up-day volume 1.6x down-day volume over 50 days, base 17% deep",15.9,38.5,2026-12-28,1.65,,3
-TORNTPHARM,Accumulation,5180.0,5319.5,2.7,"up-day volume 1.8x down-day volume over 50 days, base 13% deep",15.0,157.7,2026-12-28,1.82,,3
-TALBROAUTO,Accumulation,441.1,469.8,6.5,"up-day volume 4.2x down-day volume over 50 days, base 20% deep",14.2,5.6,2026-12-28,4.17,,3
-CEMPRO,Accumulation,1383.4,1457.2,5.3,"up-day volume 1.7x down-day volume over 50 days, base 17% deep",13.9,21.6,2026-12-28,1.71,,3
-CHALET,Accumulation,939.9,945.0,0.5,"up-day volume 2.2x down-day volume over 50 days, base 13% deep",13.7,19.8,2026-12-28,2.18,,3
-M&M,Accumulation,3452.0,3570.0,3.4,"up-day volume 1.7x down-day volume over 50 days, base 7% deep",12.6,561.8,2026-12-28,1.71,,3
-ENDURANCE,Accumulation,3000.5,3067.4,2.2,"up-day volume 2.5x down-day volume over 50 days, base 19% deep",10.7,29.4,2026-12-28,2.46,,3
-APOLLOHOSP,Accumulation,9483.5,9720.0,2.5,"up-day volume 1.7x down-day volume over 50 days, base 9% deep",10.6,300.1,2026-12-28,1.73,,3
-CIPLA,Accumulation,1538.9,1594.9,3.6,"up-day volume 2.1x down-day volume over 50 days, base 12% deep",7.0,252.6,2026-12-28,2.14,,3
-HIKAL,Accumulation,231.93,266.48,14.9,"up-day volume 3.4x down-day volume over 50 days, base 19% deep",6.2,7.1,2026-12-28,3.38,,3
-AFFLE,Accumulation,1544.7,1716.7,11.1,"up-day volume 2.8x down-day volume over 50 days, base 18% deep",6.1,20.3,2026-12-28,2.82,,3
-COROMANDEL,Accumulation,2080.0,2141.6,3.0,"up-day volume 2.3x down-day volume over 50 days, base 12% deep",4.9,47.4,2026-12-28,2.33,,3
-INDOCO,Accumulation,246.89,259.79,5.2,"up-day volume 8.1x down-day volume over 50 days, base 15% deep",4.1,7.0,2026-12-28,8.08,,3
-GHCL,Accumulation,450.05,480.75,6.8,"up-day volume 1.6x down-day volume over 50 days, base 16% deep",3.1,14.4,2026-12-28,1.6,,3
-BIOCON,Accumulation,430.0,437.2,1.7,"up-day volume 2.0x down-day volume over 50 days, base 19% deep",2.2,173.1,2026-12-28,2.04,,3
-MRF,Accumulation,131390.0,133960.0,2.0,"up-day volume 1.8x down-day volume over 50 days, base 5% deep",1.0,34.5,2026-12-28,1.8,,3
-EMAMILTD,Accumulation,407.2,434.4,6.7,"up-day volume 1.8x down-day volume over 50 days, base 9% deep",0.8,13.4,2026-12-28,1.77,,3
-MARKOLINES,Accumulation,171.79,173.84,1.2,"up-day volume 2.1x down-day volume over 50 days, base 10% deep",-0.8,6.5,2026-12-28,2.1,,3
-PNBGILTS,Accumulation,87.91,91.43,4.0,"up-day volume 2.2x down-day volume over 50 days, base 16% deep",-4.2,6.7,2026-12-28,2.21,,3
-ATHERENERG,Accumulation,2160.0,2253.7,4.3,"up-day volume 1.7x down-day volume over 50 days, base 17% deep",118.2,247.2,2026-12-28,1.67,,2
-DIVISLAB,Accumulation,12954.0,13040.0,0.7,"up-day volume 1.9x down-day volume over 50 days, base 15% deep",91.8,648.5,2026-12-28,1.91,,2
-KRISHANA,Accumulation,250.36,256.61,2.5,"up-day volume 1.5x down-day volume over 50 days, base 8% deep",70.6,16.9,2026-12-28,1.54,,2
-PVRINOX,Accumulation,1593.9,1755.0,10.1,"up-day volume 1.7x down-day volume over 50 days, base 10% deep",61.1,97.4,2026-12-28,1.66,,2
-MANOMAY,Accumulation,289.7,303.5,4.8,"up-day volume 1.9x down-day volume over 50 days, base 13% deep",59.9,7.4,2026-12-28,1.92,,2
-THELEELA,Accumulation,772.85,805.0,4.2,"up-day volume 2.8x down-day volume over 50 days, base 17% deep",58.2,36.8,2026-12-28,2.78,,2
-AARTIDRUGS,Accumulation,532.3,569.8,7.0,"up-day volume 3.6x down-day volume over 50 days, base 17% deep",42.9,14.9,2026-12-28,3.6,,2
-MOTILALOFS,Accumulation,1295.5,1330.0,2.7,"up-day volume 1.9x down-day volume over 50 days, base 11% deep",38.5,128.9,2026-12-28,1.87,,2
-SHARDAMOTR,Accumulation,1173.0,1184.4,1.0,"up-day volume 3.9x down-day volume over 50 days, base 19% deep",38.5,10.4,2026-12-28,3.93,,2
-ACUTAAS,Accumulation,4490.2,4568.0,1.7,"up-day volume 2.6x down-day volume over 50 days, base 19% deep",37.4,151.4,2026-12-28,2.64,,2
-LTTS,Accumulation,4497.5,4768.1,6.0,"up-day volume 2.7x down-day volume over 50 days, base 15% deep",35.4,40.5,2026-12-28,2.71,,2
-KSHINTL,Accumulation,1121.9,1188.0,5.9,"up-day volume 3.1x down-day volume over 50 days, base 17% deep",34.7,22.3,2026-12-28,3.13,,2
-ENGINERSIN,Accumulation,341.15,344.75,1.1,"up-day volume 2.2x down-day volume over 50 days, base 17% deep",34.5,112.1,2026-12-28,2.17,,2
-VRLLOG,Accumulation,307.75,348.6,13.3,"up-day volume 1.8x down-day volume over 50 days, base 14% deep",32.0,8.8,2026-12-28,1.81,,2
-SHYAMMETL,Accumulation,1250.7,1427.0,14.1,"up-day volume 2.0x down-day volume over 50 days, base 14% deep",31.7,27.8,2026-12-28,2.01,,2
-KROSS,Accumulation,252.35,289.0,14.5,"up-day volume 3.2x down-day volume over 50 days, base 17% deep",31.3,14.9,2026-12-28,3.24,,2
-ANANDRATHI,Accumulation,2482.7,2583.9,4.1,"up-day volume 3.1x down-day volume over 50 days, base 9% deep",30.4,58.3,2026-12-28,3.08,,2
-ROLEXRINGS,Accumulation,190.93,212.5,11.3,"up-day volume 2.3x down-day volume over 50 days, base 14% deep",29.1,37.8,2026-12-28,2.3,,2
-UNOMINDA,Accumulation,1390.0,1475.7,6.2,"up-day volume 2.0x down-day volume over 50 days, base 11% deep",26.0,100.9,2026-12-28,2.0,,2
-JUSTDIAL,Accumulation,663.55,733.45,10.5,"up-day volume 5.0x down-day volume over 50 days, base 12% deep",20.4,5.5,2026-12-28,4.95,,2
-PETRONET,Accumulation,344.8,353.4,2.5,"up-day volume 1.7x down-day volume over 50 days, base 9% deep",19.8,84.7,2026-12-28,1.68,,2
-ALEMBICLTD,Accumulation,110.14,115.34,4.7,"up-day volume 3.3x down-day volume over 50 days, base 11% deep",19.3,6.7,2026-12-28,3.26,,2
-GLAXO,Accumulation,2811.6,3020.0,7.4,"up-day volume 1.6x down-day volume over 50 days, base 11% deep",18.8,23.6,2026-12-28,1.57,,2
-SHRIPISTON,Accumulation,4624.4,4828.0,4.4,"up-day volume 1.9x down-day volume over 50 days, base 16% deep",17.8,26.8,2026-12-28,1.85,,2
-GABRIEL,Accumulation,1457.9,1595.7,9.5,"up-day volume 2.9x down-day volume over 50 days, base 12% deep",17.4,31.7,2026-12-28,2.91,,2
-MARICO,Accumulation,958.4,972.0,1.4,"up-day volume 1.7x down-day volume over 50 days, base 7% deep",17.0,154.3,2026-12-28,1.68,,2
-360ONE,Accumulation,1270.0,1296.9,2.1,"up-day volume 1.7x down-day volume over 50 days, base 11% deep",15.5,93.6,2026-12-28,1.65,,2
-SUNPHARMA,Accumulation,2149.0,2182.2,1.5,"up-day volume 1.8x down-day volume over 50 days, base 15% deep",14.7,377.4,2026-12-28,1.77,,2
-ASTRAMICRO,Accumulation,1889.6,1916.8,1.4,"up-day volume 1.8x down-day volume over 50 days, base 17% deep",13.7,82.9,2026-12-28,1.78,,2
-KFINTECH,Accumulation,974.0,1028.0,5.5,"up-day volume 1.6x down-day volume over 50 days, base 11% deep",10.4,63.5,2026-12-28,1.6,,2
-ITCHOTELS,Accumulation,196.74,207.35,5.4,"up-day volume 4.0x down-day volume over 50 days, base 13% deep",10.2,88.3,2026-12-28,3.96,,2
-SUNTECK,Accumulation,353.25,355.3,0.6,"up-day volume 6.1x down-day volume over 50 days, base 13% deep",9.3,8.4,2026-12-28,6.15,,2
-BSE,Accumulation,4222.5,4386.9,3.9,"up-day volume 1.7x down-day volume over 50 days, base 16% deep",8.6,1211.2,2026-12-28,1.67,,2
-SBIN,Accumulation,1101.8,1181.6,7.2,"up-day volume 1.8x down-day volume over 50 days, base 10% deep",6.5,1054.7,2026-12-28,1.85,,2
-SIEMENS,Accumulation,3783.4,4064.4,7.4,"up-day volume 1.5x down-day volume over 50 days, base 14% deep",6.2,80.1,2026-12-28,1.54,,2
-BANKBARODA,Accumulation,295.0,303.1,2.7,"up-day volume 2.3x down-day volume over 50 days, base 10% deep",5.4,297.5,2026-12-28,2.32,,2
-MAXHEALTH,Accumulation,1120.4,1142.9,2.0,"up-day volume 1.9x down-day volume over 50 days, base 10% deep",3.6,198.2,2026-12-28,1.9,,2
-ANURAS,Accumulation,1320.0,1451.5,10.0,"up-day volume 2.1x down-day volume over 50 days, base 13% deep",3.0,61.3,2026-12-28,2.12,,2
-BANCOINDIA,Accumulation,681.6,834.0,22.4,"up-day volume 6.2x down-day volume over 50 days, base 19% deep",2.5,14.2,2026-12-28,6.19,,2
-LT,Accumulation,4220.0,4363.7,3.4,"up-day volume 1.7x down-day volume over 50 days, base 7% deep",0.9,657.1,2026-12-28,1.74,,2
-HDFCLIFE,Accumulation,589.9,616.7,4.5,"up-day volume 1.6x down-day volume over 50 days, base 8% deep",-0.3,124.9,2026-12-28,1.62,,2
-TATACAP,Accumulation,340.85,354.85,4.1,"up-day volume 2.0x down-day volume over 50 days, base 7% deep",-3.7,30.4,2026-12-28,1.97,,2
-ENRIN,Accumulation,3336.9,3513.2,5.3,"up-day volume 1.7x down-day volume over 50 days, base 18% deep",-10.4,142.3,2026-12-28,1.68,,2
-SONACOMS,Accumulation,1005.0,1013.4,0.8,"up-day volume 1.6x down-day volume over 50 days, base 16% deep",61.8,145.1,2026-12-28,1.59,,1
-NAVINFLUOR,Accumulation,11908.0,12090.0,1.5,"up-day volume 1.6x down-day volume over 50 days, base 19% deep",54.7,170.1,2026-12-28,1.58,,1
-COFORGE,Accumulation,2222.0,2353.0,5.9,"up-day volume 2.0x down-day volume over 50 days, base 17% deep",48.3,406.1,2026-12-28,2.01,,1
-ENTERO,Accumulation,1723.4,1977.9,14.8,"up-day volume 1.9x down-day volume over 50 days, base 17% deep",48.1,16.5,2026-12-28,1.88,,1
-LOTUSDEV,Accumulation,201.07,243.85,21.3,"up-day volume 2.0x down-day volume over 50 days, base 18% deep",38.0,38.7,2026-12-28,2.04,,1
-KOPRAN,Accumulation,266.3,314.95,18.3,"up-day volume 2.3x down-day volume over 50 days, base 17% deep",36.0,17.9,2026-12-28,2.34,,1
-ABDL,Accumulation,836.9,916.75,9.5,"up-day volume 2.0x down-day volume over 50 days, base 16% deep",33.0,34.3,2026-12-28,1.99,,1
-HCLTECH,Accumulation,1410.0,1604.8,13.8,"up-day volume 1.8x down-day volume over 50 days, base 18% deep",26.6,376.9,2026-12-28,1.77,,1
-NITINSPIN,Accumulation,711.2,794.95,11.8,"up-day volume 1.9x down-day volume over 50 days, base 15% deep",25.4,6.9,2026-12-28,1.88,,1
-BALRAMCHIN,Accumulation,640.85,735.0,14.7,"up-day volume 2.0x down-day volume over 50 days, base 17% deep",19.4,41.1,2026-12-28,2.02,,1
-TI,Accumulation,519.8,610.2,17.4,"up-day volume 1.6x down-day volume over 50 days, base 15% deep",19.1,16.5,2026-12-28,1.61,,1
-ZYDUSLIFE,Accumulation,1300.7,1357.1,4.3,"up-day volume 1.8x down-day volume over 50 days, base 15% deep",18.3,98.6,2026-12-28,1.78,,1
-TIMETECHNO,Accumulation,206.03,218.6,6.1,"up-day volume 2.7x down-day volume over 50 days, base 14% deep",15.5,58.1,2026-12-28,2.71,,1
-UNIONBANK,Accumulation,196.9,219.72,11.6,"up-day volume 1.9x down-day volume over 50 days, base 13% deep",12.6,294.4,2026-12-28,1.86,,1
-ANGELONE,Accumulation,380.0,410.85,8.1,"up-day volume 2.2x down-day volume over 50 days, base 19% deep",11.6,285.5,2026-12-28,2.16,,1
-BANKINDIA,Accumulation,159.21,184.0,15.6,"up-day volume 2.2x down-day volume over 50 days, base 16% deep",10.4,203.7,2026-12-28,2.17,,1
-GRANULES,Accumulation,843.75,904.0,7.1,"up-day volume 1.9x down-day volume over 50 days, base 12% deep",9.5,56.3,2026-12-28,1.88,,1
-PARADEEP,Accumulation,147.15,163.5,11.1,"up-day volume 2.2x down-day volume over 50 days, base 17% deep",8.1,18.7,2026-12-28,2.18,,1
-LTFOODS,Accumulation,411.35,441.0,7.2,"up-day volume 3.4x down-day volume over 50 days, base 9% deep",6.2,10.7,2026-12-28,3.39,,1
-EXIDEIND,Accumulation,414.35,416.8,0.6,"up-day volume 1.6x down-day volume over 50 days, base 12% deep",3.7,45.9,2026-12-28,1.58,,1
-GAIL,Accumulation,181.14,203.0,12.1,"up-day volume 1.6x down-day volume over 50 days, base 13% deep",3.5,226.7,2026-12-28,1.63,,1
-MOBIKWIK,Accumulation,206.32,239.5,16.1,"up-day volume 1.8x down-day volume over 50 days, base 14% deep",3.5,12.4,2026-12-28,1.75,,1
-TATACONSUM,Accumulation,1124.8,1185.8,5.4,"up-day volume 1.8x down-day volume over 50 days, base 7% deep",2.4,102.0,2026-12-28,1.8,,1
-SATIN,Accumulation,242.79,262.89,8.3,"up-day volume 2.4x down-day volume over 50 days, base 13% deep",1.5,5.4,2026-12-28,2.44,,1
-PGEL,Accumulation,549.45,600.55,9.3,"up-day volume 2.0x down-day volume over 50 days, base 12% deep",-0.8,54.3,2026-12-28,1.98,,1
-ARVIND,Accumulation,547.85,577.0,5.3,"up-day volume 2.1x down-day volume over 50 days, base 16% deep",-1.5,21.5,2026-12-28,2.14,,1
-AEROENTER,Accumulation,122.32,139.6,14.1,"up-day volume 1.7x down-day volume over 50 days, base 16% deep",-8.8,5.6,2026-12-28,1.68,,1
-RBLBANK,Cup & handle,411.55,429.6,4.4,"cup 21% deep over 64 days, handle 7% over 14 days",9.1,160.8,2026-12-28,7.3,,5
-APOLLOTYRE,Cup & handle,437.3,467.4,6.9,"cup 20% deep over 85 days, handle 9% over 8 days",3.7,31.3,2026-12-28,9.0,,5
-YATHARTH,Cup & handle,1078.4,1184.0,9.8,"cup 25% deep over 67 days, handle 10% over 15 days",25.8,16.2,2026-12-28,9.7,,4
-MEDANTA,Cup & handle,1591.5,1620.0,1.8,"cup 25% deep over 82 days, handle 7% over 5 days",20.7,42.3,2026-12-28,6.9,,4
-ASTERDM,Cup & handle,869.1,901.3,3.7,"cup 28% deep over 95 days, handle 7% over 5 days",12.9,87.9,2026-12-28,7.0,,4
-PWL,Cup & handle,140.44,159.43,13.5,"cup 30% deep over 118 days, handle 9% over 12 days",12.2,62.2,2026-12-28,9.0,,4
-ABB,Cup & handle,7550.0,7924.5,5.0,"cup 23% deep over 112 days, handle 6% over 6 days",8.4,163.6,2026-12-28,5.6,,4
-KPRMILL,Cup & handle,1235.0,1334.0,8.0,"cup 26% deep over 127 days, handle 7% over 12 days",1.4,42.1,2026-12-28,6.7,,4
-TRENT,Cup & handle,3211.0,3465.0,7.9,"cup 25% deep over 121 days, handle 10% over 17 days",-1.1,253.6,2026-12-28,10.4,,4
-DELHIVERY,Cup & handle,457.0,524.0,14.7,"cup 30% deep over 116 days, handle 6% over 8 days",-5.0,70.3,2026-12-28,6.1,,4
-SOLARA,Cup & handle,766.1,800.0,4.4,"cup 32% deep over 70 days, handle 7% over 5 days",33.9,13.3,2026-12-28,6.9,,3
-VIJAYA,Cup & handle,1568.8,1663.2,6.0,"cup 16% deep over 64 days, handle 9% over 12 days",19.5,13.8,2026-12-28,9.3,,3
-NRBBEARING,Cup & handle,512.65,559.9,9.2,"cup 26% deep over 61 days, handle 9% over 6 days",19.3,17.7,2026-12-28,8.8,,3
-TORNTPHARM,Cup & handle,5180.0,5319.5,2.7,"cup 15% deep over 100 days, handle 5% over 5 days",15.0,157.7,2026-12-28,5.5,,3
-ENDURANCE,Cup & handle,3000.5,3072.0,2.4,"cup 28% deep over 86 days, handle 8% over 9 days",10.7,29.4,2026-12-28,7.9,,3
-GHCL,Cup & handle,450.05,480.75,6.8,"cup 19% deep over 85 days, handle 9% over 11 days",3.1,14.4,2026-12-28,8.7,,3
-MRF,Cup & handle,131390.0,138990.0,5.8,"cup 17% deep over 119 days, handle 5% over 18 days",1.0,34.5,2026-12-28,4.9,,3
-PIDILITIND,Cup & handle,1595.2,1707.5,7.0,"cup 21% deep over 91 days, handle 6% over 9 days",1.0,112.9,2026-12-28,5.6,,3
-BEL,Cup & handle,413.8,435.0,5.1,"cup 18% deep over 128 days, handle 5% over 4 days",0.1,422.0,2026-12-28,5.2,,3
-PNBGILTS,Cup & handle,87.91,96.65,9.9,"cup 31% deep over 124 days, handle 9% over 4 days",-4.2,6.7,2026-12-28,9.1,,3
-PROTEAN,Cup & handle,725.2,754.4,4.0,"cup 19% deep over 61 days, handle 7% over 4 days",19.4,16.7,2026-12-28,7.2,,2
-MOTHERSON,Cup & handle,166.12,174.98,5.3,"cup 15% deep over 88 days, handle 7% over 8 days",14.9,291.6,2026-12-28,7.3,,2
-EICHERMOT,Cup & handle,8439.5,8530.0,1.1,"cup 17% deep over 90 days, handle 3% over 4 days",11.5,303.4,2026-12-28,3.1,,2
-KFINTECH,Cup & handle,974.0,1028.0,5.5,"cup 21% deep over 86 days, handle 7% over 9 days",10.4,63.5,2026-12-28,7.0,,2
-MAXHEALTH,Cup & handle,1120.4,1167.9,4.2,"cup 32% deep over 120 days, handle 5% over 5 days",3.6,198.2,2026-12-28,4.6,,2
-LT,Cup & handle,4220.0,4363.7,3.4,"cup 16% deep over 126 days, handle 4% over 4 days",0.9,657.1,2026-12-28,3.9,,2
-HDFCLIFE,Cup & handle,589.9,616.7,4.5,"cup 16% deep over 128 days, handle 6% over 8 days",-0.3,124.9,2026-12-28,6.2,,2
-IPCALAB,Cup & handle,1816.5,2038.0,12.2,"cup 28% deep over 67 days, handle 6% over 6 days",12.0,47.5,2026-12-28,6.1,,1
-DRREDDY,Cup & handle,1358.5,1452.3,6.9,"cup 22% deep over 125 days, handle 11% over 13 days",2.3,370.0,2026-12-28,10.9,,1
-HDFCAMC,Cup & handle,2647.6,2838.4,7.2,"cup 22% deep over 120 days, handle 7% over 8 days",0.9,139.1,2026-12-28,6.6,,1
-CDSL,Cup & handle,1337.8,1511.0,12.9,"cup 20% deep over 115 days, handle 12% over 19 days",0.5,185.3,2026-12-28,11.8,,1
-HINDUNILVR,Cup & handle,2149.0,2272.0,5.7,"cup 21% deep over 121 days, handle 7% over 13 days",-0.4,297.9,2026-12-28,7.1,,1
-SETL,Flag / pennant,556.95,580.0,4.1,"+54% pole, then 5 days within 9% on lighter volume",148.4,30.2,2026-12-28,9.3,5.0,5
-INOXINDIA,Flag / pennant,2678.8,2783.9,3.9,"+25% pole, then 5 days within 6% on lighter volume",34.7,52.1,2026-12-28,5.9,5.0,4
-JUBLPHARMA,Flag / pennant,1170.35,1214.65,3.8,"+25% pole, then 5 days within 5% on lighter volume",20.3,17.2,2026-12-28,5.3,5.0,4
-MACPOWER,Flag / pennant,2329.0,2612.8,12.2,"+21% pole, then 5 days within 12% on lighter volume",99.2,10.6,2026-12-28,11.6,5.0,3
-AARTIPHARM,Flag / pennant,1189.4,1239.1,4.2,"+22% pole, then 5 days within 7% on lighter volume",67.5,59.2,2026-12-28,7.2,5.0,3
-BAJAJHCARE,Flag / pennant,485.2,492.45,1.5,"+36% pole, then 5 days within 8% on lighter volume",56.1,16.5,2026-12-28,8.2,5.0,3
-SOLARA,Flag / pennant,766.1,799.9,4.4,"+26% pole, then 5 days within 7% on lighter volume",33.9,13.3,2026-12-28,6.9,5.0,3
-CORONA,Flag / pennant,2607.8,2794.9,7.2,"+20% pole, then 10 days within 8% on lighter volume",33.8,13.9,2026-12-28,8.1,10.0,3
-HLEGLAS,Flag / pennant,507.65,549.0,8.1,"+35% pole, then 5 days within 9% on lighter volume",32.8,5.8,2026-12-28,8.9,5.0,3
-NRBBEARING,Flag / pennant,512.65,535.0,4.4,"+22% pole, then 5 days within 7% on lighter volume",19.3,17.7,2026-12-28,7.1,5.0,3
-GOKEX,Flag / pennant,921.75,962.95,4.5,"+28% pole, then 6 days within 6% on lighter volume",7.3,89.4,2026-12-28,5.7,6.0,3
-BIOCON,Flag / pennant,430.0,437.2,1.7,"+20% pole, then 5 days within 5% on lighter volume",2.2,173.1,2026-12-28,4.8,5.0,3
-TEMPSENS,Flag / pennant,607.1,630.3,3.8,"+23% pole, then 5 days within 10% on lighter volume",,40.5,2026-12-28,9.8,5.0,2
-CHEMPLASTS,Flag / pennant,335.15,356.6,6.4,"+30% pole, then 5 days within 11% on lighter volume",61.6,14.6,2026-12-28,10.8,5.0,2
-ICIL,Flag / pennant,683.45,729.0,6.7,"+27% pole, then 12 days within 10% on lighter volume",57.5,31.5,2026-12-28,9.9,12.0,2
-AKUMS,Flag / pennant,934.65,969.5,3.7,"+24% pole, then 5 days within 4% on lighter volume",52.3,38.9,2026-12-28,4.3,5.0,2
-FORCEMOT,Flag / pennant,26625.0,27100.0,1.8,"+25% pole, then 5 days within 7% on lighter volume",48.4,373.5,2026-12-28,7.0,5.0,2
-CENTUM,Flag / pennant,5183.8,5472.2,5.6,"+32% pole, then 5 days within 6% on lighter volume",42.8,58.3,2026-12-28,6.3,5.0,2
-SHARDAMOTR,Flag / pennant,1173.0,1184.4,1.0,"+22% pole, then 11 days within 8% on lighter volume",38.5,10.4,2026-12-28,7.8,11.0,2
-DATAPATTNS,Flag / pennant,5192.0,5390.0,3.8,"+22% pole, then 6 days within 7% on lighter volume",12.4,505.6,2026-12-28,7.2,6.0,2
-ACI,Flag / pennant,568.25,594.9,4.7,"+29% pole, then 5 days within 8% on lighter volume",7.3,14.0,2026-12-28,8.1,5.0,2
-MTARTECH,Flag / pennant,7264.0,7424.0,2.2,"+24% pole, then 5 days within 4% on lighter volume",-6.6,181.1,2026-12-28,3.9,5.0,2
-POLICYBZR,Flag / pennant,1239.0,1261.0,1.8,"+21% pole, then 9 days within 7% on lighter volume",-24.3,262.0,2026-12-28,7.2,9.0,2
-MIIL,Flag / pennant,761.45,831.95,9.3,"+27% pole, then 6 days within 11% on lighter volume",,16.5,2026-12-28,11.4,6.0,1
-RKFORGE,Flag / pennant,912.5,929.9,1.9,"+22% pole, then 7 days within 7% on lighter volume",60.0,60.5,2026-12-28,7.0,7.0,1
-BLSE,Flag / pennant,176.45,197.7,12.0,"+28% pole, then 5 days within 12% on lighter volume",56.7,10.9,2026-12-28,11.8,5.0,1
-MMFL,Flag / pennant,677.9,750.0,10.6,"+21% pole, then 6 days within 11% on lighter volume",50.5,13.4,2026-12-28,10.9,6.0,1
-RUBICON,Flag / pennant,2042.5,2233.6,9.4,"+24% pole, then 7 days within 9% on lighter volume",46.7,32.7,2026-12-28,9.4,7.0,1
-JAYKAY,Flag / pennant,207.76,227.9,9.7,"+24% pole, then 5 days within 12% on lighter volume",15.0,8.9,2026-12-28,11.7,5.0,1
-CARRARO,Flag / pennant,650.95,656.65,0.9,"+24% pole, then 5 days within 11% on lighter volume",13.9,13.9,2026-12-28,11.3,5.0,1
-FAZE3Q,Flag / pennant,636.85,692.5,8.7,"+23% pole, then 5 days within 9% on lighter volume",2.9,6.4,2026-12-28,8.6,5.0,1
-IDEAFORGE,Flag / pennant,823.15,922.35,12.1,"+21% pole, then 7 days within 12% on lighter volume",0.7,49.2,2026-12-28,11.7,7.0,1
-SWIGGY,Flag / pennant,211.0,220.18,4.4,"+24% pole, then 7 days within 7% on lighter volume",-13.6,804.6,2026-12-28,7.3,7.0,1
-CMPDI,Flag / pennant,216.49,227.0,4.9,"+21% pole, then 5 days within 7% on lighter volume",-16.2,25.7,2026-12-28,7.2,5.0,1
-APEX,Flag / pennant,339.9,382.75,12.6,"+29% pole, then 5 days within 12% on lighter volume",-17.5,7.9,2026-12-28,11.7,5.0,1
-SWANCORP,Flag / pennant,260.59,277.0,6.3,"+22% pole, then 7 days within 7% on lighter volume",-19.7,20.9,2026-12-28,7.4,7.0,1
-MEESHO,Flat base,268.4,278.45,3.7,25 days within 10.6% after +42% in 6 months,42.5,284.7,2026-12-28,10.6,,4
-HONASA,Flat base,574.3,584.2,1.7,25 days within 13.1% after +38% in 6 months,38.1,68.7,2026-12-28,13.1,,4
-SHADOWFAX,Flat base,312.6,341.0,9.1,25 days within 13.0% after +37% in 6 months,36.7,70.1,2026-12-28,13.0,,4
-ASAHIINDIA,Flat base,1146.0,1249.8,9.1,25 days within 9.9% after +34% in 6 months,33.6,10.8,2026-12-28,9.9,,4
-DLF,Flat base,780.0,816.0,4.6,25 days within 6.7% after +26% in 6 months,26.2,138.9,2026-12-28,6.7,,4
-MEDANTA,Flat base,1591.5,1620.0,1.8,25 days within 13.1% after +21% in 6 months,20.7,42.3,2026-12-28,13.1,,4
-AGARWALEYE,Flat base,581.8,618.3,6.3,25 days within 14.0% after +20% in 6 months,20.2,12.8,2026-12-28,14.0,,4
-MBAPL,Flat base,194.21,202.0,4.0,25 days within 6.6% after +70% in 6 months,69.6,9.7,2026-12-28,6.6,,3
-KMEW,Flat base,741.9,769.0,3.7,25 days within 11.6% after +60% in 6 months,60.1,24.3,2026-12-28,11.6,,3
-LENSKART,Flat base,717.25,752.0,4.8,25 days within 7.5% after +39% in 6 months,38.9,227.5,2026-12-28,7.5,,3
-KDDL,Flat base,4467.4,4895.5,9.6,25 days within 12.5% after +39% in 6 months,38.5,17.0,2026-12-28,12.5,,3
-INDGN,Flat base,711.05,726.5,2.2,25 days within 11.9% after +35% in 6 months,34.9,32.8,2026-12-28,11.9,,3
-PNB,Flat base,144.4,156.29,8.2,25 days within 11.8% after +34% in 6 months,34.1,367.5,2026-12-28,11.8,,3
-ASKAUTOLTD,Flat base,615.95,659.7,7.1,25 days within 12.5% after +33% in 6 months,33.3,9.2,2026-12-28,12.5,,3
-NAZARA,Flat base,375.65,422.7,12.5,25 days within 14.6% after +29% in 6 months,28.5,25.5,2026-12-28,14.6,,3
-SUDARSCHEM,Flat base,1147.8,1184.2,3.2,25 days within 11.3% after +29% in 6 months,28.5,16.5,2026-12-28,11.3,,3
-AUROPHARMA,Flat base,1931.1,1978.0,2.4,25 days within 9.9% after +26% in 6 months,26.2,208.1,2026-12-28,9.9,,3
-NYKAA,Flat base,377.0,387.0,2.7,25 days within 9.7% after +23% in 6 months,23.0,155.5,2026-12-28,9.7,,3
-POONAWALLA,Flat base,523.15,548.7,4.9,25 days within 11.0% after +22% in 6 months,22.2,72.2,2026-12-28,11.0,,3
-GROWW,Flat base,240.2,247.64,3.1,25 days within 13.3% after +20% in 6 months,20.3,454.3,2026-12-28,13.3,,3
-PVRINOX,Flat base,1593.9,1755.0,10.1,25 days within 10.2% after +61% in 6 months,61.1,97.4,2026-12-28,10.2,,2
-ETERNAL,Flat base,412.15,414.0,0.4,25 days within 13.0% after +61% in 6 months,60.8,800.2,2026-12-28,13.0,,2
-MANOMAY,Flat base,289.7,303.5,4.8,25 days within 13.5% after +60% in 6 months,59.9,7.4,2026-12-28,13.5,,2
-MOTILALOFS,Flat base,1295.5,1330.0,2.7,25 days within 10.8% after +39% in 6 months,38.5,128.9,2026-12-28,10.8,,2
-VRLLOG,Flat base,307.75,348.6,13.3,25 days within 13.7% after +32% in 6 months,32.0,8.8,2026-12-28,13.7,,2
-SHYAMMETL,Flat base,1250.7,1427.0,14.1,25 days within 13.5% after +32% in 6 months,31.7,27.8,2026-12-28,13.5,,2
-ANANDRATHI,Flat base,2482.7,2583.9,4.1,25 days within 9.1% after +30% in 6 months,30.4,58.3,2026-12-28,9.1,,2
-ROLEXRINGS,Flat base,190.93,212.5,11.3,25 days within 14.3% after +29% in 6 months,29.1,37.8,2026-12-28,14.3,,2
-UNOMINDA,Flat base,1390.0,1475.7,6.2,25 days within 10.9% after +26% in 6 months,26.0,100.9,2026-12-28,10.9,,2
-EMCURE,Flat base,2219.9,2403.8,8.3,25 days within 10.6% after +21% in 6 months,20.6,46.6,2026-12-28,10.6,,2
-JUSTDIAL,Flat base,663.55,733.45,10.5,25 days within 12.1% after +20% in 6 months,20.4,5.5,2026-12-28,12.1,,2
-SHREEJISPG,Flat base,844.5,971.0,15.0,25 days within 13.0% after +73% in 6 months,73.0,96.9,2026-12-28,13.0,,1
-WELCORP,Flat base,2294.2,2433.0,6.1,25 days within 13.9% after +63% in 6 months,63.2,113.3,2026-12-28,13.9,,1
-PAYTM,Flat base,1610.9,1849.6,14.8,25 days within 14.6% after +48% in 6 months,48.2,556.3,2026-12-28,14.6,,1
-WHEELS,Flat base,2135.1,2380.0,11.5,25 days within 14.3% after +36% in 6 months,36.3,6.5,2026-12-28,14.3,,1
-GANDHAR,Flat base,236.3,259.09,9.6,25 days within 9.2% after +32% in 6 months,31.7,5.2,2026-12-28,9.2,,1
-LODHA,Flat base,1204.0,1328.5,10.3,25 days within 13.6% after +28% in 6 months,28.4,184.8,2026-12-28,13.6,,1
-VARROC,Flat base,789.95,884.1,11.9,25 days within 14.4% after +28% in 6 months,28.1,12.2,2026-12-28,14.4,,1
-KOTAKBANK,Flat base,516.75,537.05,3.9,25 days within 7.1% after +27% in 6 months,27.3,734.4,2026-12-28,7.1,,1
-GRAPHITE,Flat base,777.85,873.0,12.2,25 days within 12.9% after +25% in 6 months,24.9,41.5,2026-12-28,12.9,,1
-TECHM,Flat base,904.2,978.9,8.3,25 days within 12.8% after +24% in 6 months,23.7,443.7,2026-12-28,12.8,,1
-TVSMOTOR,Flat base,4250.0,4635.4,9.1,25 days within 9.4% after +24% in 6 months,23.5,310.5,2026-12-28,9.4,,1
-SHAREINDIA,Flat base,168.78,182.76,8.3,25 days within 11.7% after +23% in 6 months,22.7,7.4,2026-12-28,11.7,,1
-HAL,Gap filling,5645.0,5561.5,-1.5,back at the 21 Dec gap (5561.5); a hold here keeps the gap as support,29.2,394.8,2026-12-28,,4.0,4
-SIGMAADV,Gap filling,947.1,974.9,2.9,back at the 01 Dec gap (974.9); a hold here keeps the gap as support,55.8,14.2,2026-12-28,,18.0,3
-HEGRAPHITE,Gap filling,587.4,557.15,-5.1,back at the 03 Dec gap (557.1); a hold here keeps the gap as support,,38.2,2026-12-28,,16.0,2
-EMUDHRA,Gap filling,590.25,585.8,-0.8,back at the 15 Dec gap (585.8); a hold here keeps the gap as support,32.0,33.2,2026-12-28,,8.0,1
-SAKSOFT,Gap filling,142.0,141.27,-0.5,back at the 07 Dec gap (141.3); a hold here keeps the gap as support,1.8,55.2,2026-12-28,,14.0,1
-BHARATFORG,Gap filling,1863.2,1842.0,-1.1,back at the 08 Dec gap (1842.0); a hold here keeps the gap as support,-12.2,171.7,2026-12-28,,13.0,1
-HFCL,Gap filling,174.99,172.48,-1.4,back at the 30 Nov gap (172.5); a hold here keeps the gap as support,-14.5,167.5,2026-12-28,,19.0,1
-HAPPSTMNDS,Gap filling,278.0,286.3,3.0,back at the 03 Dec gap (286.3); a hold here keeps the gap as support,-19.7,16.2,2026-12-28,,16.0,1
-NIITMTS,Gap filling,180.09,176.74,-1.9,back at the 09 Dec gap (176.7); a hold here keeps the gap as support,-23.4,5.3,2026-12-28,,12.0,1
-HPL,Gap filling,281.06,288.4,2.6,back at the 11 Dec gap (288.4); a hold here keeps the gap as support,-26.0,11.8,2026-12-28,,10.0,1
-SETL,Gap-up,556.95,501.8,-9.9,"gap-up 18 Dec: +10% on 4.1x volume, gap still open",148.4,30.2,2026-12-28,,5.0,5
-BELRISE,Gap-up,289.56,243.76,-15.8,"results gap-up 21 Dec: +15% on 34.1x volume, gap still open",18.4,58.5,2026-12-28,,4.0,5
-MINDACORP,Gap-up,820.15,726.8,-11.4,"gap-up 14 Dec: +8% on 22.0x volume, gap still open",22.7,22.5,2026-12-28,,9.0,4
-AMAGI,Gap-up,572.55,550.0,-3.9,"gap-up 22 Dec: +6% on 11.1x volume, gap still open",7.4,14.7,2026-12-28,,3.0,4
-STYLEBAAZA,Gap-up,630.4,623.0,-1.2,"gap-up 14 Dec: +5% on 2.1x volume, gap still open",114.0,145.7,2026-12-28,,9.0,3
-BAJAJHCARE,Gap-up,485.2,420.0,-13.4,"gap-up 16 Dec: +15% on 52.5x volume, gap still open",56.1,16.5,2026-12-28,,7.0,3
-SOLARA,Gap-up,766.1,704.9,-8.0,"gap-up 16 Dec: +7% on 5.0x volume, gap still open",33.9,13.3,2026-12-28,,7.0,3
-HLEGLAS,Gap-up,507.65,474.95,-6.4,"gap-up 16 Dec: +4% on 6.9x volume, gap still open",32.8,5.8,2026-12-28,,7.0,3
-PRIVISCL,Gap-up,4181.0,3986.0,-4.7,"gap-up 21 Dec: +5% on 4.4x volume, gap still open",15.9,38.5,2026-12-28,,4.0,3
-ENDURANCE,Gap-up,3000.5,2768.6,-7.7,"gap-up 14 Dec: +8% on 30.1x volume, gap still open",10.7,29.4,2026-12-28,,9.0,3
-AFFLE,Gap-up,1544.7,1464.6,-5.2,"gap-up 21 Dec: +9% on 12.6x volume, gap still open",6.1,20.3,2026-12-28,,4.0,3
-BSE,Gap-up,4222.5,4037.0,-4.4,"gap-up 18 Dec: +9% on 4.1x volume, gap still open",8.6,1211.2,2026-12-28,,5.0,2
-JUBLINGREA,Gap-up,641.65,580.0,-9.6,"gap-up 24 Dec: +15% on 93.7x volume, gap still open",1.5,18.3,2026-12-28,,1.0,2
-NATCOPHARM,Gap-up,865.55,817.4,-5.6,"gap-up 14 Dec: +5% on 4.2x volume, gap still open",-3.1,33.9,2026-12-28,,9.0,2
-JAIBALAJI,Gap-up,62.98,58.88,-6.5,"gap-up 16 Dec: +20% on 116.9x volume, gap still open",-10.2,5.5,2026-12-28,,7.0,1
-BELRISE,Highest volume,289.56,283.4,-2.1,biggest volume of the year on 21 Dec (+15.5%),18.4,58.5,2026-12-28,,4.0,5
-HAL,Highest volume,5645.0,5965.0,5.7,biggest volume of the quarter on 21 Dec (+3.6%),29.2,394.8,2026-12-28,,4.0,4
-METROPOLIS,Highest volume,662.05,671.4,1.4,biggest volume of the quarter on 21 Dec (+5.0%),19.7,21.2,2026-12-28,,4.0,4
-AMAGI,Highest volume,572.55,586.05,2.4,biggest volume of the quarter on 22 Dec (+5.7%),7.4,14.7,2026-12-28,,3.0,4
-BBL,Highest volume,2746.7,2865.0,4.3,biggest volume of the year on 24 Dec (+8.9%),-3.9,7.9,2026-12-28,,1.0,4
-RPEL,Highest volume,1986.5,2075.0,4.5,biggest volume of the quarter on 23 Dec (+15.2%),67.3,18.4,2026-12-28,,2.0,3
-FINEORG,Highest volume,7624.5,7400.0,-2.9,biggest volume of the quarter on 24 Dec (+10.0%),44.7,17.9,2026-12-28,,1.0,3
-NAZARA,Highest volume,375.65,408.8,8.8,biggest volume of the quarter on 21 Dec (+6.3%),28.5,25.5,2026-12-28,,4.0,3
-TALBROAUTO,Highest volume,441.1,457.0,3.6,biggest volume of the year on 22 Dec (+15.3%),14.2,5.6,2026-12-28,,3.0,3
-MKJEWELS,Highest volume,197.74,211.79,7.1,biggest volume of the year on 28 Dec (+9.8%),,10.6,2026-12-28,,0.0,2
-SUDEEPPHRM,Highest volume,1601.0,1608.0,0.4,biggest volume of the quarter on 28 Dec (+7.4%),88.1,38.0,2026-12-28,,0.0,2
-BOSCHLTD,Highest volume,2765.0,3275.0,18.4,biggest volume of the year on 23 Dec (+19.5%),37.0,360.5,2026-12-28,,2.0,2
-KROSS,Highest volume,252.35,284.4,12.7,biggest volume of the quarter on 22 Dec (+9.0%),31.3,14.9,2026-12-28,,3.0,2
-VADILALIND,Highest volume,7854.0,7770.0,-1.1,biggest volume of the quarter on 22 Dec (+6.8%),22.4,5.9,2026-12-28,,3.0,2
-POLYMED,Highest volume,1984.7,1943.7,-2.1,biggest volume of the quarter on 21 Dec (+2.8%),20.2,19.4,2026-12-28,,4.0,2
-JUBLINGREA,Highest volume,641.65,691.85,7.8,biggest volume of the year on 24 Dec (+14.9%),1.5,18.3,2026-12-28,,1.0,2
-NATCOPHARM,Highest volume,865.55,899.0,3.9,biggest volume of the quarter on 23 Dec (+2.4%),-3.1,33.9,2026-12-28,,2.0,2
-APOLLOPIPE,Highest volume,451.95,459.05,1.6,biggest volume of the quarter on 28 Dec (+18.1%),-7.3,5.5,2026-12-28,,0.0,2
-TENNIND,Highest volume,523.2,547.65,4.7,biggest volume of the quarter on 28 Dec (+14.6%),-12.9,44.6,2026-12-28,,0.0,2
-OLECTRA,Highest volume,1015.3,1062.15,4.6,biggest volume of the year on 23 Dec (+14.8%),-32.0,30.2,2026-12-28,,2.0,2
-GCSL,Highest volume,703.05,891.5,26.8,biggest volume of the quarter on 23 Dec (+1.5%),67.3,33.8,2026-12-28,,2.0,1
-GODREJAGRO,Highest volume,581.05,606.95,4.5,biggest volume of the quarter on 22 Dec (+5.2%),2.7,5.6,2026-12-28,,3.0,1
-CGCL,Highest volume,215.63,229.5,6.4,biggest volume of the year on 23 Dec (+13.4%),-1.3,168.0,2026-12-28,,2.0,1
-SJVN,Highest volume,60.43,63.82,5.6,biggest volume of the year on 22 Dec (+20.0%),-17.1,13.0,2026-12-28,,3.0,1
-HOMEFIRST,Highest volume,959.5,973.0,1.4,biggest volume of the quarter on 24 Dec (+6.4%),-17.5,21.6,2026-12-28,,1.0,1
-KALAMANDIR,Highest volume,89.17,101.09,13.4,biggest volume of the year on 21 Dec (+10.0%),-18.6,7.8,2026-12-28,,4.0,1
-ACC,Highest volume,1060.8,1069.3,0.8,biggest volume of the quarter on 23 Dec (+2.9%),-21.2,15.8,2026-12-28,,2.0,1
-CLEAN,Highest volume,617.15,668.0,8.2,biggest volume of the quarter on 24 Dec (+3.0%),-21.7,10.6,2026-12-28,,1.0,1
-GMDCLTD,Highest volume,444.8,488.0,9.7,biggest volume of the quarter on 24 Dec (+7.5%),-25.5,22.3,2026-12-28,,1.0,1
-SCI,Highest volume,216.83,236.98,9.3,biggest volume of the year on 22 Dec (+12.9%),-32.9,39.6,2026-12-28,,3.0,1
-TRUALT,Highest volume,317.25,347.4,9.5,biggest volume of the year on 24 Dec (+15.0%),-33.4,7.5,2026-12-28,,1.0,1
-JBMA,Highest volume,455.55,492.45,8.1,biggest volume of the quarter on 23 Dec (+20.0%),-35.3,12.6,2026-12-28,,2.0,1
-INOXWIND,Highest volume,53.9,56.24,4.3,biggest volume of the year on 28 Dec (+2.0%),-40.3,66.4,2026-12-28,,0.0,1
-SWSOLAR,Highest volume,147.56,162.05,9.8,biggest volume of the quarter on 21 Dec (+5.4%),-40.8,11.4,2026-12-28,,4.0,1
-WALCHANNAG,Highest volume,163.75,180.25,10.1,biggest volume of the quarter on 24 Dec (+8.0%),-42.9,8.6,2026-12-28,,1.0,1
-GKENERGY,Highest volume,74.87,79.99,6.8,biggest volume of the quarter on 23 Dec (+4.4%),-50.7,5.9,2026-12-28,,2.0,1
-SHADOWFAX,IPO setup,312.6,341.0,9.1,listed 225 days ago; tight 10% last 10 days,36.7,70.1,2026-12-28,9.6,,4
-HEGRAPHITE,IPO setup,587.4,624.0,6.2,listed 21 days ago; flat ceiling (2 touches) + tight 9% last 10 days,,38.2,2026-12-28,9.4,,2
-MANIPALHOS,IPO setup,795.5,840.9,5.7,listed 98 days ago; tight 6% last 10 days,,49.1,2026-12-28,5.8,,2
-TEMPSENS,IPO setup,607.1,634.85,4.6,listed 81 days ago; flat ceiling (2 touches),,40.5,2026-12-28,15.4,,2
-KSHINTL,IPO setup,1121.9,1198.0,6.8,listed 248 days ago; flat ceiling (3 touches),34.7,22.3,2026-12-28,14.3,,2
-DHOOTTRANS,IPO setup,1881.1,1940.0,3.1,listed 90 days ago; tight 9% last 10 days,,64.5,2026-12-28,9.3,,1
-EDELALTS,IPO setup,1927.4,2140.0,11.0,listed 38 days ago; tight 7% last 10 days,,14.2,2026-12-28,7.2,,1
-FREDUN,IPO setup,1678.6,1802.9,7.4,listed 90 days ago; tight 7% last 10 days,,6.8,2026-12-28,7.2,,1
-HDFIRE,IPO setup,319.15,340.0,6.5,listed 46 days ago; flat ceiling (2 touches),,16.1,2026-12-28,12.6,,1
-JPL,IPO setup,1375.8,1489.7,8.3,listed 41 days ago; tight 3% last 10 days,,292.2,2026-12-28,3.1,,1
-LEAPIND,IPO setup,146.47,172.29,17.6,listed 91 days ago; flat ceiling (2 touches) + tight 8% last 10 days,,22.1,2026-12-28,8.1,,1
-MAHACOAL,IPO setup,129.66,140.93,8.7,listed 21 days ago; flat ceiling (2 touches) + tight 5% last 10 days,,79.3,2026-12-28,5.3,,1
-MOLBIO,IPO setup,1472.5,1686.8,14.6,listed 90 days ago; flat ceiling (2 touches) + tight 9% last 10 days,,28.3,2026-12-28,8.6,,1
-PARASHLTH,IPO setup,872.7,972.4,11.4,listed 41 days ago; flat ceiling (2 touches),,22.5,2026-12-28,11.0,,1
-RENTOMOJO,IPO setup,652.6,657.95,0.8,listed 68 days ago; flat ceiling (3 touches),,38.2,2026-12-28,12.5,,1
-RUNWALENTR,IPO setup,280.03,307.75,9.9,listed 57 days ago; tight 9% last 10 days,,6.2,2026-12-28,9.4,,1
-SFCTECH,IPO setup,445.45,510.1,14.5,listed 37 days ago; flat ceiling (2 touches),,22.8,2026-12-28,13.5,,1
-VEEFIN,IPO setup,347.85,358.5,3.1,listed 32 days ago; flat ceiling (2 touches),,6.9,2026-12-28,10.8,,1
-KPL,IPO setup,3819.9,4392.7,15.0,listed 172 days ago; flat ceiling (2 touches),55.6,10.3,2026-12-28,10.1,,1
-KRISHNADEF,IPO setup,1440.2,1629.0,13.1,listed 244 days ago; flat ceiling (2 touches),7.9,16.4,2026-12-28,12.4,,1
-SETL,NR7 / inside,556.95,575.0,3.2,NR7: today's range 3.7%,148.4,30.2,2026-12-28,3.7,,5
-BELRISE,NR7 / inside,289.56,294.0,1.5,inside day: today's range 3.3%,18.4,58.5,2026-12-28,3.28,,5
-RBLBANK,NR7 / inside,411.55,415.9,1.1,NR7 + inside day: today's range 1.6%,9.1,160.8,2026-12-28,1.63,,5
-JSWSTEEL,NR7 / inside,1309.9,1309.9,0.0,NR7: today's range 1.1%,6.4,170.9,2026-12-28,1.14,,5
-APOLLOTYRE,NR7 / inside,437.3,440.5,0.7,NR7: today's range 1.4%,3.7,31.3,2026-12-28,1.39,,5
-KALYANKJIL,NR7 / inside,713.9,717.15,0.5,NR7: today's range 1.5%,89.8,645.0,2026-12-28,1.47,,4
-SAMBHV,NR7 / inside,182.29,185.59,1.8,NR7: today's range 2.1%,61.6,20.4,2026-12-28,2.11,,4
-CRAFTSMAN,NR7 / inside,13375.0,13425.0,0.4,NR7 + inside day: today's range 1.6%,42.5,35.3,2026-12-28,1.61,,4
-SHADOWFAX,NR7 / inside,312.6,316.0,1.1,NR7: today's range 1.8%,36.7,70.1,2026-12-28,1.76,,4
-INOXINDIA,NR7 / inside,2678.8,2704.4,1.0,NR7: today's range 2.8%,34.7,52.1,2026-12-28,2.78,,4
-ASAHIINDIA,NR7 / inside,1146.0,1158.2,1.1,inside day: today's range 2.5%,33.6,10.8,2026-12-28,2.46,,4
-HINDOILEXP,NR7 / inside,210.6,212.95,1.1,inside day: today's range 3.7%,31.2,9.0,2026-12-28,3.66,,4
-IGIL,NR7 / inside,458.95,468.2,2.0,NR7: today's range 2.6%,30.3,57.0,2026-12-28,2.6,,4
-HAL,NR7 / inside,5645.0,5679.5,0.6,NR7: today's range 1.5%,29.2,394.8,2026-12-28,1.5,,4
-DLF,NR7 / inside,780.0,786.7,0.9,NR7: today's range 1.3%,26.2,138.9,2026-12-28,1.26,,4
-YATHARTH,NR7 / inside,1078.4,1089.0,1.0,inside day: today's range 2.1%,25.8,16.2,2026-12-28,2.13,,4
-MINDACORP,NR7 / inside,820.15,823.95,0.5,NR7 + inside day: today's range 1.6%,22.7,22.5,2026-12-28,1.65,,4
-CPPLUS,NR7 / inside,4413.4,4437.5,0.5,NR7: today's range 2.2%,22.0,62.4,2026-12-28,2.23,,4
-FSL,NR7 / inside,294.55,295.4,0.3,NR7: today's range 2.2%,20.7,19.3,2026-12-28,2.16,,4
-JUBLPHARMA,NR7 / inside,1170.35,1182.2,1.0,NR7: today's range 1.9%,20.3,17.2,2026-12-28,1.89,,4
-AGARWALEYE,NR7 / inside,581.8,584.05,0.4,NR7 + inside day: today's range 1.4%,20.2,12.8,2026-12-28,1.4,,4
-PWL,NR7 / inside,140.44,143.1,1.9,NR7: today's range 2.7%,12.2,62.2,2026-12-28,2.72,,4
-AMAGI,NR7 / inside,572.55,579.95,1.3,NR7: today's range 2.6%,7.4,14.7,2026-12-28,2.57,,4
-KPRMILL,NR7 / inside,1235.0,1241.3,0.5,NR7: today's range 1.9%,1.4,42.1,2026-12-28,1.88,,4
-IOC,NR7 / inside,146.98,147.15,0.1,NR7: today's range 0.7%,0.5,161.2,2026-12-28,0.71,,4
-TRENT,NR7 / inside,3211.0,3217.5,0.2,NR7 + inside day: today's range 1.1%,-1.1,253.6,2026-12-28,1.07,,4
-BBL,NR7 / inside,2746.7,2841.6,3.5,inside day: today's range 5.3%,-3.9,7.9,2026-12-28,5.32,,4
-DELHIVERY,NR7 / inside,457.0,460.6,0.8,NR7: today's range 1.6%,-5.0,70.3,2026-12-28,1.61,,4
-FORTIS,NR7 / inside,918.0,919.05,0.1,NR7 + inside day: today's range 1.6%,-5.9,107.4,2026-12-28,1.58,,4
-STYLEBAAZA,NR7 / inside,630.4,656.2,4.1,inside day: today's range 5.9%,114.0,145.7,2026-12-28,5.89,,3
-MACPOWER,NR7 / inside,2329.0,2399.0,3.0,NR7: today's range 3.7%,99.2,10.6,2026-12-28,3.66,,3
-SANSERA,NR7 / inside,5349.8,5400.0,0.9,NR7: today's range 1.5%,70.0,96.8,2026-12-28,1.49,,3
-AARTIPHARM,NR7 / inside,1189.4,1219.7,2.5,inside day: today's range 2.9%,67.5,59.2,2026-12-28,2.92,,3
-RPEL,NR7 / inside,1986.5,2019.5,1.7,NR7 + inside day: today's range 3.6%,67.3,18.4,2026-12-28,3.55,,3
-WELSPUNLIV,NR7 / inside,265.0,267.5,0.9,NR7: today's range 2.2%,56.0,72.7,2026-12-28,2.19,,3
-SIGMAADV,NR7 / inside,947.1,974.0,2.8,inside day: today's range 3.5%,55.8,14.2,2026-12-28,3.48,,3
-FLUOROCHEM,NR7 / inside,5519.9,5571.8,0.9,NR7: today's range 1.8%,41.2,66.5,2026-12-28,1.82,,3
-CORONA,NR7 / inside,2607.8,2619.9,0.5,NR7: today's range 1.8%,33.8,13.9,2026-12-28,1.79,,3
-ASKAUTOLTD,NR7 / inside,615.95,618.0,0.3,NR7: today's range 2.3%,33.3,9.2,2026-12-28,2.35,,3
-HLEGLAS,NR7 / inside,507.65,520.4,2.5,NR7: today's range 4.0%,32.8,5.8,2026-12-28,4.0,,3
-ACE,NR7 / inside,1324.5,1342.0,1.3,NR7 + inside day: today's range 2.0%,32.0,26.7,2026-12-28,1.96,,3
-SUDARSCHEM,NR7 / inside,1147.8,1169.0,1.8,inside day: today's range 2.8%,28.5,16.5,2026-12-28,2.77,,3
-NYKAA,NR7 / inside,377.0,380.55,0.9,NR7 + inside day: today's range 1.6%,23.0,155.5,2026-12-28,1.58,,3
-BECTORFOOD,NR7 / inside,225.52,228.26,1.2,NR7: today's range 1.6%,19.0,12.9,2026-12-28,1.64,,3
-PRESTIGE,NR7 / inside,1674.9,1674.9,0.0,NR7: today's range 2.1%,8.7,107.8,2026-12-28,2.13,,3
-CIPLA,NR7 / inside,1538.9,1547.5,0.6,NR7: today's range 1.7%,7.0,252.6,2026-12-28,1.66,,3
-HIKAL,NR7 / inside,231.93,235.64,1.6,NR7 + inside day: today's range 2.2%,6.2,7.1,2026-12-28,2.2,,3
-ABBOTINDIA,NR7 / inside,26740.0,26820.0,0.3,NR7 + inside day: today's range 0.8%,4.5,10.2,2026-12-28,0.79,,3
-INDOCO,NR7 / inside,246.89,255.0,3.3,inside day: today's range 5.7%,4.1,7.0,2026-12-28,5.67,,3
-EMAMILTD,NR7 / inside,407.2,408.0,0.2,inside day: today's range 2.1%,0.8,13.4,2026-12-28,2.14,,3
-BEL,NR7 / inside,413.8,414.0,0.0,NR7 + inside day: today's range 1.2%,0.1,422.0,2026-12-28,1.2,,3
-MARKOLINES,NR7 / inside,171.79,173.0,0.7,NR7 + inside day: today's range 1.7%,-0.8,6.5,2026-12-28,1.75,,3
-CHOLAFIN,NR7 / inside,1753.0,1758.9,0.3,NR7 + inside day: today's range 1.4%,-2.2,227.3,2026-12-28,1.4,,3
-SHALPAINTS,NR7 / inside,115.52,115.53,0.0,inside day: today's range 4.8%,122.7,207.6,2026-12-28,4.79,,2
-MENONBE,NR7 / inside,372.0,383.15,3.0,inside day: today's range 4.5%,119.7,7.4,2026-12-28,4.52,,2
-GREAVESCOT,NR7 / inside,365.75,376.7,3.0,NR7: today's range 3.9%,70.9,128.5,2026-12-28,3.94,,2
-AETHER,NR7 / inside,2040.3,2092.9,2.6,inside day: today's range 3.4%,50.3,51.1,2026-12-28,3.43,,2
-GSPCROP,NR7 / inside,536.95,543.95,1.3,NR7 + inside day: today's range 1.9%,27.3,11.1,2026-12-28,1.93,,2
-THOMASCOOK,NR7 / inside,123.06,123.93,0.7,NR7 + inside day: today's range 4.0%,11.9,22.4,2026-12-28,4.01,,2
-VENUSPIPES,NR7 / inside,1804.5,1820.6,0.9,NR7 + inside day: today's range 1.6%,8.7,13.7,2026-12-28,1.57,,2
-SAFARI,NR7 / inside,1641.4,1677.2,2.2,NR7 + inside day: today's range 2.8%,2.7,9.6,2026-12-28,2.8,,2
-BANCOINDIA,NR7 / inside,681.6,688.0,0.9,NR7: today's range 1.6%,2.5,14.2,2026-12-28,1.61,,2
-ENRIN,NR7 / inside,3336.9,3340.4,0.1,NR7: today's range 1.5%,-10.4,142.3,2026-12-28,1.5,,2
-RBLBANK,Near resistance,411.55,429.6,4.4,4.4% below a ceiling touched 4 times since 08 Sep,9.1,160.8,2026-12-28,,,5
-JSWSTEEL,Near resistance,1309.9,1370.0,4.6,4.6% below a ceiling touched 3 times since 26 Aug,6.4,170.9,2026-12-28,,,5
-KALYANKJIL,Near resistance,713.9,734.0,2.8,2.8% below a ceiling touched 3 times since 12 Nov,89.8,645.0,2026-12-28,,,4
-BHEL,Near resistance,453.4,464.0,2.3,2.3% below a ceiling touched 3 times since 06 Oct,12.5,329.5,2026-12-28,,,4
-ABB,Near resistance,7550.0,7924.5,5.0,5.0% below a ceiling touched 3 times since 16 Jul,8.4,163.6,2026-12-28,,,4
-IOC,Near resistance,146.98,151.84,3.3,3.3% below a ceiling touched 3 times since 09 Nov,0.5,161.2,2026-12-28,,,4
-HINDPETRO,Near resistance,393.95,409.95,4.1,4.1% below a ceiling touched 5 times since 02 Jul,-4.6,123.3,2026-12-28,,,4
-NEULANDLAB,Near resistance,23380.0,24225.0,3.6,3.6% below a ceiling touched 3 times since 14 Aug,29.4,76.7,2026-12-28,,,3
-M&M,Near resistance,3452.0,3570.0,3.4,3.4% below a ceiling touched 3 times since 05 Aug,12.6,561.8,2026-12-28,,,3
-COROMANDEL,Near resistance,2080.0,2141.6,3.0,3.0% below a ceiling touched 3 times since 15 Jul,4.9,47.4,2026-12-28,,,3
-BIOCON,Near resistance,430.0,447.15,4.0,4.0% below a ceiling touched 3 times since 14 Jul,2.2,173.1,2026-12-28,,,3
-SHRIPISTON,Near resistance,4624.4,4843.0,4.7,4.7% below a ceiling touched 4 times since 24 Aug,17.8,26.8,2026-12-28,,,2
-AEGISLOG,Resistance breakout,1543.0,1528.7,-0.9,cleared a level touched 4 times since 06 Aug on 1.9x volume,45.2,97.5,2026-12-28,,,3
-BBL,Shakeout 200 EMA,2746.7,2865.0,4.3,"dipped to -5.0% under the 200-day EMA, back above it today",-3.9,7.9,2026-12-28,,,4
-TATACAP,Shakeout 200 EMA,340.85,348.7,2.3,"dipped to -1.1% under the 200-day EMA, back above it today",-3.7,30.4,2026-12-28,,,2
-IOLCP,Shakeout 200 EMA,158.91,166.14,4.5,"dipped to -2.9% under the 200-day EMA, back above it today",21.3,18.8,2026-12-28,,,1
-WESTLIFE,Shakeout 200 EMA,579.15,591.1,2.1,"dipped to -2.1% under the 200-day EMA, back above it today",20.3,5.8,2026-12-28,,,1
-LICHSGFIN,Shakeout 200 EMA,562.5,580.85,3.3,"dipped to -3.5% under the 200-day EMA, back above it today",2.2,120.9,2026-12-28,,,1
-STLTECH,Shakeout 200 EMA,590.05,603.2,2.2,"dipped to -7.7% under the 200-day EMA, back above it today",1.0,110.2,2026-12-28,,,1
-FIEMIND,Shakeout 200 EMA,2107.0,2126.0,0.9,"dipped to -2.8% under the 200-day EMA, back above it today",-5.0,9.5,2026-12-28,,,1
-RBLBANK,VCP setup,411.55,425.9,3.5,"base 21% deep, ranges 20% → 14% → 10%, volume 0.9x",9.1,160.8,2026-12-28,7.0,,5
-GLAND,VCP setup,3338.6,3533.9,5.8,"base 22% deep, ranges 13% → 12% → 9%, volume 0.8x",43.5,80.4,2026-12-28,5.5,,4
-YATHARTH,VCP setup,1078.4,1169.0,8.4,"base 24% deep, ranges 20% → 20% → 10%, volume 0.6x",25.8,16.2,2026-12-28,7.5,,4
-CPPLUS,VCP setup,4413.4,4681.8,6.1,"base 23% deep, ranges 20% → 18% → 12%, volume 0.7x",22.0,62.4,2026-12-28,8.0,,4
-FSL,VCP setup,294.55,319.0,8.3,"base 23% deep, ranges 20% → 15% → 12%, volume 0.5x",20.7,19.3,2026-12-28,6.8,,4
-BHEL,VCP setup,453.4,464.0,2.3,"base 19% deep, ranges 19% → 12% → 8%, volume 0.8x",12.5,329.5,2026-12-28,7.3,,4
-JYOTICNC,VCP setup,1183.5,1222.9,3.3,"base 29% deep, ranges 19% → 19% → 13%, volume 0.6x",52.2,51.3,2026-12-28,7.2,,3
-SMSPHARMA,VCP setup,498.9,535.0,7.2,"base 24% deep, ranges 17% → 14% → 11%, volume 0.6x",31.8,8.9,2026-12-28,10.5,,3
-NEULANDLAB,VCP setup,23380.0,24000.0,2.7,"base 24% deep, ranges 18% → 15% → 13%, volume 0.8x",29.4,76.7,2026-12-28,8.1,,3
-INDHOTEL,VCP setup,900.25,934.1,3.8,"base 25% deep, ranges 14% → 13% → 12%, volume 0.6x",24.1,250.7,2026-12-28,11.8,,3
-MANKIND,VCP setup,2840.8,2864.7,0.8,"base 23% deep, ranges 14% → 9% → 7%, volume 0.6x",14.4,99.4,2026-12-28,4.0,,3
-APOLLOHOSP,VCP setup,9483.5,9720.0,2.5,"base 23% deep, ranges 16% → 14% → 8%, volume 0.7x",10.6,300.1,2026-12-28,3.8,,3
-KRISHANA,VCP setup,250.36,256.61,2.5,"base 30% deep, ranges 18% → 15% → 8%, volume 0.7x",70.6,16.9,2026-12-28,6.4,,2
-ALIVUS,VCP setup,1510.3,1554.0,2.9,"base 22% deep, ranges 14% → 11% → 10%, volume 0.6x",35.3,29.4,2026-12-28,9.4,,2
-GLAXO,VCP setup,2811.6,3020.0,7.4,"base 22% deep, ranges 19% → 12% → 11%, volume 1.0x",18.8,23.6,2026-12-28,7.3,,2
-QPOWER,VCP setup,1743.6,1788.0,2.5,"base 30% deep, ranges 26% → 19% → 15%, volume 0.6x",36.2,41.2,2026-12-28,9.2,,1
-PERSISTENT,VCP setup,6108.0,6505.0,6.5,"base 21% deep, ranges 15% → 10% → 8%, volume 0.5x",23.9,185.3,2026-12-28,7.5,,1
-BELRISE,Volume breakout,289.56,288.6,-0.3,broke out 2026-12-24 on 2.3x volume,18.4,58.5,2026-12-28,,1.0,5
-HAL,Volume breakout,5645.0,5696.0,0.9,broke out 2026-12-21 on 4.6x volume,29.2,394.8,2026-12-28,,4.0,4
-METROPOLIS,Volume breakout,662.05,638.0,-3.6,broke out 2026-12-21 on 5.0x volume,19.7,21.2,2026-12-28,,4.0,4
-LUMAXTECH,Volume breakout,2719.0,2624.9,-3.5,broke out 2026-12-28 on 3.7x volume,80.7,27.9,2026-12-28,,0.0,3
-APLLTD,Volume breakout,1176.0,1132.8,-3.7,broke out 2026-12-21 on 4.0x volume,50.6,34.3,2026-12-28,,4.0,3
-GLENMARK,Volume breakout,3271.3,3325.0,1.6,broke out 2026-12-22 on 1.7x volume,50.0,258.8,2026-12-28,,3.0,3
-AEGISLOG,Volume breakout,1543.0,1508.9,-2.2,broke out 2026-12-23 on 1.9x volume,45.2,97.5,2026-12-28,,2.0,3
-FINEORG,Volume breakout,7624.5,7400.0,-2.9,broke out 2026-12-28 on 6.6x volume,44.7,17.9,2026-12-28,,0.0,3
-PRIVISCL,Volume breakout,4181.0,4010.0,-4.1,broke out 2026-12-21 on 4.4x volume,15.9,38.5,2026-12-28,,4.0,3
-CHALET,Volume breakout,939.9,926.4,-1.4,broke out 2026-12-23 on 3.2x volume,13.7,19.8,2026-12-28,,2.0,3
-LAURUSLABS,Volume breakout,2840.0,2846.0,0.2,broke out 2026-12-22 on 2.5x volume,95.3,559.2,2026-12-28,,3.0,2
-PGIL,Volume breakout,1703.4,1705.0,0.1,broke out 2026-12-21 on 1.8x volume,63.7,23.8,2026-12-28,,4.0,2
-AKUMS,Volume breakout,934.65,948.0,1.4,broke out 2026-12-22 on 1.7x volume,52.3,38.9,2026-12-28,,3.0,2
-ENGINERSIN,Volume breakout,341.15,323.65,-5.1,broke out 2026-12-21 on 2.4x volume,34.5,112.1,2026-12-28,,4.0,2
-GALAPREC,Volume breakout,1515.5,1438.5,-5.1,broke out 2026-12-28 on 5.0x volume,33.9,6.6,2026-12-28,,0.0,2
-COHANCE,Volume breakout,600.15,585.15,-2.5,broke out 2026-12-23 on 2.3x volume,29.8,64.7,2026-12-28,,2.0,2
-ASTRAMICRO,Volume breakout,1889.6,1835.0,-2.9,broke out 2026-12-24 on 3.9x volume,13.7,82.9,2026-12-28,,1.0,2
-LUMAXTECH,Volume surge,2719.0,2774.7,2.0,"3.7x normal volume, +4.8% today",80.7,27.9,2026-12-28,,,3
-FINEORG,Volume surge,7624.5,7699.0,1.0,"6.6x normal volume, +4.9% today",44.7,17.9,2026-12-28,,,3
-MKJEWELS,Volume surge,197.74,211.79,7.1,"19.3x normal volume, +9.8% today",,10.6,2026-12-28,,,2
-SUDEEPPHRM,Volume surge,1601.0,1608.0,0.4,"4.1x normal volume, +7.4% today",88.1,38.0,2026-12-28,,,2
-GALAPREC,Volume surge,1515.5,1535.0,1.3,"5.0x normal volume, +7.5% today",33.9,6.6,2026-12-28,,,2
-GABRIEL,Volume surge,1457.9,1500.5,2.9,"3.7x normal volume, +3.2% today",17.4,31.7,2026-12-28,,,2
-APOLLOPIPE,Volume surge,451.95,459.05,1.6,"51.4x normal volume, +18.1% today",-7.3,5.5,2026-12-28,,,2
-TENNIND,Volume surge,523.2,547.65,4.7,"40.0x normal volume, +14.6% today",-12.9,44.6,2026-12-28,,,2
-OLECTRA,Volume surge,1015.3,1049.0,3.3,"19.6x normal volume, +4.7% today",-32.0,30.2,2026-12-28,,,2
-QUADFUTURE,Volume surge,475.95,497.9,4.6,"3.3x normal volume, +4.6% today",4.9,12.7,2026-12-28,,,1
-SETL,Weekly inside bar,556.95,580.0,4.1,this week inside last week (9% range),148.4,30.2,2026-12-28,,,5
-BELRISE,Weekly inside bar,289.56,298.0,2.9,this week inside last week (16% range),18.4,58.5,2026-12-28,,,5
-RBLBANK,Weekly inside bar,411.55,419.1,1.8,this week inside last week (6% range),9.1,160.8,2026-12-28,,,5
-JSWSTEEL,Weekly inside bar,1309.9,1326.0,1.2,this week inside last week (2% range),6.4,170.9,2026-12-28,,,5
-APOLLOTYRE,Weekly inside bar,437.3,445.0,1.8,this week inside last week (5% range),3.7,31.3,2026-12-28,,,5
-KALYANKJIL,Weekly inside bar,713.9,727.5,1.9,this week inside last week (7% range),89.8,645.0,2026-12-28,,,4
-SAMBHV,Weekly inside bar,182.29,190.68,4.6,this week inside last week (5% range),61.6,20.4,2026-12-28,,,4
-GLAND,Weekly inside bar,3338.6,3419.4,2.4,this week inside last week (5% range),43.5,80.4,2026-12-28,,,4
-CRAFTSMAN,Weekly inside bar,13375.0,13540.0,1.2,this week inside last week (5% range),42.5,35.3,2026-12-28,,,4
-MEESHO,Weekly inside bar,268.4,273.2,1.8,this week inside last week (5% range),42.5,284.7,2026-12-28,,,4
-HONASA,Weekly inside bar,574.3,584.2,1.7,this week inside last week (7% range),38.1,68.7,2026-12-28,,,4
-SHADOWFAX,Weekly inside bar,312.6,333.0,6.5,this week inside last week (7% range),36.7,70.1,2026-12-28,,,4
-INOXINDIA,Weekly inside bar,2678.8,2783.9,3.9,this week inside last week (6% range),34.7,52.1,2026-12-28,,,4
-ASAHIINDIA,Weekly inside bar,1146.0,1193.9,4.2,this week inside last week (6% range),33.6,10.8,2026-12-28,,,4
-HINDOILEXP,Weekly inside bar,210.6,218.04,3.5,this week inside last week (10% range),31.2,9.0,2026-12-28,,,4
-IGIL,Weekly inside bar,458.95,480.5,4.7,this week inside last week (5% range),30.3,57.0,2026-12-28,,,4
-DLF,Weekly inside bar,780.0,793.85,1.8,this week inside last week (3% range),26.2,138.9,2026-12-28,,,4
-YATHARTH,Weekly inside bar,1078.4,1139.4,5.7,this week inside last week (7% range),25.8,16.2,2026-12-28,,,4
-MINDACORP,Weekly inside bar,820.15,835.1,1.8,this week inside last week (5% range),22.7,22.5,2026-12-28,,,4
-CPPLUS,Weekly inside bar,4413.4,4476.9,1.4,this week inside last week (7% range),22.0,62.4,2026-12-28,,,4
-MEDANTA,Weekly inside bar,1591.5,1618.5,1.7,this week inside last week (7% range),20.7,42.3,2026-12-28,,,4
-JUBLPHARMA,Weekly inside bar,1170.35,1214.65,3.8,this week inside last week (5% range),20.3,17.2,2026-12-28,,,4
-AGARWALEYE,Weekly inside bar,581.8,591.95,1.7,this week inside last week (4% range),20.2,12.8,2026-12-28,,,4
-METROPOLIS,Weekly inside bar,662.05,673.95,1.8,this week inside last week (8% range),19.7,21.2,2026-12-28,,,4
-ASTERDM,Weekly inside bar,869.1,886.0,1.9,this week inside last week (5% range),12.9,87.9,2026-12-28,,,4
-BHEL,Weekly inside bar,453.4,459.9,1.4,this week inside last week (5% range),12.5,329.5,2026-12-28,,,4
-PWL,Weekly inside bar,140.44,148.8,6.0,this week inside last week (7% range),12.2,62.2,2026-12-28,,,4
-ABB,Weekly inside bar,7550.0,7619.5,0.9,this week inside last week (3% range),8.4,163.6,2026-12-28,,,4
-AMAGI,Weekly inside bar,572.55,598.55,4.5,this week inside last week (12% range),7.4,14.7,2026-12-28,,,4
-KPRMILL,Weekly inside bar,1235.0,1258.0,1.9,this week inside last week (5% range),1.4,42.1,2026-12-28,,,4
-TRENT,Weekly inside bar,3211.0,3282.5,2.2,this week inside last week (4% range),-1.1,253.6,2026-12-28,,,4
-BBL,Weekly inside bar,2746.7,2865.0,4.3,this week inside last week (20% range),-3.9,7.9,2026-12-28,,,4
-HINDPETRO,Weekly inside bar,393.95,395.6,0.4,this week inside last week (2% range),-4.6,123.3,2026-12-28,,,4
-DELHIVERY,Weekly inside bar,457.0,476.2,4.2,this week inside last week (5% range),-5.0,70.3,2026-12-28,,,4
-FORTIS,Weekly inside bar,918.0,931.95,1.5,this week inside last week (7% range),-5.9,107.4,2026-12-28,,,4
-STYLEBAAZA,Weekly inside bar,630.4,707.0,12.2,this week inside last week (14% range),114.0,145.7,2026-12-28,,,3
-MACPOWER,Weekly inside bar,2329.0,2612.8,12.2,this week inside last week (12% range),99.2,10.6,2026-12-28,,,3
-SANSERA,Weekly inside bar,5349.8,5475.0,2.3,this week inside last week (5% range),70.0,96.8,2026-12-28,,,3
-MBAPL,Weekly inside bar,194.21,197.0,1.4,this week inside last week (3% range),69.6,9.7,2026-12-28,,,3
-AARTIPHARM,Weekly inside bar,1189.4,1239.1,4.2,this week inside last week (7% range),67.5,59.2,2026-12-28,,,3
-RPEL,Weekly inside bar,1986.5,2075.0,4.5,this week inside last week (17% range),67.3,18.4,2026-12-28,,,3
-KMEW,Weekly inside bar,741.9,769.0,3.7,this week inside last week (11% range),60.1,24.3,2026-12-28,,,3
-BAJAJHCARE,Weekly inside bar,485.2,492.45,1.5,this week inside last week (8% range),56.1,16.5,2026-12-28,,,3
-WELSPUNLIV,Weekly inside bar,265.0,291.95,10.2,this week inside last week (12% range),56.0,72.7,2026-12-28,,,3
-SIGMAADV,Weekly inside bar,947.1,1020.0,7.7,this week inside last week (8% range),55.8,14.2,2026-12-28,,,3
-JYOTICNC,Weekly inside bar,1183.5,1205.0,1.8,this week inside last week (7% range),52.2,51.3,2026-12-28,,,3
-APLLTD,Weekly inside bar,1176.0,1205.0,2.5,this week inside last week (6% range),50.6,34.3,2026-12-28,,,3
-GLENMARK,Weekly inside bar,3271.3,3355.2,2.6,this week inside last week (4% range),50.0,258.8,2026-12-28,,,3
-AEGISLOG,Weekly inside bar,1543.0,1593.5,3.3,this week inside last week (10% range),45.2,97.5,2026-12-28,,,3
-FLUOROCHEM,Weekly inside bar,5519.9,5654.3,2.4,this week inside last week (5% range),41.2,66.5,2026-12-28,,,3
-LENSKART,Weekly inside bar,717.25,727.5,1.4,this week inside last week (4% range),38.9,227.5,2026-12-28,,,3
-KDDL,Weekly inside bar,4467.4,4650.0,4.1,this week inside last week (8% range),38.5,17.0,2026-12-28,,,3
-PNB,Weekly inside bar,144.4,148.5,2.8,this week inside last week (7% range),34.1,367.5,2026-12-28,,,3
-CORONA,Weekly inside bar,2607.8,2729.0,4.6,this week inside last week (6% range),33.8,13.9,2026-12-28,,,3
-ASKAUTOLTD,Weekly inside bar,615.95,627.6,1.9,this week inside last week (8% range),33.3,9.2,2026-12-28,,,3
-ACE,Weekly inside bar,1324.5,1386.6,4.7,this week inside last week (9% range),32.0,26.7,2026-12-28,,,3
-SMSPHARMA,Weekly inside bar,498.9,525.65,5.4,this week inside last week (7% range),31.8,8.9,2026-12-28,,,3
-NEULANDLAB,Weekly inside bar,23380.0,24000.0,2.7,this week inside last week (7% range),29.4,76.7,2026-12-28,,,3
-SUDARSCHEM,Weekly inside bar,1147.8,1184.2,3.2,this week inside last week (7% range),28.5,16.5,2026-12-28,,,3
-INDHOTEL,Weekly inside bar,900.25,904.35,0.5,this week inside last week (9% range),24.1,250.7,2026-12-28,,,3
-NYKAA,Weekly inside bar,377.0,384.8,2.1,this week inside last week (3% range),23.0,155.5,2026-12-28,,,3
-POONAWALLA,Weekly inside bar,523.15,548.7,4.9,this week inside last week (5% range),22.2,72.2,2026-12-28,,,3
-GROWW,Weekly inside bar,240.2,247.64,3.1,this week inside last week (5% range),20.3,454.3,2026-12-28,,,3
-VIJAYA,Weekly inside bar,1568.8,1619.0,3.2,this week inside last week (7% range),19.5,13.8,2026-12-28,,,3
-NRBBEARING,Weekly inside bar,512.65,535.0,4.4,this week inside last week (7% range),19.3,17.7,2026-12-28,,,3
-BECTORFOOD,Weekly inside bar,225.52,240.68,6.7,this week inside last week (10% range),19.0,12.9,2026-12-28,,,3
-TORNTPHARM,Weekly inside bar,5180.0,5307.0,2.5,this week inside last week (5% range),15.0,157.7,2026-12-28,,,3
-MANKIND,Weekly inside bar,2840.8,2860.9,0.7,this week inside last week (4% range),14.4,99.4,2026-12-28,,,3
-TALBROAUTO,Weekly inside bar,441.1,469.8,6.5,this week inside last week (18% range),14.2,5.6,2026-12-28,,,3
-CEMPRO,Weekly inside bar,1383.4,1431.8,3.5,this week inside last week (6% range),13.9,21.6,2026-12-28,,,3
-CHALET,Weekly inside bar,939.9,945.0,0.5,this week inside last week (5% range),13.7,19.8,2026-12-28,,,3
-APOLLOHOSP,Weekly inside bar,9483.5,9676.0,2.0,this week inside last week (3% range),10.6,300.1,2026-12-28,,,3
-PRESTIGE,Weekly inside bar,1674.9,1691.5,1.0,this week inside last week (5% range),8.7,107.8,2026-12-28,,,3
-GOKEX,Weekly inside bar,921.75,962.95,4.5,this week inside last week (6% range),7.3,89.4,2026-12-28,,,3
-CIPLA,Weekly inside bar,1538.9,1576.4,2.4,this week inside last week (4% range),7.0,252.6,2026-12-28,,,3
-HIKAL,Weekly inside bar,231.93,240.88,3.9,this week inside last week (7% range),6.2,7.1,2026-12-28,,,3
-AFFLE,Weekly inside bar,1544.7,1599.0,3.5,this week inside last week (8% range),6.1,20.3,2026-12-28,,,3
-COROMANDEL,Weekly inside bar,2080.0,2141.6,3.0,this week inside last week (7% range),4.9,47.4,2026-12-28,,,3
-ABBOTINDIA,Weekly inside bar,26740.0,27280.0,2.0,this week inside last week (3% range),4.5,10.2,2026-12-28,,,3
-INDOCO,Weekly inside bar,246.89,259.79,5.2,this week inside last week (15% range),4.1,7.0,2026-12-28,,,3
-GHCL,Weekly inside bar,450.05,472.95,5.1,this week inside last week (6% range),3.1,14.4,2026-12-28,,,3
-PIDILITIND,Weekly inside bar,1595.2,1626.0,1.9,this week inside last week (4% range),1.0,112.9,2026-12-28,,,3
-EMAMILTD,Weekly inside bar,407.2,414.5,1.8,this week inside last week (4% range),0.8,13.4,2026-12-28,,,3
-BEL,Weekly inside bar,413.8,430.85,4.1,this week inside last week (5% range),0.1,422.0,2026-12-28,,,3
-MARKOLINES,Weekly inside bar,171.79,173.84,1.2,this week inside last week (5% range),-0.8,6.5,2026-12-28,,,3
-CHOLAFIN,Weekly inside bar,1753.0,1766.2,0.8,this week inside last week (4% range),-2.2,227.3,2026-12-28,,,3
-PNBGILTS,Weekly inside bar,87.91,91.43,4.0,this week inside last week (9% range),-4.2,6.7,2026-12-28,,,3
-SHALPAINTS,Weekly inside bar,115.52,158.78,37.4,this week inside last week (34% range),122.7,207.6,2026-12-28,,,2
-MENONBE,Weekly inside bar,372.0,409.0,9.9,this week inside last week (14% range),119.7,7.4,2026-12-28,,,2
-ATHERENERG,Weekly inside bar,2160.0,2224.0,3.0,this week inside last week (6% range),118.2,247.2,2026-12-28,,,2
-LAURUSLABS,Weekly inside bar,2840.0,2931.3,3.2,this week inside last week (9% range),95.3,559.2,2026-12-28,,,2
-DIVISLAB,Weekly inside bar,12954.0,13040.0,0.7,this week inside last week (4% range),91.8,648.5,2026-12-28,,,2
-GREAVESCOT,Weekly inside bar,365.75,383.9,5.0,this week inside last week (10% range),70.9,128.5,2026-12-28,,,2
-PGIL,Weekly inside bar,1703.4,1774.4,4.2,this week inside last week (6% range),63.7,23.8,2026-12-28,,,2
-CHEMPLASTS,Weekly inside bar,335.15,356.6,6.4,this week inside last week (11% range),61.6,14.6,2026-12-28,,,2
-THELEELA,Weekly inside bar,772.85,805.0,4.2,this week inside last week (8% range),58.2,36.8,2026-12-28,,,2
-ICIL,Weekly inside bar,683.45,708.1,3.6,this week inside last week (7% range),57.5,31.5,2026-12-28,,,2
-AETHER,Weekly inside bar,2040.3,2112.3,3.5,this week inside last week (7% range),50.3,51.1,2026-12-28,,,2
-FORCEMOT,Weekly inside bar,26625.0,27100.0,1.8,this week inside last week (7% range),48.4,373.5,2026-12-28,,,2
-AARTIDRUGS,Weekly inside bar,532.3,544.7,2.3,this week inside last week (5% range),42.9,14.9,2026-12-28,,,2
-CENTUM,Weekly inside bar,5183.8,5472.2,5.6,this week inside last week (6% range),42.8,58.3,2026-12-28,,,2
-ANTHEM,Weekly inside bar,1067.9,1087.3,1.8,this week inside last week (7% range),38.9,53.2,2026-12-28,,,2
-ACUTAAS,Weekly inside bar,4490.2,4568.0,1.7,this week inside last week (9% range),37.4,151.4,2026-12-28,,,2
-BOSCHLTD,Weekly inside bar,2765.0,3275.0,18.4,this week inside last week (16% range),37.0,360.5,2026-12-28,,,2
-ALIVUS,Weekly inside bar,1510.3,1525.0,1.0,this week inside last week (7% range),35.3,29.4,2026-12-28,,,2
-COHANCE,Weekly inside bar,600.15,630.0,5.0,this week inside last week (15% range),29.8,64.7,2026-12-28,,,2
-GSPCROP,Weekly inside bar,536.95,562.05,4.7,this week inside last week (12% range),27.3,11.1,2026-12-28,,,2
-VADILALIND,Weekly inside bar,7854.0,8061.0,2.6,this week inside last week (12% range),22.4,5.9,2026-12-28,,,2
-EMCURE,Weekly inside bar,2219.9,2315.0,4.3,this week inside last week (7% range),20.6,46.6,2026-12-28,,,2
-POLYMED,Weekly inside bar,1984.7,2010.4,1.3,this week inside last week (9% range),20.2,19.4,2026-12-28,,,2
-PROTEAN,Weekly inside bar,725.2,754.4,4.0,this week inside last week (7% range),19.4,16.7,2026-12-28,,,2
-MARICO,Weekly inside bar,958.4,967.1,0.9,this week inside last week (3% range),17.0,154.3,2026-12-28,,,2
-360ONE,Weekly inside bar,1270.0,1276.0,0.5,this week inside last week (4% range),15.5,93.6,2026-12-28,,,2
-LMW,Weekly inside bar,18428.0,19475.0,5.7,this week inside last week (7% range),15.1,8.7,2026-12-28,,,2
-SUNPHARMA,Weekly inside bar,2149.0,2182.2,1.5,this week inside last week (3% range),14.7,377.4,2026-12-28,,,2
-DATAPATTNS,Weekly inside bar,5192.0,5390.0,3.8,this week inside last week (5% range),12.4,505.6,2026-12-28,,,2
-THOMASCOOK,Weekly inside bar,123.06,131.25,6.7,this week inside last week (10% range),11.9,22.4,2026-12-28,,,2
-ITCHOTELS,Weekly inside bar,196.74,201.2,2.3,this week inside last week (4% range),10.2,88.3,2026-12-28,,,2
-BAJFINANCE,Weekly inside bar,1089.7,1092.5,0.3,this week inside last week (4% range),10.0,639.4,2026-12-28,,,2
-SUNTECK,Weekly inside bar,353.25,355.3,0.6,this week inside last week (8% range),9.3,8.4,2026-12-28,,,2
-INDUSINDBK,Weekly inside bar,1010.0,1029.65,1.9,this week inside last week (7% range),8.9,233.8,2026-12-28,,,2
-VENUSPIPES,Weekly inside bar,1804.5,1840.0,2.0,this week inside last week (6% range),8.7,13.7,2026-12-28,,,2
-ACI,Weekly inside bar,568.25,594.9,4.7,this week inside last week (8% range),7.3,14.0,2026-12-28,,,2
-SBIN,Weekly inside bar,1101.8,1109.0,0.7,this week inside last week (4% range),6.5,1054.7,2026-12-28,,,2
-SIEMENS,Weekly inside bar,3783.4,3818.0,0.9,this week inside last week (4% range),6.2,80.1,2026-12-28,,,2
-BANKBARODA,Weekly inside bar,295.0,303.1,2.7,this week inside last week (7% range),5.4,297.5,2026-12-28,,,2
-ANURAS,Weekly inside bar,1320.0,1451.5,10.0,this week inside last week (11% range),3.0,61.3,2026-12-28,,,2
-SAFARI,Weekly inside bar,1641.4,1794.9,9.4,this week inside last week (12% range),2.7,9.6,2026-12-28,,,2
-NHPC,Weekly inside bar,77.26,78.25,1.3,this week inside last week (4% range),-2.6,50.8,2026-12-28,,,2
-MGL,Weekly inside bar,1118.8,1125.0,0.6,this week inside last week (2% range),-6.5,11.7,2026-12-28,,,2
-MTARTECH,Weekly inside bar,7264.0,7424.0,2.2,this week inside last week (4% range),-6.6,181.1,2026-12-28,,,2
-SSWL,Weekly inside bar,486.5,497.85,2.3,this week inside last week (12% range),108.3,28.2,2026-12-28,,,1
-FILATEX,Weekly inside bar,108.08,110.5,2.2,this week inside last week (11% range),101.1,25.6,2026-12-28,,,1
-DIACABS,Weekly inside bar,401.45,431.45,7.5,this week inside last week (13% range),96.4,76.9,2026-12-28,,,1
-SBC,Weekly inside bar,77.06,83.58,8.5,this week inside last week (12% range),85.2,97.3,2026-12-28,,,1
-SAILIFE,Weekly inside bar,2218.0,2258.0,1.8,this week inside last week (9% range),84.1,156.6,2026-12-28,,,1
-SHILPAMED,Weekly inside bar,988.9,999.9,1.1,this week inside last week (7% range),70.6,67.4,2026-12-28,,,1
-BLISSGVS,Weekly inside bar,738.25,786.0,6.5,this week inside last week (7% range),60.5,7.1,2026-12-28,,,1
-KAPSTON,Weekly inside bar,117.25,127.65,8.9,this week inside last week (10% range),58.7,5.3,2026-12-28,,,1
-SBCL,Weekly inside bar,392.7,425.6,8.4,this week inside last week (17% range),55.7,27.1,2026-12-28,,,1
-URBANCO,Weekly inside bar,201.91,208.9,3.5,this week inside last week (7% range),51.7,157.9,2026-12-28,,,1
-DALMIASUG,Weekly inside bar,493.5,545.0,10.4,this week inside last week (12% range),50.4,13.8,2026-12-28,,,1
-SANATHAN,Weekly inside bar,632.8,645.0,1.9,this week inside last week (7% range),41.1,6.1,2026-12-28,,,1
-AEGISVOPAK,Weekly inside bar,324.2,332.85,2.7,this week inside last week (8% range),40.0,24.3,2026-12-28,,,1
-OMNI,Weekly inside bar,670.35,683.4,1.9,this week inside last week (10% range),36.8,5.3,2026-12-28,,,1
-ARFIN,Weekly inside bar,117.89,124.85,5.9,this week inside last week (15% range),26.6,28.1,2026-12-28,,,1
-AVALON,Weekly inside bar,2210.6,2454.0,11.0,this week inside last week (11% range),26.4,49.8,2026-12-28,,,1
-ECLERX,Weekly inside bar,1675.8,1694.7,1.1,this week inside last week (9% range),20.2,14.2,2026-12-28,,,1
-PARAS,Weekly inside bar,1513.3,1662.0,9.8,this week inside last week (10% range),17.5,239.6,2026-12-28,,,1
-IVALUE,Weekly inside bar,317.39,343.77,8.3,this week inside last week (15% range),16.9,93.7,2026-12-28,,,1
-WOCKPHARMA,Weekly inside bar,2273.0,2373.7,4.4,this week inside last week (6% range),15.5,174.0,2026-12-28,,,1
-TITAN,Weekly inside bar,4791.9,4868.8,1.6,this week inside last week (5% range),10.8,517.3,2026-12-28,,,1
-BAJAJHLDNG,Weekly inside bar,11678.0,11850.0,1.5,this week inside last week (5% range),10.3,65.7,2026-12-28,,,1
-AEROFLEX,Weekly inside bar,512.65,551.5,7.6,this week inside last week (14% range),6.9,55.5,2026-12-28,,,1
-EIHOTEL,Weekly inside bar,348.05,363.35,4.4,this week inside last week (5% range),6.6,14.8,2026-12-28,,,1
-BLS,Weekly inside bar,274.17,298.56,8.9,this week inside last week (15% range),5.8,24.9,2026-12-28,,,1
-GESHIP,Weekly inside bar,1579.1,1619.0,2.5,this week inside last week (6% range),5.5,76.4,2026-12-28,,,1
-ABCAPITAL,Weekly inside bar,405.15,411.35,1.5,this week inside last week (4% range),2.6,84.3,2026-12-28,,,1
-IDFCFIRSTB,Weekly inside bar,80.97,81.87,1.1,this week inside last week (5% range),2.2,149.7,2026-12-28,,,1
-CEATLTD,Weekly inside bar,3458.5,3555.9,2.8,this week inside last week (5% range),0.2,18.9,2026-12-28,,,1
-STYLAMIND,Weekly inside bar,3248.7,3269.0,0.6,this week inside last week (3% range),-0.9,5.4,2026-12-28,,,1
-NH,Weekly inside bar,1929.7,2026.0,5.0,this week inside last week (9% range),-1.5,31.2,2026-12-28,,,1
-CARERATING,Weekly inside bar,1650.4,1740.0,5.4,this week inside last week (6% range),-1.7,6.2,2026-12-28,,,1
-SASKEN,Weekly inside bar,2175.1,2369.0,8.9,this week inside last week (10% range),-3.5,5.3,2026-12-28,,,1
-KIRLPNU,Weekly inside bar,760.65,777.0,2.1,this week inside last week (7% range),-20.3,10.0,2026-12-28,,,1
+SETL,3 weeks tight,557.25,580.0,4.1,last 3 weekly closes within 1.4%,160.4,30.2,2026-12-29,1.38,,5
+KALYANKJIL,3 weeks tight,726.0,734.0,1.1,last 3 weekly closes within 1.2%,92.2,645.0,2026-12-29,1.2,,5
+MANKIND,3 weeks tight,2828.0,2864.7,1.3,last 3 weekly closes within 0.8%,14.9,93.9,2026-12-29,0.79,,5
+RBLBANK,3 weeks tight,412.5,424.5,2.9,last 3 weekly closes within 1.4%,11.2,177.4,2026-12-29,1.37,,5
+HINDPETRO,3 weeks tight,394.4,400.05,1.4,last 3 weekly closes within 0.4%,-3.6,123.3,2026-12-29,0.35,,5
+MANOMAY,3 weeks tight,292.65,303.5,3.7,last 3 weekly closes within 1.2%,58.0,6.7,2026-12-29,1.25,,4
+GLAND,3 weeks tight,3325.1,3531.0,6.2,last 3 weekly closes within 1.1%,43.6,76.0,2026-12-29,1.1,,4
+IGIL,3 weeks tight,458.75,492.85,7.4,last 3 weekly closes within 1.4%,27.5,56.2,2026-12-29,1.35,,4
+BHEL,3 weeks tight,454.0,459.9,1.3,last 3 weekly closes within 0.7%,12.7,329.5,2026-12-29,0.69,,4
+JSWSTEEL,3 weeks tight,1318.9,1360.6,3.2,last 3 weekly closes within 1.2%,7.1,163.1,2026-12-29,1.21,,4
+ETERNAL,3 weeks tight,412.35,414.0,0.4,last 3 weekly closes within 1.3%,61.6,766.1,2026-12-29,1.26,,3
+BLISSGVS,3 weeks tight,741.1,786.0,6.1,last 3 weekly closes within 1.3%,50.6,6.6,2026-12-29,1.31,,3
+INOXINDIA,3 weeks tight,2686.6,2783.9,3.6,last 3 weekly closes within 0.4%,43.4,45.1,2026-12-29,0.42,,3
+SANATHAN,3 weeks tight,631.65,645.0,2.1,last 3 weekly closes within 1.4%,42.0,6.0,2026-12-29,1.42,,3
+LTTS,3 weeks tight,4492.7,4768.1,6.1,last 3 weekly closes within 1.1%,35.2,37.0,2026-12-29,1.12,,3
+HINDOILEXP,3 weeks tight,209.39,242.8,16.0,last 3 weekly closes within 0.7%,30.8,8.5,2026-12-29,0.75,,3
+AUROPHARMA,3 weeks tight,1950.1,1978.0,1.4,last 3 weekly closes within 1.1%,25.4,193.8,2026-12-29,1.11,,3
+CPPLUS,3 weeks tight,4401.0,4681.8,6.4,last 3 weekly closes within 0.9%,23.7,60.1,2026-12-29,0.95,,3
+PETRONET,3 weeks tight,343.15,353.4,3.0,last 3 weekly closes within 0.9%,21.6,79.7,2026-12-29,0.95,,3
+FSL,3 weeks tight,291.65,310.15,6.3,last 3 weekly closes within 1.5%,19.8,17.0,2026-12-29,1.45,,3
+ALEMBICLTD,3 weeks tight,107.8,115.34,7.0,last 3 weekly closes within 1.3%,17.8,6.2,2026-12-29,1.32,,3
+ASTERDM,3 weeks tight,867.0,901.3,4.0,last 3 weekly closes within 1.5%,12.7,83.4,2026-12-29,1.48,,3
+BAJFINANCE,3 weeks tight,1090.3,1112.9,2.1,last 3 weekly closes within 1.4%,11.2,606.9,2026-12-29,1.4,,3
+M&M,3 weeks tight,3457.2,3542.0,2.5,last 3 weekly closes within 0.6%,8.6,543.1,2026-12-29,0.58,,3
+GOKEX,3 weeks tight,925.25,985.0,6.5,last 3 weekly closes within 1.0%,8.2,71.7,2026-12-29,0.98,,3
+PRESTIGE,3 weeks tight,1648.0,1825.3,10.8,last 3 weekly closes within 0.7%,5.9,99.1,2026-12-29,0.7,,3
+IOC,3 weeks tight,147.0,149.7,1.8,last 3 weekly closes within 1.4%,2.2,161.2,2026-12-29,1.36,,3
+PIDILITIND,3 weeks tight,1595.7,1653.0,3.6,last 3 weekly closes within 1.3%,-0.1,111.9,2026-12-29,1.33,,3
+FORTIS,3 weeks tight,920.95,931.95,1.2,last 3 weekly closes within 1.4%,-3.5,107.4,2026-12-29,1.45,,3
+YATRA,3 weeks tight,102.14,104.85,2.7,last 3 weekly closes within 0.6%,-6.9,13.2,2026-12-29,0.58,,3
+MANIPALHOS,3 weeks tight,796.75,840.9,5.5,last 3 weekly closes within 1.3%,,49.1,2026-12-29,1.35,,2
+SAMBHV,3 weeks tight,182.1,190.68,4.7,last 3 weekly closes within 1.0%,64.5,20.4,2026-12-29,0.98,,2
+PPLPHARMA,3 weeks tight,269.86,276.4,2.4,last 3 weekly closes within 1.4%,60.9,99.8,2026-12-29,1.43,,2
+ANTHEM,3 weeks tight,1067.8,1087.3,1.8,last 3 weekly closes within 1.3%,40.2,53.2,2026-12-29,1.34,,2
+NITINSPIN,3 weeks tight,736.6,794.95,7.9,last 3 weekly closes within 1.5%,33.8,6.9,2026-12-29,1.46,,2
+EICHERMOT,3 weeks tight,8400.0,8530.0,1.5,last 3 weekly closes within 0.9%,10.6,283.0,2026-12-29,0.9,,2
+ABBOTINDIA,3 weeks tight,26740.0,27975.0,4.6,last 3 weekly closes within 1.4%,4.5,10.0,2026-12-29,1.4,,2
+GESHIP,3 weeks tight,1560.0,1750.0,12.2,last 3 weekly closes within 1.0%,4.1,73.2,2026-12-29,0.96,,2
+SYNGENE,3 weeks tight,444.95,472.0,6.1,last 3 weekly closes within 0.9%,1.9,22.7,2026-12-29,0.89,,2
+AXISBANK,3 weeks tight,1394.9,1481.0,6.2,last 3 weekly closes within 0.9%,1.3,722.6,2026-12-29,0.86,,2
+GRASIM,3 weeks tight,3109.4,3230.0,3.9,last 3 weekly closes within 0.9%,-0.6,175.6,2026-12-29,0.87,,2
+CHOLAFIN,3 weeks tight,1747.4,1811.9,3.7,last 3 weekly closes within 1.0%,-2.9,199.4,2026-12-29,0.99,,2
+KIRLPNU,3 weeks tight,745.35,777.0,4.2,last 3 weekly closes within 0.7%,-21.5,10.0,2026-12-29,0.71,,2
+ICICIBANK,3 weeks tight,1642.1,1683.0,2.5,last 3 weekly closes within 0.7%,18.3,1561.1,2026-12-29,0.74,,1
+NHPC,3 weeks tight,76.54,79.75,4.2,last 3 weekly closes within 0.4%,-3.6,45.5,2026-12-29,0.44,,1
+MGL,3 weeks tight,1118.0,1128.0,0.9,last 3 weekly closes within 0.2%,-4.8,10.9,2026-12-29,0.2,,1
+POWERGRID,3 weeks tight,266.7,271.0,1.6,last 3 weekly closes within 0.5%,-6.1,186.8,2026-12-29,0.52,,1
+AUBANK,3 weeks tight,960.4,990.0,3.1,last 3 weekly closes within 0.9%,-7.1,177.2,2026-12-29,0.87,,1
+JSWCEMENT,3 weeks tight,123.54,129.2,4.6,last 3 weekly closes within 1.0%,-7.5,8.6,2026-12-29,1.02,,1
+SCHAEFFLER,3 weeks tight,3708.9,3830.9,3.3,last 3 weekly closes within 0.5%,-10.8,27.1,2026-12-29,0.46,,1
+MFSL,3 weeks tight,1406.0,1455.0,3.5,last 3 weekly closes within 1.0%,-12.7,80.9,2026-12-29,0.99,,1
+IGL,3 weeks tight,147.08,155.3,5.6,last 3 weekly closes within 1.0%,-13.7,15.5,2026-12-29,0.98,,1
+BAYERCROP,3 weeks tight,3437.8,3500.0,1.8,last 3 weekly closes within 0.2%,-17.9,7.3,2026-12-29,0.21,,1
+CROMPTON,3 weeks tight,218.69,228.72,4.6,last 3 weekly closes within 1.2%,-20.6,163.5,2026-12-29,1.23,,1
+GRSE,3 weeks tight,2150.1,2304.0,7.2,last 3 weekly closes within 0.5%,-21.1,63.4,2026-12-29,0.48,,1
+KALYANKJIL,Accumulation,726.0,734.0,1.1,"up-day volume 2.4x down-day volume over 50 days, base 15% deep",92.2,645.0,2026-12-29,2.4,,5
+KRISHANA,Accumulation,258.48,259.89,0.5,"up-day volume 1.6x down-day volume over 50 days, base 10% deep",78.4,16.9,2026-12-29,1.59,,5
+MEDANTA,Accumulation,1606.4,1620.0,0.8,"up-day volume 1.6x down-day volume over 50 days, base 13% deep",22.4,42.3,2026-12-29,1.65,,5
+MANKIND,Accumulation,2828.0,2864.7,1.3,"up-day volume 1.5x down-day volume over 50 days, base 9% deep",14.9,93.9,2026-12-29,1.51,,5
+EMAMILTD,Accumulation,432.8,444.4,2.7,"up-day volume 3.3x down-day volume over 50 days, base 11% deep",9.0,13.4,2026-12-29,3.33,,5
+BIOCON,Accumulation,432.0,437.2,1.2,"up-day volume 2.2x down-day volume over 50 days, base 19% deep",3.8,173.1,2026-12-29,2.21,,5
+HINDPETRO,Accumulation,394.4,400.05,1.4,"up-day volume 1.8x down-day volume over 50 days, base 8% deep",-3.6,123.3,2026-12-29,1.81,,5
+MANOMAY,Accumulation,292.65,303.5,3.7,"up-day volume 1.9x down-day volume over 50 days, base 13% deep",58.0,6.7,2026-12-29,1.87,,4
+JYOTICNC,Accumulation,1184.0,1222.9,3.3,"up-day volume 2.5x down-day volume over 50 days, base 17% deep",55.5,46.5,2026-12-29,2.53,,4
+GLAND,Accumulation,3325.1,3533.9,6.3,"up-day volume 1.7x down-day volume over 50 days, base 9% deep",43.6,76.0,2026-12-29,1.66,,4
+LENSKART,Accumulation,715.5,752.0,5.1,"up-day volume 2.5x down-day volume over 50 days, base 7% deep",40.6,208.6,2026-12-29,2.46,,4
+KDDL,Accumulation,4408.7,4895.5,11.0,"up-day volume 1.8x down-day volume over 50 days, base 12% deep",39.1,15.3,2026-12-29,1.8,,4
+KSHINTL,Accumulation,1150.6,1188.0,3.3,"up-day volume 3.1x down-day volume over 50 days, base 17% deep",36.3,22.8,2026-12-29,3.14,,4
+PNB,Accumulation,142.15,156.29,9.9,"up-day volume 2.3x down-day volume over 50 days, base 12% deep",31.8,339.2,2026-12-29,2.27,,4
+IGIL,Accumulation,458.75,507.35,10.6,"up-day volume 3.9x down-day volume over 50 days, base 19% deep",27.5,56.2,2026-12-29,3.87,,4
+DLF,Accumulation,780.0,816.0,4.6,"up-day volume 1.6x down-day volume over 50 days, base 6% deep",25.5,132.4,2026-12-29,1.58,,4
+VIJAYA,Accumulation,1557.1,1663.2,6.8,"up-day volume 1.8x down-day volume over 50 days, base 9% deep",13.8,13.3,2026-12-29,1.79,,4
+PWL,Accumulation,141.74,150.77,6.4,"up-day volume 2.5x down-day volume over 50 days, base 13% deep",13.1,59.4,2026-12-29,2.51,,4
+AFFLE,Accumulation,1591.0,1716.7,7.9,"up-day volume 2.9x down-day volume over 50 days, base 18% deep",9.7,20.3,2026-12-29,2.92,,4
+JSWSTEEL,Accumulation,1318.9,1360.6,3.2,"up-day volume 1.7x down-day volume over 50 days, base 6% deep",7.1,163.1,2026-12-29,1.66,,4
+DELHIVERY,Accumulation,459.7,481.0,4.6,"up-day volume 2.1x down-day volume over 50 days, base 6% deep",-1.1,67.8,2026-12-29,2.09,,4
+KMEW,Accumulation,728.35,769.0,5.6,"up-day volume 1.6x down-day volume over 50 days, base 12% deep",62.6,24.3,2026-12-29,1.65,,3
+ETERNAL,Accumulation,412.35,414.0,0.4,"up-day volume 1.6x down-day volume over 50 days, base 13% deep",61.6,766.1,2026-12-29,1.6,,3
+THELEELA,Accumulation,777.65,805.0,3.5,"up-day volume 3.5x down-day volume over 50 days, base 17% deep",60.7,34.9,2026-12-29,3.46,,3
+WELSPUNLIV,Accumulation,267.45,302.85,13.2,"up-day volume 4.6x down-day volume over 50 days, base 15% deep",59.8,70.4,2026-12-29,4.62,,3
+APLLTD,Accumulation,1170.1,1205.0,3.0,"up-day volume 2.2x down-day volume over 50 days, base 17% deep",51.7,34.3,2026-12-29,2.2,,3
+AARTIDRUGS,Accumulation,531.7,569.8,7.2,"up-day volume 3.6x down-day volume over 50 days, base 17% deep",42.7,14.9,2026-12-29,3.6,,3
+MEESHO,Accumulation,264.95,278.45,5.1,"up-day volume 2.8x down-day volume over 50 days, base 11% deep",42.1,273.5,2026-12-29,2.85,,3
+AEGISVOPAK,Accumulation,317.65,332.85,4.8,"up-day volume 1.5x down-day volume over 50 days, base 18% deep",36.2,24.3,2026-12-29,1.51,,3
+ACUTAAS,Accumulation,4468.3,4568.0,2.2,"up-day volume 2.6x down-day volume over 50 days, base 19% deep",35.4,151.4,2026-12-29,2.62,,3
+HONASA,Accumulation,565.5,584.2,3.3,"up-day volume 2.9x down-day volume over 50 days, base 13% deep",35.4,57.3,2026-12-29,2.88,,3
+LTTS,Accumulation,4492.7,4768.1,6.1,"up-day volume 2.6x down-day volume over 50 days, base 14% deep",35.2,37.0,2026-12-29,2.64,,3
+SMSPHARMA,Accumulation,496.55,525.65,5.9,"up-day volume 2.4x down-day volume over 50 days, base 12% deep",31.9,9.4,2026-12-29,2.4,,3
+HINDOILEXP,Accumulation,209.39,242.8,16.0,"up-day volume 4.3x down-day volume over 50 days, base 19% deep",30.8,8.5,2026-12-29,4.34,,3
+ANANDRATHI,Accumulation,2485.0,2583.9,4.0,"up-day volume 3.1x down-day volume over 50 days, base 9% deep",28.6,54.8,2026-12-29,3.09,,3
+ASAHIINDIA,Accumulation,1145.9,1249.8,9.1,"up-day volume 2.5x down-day volume over 50 days, base 10% deep",27.5,10.5,2026-12-29,2.5,,3
+AUROPHARMA,Accumulation,1950.1,1978.0,1.4,"up-day volume 1.7x down-day volume over 50 days, base 10% deep",25.4,193.8,2026-12-29,1.65,,3
+GROWW,Accumulation,245.31,247.64,0.9,"up-day volume 1.8x down-day volume over 50 days, base 13% deep",22.8,454.3,2026-12-29,1.79,,3
+PETRONET,Accumulation,343.15,353.4,3.0,"up-day volume 1.6x down-day volume over 50 days, base 9% deep",21.6,79.7,2026-12-29,1.58,,3
+GABRIEL,Accumulation,1480.7,1584.0,7.0,"up-day volume 2.9x down-day volume over 50 days, base 12% deep",20.5,31.7,2026-12-29,2.93,,3
+FSL,Accumulation,291.65,310.15,6.3,"up-day volume 2.3x down-day volume over 50 days, base 12% deep",19.8,17.0,2026-12-29,2.33,,3
+ALEMBICLTD,Accumulation,107.8,115.34,7.0,"up-day volume 3.2x down-day volume over 50 days, base 11% deep",17.8,6.2,2026-12-29,3.18,,3
+PRIVISCL,Accumulation,4168.5,4214.0,1.1,"up-day volume 1.6x down-day volume over 50 days, base 16% deep",17.4,36.9,2026-12-29,1.57,,3
+CHALET,Accumulation,945.6,951.0,0.6,"up-day volume 2.2x down-day volume over 50 days, base 13% deep",15.5,16.7,2026-12-29,2.22,,3
+TORNTPHARM,Accumulation,5150.0,5319.5,3.3,"up-day volume 1.8x down-day volume over 50 days, base 12% deep",14.0,157.7,2026-12-29,1.77,,3
+ITCHOTELS,Accumulation,197.48,207.35,5.0,"up-day volume 4.0x down-day volume over 50 days, base 12% deep",13.7,78.2,2026-12-29,3.96,,3
+KFINTECH,Accumulation,991.0,1028.0,3.7,"up-day volume 1.7x down-day volume over 50 days, base 10% deep",13.4,63.5,2026-12-29,1.69,,3
+ASTERDM,Accumulation,867.0,901.3,4.0,"up-day volume 2.1x down-day volume over 50 days, base 20% deep",12.7,83.4,2026-12-29,2.1,,3
+TALBROAUTO,Accumulation,446.9,469.8,5.1,"up-day volume 4.3x down-day volume over 50 days, base 20% deep",9.9,5.6,2026-12-29,4.27,,3
+M&M,Accumulation,3457.2,3568.0,3.2,"up-day volume 1.9x down-day volume over 50 days, base 6% deep",8.6,543.1,2026-12-29,1.86,,3
+EIHOTEL,Accumulation,347.7,393.3,13.1,"up-day volume 5.2x down-day volume over 50 days, base 17% deep",6.5,12.7,2026-12-29,5.24,,3
+GHCL,Accumulation,448.25,480.75,7.3,"up-day volume 1.6x down-day volume over 50 days, base 16% deep",4.5,14.4,2026-12-29,1.61,,3
+SIEMENS,Accumulation,3791.0,4064.4,7.2,"up-day volume 1.5x down-day volume over 50 days, base 14% deep",4.5,77.4,2026-12-29,1.52,,3
+BANKBARODA,Accumulation,290.5,303.1,4.3,"up-day volume 2.5x down-day volume over 50 days, base 10% deep",4.1,290.4,2026-12-29,2.52,,3
+COROMANDEL,Accumulation,2055.9,2141.6,4.2,"up-day volume 2.0x down-day volume over 50 days, base 12% deep",2.8,47.4,2026-12-29,1.99,,3
+MRF,Accumulation,132955.0,133960.0,0.8,"up-day volume 1.9x down-day volume over 50 days, base 5% deep",2.6,34.5,2026-12-29,1.92,,3
+KPRMILL,Accumulation,1220.2,1277.0,4.7,"up-day volume 1.5x down-day volume over 50 days, base 9% deep",2.4,38.5,2026-12-29,1.5,,3
+IOC,Accumulation,147.0,151.84,3.3,"up-day volume 2.3x down-day volume over 50 days, base 7% deep",2.2,161.2,2026-12-29,2.26,,3
+LT,Accumulation,4187.0,4363.7,4.2,"up-day volume 1.8x down-day volume over 50 days, base 7% deep",-0.7,645.3,2026-12-29,1.77,,3
+APOLLOTYRE,Accumulation,426.85,464.75,8.9,"up-day volume 1.7x down-day volume over 50 days, base 12% deep",-0.9,28.0,2026-12-29,1.67,,3
+MARKOLINES,Accumulation,171.98,173.84,1.1,"up-day volume 2.0x down-day volume over 50 days, base 10% deep",-0.9,6.5,2026-12-29,2.04,,3
+MAXHEALTH,Accumulation,1108.9,1142.9,3.1,"up-day volume 2.0x down-day volume over 50 days, base 10% deep",-1.3,192.9,2026-12-29,1.99,,3
+FORTIS,Accumulation,920.95,931.95,1.2,"up-day volume 2.0x down-day volume over 50 days, base 14% deep",-3.5,107.4,2026-12-29,2.04,,3
+ATHERENERG,Accumulation,2160.0,2253.7,4.3,"up-day volume 1.8x down-day volume over 50 days, base 17% deep",116.3,247.2,2026-12-29,1.76,,2
+SANSERA,Accumulation,5266.3,5500.0,4.4,"up-day volume 2.1x down-day volume over 50 days, base 17% deep",67.4,95.7,2026-12-29,2.1,,2
+SAMBHV,Accumulation,182.1,190.68,4.7,"up-day volume 1.5x down-day volume over 50 days, base 15% deep",64.5,20.4,2026-12-29,1.5,,2
+PVRINOX,Accumulation,1577.5,1755.0,11.3,"up-day volume 1.7x down-day volume over 50 days, base 10% deep",59.9,89.7,2026-12-29,1.66,,2
+COFORGE,Accumulation,2248.0,2353.0,4.7,"up-day volume 2.1x down-day volume over 50 days, base 17% deep",50.6,382.6,2026-12-29,2.14,,2
+MOTILALOFS,Accumulation,1325.0,1330.0,0.4,"up-day volume 2.0x down-day volume over 50 days, base 10% deep",40.0,128.9,2026-12-29,1.97,,2
+INDGN,Accumulation,724.3,732.8,1.2,"up-day volume 1.8x down-day volume over 50 days, base 12% deep",39.8,32.8,2026-12-29,1.76,,2
+ACE,Accumulation,1329.1,1407.0,5.9,"up-day volume 2.0x down-day volume over 50 days, base 17% deep",34.5,26.7,2026-12-29,2.04,,2
+KROSS,Accumulation,254.65,289.0,13.5,"up-day volume 2.9x down-day volume over 50 days, base 17% deep",34.4,14.6,2026-12-29,2.88,,2
+NITINSPIN,Accumulation,736.6,794.95,7.9,"up-day volume 1.9x down-day volume over 50 days, base 15% deep",33.8,6.9,2026-12-29,1.87,,2
+SHYAMMETL,Accumulation,1241.5,1427.0,14.9,"up-day volume 1.9x down-day volume over 50 days, base 14% deep",31.3,29.5,2026-12-29,1.85,,2
+ROLEXRINGS,Accumulation,193.84,212.5,9.6,"up-day volume 2.3x down-day volume over 50 days, base 14% deep",30.9,34.7,2026-12-29,2.31,,2
+VRLLOG,Accumulation,307.55,348.6,13.3,"up-day volume 1.8x down-day volume over 50 days, base 14% deep",28.4,8.7,2026-12-29,1.81,,2
+SUDARSCHEM,Accumulation,1140.9,1184.4,3.8,"up-day volume 1.6x down-day volume over 50 days, base 11% deep",28.0,16.5,2026-12-29,1.58,,2
+INDHOTEL,Accumulation,911.0,934.1,2.5,"up-day volume 1.9x down-day volume over 50 days, base 12% deep",26.4,250.7,2026-12-29,1.88,,2
+JUSTDIAL,Accumulation,669.4,733.45,9.6,"up-day volume 4.9x down-day volume over 50 days, base 12% deep",24.5,5.2,2026-12-29,4.93,,2
+UNOMINDA,Accumulation,1410.0,1475.7,4.7,"up-day volume 2.1x down-day volume over 50 days, base 11% deep",24.1,109.0,2026-12-29,2.13,,2
+NAZARA,Accumulation,372.2,416.9,12.0,"up-day volume 2.1x down-day volume over 50 days, base 13% deep",23.8,25.5,2026-12-29,2.09,,2
+GLAXO,Accumulation,2895.3,3020.0,4.3,"up-day volume 2.0x down-day volume over 50 days, base 11% deep",23.0,23.6,2026-12-29,1.96,,2
+BECTORFOOD,Accumulation,221.6,248.5,12.1,"up-day volume 1.6x down-day volume over 50 days, base 15% deep",21.3,12.9,2026-12-29,1.62,,2
+SHRIPISTON,Accumulation,4697.6,4828.0,2.8,"up-day volume 1.9x down-day volume over 50 days, base 16% deep",16.5,26.8,2026-12-29,1.9,,2
+SUNPHARMA,Accumulation,2167.5,2182.2,0.7,"up-day volume 1.9x down-day volume over 50 days, base 15% deep",16.4,377.4,2026-12-29,1.91,,2
+MARICO,Accumulation,944.35,972.0,2.9,"up-day volume 1.6x down-day volume over 50 days, base 7% deep",14.4,146.4,2026-12-29,1.58,,2
+TIMETECHNO,Accumulation,208.19,218.6,5.0,"up-day volume 3.0x down-day volume over 50 days, base 14% deep",14.3,58.1,2026-12-29,3.04,,2
+ENDURANCE,Accumulation,3070.6,3090.5,0.6,"up-day volume 2.7x down-day volume over 50 days, base 20% deep",13.8,29.4,2026-12-29,2.65,,2
+INDOCO,Accumulation,256.42,259.79,1.3,"up-day volume 8.2x down-day volume over 50 days, base 15% deep",10.7,7.2,2026-12-29,8.17,,2
+BANKINDIA,Accumulation,159.97,184.0,15.0,"up-day volume 2.2x down-day volume over 50 days, base 16% deep",10.5,203.7,2026-12-29,2.17,,2
+APOLLOHOSP,Accumulation,9460.0,9720.0,2.7,"up-day volume 1.8x down-day volume over 50 days, base 8% deep",10.1,280.4,2026-12-29,1.8,,2
+BSE,Accumulation,4232.7,4386.9,3.6,"up-day volume 1.8x down-day volume over 50 days, base 15% deep",9.3,1149.9,2026-12-29,1.77,,2
+INDIGOPNTS,Accumulation,1096.25,1184.0,8.0,"up-day volume 2.4x down-day volume over 50 days, base 18% deep",8.9,5.1,2026-12-29,2.41,,2
+HIKAL,Accumulation,231.51,266.48,15.1,"up-day volume 3.3x down-day volume over 50 days, base 19% deep",7.7,7.1,2026-12-29,3.3,,2
+PARADEEP,Accumulation,145.13,163.5,12.7,"up-day volume 2.1x down-day volume over 50 days, base 17% deep",6.6,18.7,2026-12-29,2.12,,2
+ASTRAMICRO,Accumulation,1822.0,1951.5,7.1,"up-day volume 1.7x down-day volume over 50 days, base 18% deep",5.8,82.9,2026-12-29,1.66,,2
+SBIN,Accumulation,1085.1,1181.6,8.9,"up-day volume 1.9x down-day volume over 50 days, base 10% deep",3.8,1029.9,2026-12-29,1.89,,2
+ANURAS,Accumulation,1308.7,1451.5,10.9,"up-day volume 2.0x down-day volume over 50 days, base 13% deep",2.6,53.6,2026-12-29,2.05,,2
+AXISBANK,Accumulation,1394.9,1481.0,6.2,"up-day volume 1.6x down-day volume over 50 days, base 7% deep",1.3,722.6,2026-12-29,1.59,,2
+HDFCLIFE,Accumulation,587.3,616.7,5.0,"up-day volume 1.7x down-day volume over 50 days, base 7% deep",0.3,119.7,2026-12-29,1.66,,2
+FIEMIND,Accumulation,2123.4,2164.4,1.9,"up-day volume 2.2x down-day volume over 50 days, base 9% deep",-4.7,9.5,2026-12-29,2.23,,2
+TATACAP,Accumulation,343.0,354.85,3.5,"up-day volume 2.1x down-day volume over 50 days, base 7% deep",-5.7,30.4,2026-12-29,2.14,,2
+PNBGILTS,Accumulation,83.48,91.43,9.5,"up-day volume 2.2x down-day volume over 50 days, base 16% deep",-8.4,6.3,2026-12-29,2.23,,2
+ENRIN,Accumulation,3350.0,3513.2,4.9,"up-day volume 1.7x down-day volume over 50 days, base 18% deep",-9.1,139.4,2026-12-29,1.66,,2
+DIVISLAB,Accumulation,13253.0,13280.0,0.2,"up-day volume 2.2x down-day volume over 50 days, base 16% deep",97.4,648.5,2026-12-29,2.16,,1
+SONACOMS,Accumulation,1010.0,1016.45,0.6,"up-day volume 1.6x down-day volume over 50 days, base 17% deep",63.1,145.1,2026-12-29,1.57,,1
+NAVINFLUOR,Accumulation,11730.0,12090.0,3.1,"up-day volume 1.6x down-day volume over 50 days, base 19% deep",54.2,166.5,2026-12-29,1.57,,1
+CRAFTSMAN,Accumulation,13641.0,13830.0,1.4,"up-day volume 1.8x down-day volume over 50 days, base 18% deep",47.4,34.9,2026-12-29,1.8,,1
+KOPRAN,Accumulation,274.95,314.95,14.5,"up-day volume 2.3x down-day volume over 50 days, base 17% deep",45.0,17.9,2026-12-29,2.29,,1
+ENTERO,Accumulation,1683.3,1947.8,15.7,"up-day volume 1.9x down-day volume over 50 days, base 15% deep",42.6,14.7,2026-12-29,1.9,,1
+PTCIL,Accumulation,24675.0,27890.0,13.0,"up-day volume 1.5x down-day volume over 50 days, base 20% deep",41.6,73.7,2026-12-29,1.51,,1
+ABDL,Accumulation,854.4,916.75,7.3,"up-day volume 1.9x down-day volume over 50 days, base 16% deep",37.3,29.0,2026-12-29,1.93,,1
+ENGINERSIN,Accumulation,343.15,347.4,1.2,"up-day volume 2.2x down-day volume over 50 days, base 17% deep",36.3,112.1,2026-12-29,2.2,,1
+FLUOROCHEM,Accumulation,5254.1,5750.0,9.4,"up-day volume 1.8x down-day volume over 50 days, base 18% deep",34.4,70.3,2026-12-29,1.77,,1
+HCLTECH,Accumulation,1399.9,1604.8,14.6,"up-day volume 1.6x down-day volume over 50 days, base 16% deep",27.2,368.0,2026-12-29,1.59,,1
+METROPOLIS,Accumulation,667.1,680.15,2.0,"up-day volume 2.3x down-day volume over 50 days, base 17% deep",22.8,21.2,2026-12-29,2.28,,1
+MINDACORP,Accumulation,816.6,839.8,2.8,"up-day volume 2.9x down-day volume over 50 days, base 17% deep",21.8,22.9,2026-12-29,2.93,,1
+BALRAMCHIN,Accumulation,641.35,735.0,14.6,"up-day volume 2.3x down-day volume over 50 days, base 17% deep",20.1,35.7,2026-12-29,2.28,,1
+360ONE,Accumulation,1295.0,1296.9,0.1,"up-day volume 1.8x down-day volume over 50 days, base 11% deep",19.3,93.6,2026-12-29,1.75,,1
+ZYDUSLIFE,Accumulation,1307.9,1357.1,3.8,"up-day volume 2.0x down-day volume over 50 days, base 15% deep",18.7,98.6,2026-12-29,2.01,,1
+POONAWALLA,Accumulation,518.4,548.7,5.8,"up-day volume 2.2x down-day volume over 50 days, base 11% deep",17.7,66.6,2026-12-29,2.17,,1
+TI,Accumulation,510.35,610.2,19.6,"up-day volume 1.6x down-day volume over 50 days, base 17% deep",17.6,15.7,2026-12-29,1.55,,1
+ANGELONE,Accumulation,388.0,410.85,5.9,"up-day volume 2.2x down-day volume over 50 days, base 18% deep",15.7,264.5,2026-12-29,2.25,,1
+SAREGAMA,Accumulation,549.55,666.5,21.3,"up-day volume 1.5x down-day volume over 50 days, base 20% deep",14.3,19.2,2026-12-29,1.52,,1
+UNIONBANK,Accumulation,196.03,219.72,12.1,"up-day volume 1.7x down-day volume over 50 days, base 13% deep",12.2,276.6,2026-12-29,1.71,,1
+GRANULES,Accumulation,856.3,904.0,5.6,"up-day volume 1.9x down-day volume over 50 days, base 11% deep",12.1,56.3,2026-12-29,1.95,,1
+SUNTECK,Accumulation,354.65,358.0,0.9,"up-day volume 6.2x down-day volume over 50 days, base 14% deep",11.2,7.9,2026-12-29,6.17,,1
+CEMPRO,Accumulation,1340.5,1457.2,8.7,"up-day volume 1.6x down-day volume over 50 days, base 17% deep",10.5,21.6,2026-12-29,1.59,,1
+LTFOODS,Accumulation,410.95,441.0,7.3,"up-day volume 3.3x down-day volume over 50 days, base 9% deep",6.6,10.7,2026-12-29,3.27,,1
+SATIN,Accumulation,243.16,262.89,8.1,"up-day volume 2.5x down-day volume over 50 days, base 13% deep",5.3,5.2,2026-12-29,2.5,,1
+CIPLA,Accumulation,1513.0,1594.9,5.4,"up-day volume 2.1x down-day volume over 50 days, base 12% deep",5.1,252.6,2026-12-29,2.06,,1
+EXIDEIND,Accumulation,409.2,416.8,1.9,"up-day volume 1.6x down-day volume over 50 days, base 12% deep",5.0,45.9,2026-12-29,1.61,,1
+BANCOINDIA,Accumulation,688.75,834.0,21.1,"up-day volume 6.2x down-day volume over 50 days, base 19% deep",4.5,12.8,2026-12-29,6.2,,1
+GAIL,Accumulation,179.0,203.0,13.4,"up-day volume 1.7x down-day volume over 50 days, base 13% deep",3.6,211.3,2026-12-29,1.72,,1
+CDSL,Accumulation,1339.5,1511.0,12.8,"up-day volume 1.5x down-day volume over 50 days, base 12% deep",1.7,178.0,2026-12-29,1.51,,1
+PGEL,Accumulation,545.0,600.55,10.2,"up-day volume 2.0x down-day volume over 50 days, base 12% deep",-0.2,46.8,2026-12-29,1.96,,1
+ARVIND,Accumulation,542.0,577.0,6.5,"up-day volume 2.0x down-day volume over 50 days, base 16% deep",-1.0,20.7,2026-12-29,2.05,,1
+FRACTAL,Accumulation,851.5,874.0,2.6,"up-day volume 3.4x down-day volume over 50 days, base 10% deep",-7.9,24.9,2026-12-29,3.38,,1
+AEROENTER,Accumulation,121.48,139.6,14.9,"up-day volume 1.5x down-day volume over 50 days, base 16% deep",-11.7,5.6,2026-12-29,1.53,,1
+RELIGARE,Accumulation,237.61,238.9,0.5,"up-day volume 1.6x down-day volume over 50 days, base 10% deep",-13.4,13.9,2026-12-29,1.58,,1
+MEDANTA,Cup & handle,1606.4,1620.0,0.8,"cup 25% deep over 83 days, handle 7% over 6 days",22.4,42.3,2026-12-29,6.9,,5
+NRBBEARING,Cup & handle,516.1,559.9,8.5,"cup 26% deep over 62 days, handle 9% over 7 days",20.2,15.1,2026-12-29,8.8,,5
+RBLBANK,Cup & handle,412.5,429.6,4.1,"cup 21% deep over 65 days, handle 7% over 15 days",11.2,177.4,2026-12-29,7.3,,5
+BIOCON,Cup & handle,432.0,447.15,3.5,"cup 29% deep over 113 days, handle 5% over 4 days",3.8,173.1,2026-12-29,4.8,,5
+VIJAYA,Cup & handle,1557.1,1663.2,6.8,"cup 16% deep over 65 days, handle 9% over 13 days",13.8,13.3,2026-12-29,9.3,,4
+PWL,Cup & handle,141.74,159.43,12.5,"cup 30% deep over 119 days, handle 9% over 13 days",13.1,59.4,2026-12-29,9.0,,4
+DELHIVERY,Cup & handle,459.7,524.0,14.0,"cup 30% deep over 117 days, handle 6% over 9 days",-1.1,67.8,2026-12-29,6.1,,4
+SOLARA,Cup & handle,744.55,800.0,7.4,"cup 32% deep over 71 days, handle 8% over 6 days",31.1,14.1,2026-12-29,8.0,,3
+YATHARTH,Cup & handle,1064.8,1184.0,11.2,"cup 25% deep over 68 days, handle 10% over 16 days",27.2,16.2,2026-12-29,9.7,,3
+PARAS,Cup & handle,1515.9,1662.0,9.6,"cup 29% deep over 87 days, handle 11% over 4 days",22.9,194.2,2026-12-29,11.3,,3
+PROTEAN,Cup & handle,712.5,754.4,5.9,"cup 19% deep over 62 days, handle 7% over 5 days",19.3,16.7,2026-12-29,7.2,,3
+TORNTPHARM,Cup & handle,5150.0,5319.5,3.3,"cup 15% deep over 101 days, handle 5% over 6 days",14.0,157.7,2026-12-29,5.5,,3
+KFINTECH,Cup & handle,991.0,1028.0,3.7,"cup 21% deep over 87 days, handle 7% over 10 days",13.4,63.5,2026-12-29,7.0,,3
+ASTERDM,Cup & handle,867.0,901.3,4.0,"cup 28% deep over 96 days, handle 7% over 6 days",12.7,83.4,2026-12-29,7.0,,3
+GHCL,Cup & handle,448.25,480.75,7.3,"cup 19% deep over 86 days, handle 9% over 12 days",4.5,14.4,2026-12-29,8.7,,3
+MRF,Cup & handle,132955.0,138990.0,4.5,"cup 17% deep over 120 days, handle 5% over 19 days",2.6,34.5,2026-12-29,4.9,,3
+KPRMILL,Cup & handle,1220.2,1334.0,9.3,"cup 26% deep over 128 days, handle 7% over 13 days",2.4,38.5,2026-12-29,6.7,,3
+PIDILITIND,Cup & handle,1595.7,1707.5,7.0,"cup 21% deep over 92 days, handle 6% over 10 days",-0.1,111.9,2026-12-29,5.6,,3
+LT,Cup & handle,4187.0,4363.7,4.2,"cup 16% deep over 127 days, handle 5% over 5 days",-0.7,645.3,2026-12-29,4.5,,3
+APOLLOTYRE,Cup & handle,426.85,467.4,9.5,"cup 20% deep over 86 days, handle 9% over 9 days",-0.9,28.0,2026-12-29,9.0,,3
+MAXHEALTH,Cup & handle,1108.9,1167.9,5.3,"cup 32% deep over 121 days, handle 5% over 6 days",-1.3,192.9,2026-12-29,4.6,,3
+EICHERMOT,Cup & handle,8400.0,8530.0,1.5,"cup 17% deep over 91 days, handle 3% over 5 days",10.6,283.0,2026-12-29,3.1,,2
+MOTHERSON,Cup & handle,166.5,174.98,5.1,"cup 15% deep over 89 days, handle 7% over 9 days",9.7,291.6,2026-12-29,7.3,,2
+ABB,Cup & handle,7633.0,7924.5,3.8,"cup 23% deep over 113 days, handle 6% over 7 days",9.2,158.9,2026-12-29,5.6,,2
+TRENT,Cup & handle,3264.0,3465.0,6.2,"cup 25% deep over 122 days, handle 10% over 18 days",1.5,253.6,2026-12-29,10.4,,2
+DRREDDY,Cup & handle,1358.0,1452.3,6.9,"cup 22% deep over 126 days, handle 11% over 14 days",0.6,370.0,2026-12-29,10.9,,2
+HDFCLIFE,Cup & handle,587.3,616.7,5.0,"cup 16% deep over 129 days, handle 6% over 9 days",0.3,119.7,2026-12-29,6.2,,2
+HINDUNILVR,Cup & handle,2149.8,2272.0,5.7,"cup 21% deep over 122 days, handle 7% over 14 days",-1.1,297.7,2026-12-29,7.1,,2
+PNBGILTS,Cup & handle,83.48,96.65,15.8,"cup 31% deep over 125 days, handle 10% over 5 days",-8.4,6.3,2026-12-29,9.8,,2
+IPCALAB,Cup & handle,1798.0,2038.0,13.3,"cup 28% deep over 68 days, handle 6% over 7 days",11.1,35.5,2026-12-29,6.1,,1
+HDFCAMC,Cup & handle,2671.0,2838.4,6.3,"cup 22% deep over 121 days, handle 7% over 9 days",0.8,136.0,2026-12-29,6.6,,1
+SETL,Flag / pennant,557.25,580.0,4.1,"+46% pole, then 5 days within 8% on lighter volume",160.4,30.2,2026-12-29,8.2,5.0,5
+NRBBEARING,Flag / pennant,516.1,535.0,3.7,"+22% pole, then 6 days within 7% on lighter volume",20.2,15.1,2026-12-29,7.1,6.0,5
+BIOCON,Flag / pennant,432.0,437.2,1.2,"+20% pole, then 6 days within 5% on lighter volume",3.8,173.1,2026-12-29,4.8,6.0,5
+AARTIPHARM,Flag / pennant,1180.4,1239.1,5.0,"+22% pole, then 6 days within 7% on lighter volume",70.9,56.1,2026-12-29,7.2,6.0,3
+CHEMPLASTS,Flag / pennant,333.0,356.6,7.1,"+32% pole, then 5 days within 11% on lighter volume",63.6,14.6,2026-12-29,10.8,5.0,3
+INOXINDIA,Flag / pennant,2686.6,2764.0,2.9,"+21% pole, then 5 days within 5% on lighter volume",43.4,45.1,2026-12-29,5.2,5.0,3
+SOLARA,Flag / pennant,744.55,785.7,5.5,"+21% pole, then 5 days within 6% on lighter volume",31.1,14.1,2026-12-29,6.3,5.0,3
+HLEGLAS,Flag / pennant,498.25,545.0,9.4,"+34% pole, then 5 days within 9% on lighter volume",31.0,6.3,2026-12-29,9.4,5.0,3
+JUBLPHARMA,Flag / pennant,1164.25,1214.65,4.3,"+24% pole, then 5 days within 5% on lighter volume",20.7,17.6,2026-12-29,5.1,5.0,3
+GOKEX,Flag / pennant,925.25,962.95,4.1,"+28% pole, then 7 days within 6% on lighter volume",8.2,71.7,2026-12-29,5.7,7.0,3
+SASKEN,Flag / pennant,2180.0,2330.0,6.9,"+22% pole, then 5 days within 9% on lighter volume",-3.1,5.8,2026-12-29,8.7,5.0,3
+YATRA,Flag / pennant,102.14,103.0,0.8,"+20% pole, then 5 days within 2% on lighter volume",-6.9,13.2,2026-12-29,1.8,5.0,3
+TEMPSENS,Flag / pennant,597.25,630.3,5.5,"+22% pole, then 5 days within 10% on lighter volume",,40.5,2026-12-29,9.8,5.0,2
+MACPOWER,Flag / pennant,2408.9,2612.8,8.5,"+21% pole, then 6 days within 12% on lighter volume",108.7,10.6,2026-12-29,11.6,6.0,2
+BLSE,Flag / pennant,177.99,196.98,10.7,"+28% pole, then 5 days within 11% on lighter volume",58.0,10.9,2026-12-29,11.5,5.0,2
+AKUMS,Flag / pennant,956.9,976.7,2.1,"+24% pole, then 5 days within 5% on lighter volume",57.0,39.1,2026-12-29,5.0,5.0,2
+FORCEMOT,Flag / pennant,26920.0,27100.0,0.7,"+23% pole, then 5 days within 6% on lighter volume",46.4,348.6,2026-12-29,6.0,5.0,2
+CORONA,Flag / pennant,2616.3,2794.9,6.8,"+20% pole, then 11 days within 8% on lighter volume",38.2,13.9,2026-12-29,8.1,11.0,2
+IVALUE,Flag / pennant,333.08,343.77,3.2,"+37% pole, then 5 days within 12% on lighter volume",20.6,95.8,2026-12-29,12.0,5.0,2
+ACI,Flag / pennant,560.2,594.9,6.2,"+27% pole, then 5 days within 8% on lighter volume",7.2,16.8,2026-12-29,8.1,5.0,2
+IDEAFORGE,Flag / pennant,832.35,922.35,10.8,"+21% pole, then 8 days within 12% on lighter volume",0.9,48.8,2026-12-29,11.7,8.0,2
+SAKSOFT,Flag / pennant,143.52,157.37,9.7,"+28% pole, then 5 days within 11% on lighter volume",-10.6,55.2,2026-12-29,11.0,5.0,2
+ZETWERK,Flag / pennant,237.14,253.0,6.7,"+26% pole, then 5 days within 7% on lighter volume",,67.2,2026-12-29,7.0,5.0,1
+MIIL,Flag / pennant,757.7,831.95,9.8,"+27% pole, then 7 days within 12% on lighter volume",,16.5,2026-12-29,11.6,7.0,1
+RKFORGE,Flag / pennant,913.15,929.9,1.8,"+22% pole, then 8 days within 7% on lighter volume",62.0,63.6,2026-12-29,7.0,8.0,1
+MMFL,Flag / pennant,718.3,750.0,4.4,"+21% pole, then 7 days within 11% on lighter volume",55.8,13.5,2026-12-29,10.9,7.0,1
+RUBICON,Flag / pennant,2081.4,2233.6,7.3,"+24% pole, then 8 days within 9% on lighter volume",46.9,32.7,2026-12-29,9.4,8.0,1
+CENTUM,Flag / pennant,5144.8,5472.2,6.4,"+30% pole, then 5 days within 7% on lighter volume",44.4,58.3,2026-12-29,7.1,5.0,1
+SHARDAMOTR,Flag / pennant,1167.4,1224.4,4.9,"+22% pole, then 12 days within 11% on lighter volume",40.7,10.4,2026-12-29,10.8,12.0,1
+JAYKAY,Flag / pennant,206.22,227.9,10.5,"+24% pole, then 6 days within 12% on lighter volume",18.4,8.1,2026-12-29,11.7,6.0,1
+DATAPATTNS,Flag / pennant,5074.4,5390.0,6.2,"+21% pole, then 5 days within 6% on lighter volume",12.6,505.6,2026-12-29,6.3,5.0,1
+CARRARO,Flag / pennant,628.55,656.65,4.5,"+21% pole, then 5 days within 11% on lighter volume",12.1,13.9,2026-12-29,11.3,5.0,1
+FAZE3Q,Flag / pennant,649.4,692.5,6.6,"+21% pole, then 5 days within 9% on lighter volume",4.4,5.5,2026-12-29,8.7,5.0,1
+MTARTECH,Flag / pennant,7097.5,7424.0,4.6,"+24% pole, then 5 days within 7% on lighter volume",-11.0,181.1,2026-12-29,6.9,5.0,1
+CMPDI,Flag / pennant,214.57,227.0,5.8,"+21% pole, then 6 days within 7% on lighter volume",-13.8,27.5,2026-12-29,7.2,6.0,1
+SWIGGY,Flag / pennant,207.6,220.18,6.1,"+24% pole, then 8 days within 7% on lighter volume",-13.8,804.6,2026-12-29,7.3,8.0,1
+APEX,Flag / pennant,334.25,369.5,10.5,"+32% pole, then 5 days within 10% on lighter volume",-18.0,7.9,2026-12-29,10.1,5.0,1
+POLICYBZR,Flag / pennant,1264.9,1264.9,0.0,"+21% pole, then 10 days within 7% on lighter volume",-21.7,255.3,2026-12-29,7.5,10.0,1
+HEGAM,Flag / pennant,338.1,354.0,4.7,"+25% pole, then 5 days within 10% on lighter volume",-35.0,110.1,2026-12-29,9.6,5.0,1
+KALYANKJIL,Flat base,726.0,734.0,1.1,25 days within 15.0% after +92% in 6 months,92.2,645.0,2026-12-29,15.0,,5
+KRISHANA,Flat base,258.48,259.89,0.5,25 days within 9.6% after +78% in 6 months,78.4,16.9,2026-12-29,9.6,,5
+MEDANTA,Flat base,1606.4,1620.0,0.8,25 days within 13.1% after +22% in 6 months,22.4,42.3,2026-12-29,13.1,,5
+MANOMAY,Flat base,292.65,303.5,3.7,25 days within 13.5% after +58% in 6 months,58.0,6.7,2026-12-29,13.5,,4
+GLAND,Flat base,3325.1,3533.9,6.3,25 days within 8.5% after +44% in 6 months,43.6,76.0,2026-12-29,8.5,,4
+LENSKART,Flat base,715.5,752.0,5.1,25 days within 7.5% after +41% in 6 months,40.6,208.6,2026-12-29,7.5,,4
+KDDL,Flat base,4408.7,4895.5,11.0,25 days within 12.5% after +39% in 6 months,39.1,15.3,2026-12-29,12.5,,4
+PNB,Flat base,142.15,156.29,9.9,25 days within 11.8% after +32% in 6 months,31.8,339.2,2026-12-29,11.8,,4
+DLF,Flat base,780.0,816.0,4.6,25 days within 5.6% after +26% in 6 months,25.5,132.4,2026-12-29,5.6,,4
+KMEW,Flat base,728.35,769.0,5.6,25 days within 11.6% after +63% in 6 months,62.6,24.3,2026-12-29,11.6,,3
+ETERNAL,Flat base,412.35,414.0,0.4,25 days within 13.0% after +62% in 6 months,61.6,766.1,2026-12-29,13.0,,3
+WELSPUNLIV,Flat base,267.45,302.85,13.2,25 days within 14.8% after +60% in 6 months,59.8,70.4,2026-12-29,14.8,,3
+SHADOWFAX,Flat base,322.25,341.0,5.8,25 days within 12.1% after +46% in 6 months,45.6,66.6,2026-12-29,12.1,,3
+MEESHO,Flat base,264.95,278.45,5.1,25 days within 10.6% after +42% in 6 months,42.1,273.5,2026-12-29,10.6,,3
+HONASA,Flat base,565.5,584.2,3.3,25 days within 13.1% after +35% in 6 months,35.4,57.3,2026-12-29,13.1,,3
+LTTS,Flat base,4492.7,4768.1,6.1,25 days within 14.2% after +35% in 6 months,35.2,37.0,2026-12-29,14.2,,3
+ANANDRATHI,Flat base,2485.0,2583.9,4.0,25 days within 9.1% after +29% in 6 months,28.6,54.8,2026-12-29,9.1,,3
+ASAHIINDIA,Flat base,1145.9,1249.8,9.1,25 days within 9.9% after +27% in 6 months,27.5,10.5,2026-12-29,9.9,,3
+YATHARTH,Flat base,1064.8,1169.0,9.8,25 days within 9.7% after +27% in 6 months,27.2,16.2,2026-12-29,9.7,,3
+AUROPHARMA,Flat base,1950.1,1978.0,1.4,25 days within 9.9% after +25% in 6 months,25.4,193.8,2026-12-29,9.9,,3
+GROWW,Flat base,245.31,247.64,0.9,25 days within 13.3% after +23% in 6 months,22.8,454.3,2026-12-29,13.3,,3
+PETRONET,Flat base,343.15,353.4,3.0,25 days within 9.1% after +22% in 6 months,21.6,79.7,2026-12-29,9.1,,3
+GABRIEL,Flat base,1480.7,1584.0,7.0,25 days within 11.7% after +20% in 6 months,20.5,31.7,2026-12-29,11.7,,3
+PVRINOX,Flat base,1577.5,1755.0,11.3,25 days within 10.5% after +60% in 6 months,59.9,89.7,2026-12-29,10.5,,2
+MOTILALOFS,Flat base,1325.0,1330.0,0.4,25 days within 10.1% after +40% in 6 months,40.0,128.9,2026-12-29,10.1,,2
+INDGN,Flat base,724.3,732.8,1.2,25 days within 11.7% after +40% in 6 months,39.8,32.8,2026-12-29,11.7,,2
+SHYAMMETL,Flat base,1241.5,1427.0,14.9,25 days within 13.5% after +31% in 6 months,31.3,29.5,2026-12-29,13.5,,2
+ROLEXRINGS,Flat base,193.84,212.5,9.6,25 days within 14.3% after +31% in 6 months,30.9,34.7,2026-12-29,14.3,,2
+VRLLOG,Flat base,307.55,348.6,13.3,25 days within 13.7% after +28% in 6 months,28.4,8.7,2026-12-29,13.7,,2
+SUDARSCHEM,Flat base,1140.9,1184.4,3.8,25 days within 11.4% after +28% in 6 months,28.0,16.5,2026-12-29,11.4,,2
+LODHA,Flat base,1200.0,1328.5,10.7,25 days within 13.6% after +27% in 6 months,26.7,175.5,2026-12-29,13.6,,2
+JUSTDIAL,Flat base,669.4,733.45,9.6,25 days within 12.1% after +24% in 6 months,24.5,5.2,2026-12-29,12.1,,2
+UNOMINDA,Flat base,1410.0,1475.7,4.7,25 days within 10.9% after +24% in 6 months,24.1,109.0,2026-12-29,10.9,,2
+NAZARA,Flat base,372.2,416.9,12.0,25 days within 13.4% after +24% in 6 months,23.8,25.5,2026-12-29,13.4,,2
+GLAXO,Flat base,2895.3,3020.0,4.3,25 days within 10.9% after +23% in 6 months,23.0,23.6,2026-12-29,10.9,,2
+AGARWALEYE,Flat base,592.7,618.3,4.3,25 days within 14.0% after +22% in 6 months,22.3,12.8,2026-12-29,14.0,,2
+MBAPL,Flat base,198.29,202.0,1.9,25 days within 6.6% after +72% in 6 months,71.9,9.7,2026-12-29,6.6,,1
+WELCORP,Flat base,2353.0,2433.0,3.4,25 days within 13.9% after +62% in 6 months,61.7,107.5,2026-12-29,13.9,,1
+OPTIEMUS,Flat base,695.6,805.0,15.7,25 days within 14.1% after +48% in 6 months,48.2,7.2,2026-12-29,14.1,,1
+PAYTM,Flat base,1624.8,1849.6,13.8,25 days within 14.6% after +44% in 6 months,44.5,522.5,2026-12-29,14.6,,1
+ALIVUS,Flat base,1555.0,1568.0,0.8,25 days within 12.4% after +40% in 6 months,40.3,31.0,2026-12-29,12.4,,1
+ASKAUTOLTD,Flat base,627.05,659.7,5.2,25 days within 12.5% after +35% in 6 months,34.9,9.5,2026-12-29,12.5,,1
+GRAPHITE,Flat base,769.75,873.0,13.4,25 days within 12.9% after +27% in 6 months,27.1,35.4,2026-12-29,12.9,,1
+VARROC,Flat base,777.1,884.1,13.8,25 days within 14.4% after +27% in 6 months,27.0,11.6,2026-12-29,14.4,,1
+KOTAKBANK,Flat base,516.0,537.05,4.1,25 days within 6.9% after +26% in 6 months,26.2,715.1,2026-12-29,6.9,,1
+TECHM,Flat base,905.3,978.9,8.1,25 days within 10.3% after +26% in 6 months,26.0,399.6,2026-12-29,10.3,,1
+NYKAA,Flat base,374.0,387.0,3.5,25 days within 9.7% after +24% in 6 months,24.1,155.5,2026-12-29,9.7,,1
+WHEELS,Flat base,2075.4,2380.0,14.7,25 days within 14.3% after +24% in 6 months,23.9,6.0,2026-12-29,14.3,,1
+DEEPINDS,Flat base,583.6,661.8,13.4,25 days within 13.1% after +23% in 6 months,22.9,8.5,2026-12-29,13.1,,1
+KIRIINDUS,Flat base,470.75,504.0,7.1,25 days within 9.6% after +22% in 6 months,21.7,9.1,2026-12-29,9.6,,1
+SHAREINDIA,Flat base,164.14,182.76,11.3,25 days within 11.7% after +21% in 6 months,21.4,7.4,2026-12-29,11.7,,1
+TVSMOTOR,Flat base,4307.6,4635.4,7.6,25 days within 9.4% after +21% in 6 months,20.7,304.0,2026-12-29,9.4,,1
+PAISALO,Flat base,71.51,77.45,8.3,25 days within 13.5% after +21% in 6 months,20.5,55.6,2026-12-29,13.5,,1
+PARAS,Gap filling,1515.9,1466.8,-3.2,back at the 04 Dec gap (1466.8); a hold here keeps the gap as support,22.9,194.2,2026-12-29,,16.0,3
+SAKSOFT,Gap filling,143.52,141.27,-1.6,back at the 07 Dec gap (141.3); a hold here keeps the gap as support,-10.6,55.2,2026-12-29,,15.0,2
+EMUDHRA,Gap filling,619.75,611.35,-1.4,back at the 22 Dec gap (611.4); a hold here keeps the gap as support,40.6,33.2,2026-12-29,,4.0,1
+HAL,Gap filling,5452.0,5561.5,2.0,back at the 21 Dec gap (5561.5); a hold here keeps the gap as support,24.8,394.8,2026-12-29,,5.0,1
+BHARATFORG,Gap filling,1842.5,1842.0,-0.0,back at the 08 Dec gap (1842.0); a hold here keeps the gap as support,-14.1,161.1,2026-12-29,,14.0,1
+HAPPSTMNDS,Gap filling,281.3,286.3,1.8,back at the 03 Dec gap (286.3); a hold here keeps the gap as support,-17.9,13.8,2026-12-29,,17.0,1
+NIITMTS,Gap filling,179.83,176.74,-1.7,back at the 09 Dec gap (176.7); a hold here keeps the gap as support,-20.9,5.3,2026-12-29,,13.0,1
+SETL,Gap-up,557.25,501.8,-10.0,"gap-up 18 Dec: +10% on 4.1x volume, gap still open",160.4,30.2,2026-12-29,,6.0,5
+BAJAJHCARE,Gap-up,543.45,420.0,-22.7,"gap-up 16 Dec: +15% on 52.5x volume, gap still open",78.7,20.3,2026-12-29,,8.0,4
+AFFLE,Gap-up,1591.0,1464.6,-7.9,"gap-up 21 Dec: +9% on 12.6x volume, gap still open",9.7,20.3,2026-12-29,,5.0,4
+SOLARA,Gap-up,744.55,704.9,-5.3,"gap-up 16 Dec: +7% on 5.0x volume, gap still open",31.1,14.1,2026-12-29,,8.0,3
+HLEGLAS,Gap-up,498.25,474.95,-4.7,"gap-up 16 Dec: +4% on 6.9x volume, gap still open",31.0,6.3,2026-12-29,,8.0,3
+PRIVISCL,Gap-up,4168.5,3986.0,-4.4,"gap-up 21 Dec: +5% on 4.4x volume, gap still open",17.4,36.9,2026-12-29,,5.0,3
+BELRISE,Gap-up,287.73,243.76,-15.3,"results gap-up 21 Dec: +15% on 34.1x volume, gap still open",17.1,58.5,2026-12-29,,5.0,2
+AMAGI,Gap-up,586.4,550.0,-6.2,"gap-up 22 Dec: +6% on 11.1x volume, gap still open",14.1,14.7,2026-12-29,,4.0,2
+BSE,Gap-up,4232.7,4037.0,-4.6,"gap-up 18 Dec: +9% on 4.1x volume, gap still open",9.3,1149.9,2026-12-29,,6.0,2
+JUBLINGREA,Gap-up,643.3,580.0,-9.8,"gap-up 24 Dec: +15% on 93.7x volume, gap still open",3.5,19.9,2026-12-29,,2.0,2
+JAIBALAJI,Gap-up,63.03,58.88,-6.6,"gap-up 16 Dec: +20% on 116.9x volume, gap still open",-7.6,7.1,2026-12-29,,8.0,1
+KRISHANA,Highest volume,258.48,259.89,0.5,biggest volume of the quarter on 29 Dec (+3.2%),78.4,16.9,2026-12-29,,0.0,5
+EMAMILTD,Highest volume,432.8,444.4,2.7,biggest volume of the year on 29 Dec (+6.3%),9.0,13.4,2026-12-29,,0.0,5
+BAJAJHCARE,Highest volume,543.45,569.7,4.8,biggest volume of the year on 29 Dec (+12.0%),78.7,20.3,2026-12-29,,0.0,4
+SKYWAYS,Highest volume,123.87,128.38,3.6,biggest volume of the quarter on 29 Dec (+13.1%),,11.3,2026-12-29,,0.0,3
+RPEL,Highest volume,1972.6,2075.0,5.2,biggest volume of the quarter on 23 Dec (+15.2%),68.4,16.0,2026-12-29,,3.0,3
+FINEORG,Highest volume,7148.5,7400.0,3.5,biggest volume of the quarter on 24 Dec (+10.0%),36.5,17.9,2026-12-29,,2.0,3
+VADILALIND,Highest volume,8182.5,8222.0,0.5,biggest volume of the quarter on 29 Dec (+4.2%),28.3,5.9,2026-12-29,,0.0,3
+TALBROAUTO,Highest volume,446.9,457.0,2.3,biggest volume of the year on 22 Dec (+15.3%),9.9,5.6,2026-12-29,,4.0,3
+SUDEEPPHRM,Highest volume,1522.8,1608.0,5.6,biggest volume of the quarter on 28 Dec (+7.4%),88.2,41.3,2026-12-29,,1.0,2
+LUMAXTECH,Highest volume,2746.6,2891.0,5.3,biggest volume of the quarter on 29 Dec (+1.0%),77.3,27.9,2026-12-29,,0.0,2
+BOSCHLTD,Highest volume,2800.0,3275.0,17.0,biggest volume of the year on 23 Dec (+19.5%),38.5,360.5,2026-12-29,,3.0,2
+KROSS,Highest volume,254.65,284.4,11.7,biggest volume of the quarter on 22 Dec (+9.0%),34.4,14.6,2026-12-29,,4.0,2
+AMAGI,Highest volume,586.4,586.05,-0.1,biggest volume of the quarter on 22 Dec (+5.7%),14.1,14.7,2026-12-29,,4.0,2
+JUBLINGREA,Highest volume,643.3,691.85,7.5,biggest volume of the year on 24 Dec (+14.9%),3.5,19.9,2026-12-29,,2.0,2
+TEGA,Highest volume,1395.5,1489.0,6.7,biggest volume of the year on 29 Dec (+4.1%),-19.3,12.7,2026-12-29,,0.0,2
+HUDCO,Highest volume,153.96,156.0,1.3,biggest volume of the quarter on 29 Dec (+5.6%),-26.1,22.2,2026-12-29,,0.0,2
+MKJEWELS,Highest volume,201.48,211.79,5.1,biggest volume of the year on 28 Dec (+9.8%),,14.0,2026-12-29,,1.0,1
+GODREJAGRO,Highest volume,589.95,606.95,2.9,biggest volume of the quarter on 22 Dec (+5.2%),5.0,5.5,2026-12-29,,4.0,1
+BBL,Highest volume,2858.4,2865.0,0.2,biggest volume of the year on 24 Dec (+8.9%),1.3,8.9,2026-12-29,,2.0,1
+CGCL,Highest volume,215.19,229.5,6.6,biggest volume of the year on 23 Dec (+13.4%),-1.0,150.1,2026-12-29,,3.0,1
+NATCOPHARM,Highest volume,864.4,899.0,4.0,biggest volume of the quarter on 23 Dec (+2.4%),-4.3,31.1,2026-12-29,,3.0,1
+APOLLOPIPE,Highest volume,429.0,459.05,7.0,biggest volume of the quarter on 28 Dec (+18.1%),-10.9,7.2,2026-12-29,,1.0,1
+TENNIND,Highest volume,513.8,547.65,6.6,biggest volume of the quarter on 28 Dec (+14.6%),-11.2,47.4,2026-12-29,,1.0,1
+IKS,Highest volume,1456.3,1540.8,5.8,biggest volume of the quarter on 29 Dec (+2.0%),-14.6,16.9,2026-12-29,,0.0,1
+SJVN,Highest volume,59.1,63.82,8.0,biggest volume of the year on 22 Dec (+20.0%),-18.0,13.0,2026-12-29,,4.0,1
+CLEAN,Highest volume,618.3,668.0,8.0,biggest volume of the quarter on 24 Dec (+3.0%),-20.6,10.6,2026-12-29,,2.0,1
+HOMEFIRST,Highest volume,941.45,973.0,3.4,biggest volume of the quarter on 24 Dec (+6.4%),-21.0,20.6,2026-12-29,,2.0,1
+ACC,Highest volume,1053.9,1069.3,1.5,biggest volume of the quarter on 23 Dec (+2.9%),-21.2,15.8,2026-12-29,,3.0,1
+DALBHARAT,Highest volume,1353.2,1373.0,1.5,biggest volume of the year on 29 Dec (+1.7%),-21.3,33.0,2026-12-29,,0.0,1
+GMDCLTD,Highest volume,429.6,488.0,13.6,biggest volume of the quarter on 24 Dec (+7.5%),-26.7,23.5,2026-12-29,,2.0,1
+SCI,Highest volume,215.73,236.98,9.9,biggest volume of the year on 22 Dec (+12.9%),-30.8,34.9,2026-12-29,,4.0,1
+OLECTRA,Highest volume,999.35,1062.15,6.3,biggest volume of the year on 23 Dec (+14.8%),-33.1,30.2,2026-12-29,,3.0,1
+TRUALT,Highest volume,303.0,347.4,14.7,biggest volume of the year on 24 Dec (+15.0%),-35.2,9.8,2026-12-29,,2.0,1
+JBMA,Highest volume,445.3,492.45,10.6,biggest volume of the quarter on 23 Dec (+20.0%),-35.8,13.4,2026-12-29,,3.0,1
+WALCHANNAG,Highest volume,163.68,180.25,10.1,biggest volume of the quarter on 24 Dec (+8.0%),-40.2,9.0,2026-12-29,,2.0,1
+GKENERGY,Highest volume,73.87,79.99,8.3,biggest volume of the quarter on 23 Dec (+4.4%),-49.5,5.9,2026-12-29,,3.0,1
+KSHINTL,IPO setup,1150.6,1198.0,4.1,listed 249 days ago; flat ceiling (3 touches),36.3,22.8,2026-12-29,14.3,,4
+SKYWAYS,IPO setup,123.87,138.3,11.6,listed 80 days ago; flat ceiling (3 touches),,11.3,2026-12-29,15.6,,3
+SHADOWFAX,IPO setup,322.25,341.0,5.8,listed 226 days ago; tight 10% last 10 days,45.6,66.6,2026-12-29,9.6,,3
+MANIPALHOS,IPO setup,796.75,840.9,5.5,listed 99 days ago; tight 6% last 10 days,,49.1,2026-12-29,6.4,,2
+TEMPSENS,IPO setup,597.25,634.85,6.3,listed 82 days ago; flat ceiling (2 touches),,40.5,2026-12-29,15.4,,2
+KRISHNADEF,IPO setup,1401.3,1629.0,16.2,listed 245 days ago; flat ceiling (2 touches),9.9,14.9,2026-12-29,12.9,,2
+DHOOTTRANS,IPO setup,1891.1,1940.0,2.6,listed 91 days ago; tight 9% last 10 days,,61.9,2026-12-29,9.3,,1
+EDELALTS,IPO setup,1952.4,2140.0,9.6,listed 39 days ago; tight 8% last 10 days,,13.1,2026-12-29,8.2,,1
+FREDUN,IPO setup,1682.8,1802.9,7.1,listed 91 days ago; tight 7% last 10 days,,6.5,2026-12-29,7.4,,1
+HDFIRE,IPO setup,319.6,340.0,6.4,listed 47 days ago; flat ceiling (2 touches),,16.1,2026-12-29,13.9,,1
+HEGRAPHITE,IPO setup,582.25,624.0,7.2,listed 22 days ago; flat ceiling (2 touches) + tight 9% last 10 days,,38.2,2026-12-29,9.4,,1
+JNPR,IPO setup,244.71,284.5,16.3,listed 98 days ago; flat ceiling (4 touches) + tight 8% last 10 days,,5.1,2026-12-29,7.8,,1
+JPL,IPO setup,1371.9,1489.7,8.6,listed 42 days ago; tight 3% last 10 days,,284.8,2026-12-29,3.0,,1
+MAHACOAL,IPO setup,131.13,140.93,7.5,listed 22 days ago; flat ceiling (2 touches) + tight 5% last 10 days,,75.7,2026-12-29,5.3,,1
+MOLBIO,IPO setup,1453.8,1686.8,16.0,listed 91 days ago; flat ceiling (2 touches),,28.3,2026-12-29,11.4,,1
+PARASHLTH,IPO setup,870.25,972.4,11.7,listed 42 days ago; flat ceiling (2 touches),,23.9,2026-12-29,11.6,,1
+SFCTECH,IPO setup,441.05,510.1,15.7,listed 38 days ago; flat ceiling (2 touches),,22.8,2026-12-29,13.5,,1
+VEEFIN,IPO setup,342.35,358.5,4.7,listed 33 days ago; flat ceiling (2 touches),,5.7,2026-12-29,10.8,,1
+SETL,NR7 / inside,557.25,562.0,0.9,NR7: today's range 1.8%,160.4,30.2,2026-12-29,1.78,,5
+MEDANTA,NR7 / inside,1606.4,1615.0,0.5,NR7: today's range 2.0%,22.4,42.3,2026-12-29,2.05,,5
+NRBBEARING,NR7 / inside,516.1,531.9,3.1,inside day: today's range 4.1%,20.2,15.1,2026-12-29,4.06,,5
+MANKIND,NR7 / inside,2828.0,2852.8,0.9,NR7 + inside day: today's range 1.5%,14.9,93.9,2026-12-29,1.51,,5
+RBLBANK,NR7 / inside,412.5,415.7,0.8,NR7 + inside day: today's range 1.5%,11.2,177.4,2026-12-29,1.5,,5
+BIOCON,NR7 / inside,432.0,433.75,0.4,NR7: today's range 1.2%,3.8,173.1,2026-12-29,1.22,,5
+HINDPETRO,NR7 / inside,394.4,394.55,0.0,NR7: today's range 0.8%,-3.6,123.3,2026-12-29,0.82,,5
+MANOMAY,NR7 / inside,292.65,294.5,0.6,inside day: today's range 3.5%,58.0,6.7,2026-12-29,3.47,,4
+JYOTICNC,NR7 / inside,1184.0,1196.0,1.0,NR7: today's range 2.3%,55.5,46.5,2026-12-29,2.26,,4
+LENSKART,NR7 / inside,715.5,722.9,1.0,NR7: today's range 1.2%,40.6,208.6,2026-12-29,1.23,,4
+KDDL,NR7 / inside,4408.7,4499.0,2.0,inside day: today's range 2.5%,39.1,15.3,2026-12-29,2.47,,4
+KSHINTL,NR7 / inside,1150.6,1176.4,2.2,inside day: today's range 4.9%,36.3,22.8,2026-12-29,4.9,,4
+PNB,NR7 / inside,142.15,143.67,1.1,inside day: today's range 2.6%,31.8,339.2,2026-12-29,2.61,,4
+IGIL,NR7 / inside,458.75,464.5,1.3,NR7 + inside day: today's range 1.4%,27.5,56.2,2026-12-29,1.42,,4
+DLF,NR7 / inside,780.0,785.0,0.6,NR7: today's range 1.1%,25.5,132.4,2026-12-29,1.12,,4
+VIJAYA,NR7 / inside,1557.1,1575.9,1.2,NR7: today's range 1.7%,13.8,13.3,2026-12-29,1.66,,4
+PWL,NR7 / inside,141.74,142.54,0.6,NR7 + inside day: today's range 1.6%,13.1,59.4,2026-12-29,1.58,,4
+DELHIVERY,NR7 / inside,459.7,459.9,0.0,NR7 + inside day: today's range 1.2%,-1.1,67.8,2026-12-29,1.19,,4
+LAURUSLABS,NR7 / inside,2871.7,2872.8,0.0,NR7 + inside day: today's range 1.4%,98.0,548.4,2026-12-29,1.43,,3
+AARTIPHARM,NR7 / inside,1180.4,1201.0,1.7,NR7: today's range 2.0%,70.9,56.1,2026-12-29,2.0,,3
+RPEL,NR7 / inside,1972.6,2007.7,1.8,NR7 + inside day: today's range 2.3%,68.4,16.0,2026-12-29,2.33,,3
+CHEMPLASTS,NR7 / inside,333.0,340.15,2.1,NR7: today's range 3.5%,63.6,14.6,2026-12-29,3.53,,3
+THELEELA,NR7 / inside,777.65,788.95,1.5,NR7: today's range 2.4%,60.7,34.9,2026-12-29,2.43,,3
+APLLTD,NR7 / inside,1170.1,1186.1,1.4,inside day: today's range 1.9%,51.7,34.3,2026-12-29,1.88,,3
+BLISSGVS,NR7 / inside,741.1,750.0,1.2,inside day: today's range 2.5%,50.6,6.6,2026-12-29,2.5,,3
+AARTIDRUGS,NR7 / inside,531.7,535.0,0.6,NR7 + inside day: today's range 1.5%,42.7,14.9,2026-12-29,1.5,,3
+SANATHAN,NR7 / inside,631.65,636.95,0.8,NR7 + inside day: today's range 1.7%,42.0,6.0,2026-12-29,1.68,,3
+AJAXENGG,NR7 / inside,734.35,743.5,1.2,inside day: today's range 3.7%,37.7,5.6,2026-12-29,3.74,,3
+FINEORG,NR7 / inside,7148.5,7655.0,7.1,inside day: today's range 7.6%,36.5,17.9,2026-12-29,7.62,,3
+AEGISVOPAK,NR7 / inside,317.65,325.1,2.3,inside day: today's range 2.8%,36.2,24.3,2026-12-29,2.77,,3
+ACUTAAS,NR7 / inside,4468.3,4542.0,1.6,inside day: today's range 2.4%,35.4,151.4,2026-12-29,2.35,,3
+HLEGLAS,NR7 / inside,498.25,511.85,2.7,NR7: today's range 3.6%,31.0,6.3,2026-12-29,3.58,,3
+ANANDRATHI,NR7 / inside,2485.0,2493.0,0.3,NR7 + inside day: today's range 1.2%,28.6,54.8,2026-12-29,1.19,,3
+PARAS,NR7 / inside,1515.9,1525.0,0.6,NR7: today's range 3.3%,22.9,194.2,2026-12-29,3.3,,3
+JUBLPHARMA,NR7 / inside,1164.25,1171.1,0.6,NR7: today's range 1.6%,20.7,17.6,2026-12-29,1.58,,3
+GABRIEL,NR7 / inside,1480.7,1487.6,0.5,inside day: today's range 3.7%,20.5,31.7,2026-12-29,3.68,,3
+FSL,NR7 / inside,291.65,295.0,1.1,NR7 + inside day: today's range 1.5%,19.8,17.0,2026-12-29,1.54,,3
+PROTEAN,NR7 / inside,712.5,727.2,2.1,inside day: today's range 2.4%,19.3,16.7,2026-12-29,2.41,,3
+ALEMBICLTD,NR7 / inside,107.8,111.99,3.9,inside day: today's range 4.4%,17.8,6.2,2026-12-29,4.35,,3
+PRIVISCL,NR7 / inside,4168.5,4210.0,1.0,inside day: today's range 1.7%,17.4,36.9,2026-12-29,1.72,,3
+CHALET,NR7 / inside,945.6,951.0,0.6,NR7: today's range 2.2%,15.5,16.7,2026-12-29,2.21,,3
+ITCHOTELS,NR7 / inside,197.48,198.27,0.4,NR7 + inside day: today's range 1.5%,13.7,78.2,2026-12-29,1.5,,3
+KFINTECH,NR7 / inside,991.0,991.5,0.1,NR7: today's range 2.1%,13.4,63.5,2026-12-29,2.06,,3
+BAJFINANCE,NR7 / inside,1090.3,1092.2,0.2,NR7: today's range 1.3%,11.2,606.9,2026-12-29,1.27,,3
+EIHOTEL,NR7 / inside,347.7,350.95,0.9,NR7 + inside day: today's range 1.7%,6.5,12.7,2026-12-29,1.71,,3
+PRESTIGE,NR7 / inside,1648.0,1667.4,1.2,NR7: today's range 1.8%,5.9,99.1,2026-12-29,1.75,,3
+GHCL,NR7 / inside,448.25,451.0,0.6,NR7: today's range 2.2%,4.5,14.4,2026-12-29,2.23,,3
+SIEMENS,NR7 / inside,3791.0,3800.0,0.2,NR7: today's range 1.3%,4.5,77.4,2026-12-29,1.27,,3
+BANKBARODA,NR7 / inside,290.5,294.1,1.2,inside day: today's range 2.1%,4.1,290.4,2026-12-29,2.08,,3
+LT,NR7 / inside,4187.0,4228.0,1.0,NR7: today's range 1.5%,-0.7,645.3,2026-12-29,1.46,,3
+MARKOLINES,NR7 / inside,171.98,173.1,0.7,NR7: today's range 1.6%,-0.9,6.5,2026-12-29,1.55,,3
+MAXHEALTH,NR7 / inside,1108.9,1117.3,0.8,NR7 + inside day: today's range 1.5%,-1.3,192.9,2026-12-29,1.53,,3
+SASKEN,NR7 / inside,2180.0,2229.0,2.2,inside day: today's range 3.1%,-3.1,5.8,2026-12-29,3.08,,3
+YATRA,NR7 / inside,102.14,102.61,0.5,NR7 + inside day: today's range 0.7%,-6.9,13.2,2026-12-29,0.67,,3
+SHALPAINTS,NR7 / inside,127.06,127.07,0.0,NR7: today's range 0.0%,143.8,207.6,2026-12-29,0.01,,2
+FILATEX,NR7 / inside,107.67,109.99,2.2,NR7 + inside day: today's range 3.7%,104.2,23.0,2026-12-29,3.65,,2
+SBC,NR7 / inside,78.39,79.35,1.2,inside day: today's range 3.2%,88.5,103.4,2026-12-29,3.19,,2
+SUDEEPPHRM,NR7 / inside,1522.8,1600.0,5.1,inside day: today's range 5.6%,88.2,41.3,2026-12-29,5.62,,2
+KAPSTON,NR7 / inside,119.6,120.0,0.3,NR7 + inside day: today's range 2.5%,64.1,5.2,2026-12-29,2.51,,2
+PPLPHARMA,NR7 / inside,269.86,273.49,1.3,NR7: today's range 1.7%,60.9,99.8,2026-12-29,1.66,,2
+BLSE,NR7 / inside,177.99,180.9,1.6,NR7 + inside day: today's range 3.7%,58.0,10.9,2026-12-29,3.65,,2
+COFORGE,NR7 / inside,2248.0,2248.0,0.0,NR7: today's range 2.1%,50.6,382.6,2026-12-29,2.08,,2
+GALAPREC,NR7 / inside,1483.3,1531.0,3.2,inside day: today's range 4.8%,36.9,8.8,2026-12-29,4.75,,2
+QPOWER,NR7 / inside,1696.8,1748.9,3.1,inside day: today's range 3.7%,35.2,39.8,2026-12-29,3.7,,2
+LODHA,NR7 / inside,1200.0,1204.1,0.3,inside day: today's range 1.9%,26.7,175.5,2026-12-29,1.92,,2
+PERSISTENT,NR7 / inside,6108.0,6135.0,0.4,NR7: today's range 1.7%,26.2,183.0,2026-12-29,1.65,,2
+POLYMED,NR7 / inside,1982.0,2008.0,1.3,NR7: today's range 2.4%,20.1,19.4,2026-12-29,2.42,,2
+EMCURE,NR7 / inside,2220.1,2245.0,1.1,NR7 + inside day: today's range 1.7%,18.1,42.0,2026-12-29,1.67,,2
+TITAN,NR7 / inside,4772.0,4785.0,0.3,NR7 + inside day: today's range 0.9%,11.2,490.1,2026-12-29,0.88,,2
+BANKINDIA,NR7 / inside,159.97,160.0,0.0,NR7 + inside day: today's range 1.6%,10.5,203.7,2026-12-29,1.61,,2
+KRISHNADEF,NR7 / inside,1401.3,1440.1,2.8,NR7: today's range 3.4%,9.9,14.9,2026-12-29,3.43,,2
+THOMASCOOK,NR7 / inside,122.11,123.6,1.2,NR7 + inside day: today's range 2.9%,9.5,21.4,2026-12-29,2.87,,2
+AEROFLEX,NR7 / inside,507.65,521.0,2.6,NR7: today's range 3.2%,8.8,55.5,2026-12-29,3.23,,2
+BLS,NR7 / inside,276.49,279.6,1.1,NR7 + inside day: today's range 3.1%,6.6,39.1,2026-12-29,3.11,,2
+PARADEEP,NR7 / inside,145.13,147.92,1.9,NR7 + inside day: today's range 2.4%,6.6,18.7,2026-12-29,2.36,,2
+ABCAPITAL,NR7 / inside,403.25,407.3,1.0,NR7 + inside day: today's range 1.6%,3.2,80.0,2026-12-29,1.61,,2
+SAFARI,NR7 / inside,1641.7,1658.9,1.0,NR7: today's range 2.4%,3.2,9.6,2026-12-29,2.43,,2
+IDEAFORGE,NR7 / inside,832.35,849.9,2.1,inside day: today's range 3.4%,0.9,48.8,2026-12-29,3.4,,2
+DRREDDY,NR7 / inside,1358.0,1364.7,0.5,NR7 + inside day: today's range 1.2%,0.6,370.0,2026-12-29,1.16,,2
+GRASIM,NR7 / inside,3109.4,3127.0,0.6,NR7 + inside day: today's range 1.5%,-0.6,175.6,2026-12-29,1.47,,2
+HINDUNILVR,NR7 / inside,2149.8,2152.9,0.1,NR7: today's range 1.3%,-1.1,297.7,2026-12-29,1.29,,2
+NH,NR7 / inside,1918.9,1945.1,1.4,NR7: today's range 1.7%,-1.9,31.0,2026-12-29,1.72,,2
+ENRIN,NR7 / inside,3350.0,3352.0,0.1,NR7: today's range 1.4%,-9.1,139.4,2026-12-29,1.39,,2
+SAILIFE,NR7 / inside,2240.0,2264.0,1.1,NR7: today's range 2.4%,83.4,156.6,2026-12-29,2.42,,1
+ROSSTECH,NR7 / inside,1567.9,1607.3,2.5,NR7: today's range 2.8%,68.1,18.2,2026-12-29,2.84,,1
+ARIS,NR7 / inside,186.03,194.99,4.8,inside day: today's range 5.9%,62.8,35.5,2026-12-29,5.86,,1
+DYNAMATECH,NR7 / inside,14326.0,14580.0,1.8,inside day: today's range 2.4%,40.0,14.4,2026-12-29,2.37,,1
+BEML,NR7 / inside,2422.2,2439.0,0.7,inside day: today's range 2.3%,38.5,113.6,2026-12-29,2.35,,1
+MCX,NR7 / inside,3869.0,3879.0,0.3,NR7: today's range 2.0%,36.6,786.2,2026-12-29,2.01,,1
+RACLGEAR,NR7 / inside,1712.2,1740.0,1.6,inside day: today's range 2.7%,27.5,6.2,2026-12-29,2.71,,1
+PHOENIXLTD,NR7 / inside,2362.9,2362.9,0.0,NR7 + inside day: today's range 1.3%,24.1,118.7,2026-12-29,1.3,,1
+PDSL,NR7 / inside,442.95,447.0,0.9,NR7: today's range 2.0%,23.0,13.8,2026-12-29,2.03,,1
+SYRMA,NR7 / inside,1622.0,1644.4,1.4,inside day: today's range 3.0%,12.6,153.9,2026-12-29,2.97,,1
+ORCHPHARMA,NR7 / inside,1067.25,1086.45,1.8,inside day: today's range 3.2%,10.8,18.3,2026-12-29,3.2,,1
+QUADFUTURE,NR7 / inside,466.8,482.3,3.3,inside day: today's range 3.8%,4.1,14.3,2026-12-29,3.81,,1
+ROTO,NR7 / inside,77.29,77.83,0.7,NR7 + inside day: today's range 2.2%,3.9,9.2,2026-12-29,2.19,,1
+SJS,NR7 / inside,2218.2,2257.6,1.8,inside day: today's range 2.5%,3.6,15.1,2026-12-29,2.48,,1
+BBOX,NR7 / inside,981.65,998.1,1.7,NR7 + inside day: today's range 2.8%,2.5,155.8,2026-12-29,2.76,,1
+KITEX,NR7 / inside,162.82,165.15,1.4,NR7 + inside day: today's range 1.8%,0.2,96.9,2026-12-29,1.81,,1
+CAMPUS,NR7 / inside,225.7,226.25,0.2,inside day: today's range 2.3%,-5.1,7.9,2026-12-29,2.33,,1
+KIMS,NR7 / inside,752.95,766.55,1.8,NR7 + inside day: today's range 2.2%,-5.3,12.3,2026-12-29,2.2,,1
+KALYANKJIL,Near resistance,726.0,734.0,1.1,1.1% below a ceiling touched 3 times since 12 Nov,92.2,645.0,2026-12-29,,,5
+RBLBANK,Near resistance,412.5,429.6,4.1,4.1% below a ceiling touched 4 times since 08 Sep,11.2,177.4,2026-12-29,,,5
+EMAMILTD,Near resistance,432.8,435.0,0.5,0.5% below a ceiling touched 3 times since 03 Jul,9.0,13.4,2026-12-29,,,5
+BIOCON,Near resistance,432.0,447.15,3.5,3.5% below a ceiling touched 3 times since 14 Jul,3.8,173.1,2026-12-29,,,5
+HINDPETRO,Near resistance,394.4,409.95,3.9,3.9% below a ceiling touched 5 times since 02 Jul,-3.6,123.3,2026-12-29,,,5
+KSHINTL,Near resistance,1150.6,1198.0,4.1,4.1% below a ceiling touched 3 times since 08 Sep,36.3,22.8,2026-12-29,,,4
+BHEL,Near resistance,454.0,464.0,2.2,2.2% below a ceiling touched 3 times since 06 Oct,12.7,329.5,2026-12-29,,,4
+JSWSTEEL,Near resistance,1318.9,1370.0,3.9,3.9% below a ceiling touched 3 times since 26 Aug,7.1,163.1,2026-12-29,,,4
+NEULANDLAB,Near resistance,23290.0,24225.0,4.0,4.0% below a ceiling touched 3 times since 14 Aug,29.7,76.7,2026-12-29,,,3
+M&M,Near resistance,3457.2,3570.0,3.3,3.3% below a ceiling touched 3 times since 05 Aug,8.6,543.1,2026-12-29,,,3
+COROMANDEL,Near resistance,2055.9,2141.6,4.2,4.2% below a ceiling touched 3 times since 15 Jul,2.8,47.4,2026-12-29,,,3
+MRF,Near resistance,132955.0,138990.0,4.5,4.5% below a ceiling touched 3 times since 03 Jul,2.6,34.5,2026-12-29,,,3
+IOC,Near resistance,147.0,151.84,3.3,3.3% below a ceiling touched 3 times since 09 Nov,2.2,161.2,2026-12-29,,,3
+SHRIPISTON,Near resistance,4697.6,4843.0,3.1,3.1% below a ceiling touched 4 times since 24 Aug,16.5,26.8,2026-12-29,,,2
+TIMETECHNO,Near resistance,208.19,218.6,5.0,5.0% below a ceiling touched 3 times since 20 Jul,14.3,58.1,2026-12-29,,,2
+ENDURANCE,Near resistance,3070.6,3072.0,0.0,0.0% below a ceiling touched 3 times since 11 Aug,13.8,29.4,2026-12-29,,,2
+MOTHERSON,Near resistance,166.5,174.98,5.1,5.1% below a ceiling touched 3 times since 10 Aug,9.7,291.6,2026-12-29,,,2
+ABB,Near resistance,7633.0,7924.5,3.8,3.8% below a ceiling touched 3 times since 16 Jul,9.2,158.9,2026-12-29,,,2
+AGARWALEYE,RS high before price,592.7,611.45,3.2,"beating NIFTY 500 more than any time in a year, while price is 3% below its high",22.3,12.8,2026-12-29,,,2
+EMAMILTD,Shakeout 200 EMA,432.8,444.4,2.7,"dipped to -4.9% under the 200-day EMA, back above it today",9.0,13.4,2026-12-29,,,5
+AFFLE,Shakeout 200 EMA,1591.0,1599.0,0.5,"dipped to -2.8% under the 200-day EMA, back above it today",9.7,20.3,2026-12-29,,,4
+SYNGENE,Shakeout 200 EMA,444.95,452.85,1.8,"dipped to -3.2% under the 200-day EMA, back above it today",1.9,22.7,2026-12-29,,,2
+FIEMIND,Shakeout 200 EMA,2123.4,2159.9,1.7,"dipped to -2.7% under the 200-day EMA, back above it today",-4.7,9.5,2026-12-29,,,2
+TATACAP,Shakeout 200 EMA,343.0,346.6,1.0,"dipped to -1.1% under the 200-day EMA, back above it today",-5.7,30.4,2026-12-29,,,2
+IOLCP,Shakeout 200 EMA,156.11,161.9,3.7,"dipped to -2.9% under the 200-day EMA, back above it today",16.8,17.4,2026-12-29,,,1
+REDINGTON,Shakeout 200 EMA,314.6,326.45,3.8,"dipped to -2.5% under the 200-day EMA, back above it today",9.8,63.7,2026-12-29,,,1
+LICHSGFIN,Shakeout 200 EMA,560.05,580.85,3.7,"dipped to -3.5% under the 200-day EMA, back above it today",1.9,112.0,2026-12-29,,,1
+VMART,Shakeout 200 EMA,759.0,780.1,2.8,"dipped to -4.2% under the 200-day EMA, back above it today",-0.4,6.6,2026-12-29,,,1
+STLTECH,Shakeout 200 EMA,587.6,603.2,2.7,"dipped to -6.9% under the 200-day EMA, back above it today",-4.2,104.7,2026-12-29,,,1
+INDIGOPNTS,Squeeze,1096.25,1236.4,12.8,"daily range shrank to 52% of normal, 11.3% below 52-week high",8.9,5.1,2026-12-29,52.0,,2
+NRBBEARING,VCP setup,516.1,556.85,7.9,"base 26% deep, ranges 23% → 15% → 14%, volume 0.8x",20.2,15.1,2026-12-29,8.8,,5
+MANKIND,VCP setup,2828.0,2864.7,1.3,"base 23% deep, ranges 14% → 10% → 6%, volume 0.6x",14.9,93.9,2026-12-29,4.0,,5
+JYOTICNC,VCP setup,1184.0,1222.9,3.3,"base 29% deep, ranges 19% → 19% → 11%, volume 0.6x",55.5,46.5,2026-12-29,7.1,,4
+BHEL,VCP setup,454.0,464.0,2.2,"base 19% deep, ranges 19% → 12% → 8%, volume 0.8x",12.7,329.5,2026-12-29,7.3,,4
+SMSPHARMA,VCP setup,496.55,535.0,7.7,"base 24% deep, ranges 17% → 14% → 11%, volume 0.6x",31.9,9.4,2026-12-29,10.5,,3
+NEULANDLAB,VCP setup,23290.0,24000.0,3.0,"base 24% deep, ranges 18% → 15% → 13%, volume 0.7x",29.7,76.7,2026-12-29,6.6,,3
+CPPLUS,VCP setup,4401.0,4681.8,6.4,"base 23% deep, ranges 19% → 18% → 12%, volume 0.7x",23.7,60.1,2026-12-29,8.0,,3
+AETHER,VCP setup,2097.0,2112.3,0.7,"base 35% deep, ranges 24% → 17% → 16%, volume 0.9x",58.3,56.2,2026-12-29,11.7,,2
+QPOWER,VCP setup,1696.8,1788.0,5.4,"base 30% deep, ranges 26% → 19% → 12%, volume 0.6x",35.2,39.8,2026-12-29,9.2,,2
+INDHOTEL,VCP setup,911.0,934.1,2.5,"base 25% deep, ranges 13% → 13% → 12%, volume 0.6x",26.4,250.7,2026-12-29,11.0,,2
+PERSISTENT,VCP setup,6108.0,6505.0,6.5,"base 21% deep, ranges 14% → 10% → 8%, volume 0.5x",26.2,183.0,2026-12-29,7.5,,2
+APOLLOHOSP,VCP setup,9460.0,9720.0,2.7,"base 23% deep, ranges 14% → 13% → 8%, volume 0.7x",10.1,280.4,2026-12-29,3.4,,2
+BLUESTONE,VCP setup,785.5,835.95,6.4,"base 24% deep, ranges 21% → 20% → 20%, volume 0.9x",47.3,29.3,2026-12-29,11.3,,1
+KRISHANA,Volume breakout,258.48,256.61,-0.7,broke out 2026-12-29 on 3.3x volume,78.4,16.9,2026-12-29,,0.0,5
+BAJAJHCARE,Volume breakout,543.45,498.0,-8.4,broke out 2026-12-29 on 21.3x volume,78.7,20.3,2026-12-29,,0.0,4
+LAURUSLABS,Volume breakout,2871.7,2846.0,-0.9,broke out 2026-12-22 on 2.5x volume,98.0,548.4,2026-12-29,,4.0,3
+AJAXENGG,Volume breakout,734.35,718.0,-2.2,broke out 2026-12-23 on 7.0x volume,37.7,5.6,2026-12-29,,3.0,3
+FINEORG,Volume breakout,7148.5,6727.0,-5.9,broke out 2026-12-24 on 9.9x volume,36.5,17.9,2026-12-29,,2.0,3
+VADILALIND,Volume breakout,8182.5,8061.0,-1.5,broke out 2026-12-29 on 4.5x volume,28.3,5.9,2026-12-29,,0.0,3
+CHALET,Volume breakout,945.6,926.4,-2.0,broke out 2026-12-23 on 3.2x volume,15.5,16.7,2026-12-29,,3.0,3
+LUMAXTECH,Volume breakout,2746.6,2624.9,-4.4,broke out 2026-12-28 on 3.7x volume,77.3,27.9,2026-12-29,,1.0,2
+AKUMS,Volume breakout,956.9,948.0,-0.9,broke out 2026-12-22 on 1.7x volume,57.0,39.1,2026-12-29,,4.0,2
+GLENMARK,Volume breakout,3312.9,3325.0,0.4,broke out 2026-12-22 on 1.7x volume,53.8,258.8,2026-12-29,,4.0,2
+GALAPREC,Volume breakout,1483.3,1438.5,-3.0,broke out 2026-12-28 on 5.0x volume,36.9,8.8,2026-12-29,,1.0,2
+COHANCE,Volume breakout,590.4,585.15,-0.9,broke out 2026-12-23 on 2.3x volume,28.9,64.7,2026-12-29,,3.0,2
+BELRISE,Volume breakout,287.73,288.6,0.3,broke out 2026-12-24 on 2.3x volume,17.1,58.5,2026-12-29,,2.0,2
+ASTRAMICRO,Volume breakout,1822.0,1835.0,0.7,broke out 2026-12-24 on 3.9x volume,5.8,82.9,2026-12-29,,2.0,2
+PGIL,Volume breakout,1776.9,1774.4,-0.1,broke out 2026-12-29 on 2.7x volume,71.6,23.8,2026-12-29,,0.0,1
+AEGISLOG,Volume breakout,1560.6,1508.9,-3.3,broke out 2026-12-23 on 1.9x volume,36.8,97.5,2026-12-29,,3.0,1
+KRISHANA,Volume surge,258.48,259.89,0.5,"3.3x normal volume, +3.2% today",78.4,16.9,2026-12-29,,,5
+EMAMILTD,Volume surge,432.8,444.4,2.7,"29.3x normal volume, +6.3% today",9.0,13.4,2026-12-29,,,5
+BAJAJHCARE,Volume surge,543.45,569.7,4.8,"21.3x normal volume, +12.0% today",78.7,20.3,2026-12-29,,,4
+SKYWAYS,Volume surge,123.87,128.38,3.6,"29.2x normal volume, +13.1% today",,11.3,2026-12-29,,,3
+VADILALIND,Volume surge,8182.5,8222.0,0.5,"4.5x normal volume, +4.2% today",28.3,5.9,2026-12-29,,,3
+TEGA,Volume surge,1395.5,1489.0,6.7,"35.6x normal volume, +4.1% today",-19.3,12.7,2026-12-29,,,2
+HUDCO,Volume surge,153.96,156.0,1.3,"8.6x normal volume, +5.6% today",-26.1,22.2,2026-12-29,,,2
+AONESTEELS,Volume surge,482.15,502.7,4.3,"3.2x normal volume, +6.2% today",,49.7,2026-12-29,,,1
+SEDEMAC,Volume surge,3817.6,3869.2,1.4,"4.3x normal volume, +7.0% today",43.2,29.4,2026-12-29,,,1
+SETL,Weekly inside bar,557.25,580.0,4.1,this week inside last week (9% range),160.4,30.2,2026-12-29,,,5
+KALYANKJIL,Weekly inside bar,726.0,727.5,0.2,this week inside last week (7% range),92.2,645.0,2026-12-29,,,5
+MEDANTA,Weekly inside bar,1606.4,1618.5,0.8,this week inside last week (7% range),22.4,42.3,2026-12-29,,,5
+NRBBEARING,Weekly inside bar,516.1,535.0,3.7,this week inside last week (7% range),20.2,15.1,2026-12-29,,,5
+MANKIND,Weekly inside bar,2828.0,2860.9,1.2,this week inside last week (4% range),14.9,93.9,2026-12-29,,,5
+RBLBANK,Weekly inside bar,412.5,419.1,1.6,this week inside last week (6% range),11.2,177.4,2026-12-29,,,5
+HINDPETRO,Weekly inside bar,394.4,395.6,0.3,this week inside last week (2% range),-3.6,123.3,2026-12-29,,,5
+JYOTICNC,Weekly inside bar,1184.0,1205.0,1.8,this week inside last week (7% range),55.5,46.5,2026-12-29,,,4
+GLAND,Weekly inside bar,3325.1,3419.4,2.8,this week inside last week (5% range),43.6,76.0,2026-12-29,,,4
+LENSKART,Weekly inside bar,715.5,727.5,1.7,this week inside last week (4% range),40.6,208.6,2026-12-29,,,4
+KDDL,Weekly inside bar,4408.7,4650.0,5.5,this week inside last week (8% range),39.1,15.3,2026-12-29,,,4
+PNB,Weekly inside bar,142.15,148.5,4.5,this week inside last week (7% range),31.8,339.2,2026-12-29,,,4
+IGIL,Weekly inside bar,458.75,480.5,4.7,this week inside last week (5% range),27.5,56.2,2026-12-29,,,4
+DLF,Weekly inside bar,780.0,793.85,1.8,this week inside last week (3% range),25.5,132.4,2026-12-29,,,4
+VIJAYA,Weekly inside bar,1557.1,1619.0,4.0,this week inside last week (7% range),13.8,13.3,2026-12-29,,,4
+PWL,Weekly inside bar,141.74,148.8,5.0,this week inside last week (7% range),13.1,59.4,2026-12-29,,,4
+BHEL,Weekly inside bar,454.0,459.9,1.3,this week inside last week (5% range),12.7,329.5,2026-12-29,,,4
+AFFLE,Weekly inside bar,1591.0,1599.0,0.5,this week inside last week (8% range),9.7,20.3,2026-12-29,,,4
+JSWSTEEL,Weekly inside bar,1318.9,1326.0,0.5,this week inside last week (2% range),7.1,163.1,2026-12-29,,,4
+DELHIVERY,Weekly inside bar,459.7,476.2,3.6,this week inside last week (5% range),-1.1,67.8,2026-12-29,,,4
+LAURUSLABS,Weekly inside bar,2871.7,2931.3,2.1,this week inside last week (9% range),98.0,548.4,2026-12-29,,,3
+AARTIPHARM,Weekly inside bar,1180.4,1239.1,5.0,this week inside last week (7% range),70.9,56.1,2026-12-29,,,3
+RPEL,Weekly inside bar,1972.6,2075.0,5.2,this week inside last week (17% range),68.4,16.0,2026-12-29,,,3
+CHEMPLASTS,Weekly inside bar,333.0,356.6,7.1,this week inside last week (11% range),63.6,14.6,2026-12-29,,,3
+KMEW,Weekly inside bar,728.35,769.0,5.6,this week inside last week (11% range),62.6,24.3,2026-12-29,,,3
+THELEELA,Weekly inside bar,777.65,805.0,3.5,this week inside last week (8% range),60.7,34.9,2026-12-29,,,3
+WELSPUNLIV,Weekly inside bar,267.45,291.95,9.2,this week inside last week (12% range),59.8,70.4,2026-12-29,,,3
+APLLTD,Weekly inside bar,1170.1,1205.0,3.0,this week inside last week (6% range),51.7,34.3,2026-12-29,,,3
+BLISSGVS,Weekly inside bar,741.1,786.0,6.1,this week inside last week (7% range),50.6,6.6,2026-12-29,,,3
+SHADOWFAX,Weekly inside bar,322.25,333.0,3.3,this week inside last week (7% range),45.6,66.6,2026-12-29,,,3
+INOXINDIA,Weekly inside bar,2686.6,2783.9,3.6,this week inside last week (6% range),43.4,45.1,2026-12-29,,,3
+AARTIDRUGS,Weekly inside bar,531.7,544.7,2.4,this week inside last week (5% range),42.7,14.9,2026-12-29,,,3
+MEESHO,Weekly inside bar,264.95,273.2,3.1,this week inside last week (5% range),42.1,273.5,2026-12-29,,,3
+SANATHAN,Weekly inside bar,631.65,645.0,2.1,this week inside last week (7% range),42.0,6.0,2026-12-29,,,3
+AJAXENGG,Weekly inside bar,734.35,770.0,4.9,this week inside last week (18% range),37.7,5.6,2026-12-29,,,3
+AEGISVOPAK,Weekly inside bar,317.65,332.85,4.8,this week inside last week (8% range),36.2,24.3,2026-12-29,,,3
+ACUTAAS,Weekly inside bar,4468.3,4568.0,2.2,this week inside last week (9% range),35.4,151.4,2026-12-29,,,3
+HONASA,Weekly inside bar,565.5,584.2,3.3,this week inside last week (7% range),35.4,57.3,2026-12-29,,,3
+SMSPHARMA,Weekly inside bar,496.55,525.65,5.9,this week inside last week (7% range),31.9,9.4,2026-12-29,,,3
+HINDOILEXP,Weekly inside bar,209.39,218.04,4.1,this week inside last week (10% range),30.8,8.5,2026-12-29,,,3
+NEULANDLAB,Weekly inside bar,23290.0,24000.0,3.0,this week inside last week (7% range),29.7,76.7,2026-12-29,,,3
+ASAHIINDIA,Weekly inside bar,1145.9,1193.9,4.2,this week inside last week (6% range),27.5,10.5,2026-12-29,,,3
+YATHARTH,Weekly inside bar,1064.8,1139.4,7.0,this week inside last week (7% range),27.2,16.2,2026-12-29,,,3
+CPPLUS,Weekly inside bar,4401.0,4476.9,1.7,this week inside last week (7% range),23.7,60.1,2026-12-29,,,3
+GROWW,Weekly inside bar,245.31,247.64,0.9,this week inside last week (5% range),22.8,454.3,2026-12-29,,,3
+JUBLPHARMA,Weekly inside bar,1164.25,1214.65,4.3,this week inside last week (5% range),20.7,17.6,2026-12-29,,,3
+PROTEAN,Weekly inside bar,712.5,754.4,5.9,this week inside last week (7% range),19.3,16.7,2026-12-29,,,3
+TORNTPHARM,Weekly inside bar,5150.0,5307.0,3.0,this week inside last week (5% range),14.0,157.7,2026-12-29,,,3
+ITCHOTELS,Weekly inside bar,197.48,201.2,1.9,this week inside last week (4% range),13.7,78.2,2026-12-29,,,3
+BAJFINANCE,Weekly inside bar,1090.3,1092.5,0.2,this week inside last week (4% range),11.2,606.9,2026-12-29,,,3
+TALBROAUTO,Weekly inside bar,446.9,469.8,5.1,this week inside last week (18% range),9.9,5.6,2026-12-29,,,3
+GOKEX,Weekly inside bar,925.25,962.95,4.1,this week inside last week (6% range),8.2,71.7,2026-12-29,,,3
+EIHOTEL,Weekly inside bar,347.7,363.35,4.5,this week inside last week (5% range),6.5,12.7,2026-12-29,,,3
+PRESTIGE,Weekly inside bar,1648.0,1691.5,2.6,this week inside last week (5% range),5.9,99.1,2026-12-29,,,3
+SIEMENS,Weekly inside bar,3791.0,3818.0,0.7,this week inside last week (4% range),4.5,77.4,2026-12-29,,,3
+BANKBARODA,Weekly inside bar,290.5,303.1,4.3,this week inside last week (7% range),4.1,290.4,2026-12-29,,,3
+COROMANDEL,Weekly inside bar,2055.9,2141.6,4.2,this week inside last week (7% range),2.8,47.4,2026-12-29,,,3
+KPRMILL,Weekly inside bar,1220.2,1258.0,3.1,this week inside last week (5% range),2.4,38.5,2026-12-29,,,3
+PIDILITIND,Weekly inside bar,1595.7,1626.0,1.9,this week inside last week (4% range),-0.1,111.9,2026-12-29,,,3
+APOLLOTYRE,Weekly inside bar,426.85,445.0,4.3,this week inside last week (5% range),-0.9,28.0,2026-12-29,,,3
+MARKOLINES,Weekly inside bar,171.98,173.84,1.1,this week inside last week (5% range),-0.9,6.5,2026-12-29,,,3
+SASKEN,Weekly inside bar,2180.0,2369.0,8.7,this week inside last week (10% range),-3.1,5.8,2026-12-29,,,3
+FORTIS,Weekly inside bar,920.95,931.95,1.2,this week inside last week (7% range),-3.5,107.4,2026-12-29,,,3
+SHALPAINTS,Weekly inside bar,127.06,158.78,25.0,this week inside last week (34% range),143.8,207.6,2026-12-29,,,2
+ATHERENERG,Weekly inside bar,2160.0,2224.0,3.0,this week inside last week (6% range),116.3,247.2,2026-12-29,,,2
+MACPOWER,Weekly inside bar,2408.9,2612.8,8.5,this week inside last week (12% range),108.7,10.6,2026-12-29,,,2
+FILATEX,Weekly inside bar,107.67,110.5,2.6,this week inside last week (11% range),104.2,23.0,2026-12-29,,,2
+SBC,Weekly inside bar,78.39,83.58,6.6,this week inside last week (12% range),88.5,103.4,2026-12-29,,,2
+SANSERA,Weekly inside bar,5266.3,5475.0,4.0,this week inside last week (5% range),67.4,95.7,2026-12-29,,,2
+KAPSTON,Weekly inside bar,119.6,127.65,6.7,this week inside last week (10% range),64.1,5.2,2026-12-29,,,2
+AETHER,Weekly inside bar,2097.0,2112.3,0.7,this week inside last week (7% range),58.3,56.2,2026-12-29,,,2
+GLENMARK,Weekly inside bar,3312.9,3355.2,1.3,this week inside last week (4% range),53.8,258.8,2026-12-29,,,2
+FORCEMOT,Weekly inside bar,26920.0,27100.0,0.7,this week inside last week (7% range),46.4,348.6,2026-12-29,,,2
+ANTHEM,Weekly inside bar,1067.8,1087.3,1.8,this week inside last week (7% range),40.2,53.2,2026-12-29,,,2
+BOSCHLTD,Weekly inside bar,2800.0,3275.0,17.0,this week inside last week (16% range),38.5,360.5,2026-12-29,,,2
+CORONA,Weekly inside bar,2616.3,2729.0,4.3,this week inside last week (6% range),38.2,13.9,2026-12-29,,,2
+ACE,Weekly inside bar,1329.1,1386.6,4.3,this week inside last week (9% range),34.5,26.7,2026-12-29,,,2
+COHANCE,Weekly inside bar,590.4,630.0,6.7,this week inside last week (15% range),28.9,64.7,2026-12-29,,,2
+BECTORFOOD,Weekly inside bar,221.6,240.68,8.6,this week inside last week (10% range),21.3,12.9,2026-12-29,,,2
+IVALUE,Weekly inside bar,333.08,343.77,3.2,this week inside last week (15% range),20.6,95.8,2026-12-29,,,2
+POLYMED,Weekly inside bar,1982.0,2010.4,1.4,this week inside last week (9% range),20.1,19.4,2026-12-29,,,2
+EMCURE,Weekly inside bar,2220.1,2315.0,4.3,this week inside last week (7% range),18.1,42.0,2026-12-29,,,2
+SUNPHARMA,Weekly inside bar,2167.5,2182.2,0.7,this week inside last week (3% range),16.4,377.4,2026-12-29,,,2
+MARICO,Weekly inside bar,944.35,967.1,2.4,this week inside last week (3% range),14.4,146.4,2026-12-29,,,2
+TITAN,Weekly inside bar,4772.0,4868.8,2.0,this week inside last week (5% range),11.2,490.1,2026-12-29,,,2
+INDOCO,Weekly inside bar,256.42,259.79,1.3,this week inside last week (15% range),10.7,7.2,2026-12-29,,,2
+THOMASCOOK,Weekly inside bar,122.11,131.25,7.5,this week inside last week (10% range),9.5,21.4,2026-12-29,,,2
+AEROFLEX,Weekly inside bar,507.65,551.5,8.6,this week inside last week (14% range),8.8,55.5,2026-12-29,,,2
+HIKAL,Weekly inside bar,231.51,240.88,4.0,this week inside last week (7% range),7.7,7.1,2026-12-29,,,2
+ACI,Weekly inside bar,560.2,594.9,6.2,this week inside last week (8% range),7.2,16.8,2026-12-29,,,2
+BLS,Weekly inside bar,276.49,298.56,8.0,this week inside last week (15% range),6.6,39.1,2026-12-29,,,2
+ABBOTINDIA,Weekly inside bar,26740.0,27280.0,2.0,this week inside last week (3% range),4.5,10.0,2026-12-29,,,2
+GESHIP,Weekly inside bar,1560.0,1619.0,3.8,this week inside last week (6% range),4.1,73.2,2026-12-29,,,2
+SBIN,Weekly inside bar,1085.1,1109.0,2.2,this week inside last week (4% range),3.8,1029.9,2026-12-29,,,2
+ABCAPITAL,Weekly inside bar,403.25,411.35,2.0,this week inside last week (4% range),3.2,80.0,2026-12-29,,,2
+SAFARI,Weekly inside bar,1641.7,1794.9,9.3,this week inside last week (12% range),3.2,9.6,2026-12-29,,,2
+ANURAS,Weekly inside bar,1308.7,1451.5,10.9,this week inside last week (11% range),2.6,53.6,2026-12-29,,,2
+TRENT,Weekly inside bar,3264.0,3282.5,0.6,this week inside last week (4% range),1.5,253.6,2026-12-29,,,2
+NH,Weekly inside bar,1918.9,2026.0,5.6,this week inside last week (9% range),-1.9,31.0,2026-12-29,,,2
+CHOLAFIN,Weekly inside bar,1747.4,1766.2,1.1,this week inside last week (4% range),-2.9,199.4,2026-12-29,,,2
+KIRLPNU,Weekly inside bar,745.35,777.0,4.2,this week inside last week (7% range),-21.5,10.0,2026-12-29,,,2
+MENONBE,Weekly inside bar,372.8,409.0,9.7,this week inside last week (14% range),130.6,6.7,2026-12-29,,,1
+DIACABS,Weekly inside bar,398.35,431.45,8.3,this week inside last week (13% range),93.1,69.6,2026-12-29,,,1
+GREAVESCOT,Weekly inside bar,354.45,383.9,8.3,this week inside last week (10% range),65.6,113.4,2026-12-29,,,1
+SBCL,Weekly inside bar,409.2,425.6,4.0,this week inside last week (17% range),62.8,30.5,2026-12-29,,,1
+ICIL,Weekly inside bar,679.75,708.1,4.2,this week inside last week (7% range),59.4,29.7,2026-12-29,,,1
+URBANCO,Weekly inside bar,200.3,208.9,4.3,this week inside last week (7% range),54.3,141.9,2026-12-29,,,1
+GSPCROP,Weekly inside bar,531.7,562.05,5.7,this week inside last week (12% range),28.3,11.1,2026-12-29,,,1
+ARFIN,Weekly inside bar,113.87,124.85,9.6,this week inside last week (15% range),26.8,28.1,2026-12-29,,,1
+LMW,Weekly inside bar,18246.0,19475.0,6.7,this week inside last week (7% range),13.0,7.8,2026-12-29,,,1
+BAJAJHLDNG,Weekly inside bar,11633.0,11850.0,1.9,this week inside last week (5% range),9.8,62.2,2026-12-29,,,1
+INDUSINDBK,Weekly inside bar,988.0,1029.65,4.2,this week inside last week (7% range),7.5,230.9,2026-12-29,,,1
+NUVAMA,Weekly inside bar,1788.6,1809.5,1.2,this week inside last week (6% range),2.3,33.2,2026-12-29,,,1
+CARERATING,Weekly inside bar,1659.8,1740.0,4.8,this week inside last week (6% range),0.4,6.6,2026-12-29,,,1

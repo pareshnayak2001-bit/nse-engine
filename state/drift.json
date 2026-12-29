@@ -1,43 +1,51 @@
 {
  "date": "2026-12-29",
- "status": "early",
- "head": "Too early to judge: the live books are less than a month old.",
+ "status": "weak",
+ "head": "Weaker than usual. This happens about 1 period in 10 in the backtest; no action, keep following the rules.",
  "books": [
   {
    "key": "mid10",
    "name": "MID 10 (half A)",
    "start": "2026-12-02",
-   "days": 20,
-   "ret": -0.0492,
-   "nifty500": -0.0132,
-   "excess": -0.036,
-   "fall": -0.1063,
-   "status": "early",
-   "text": "Too early: 20 trading days live, the check starts after 21 (about a month)."
+   "days": 21,
+   "ret": -0.0514,
+   "nifty500": -0.0165,
+   "excess": -0.0349,
+   "fall": -0.1083,
+   "excess_pct": 17,
+   "fall_pct": 9,
+   "bt_median_excess": 0.0058,
+   "bt_band": [
+    -0.047,
+    0.0773
+   ],
+   "bt_fall_p10": -0.0985,
+   "status": "weak",
+   "text": "-3.5% vs NIFTY 500 in 21 trading days, weaker than 90% of backtest periods of this length (happens about 1 time in 10). Backtest middle +0.6%; normal range -4.7% to +7.7%. Worst fall so far -10.8%."
   },
   {
    "key": "mid10b",
    "name": "MID 10 (half B)",
    "start": "2026-12-16",
-   "days": 10,
-   "ret": -0.0939,
-   "nifty500": -0.011,
-   "excess": -0.0829,
-   "fall": -0.1077,
+   "days": 11,
+   "ret": -0.097,
+   "nifty500": -0.0144,
+   "excess": -0.0826,
+   "fall": -0.1107,
    "status": "early",
-   "text": "Too early: 10 trading days live, the check starts after 21 (about a month)."
+   "text": "Too early: 11 trading days live, the check starts after 21 (about a month)."
   },
   {
    "key": "growth10",
    "name": "GROWTH 10",
    "start": "2026-12-07",
-   "days": 17,
-   "ret": 0.0336,
-   "nifty500": -0.0206,
-   "excess": 0.0542,
+   "days": 18,
+   "ret": 0.0324,
+   "nifty500": -0.0239,
+   "excess": 0.0563,
    "fall": -0.0378,
    "status": "early",
-   "text": "Too early: 17 trading days live, the check starts after 21 (about a month)."
+   "text": "Too early: 18 trading days live, the check starts after 21 (about a month)."
   }
  ],
  "ref": "backtest 2015-01-01 to 2026-12-16, same rules, after tax",

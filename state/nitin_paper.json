@@ -1,6 +1,6 @@
 {
  "start": "2026-11-30",
- "cash": 130196.54865583996,
+ "cash": 24784.78593583996,
  "pos": {
   "SMSPHARMA": {
    "date": "2026-12-01",
@@ -13,10 +13,10 @@
    "qty0": 211,
    "cost": 105023.8785,
    "peak": 525.65,
-   "days": 18,
+   "days": 19,
    "be": false,
    "added": false,
-   "last": 498.9,
+   "last": 496.55,
    "stale": 0
   },
   "SAILIFE": {
@@ -29,11 +29,11 @@
    "qty": 105,
    "qty0": 70,
    "cost": 204503.691,
-   "peak": 2258.0,
-   "days": 17,
+   "peak": 2264.0,
+   "days": 18,
    "be": true,
    "added": true,
-   "last": 2218.0,
+   "last": 2240.0,
    "stale": 0
   },
   "APLLTD": {
@@ -47,10 +47,10 @@
    "qty0": 164,
    "cost": 186992.83920000002,
    "peak": 1205.0,
-   "days": 17,
+   "days": 18,
    "be": true,
    "added": true,
-   "last": 1176.0,
+   "last": 1170.1,
    "stale": 0
   },
   "ATHERENERG": {
@@ -64,7 +64,7 @@
    "qty0": 59,
    "cost": 120180.98220000001,
    "peak": 2253.7,
-   "days": 13,
+   "days": 14,
    "be": true,
    "added": false,
    "last": 2160.0,
@@ -81,10 +81,10 @@
    "qty0": 18,
    "cost": 81605.6856,
    "peak": 4681.8,
-   "days": 13,
+   "days": 14,
    "be": false,
    "added": false,
-   "last": 4413.4,
+   "last": 4401.0,
    "stale": 0
   },
   "MOTILALOFS": {
@@ -98,10 +98,10 @@
    "qty0": 92,
    "cost": 117949.428,
    "peak": 1330.0,
-   "days": 12,
+   "days": 13,
    "be": false,
    "added": false,
-   "last": 1295.5,
+   "last": 1325.0,
    "stale": 0
   },
   "MBAPL": {
@@ -114,12 +114,28 @@
    "qty": 1,
    "qty0": 1,
    "cost": 197.07336,
-   "peak": 197.0,
-   "days": 4,
+   "peak": 199.79,
+   "days": 5,
    "be": false,
    "added": false,
-   "last": 194.21,
+   "last": 198.29,
    "stale": 0
+  },
+  "KRISHANA": {
+   "date": "2026-12-29",
+   "type": "TIGHT",
+   "entry": 258.48,
+   "stop": 239.96979000000002,
+   "stop0": 239.96979000000002,
+   "r": 18.51021,
+   "qty": 407,
+   "qty0": 407,
+   "cost": 105411.76272,
+   "peak": 259.89,
+   "days": 0,
+   "be": false,
+   "added": false,
+   "last": 258.48
   }
  },
  "closed": [
@@ -237,7 +253,7 @@
   "PVRINOX": "2026-12-24"
  },
  "gains": -53349.873484159914,
- "done": "2026-12-28",
+ "done": "2026-12-29",
  "events": [
   [
    "2026-12-01",
@@ -434,6 +450,13 @@
    "EXIT",
    1617.6,
    "stop (gap), -1.2R, \u20b9-8,878"
+  ],
+  [
+   "2026-12-29",
+   "KRISHANA",
+   "BUY",
+   258.48,
+   "TIGHT, stop \u20b9239.97 (7.2% risk), 407 shares"
   ]
  ],
  "params": {
@@ -450,8 +473,8 @@
   "tstop": 20,
   "cool": 10
  },
- "equity": 1001592,
- "as_of": "2026-12-28",
+ "equity": 1004652,
+ "as_of": "2026-12-29",
  "open_view": [
   {
    "symbol": "SMSPHARMA",
@@ -464,9 +487,9 @@
    "qty": 211,
    "added": false,
    "be": false,
-   "last": 498.9,
-   "r_now": 0.06,
-   "pnl_pct": 0.4
+   "last": 496.55,
+   "r_now": -0.01,
+   "pnl_pct": -0.0
   },
   {
    "symbol": "SAILIFE",
@@ -479,9 +502,9 @@
    "qty": 105,
    "added": true,
    "be": true,
-   "last": 2218.0,
-   "r_now": 3.27,
-   "pnl_pct": 18.1
+   "last": 2240.0,
+   "r_now": 3.48,
+   "pnl_pct": 19.3
   },
   {
    "symbol": "APLLTD",
@@ -494,9 +517,9 @@
    "qty": 176,
    "added": true,
    "be": true,
-   "last": 1176.0,
-   "r_now": 2.8,
-   "pnl_pct": 12.0
+   "last": 1170.1,
+   "r_now": 2.66,
+   "pnl_pct": 11.4
   },
   {
    "symbol": "ATHERENERG",
@@ -524,9 +547,9 @@
    "qty": 18,
    "added": false,
    "be": false,
-   "last": 4413.4,
-   "r_now": -0.27,
-   "pnl_pct": -2.5
+   "last": 4401.0,
+   "r_now": -0.3,
+   "pnl_pct": -2.7
   },
   {
    "symbol": "MOTILALOFS",
@@ -539,9 +562,9 @@
    "qty": 92,
    "added": false,
    "be": false,
-   "last": 1295.5,
-   "r_now": 0.2,
-   "pnl_pct": 1.3
+   "last": 1325.0,
+   "r_now": 0.57,
+   "pnl_pct": 3.6
   },
   {
    "symbol": "MBAPL",
@@ -554,12 +577,27 @@
    "qty": 1,
    "added": false,
    "be": false,
-   "last": 194.21,
-   "r_now": -0.3,
-   "pnl_pct": -1.3
+   "last": 198.29,
+   "r_now": 0.2,
+   "pnl_pct": 0.8
+  },
+  {
+   "symbol": "KRISHANA",
+   "type": "TIGHT",
+   "in": "2026-12-29",
+   "entry": 258.48,
+   "stop": 239.97,
+   "stop0": 239.97,
+   "r_rs": 18.51,
+   "qty": 407,
+   "added": false,
+   "be": false,
+   "last": 258.48,
+   "r_now": 0.0,
+   "pnl_pct": 0.0
   }
  ],
- "alerted": "2026-12-28",
+ "alerted": "2026-12-29",
  "bench0": {
   "NIFTY500": 24389.8
  },
@@ -647,6 +685,12 @@
    1001592,
    0.16,
    -2.68
+  ],
+  [
+   "2026-12-29",
+   1004652,
+   0.47,
+   -3.01
   ]
  ]
 }
