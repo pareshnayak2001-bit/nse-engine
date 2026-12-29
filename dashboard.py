@@ -113,7 +113,7 @@ def mid10_section(c, P, st, px, day):
     stop_lab = 'Exit (weekly SuperTrend)' if P.get('exit') else f'Stop ({int(ts * 100)}% off high)'
     logp = os.path.join(core.HERE, core.paper_file(P, 'paper_log.csv'))
     L = pd.read_csv(logp) if os.path.exists(logp) else pd.DataFrame(columns=['exec_date', 'symbol', 'action', 'exec_price'])
-    buys = L[L['action'].astype(str).str.upper() == 'BUY'].groupby('symbol')['exec_price'].last().to_dict() if len(L) else {}
+    buys = {r.symbol: core.adj_price(r.symbol, r.exec_date, r.exec_price) for r in L[L['action'].astype(str).str.upper() == 'BUY'].itertuples()}
     gv = float(st.get('gold_units', 0) or 0) * float(st.get('gold_px') or 0)
     rows, val = [], st.get('cash', 0) + gv
     for s, u in st.get('units', {}).items():

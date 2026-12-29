@@ -51,6 +51,9 @@ def main():
             FP = Fb
         try: run_portfolio(c, a, FP, I, t, P)
         except Exception as e: core.log.exception('portfolio %s failed: %s', P.get('id'), e)
+    if SPLIT_NEWS:
+        try: outputs.telegram(c, 'ℹ Split / bonus in your system stocks: ' + '; '.join(SPLIT_NEWS.values()) + '. Same value, more shares at a lower price. The books are updated. Zerodha adds the new shares by itself (bonus shares can take a few days). No action.')
+        except Exception as e: core.log.error('telegram failed: %s', e)
     try:
         import tracking; tracking.write(c, F, I)   # 17 Dec 2026: 🧾 PICKS LOG / 📊 COHORTS / 📓 TRADE JOURNAL tabs
     except Exception as e: core.log.error('tracking tabs failed: %s', e)
@@ -92,7 +95,7 @@ def _entries(logp):
     if not os.path.exists(logp): return out
     for r in pd.read_csv(logp).itertuples():
         act = str(r.action).upper()
-        if act.startswith('BUY') and r.symbol not in out: out[r.symbol] = (str(r.exec_date), float(r.exec_price))
+        if act.startswith('BUY') and r.symbol not in out: out[r.symbol] = (str(r.exec_date), round(core.adj_price(r.symbol, r.exec_date, float(r.exec_price)), 2))   # restated for later splits
         elif 'SELL' in act: out.pop(r.symbol, None)
     return out
 
@@ -215,6 +218,8 @@ def write_live_app(c=None):
            'indices': [{'name': n, 'key': k} for n, k in APP_INDICES],
            'gold': {'sym': 'GOLDBEES', 'key': gk, 'units': ports[0]['gold_units']},
            'mid10': {'cash': ports[0]['cash'], 'exposure': ports[0]['exposure'], 'rows': ports[0]['rows']},   # older app versions
+           # splits and bonuses [symbol, ex-date, price factor], coming week included: the app restates your own trades, alerts and (on the ex-date) the books
+           'splits': [[r.symbol, str(r.ex_date.date()), float(r.factor)] for r in core.load_splits(c).itertuples() if (r.symbol, r.ex_date) not in core.BAD],
            'ports': ports, 'mood': mood, 'fii': fii, 'sectors': sectors,
            'cands': [{'sym': s, 'key': keys.get(s)} for s in cands],
            # breadth: [symbol, key, last close, sum of last 199 / 49 / 19 closes, 20-day high, in the 500-stock set]
@@ -245,9 +250,52 @@ def results_days():
                 if pd.notna(d) and isinstance(sym, str): _RD.setdefault(sym, set()).add(d.date())
     return _RD
 
+SPLIT_NEWS = {}   # {symbol: text} of the real-money books, sent as one message by main()
+
+def clean_nav(navp, F, t):
+    """One row per real trading day: a holiday that slipped in as a stand-in day (25 Dec 2026) and repeated days are dropped."""
+    if not os.path.exists(navp): return
+    N = pd.read_csv(navp); d = pd.to_datetime(N['date']); ix = F['C'].index
+    M = N[(d < ix[0]) | d.isin(ix)].drop_duplicates('date', keep='last').sort_values('date')
+    if len(M) != len(N) or list(M.index) != list(N.index): M.to_csv(navp, index=False); core.log.info('%s: removed %d repeated / holiday row(s)', os.path.basename(navp), len(N) - len(M))
+
+def apply_splits(c, st, P, F, t, logp, navp):
+    """Split / bonus in a holding (30 Dec 2026, BOSCHLTD 1 -> 20): more shares at the lower price, same value. Runs before anything is
+    traded or valued, applies each event once (st['splits']), and if an event is found late it also corrects the NAV rows since then."""
+    L = pd.read_csv(logp, dtype={'symbol': str}) if os.path.exists(logp) else pd.DataFrame(columns=['symbol', 'action', 'exec_date'])
+    traded = L[L['action'].astype(str).str.contains('BUY|SELL|HOLD', na=False)].groupby('symbol')['exec_date'].max().astype(str).to_dict()
+    S = None; C = F['C']
+    for s in list(st['units']):
+        for d, v in core.EVENTS.get(s, []):
+            ds = str(d.date()); since = str((st.get('bought') or {}).get(s) or st.get('start') or '')
+            if d > t or not since or ds <= since or ds in (st.get('splits') or {}).get(s, []): continue
+            st.setdefault('splits', {}).setdefault(s, []).append(ds)
+            if traded.get(s, '') >= ds:
+                core.log.error('[%s] %s: split of %s found only after a rebalance on %s; share count NOT changed, check it by hand', P.get('id'), s, ds, traded[s]); continue
+            old = float(st['units'][s]); new = old / v; st['units'][s] = new
+            if s in (st.get('peak') or {}): st['peak'][s] = float(st['peak'][s]) * v
+            if s in (st.get('exit_level') or {}): st['exit_level'][s] = round(float(st['exit_level'][s]) * v, 2)
+            if st.get('pending') and s in st['pending'].get('last', {}) and str(st['pending']['signal_date']) < ds: st['pending']['last'][s] *= v
+            ratio = f'1 share became {1 / v:g}'
+            append_csv(logp, pd.DataFrame([{'signal_date': '', 'exec_date': ds, 'symbol': s, 'action': f'SPLIT/BONUS ({ratio})', 'exec_price': round(float(C.at[d, s]), 2),
+                                            'weight_%': 0, 'value_rs': round(new * float(C.at[d, s]), 0), 'rank': '', 'fscore': ''}]))
+            if os.path.exists(navp):
+                N = pd.read_csv(navp); dd = pd.to_datetime(N['date']); m = (dd >= d) & dd.isin(C.index)
+                if m.any():
+                    N['paper_value_rs'] = N['paper_value_rs'].astype(float)
+                    N.loc[m, 'paper_value_rs'] = (N.loc[m, 'paper_value_rs'] + (new - old) * C[s].reindex(dd[m]).to_numpy()).round(0)
+                    N.loc[m, 'paper_return_%'] = ((N.loc[m, 'paper_value_rs'] / c['portfolio']['capital'] - 1) * 100).round(2); N.to_csv(navp, index=False)
+            core.log.info('[%s] %s split / bonus on %s: units %.4f -> %.4f', P.get('id'), s, ds, old, new)
+            if P.get('final'): SPLIT_NEWS[s] = f'{s}: {ratio} on {d:%d %b}'
+            S = core.load_splits() if S is None else S      # an event only the price history shows is kept too, so the app and the P&L columns see it
+            if not ((S['symbol'] == s) & ((S['ex_date'] - d).abs() <= pd.Timedelta(days=7))).any():
+                S = pd.concat([S, pd.DataFrame([[s, d, v, core.PRICE_CHECK]], columns=core.SPLIT_COLS)], ignore_index=True); core.save_splits(S)
+    if st.get('splits'): st['splits'] = {s: x for s, x in st['splits'].items() if s in st['units']}
+
 def run_portfolio(c, a, F, I, t, P):
     cost = c['portfolio']['cost_per_side']; px = F['C'].loc[t]; st = load_state(c, P)
     logp, navp = (os.path.join(core.HERE, core.paper_file(P, f)) for f in ('paper_log.csv', 'paper_nav.csv'))
+    clean_nav(navp, F, t); apply_splits(c, st, P, F, t, logp, navp)
 
     # 0) a new portfolio can start from a past signal date (config seed_signal), so it fills at the following close like the backtest
     sd = P.get('seed_signal')
@@ -383,7 +431,7 @@ def run_portfolio(c, a, F, I, t, P):
         b = {k: (float(I[k].dropna().iloc[-1]) / st['bench0'][k] - 1) * 100 for k in (st['bench0'] or {}) if k in I}
         row = {'date': t.date(), 'paper_value_rs': round(value, 0), 'paper_return_%': round((value / c['portfolio']['capital'] - 1) * 100, 2),
                'nifty500_return_%': round(b.get('NIFTY500', np.nan), 2), 'mom30_return_%': round(b.get('MOM30', np.nan), 2), 'holdings': len(st['units'])}
-        if not os.path.exists(navp) or str(pd.read_csv(navp)['date'].iloc[-1]) != str(t.date()): append_csv(navp, pd.DataFrame([row]))
+        if not os.path.exists(navp) or str(t.date()) not in set(pd.read_csv(navp)['date'].astype(str)): append_csv(navp, pd.DataFrame([row]))
 
     # 3) signal day?
     prev = F['C'].index[-2] if len(F['C'].index) > 1 else t

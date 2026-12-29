@@ -49,6 +49,7 @@ def cohorts(C, n5):
         i0 = C.index.get_loc(d0)
         if lst == 'RERATING 15': g = g.assign(price=[C.iat[i0, C.columns.get_loc(s)] if s in C.columns else np.nan for s in g['symbol']])   # its price is that day's close: take it split-adjusted
         row = {'signal_date': d, 'list': lst, 'stocks': len(g)}
+        g = g.assign(price=[p if lst == 'RERATING 15' else core.adj_price(s, d, p) for s, p in zip(g['symbol'], g['price'])])   # splits since the signal day
         def ret(i):
             r = [C.iat[i, C.columns.get_loc(s)] / p - 1 for s, p in zip(g['symbol'], g['price']) if s in C.columns and p > 0 and pd.notna(C.iat[i, C.columns.get_loc(s)])]
             b = n5.iloc[i] / n5.iloc[i0] - 1
@@ -77,11 +78,12 @@ def journal(C, c):
                 if r.symbol not in openp: openp[r.symbol] = {'bought': r.exec_date, 'buy': r.exec_price, 'rank': r.rank}
             elif 'SELL' in a and r.symbol in openp:
                 o = openp.pop(r.symbol)
-                u = a.upper()
+                u = a.upper(); o['buy'] = round(core.adj_price(r.symbol, o['bought'], o['buy'], r.exec_date), 2)
                 why = ('weekly SuperTrend exit' if 'SUPERTREND' in u else 'results-day fall' if 'RESULTS' in u else 'trailing stop' if 'STOP' in u else 'rebalance (left the list)')
                 rows.append({'portfolio': LABEL[pid], 'symbol': r.symbol, 'bought': o['bought'], 'buy_price': o['buy'], 'sold': r.exec_date, 'sell_price': r.exec_price, 'why_sold': why,
                              'days': (pd.Timestamp(r.exec_date) - pd.Timestamp(o['bought'])).days, 'return_%': (r.exec_price / o['buy'] - 1) * 100, 'entry_rank': o['rank']})
         for s, o in openp.items():
+            o['buy'] = round(core.adj_price(s, o['bought'], o['buy']), 2)
             cl = C[s].dropna().iloc[-1] if s in C.columns and C[s].notna().any() else np.nan
             rows.append({'portfolio': LABEL[pid], 'symbol': s, 'bought': o['bought'], 'buy_price': o['buy'], 'sold': 'open', 'sell_price': cl, 'why_sold': '',
                          'days': (C.index[-1] - pd.Timestamp(o['bought'])).days, 'return_%': (cl / o['buy'] - 1) * 100, 'entry_rank': o['rank']})

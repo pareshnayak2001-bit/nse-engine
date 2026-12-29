@@ -218,6 +218,7 @@ def main():
     B = json.load(open(pth)) if os.path.exists(pth) else new_book()
     B.setdefault('params', P)
     A = arrays(C, Op, H, L, X, B['params'])      # the book keeps the numbers it started with
+    for s, ps in B['pos'].items(): core.adjust_position(ps, s, t)
     replay(B, C, A, cols)
     D = summarise(B, C, A, X, cols)
     D.to_csv(core.paper_path('nitin_setups.csv'), index=False)
