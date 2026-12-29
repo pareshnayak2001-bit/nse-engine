@@ -103,8 +103,8 @@ MANIPALHOS,EARLY,1,rs str,RS 53→69 in 20 sessions · Strength 49→71 in 20 se
 RENTOMOJO,EARLY,1,rs str,RS 68→76 in 5 sessions · Strength 41→69 in 20 sessions,76.0,68.0,64.0,69.0,63.0,41.0,1,,WATCH,turning up; still RS 76 (need 80),0,2026-12-28
 EXIDEIND,EARLY,1,rs str,RS 57→66 in 5 sessions · Strength 58→69 in 5 sessions,66.0,57.0,55.0,69.0,58.0,55.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-28
 INDIGOPNTS,EARLY,1,rs str,RS 30→62 in 20 sessions · Strength 22→69 in 20 sessions,62.0,57.0,30.0,69.0,70.0,22.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-28
-JAYNECOIND,EARLY,1,rs str,RS 47→71 in 20 sessions · Strength 36→68 in 20 sessions,71.0,69.0,47.0,68.0,68.0,36.0,1,1,WATCH,turning up; still RS 71 (need 80),0,2026-12-28
 ENRIN,EARLY,1,rs str,RS 42→62 in 20 sessions · Strength 42→68 in 20 sessions,62.0,62.0,42.0,68.0,71.0,42.0,1,1,WATCH,turning up; still not in a full uptrend,1,2026-12-28
+JAYNECOIND,EARLY,1,rs str,RS 47→71 in 20 sessions · Strength 36→68 in 20 sessions,71.0,69.0,47.0,68.0,68.0,36.0,1,1,WATCH,turning up; still RS 71 (need 80),0,2026-12-28
 PARADEEP,EARLY,1,str,Strength 49→67 in 20 sessions,60.0,66.0,48.0,67.0,76.0,49.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-28
 FSL,EARLY,1,rs str,RS 51→68 in 20 sessions · Strength 49→67 in 20 sessions,68.0,62.0,51.0,67.0,65.0,49.0,1,1,WATCH,turning up; still RS 68 (need 80),0,2026-12-28
 STYLAMIND,EARLY,1,ma50,back above the 50-day average (21 Dec),73.0,69.0,77.0,67.0,61.0,74.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-28
@@ -135,8 +135,8 @@ MANYAVAR,EARLY,1,rs str,RS 36→55 in 20 sessions · Strength 27→52 in 20 sess
 VEEGALAND,EARLY,1,rs str,RS 42→56 in 5 sessions · Strength 42→51 in 5 sessions,56.0,42.0,49.0,51.0,42.0,36.0,1,,WATCH,turning up; still RS 55 (need 80),0,2026-12-28
 TATACOMM,EARLY,1,ma200,back above the 200-day average (28 Dec),54.0,53.0,44.0,50.0,62.0,45.0,0,1,AVOID,bounce in a weak stock: TTM EPS -33% and below the 50-day average,0,2026-12-28
 HEROMOTOCO,EARLY,1,ma200,back above the 200-day average (28 Dec),49.0,46.0,58.0,50.0,54.0,64.0,0,1,EARLY,below the 50-day average: wait for it,0,2026-12-28
-SUNDRMFAST,EARLY,1,rs,RS 48→58 in 5 sessions,58.0,48.0,52.0,48.0,42.0,45.0,0,1,EARLY,below the 50-day average: wait for it,0,2026-12-28
 RAINBOW,EARLY,1,rs,RS 42→51 in 5 sessions,51.0,42.0,41.0,48.0,45.0,37.0,1,0,EARLY,still below the 200-day average: wait for it,0,2026-12-28
+SUNDRMFAST,EARLY,1,rs,RS 48→58 in 5 sessions,58.0,48.0,52.0,48.0,42.0,45.0,0,1,EARLY,below the 50-day average: wait for it,0,2026-12-28
 BAJAJ-AUTO,EARLY,1,rs,RS 50→60 in 5 sessions,60.0,50.0,51.0,47.0,43.0,50.0,0,0,EARLY,still below the 200-day average: wait for it,0,2026-12-28
 PARASHLTH,EARLY,1,ma50,back above the 50-day average (24 Dec),75.0,,,46.0,,,1,,WATCH,turning up; still not in a full uptrend,0,2026-12-28
 LICI,EARLY,1,ma50,back above the 50-day average (28 Dec),47.0,50.0,39.0,46.0,59.0,41.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-28
