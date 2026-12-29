@@ -1457,6 +1457,24 @@
 "tech": "Y",
 "why": "Dominant market share and formidable distribution moat, but entry of well-funded players like Birla Opus threatens pricing power and margins."
 },
+"ASKAUTOLTD": {
+"asset": "U",
+"at": "2026-12-30",
+"capad": "U",
+"capal": "Y",
+"conc": "N",
+"cycle": "N",
+"fund": "U",
+"gov": "Y",
+"moat": "P",
+"model": "gemini-3.8-flash",
+"pricing": "P",
+"reg": "Y",
+"rpt": "P",
+"runway": "P",
+"tech": "Y",
+"why": "Dominant market share in two-wheeler braking is a key strength; heavy customer concentration and dependence on auto cycles are main worries."
+},
 "ASTERDM": {
 "asset": "U",
 "at": "2026-12-16",
