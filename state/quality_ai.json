@@ -2555,6 +2555,24 @@
 "tech": "Y",
 "why": "Strong omnichannel brand in growing online-first fine jewellery space, but faces intense competition from established retail giants."
 },
+"BMWVENTLTD": {
+"asset": "U",
+"at": "2026-12-29",
+"capad": "U",
+"capal": "P",
+"conc": "P",
+"cycle": "N",
+"fund": "U",
+"gov": "U",
+"moat": "N",
+"model": "gemini-3.7-flash",
+"pricing": "N",
+"reg": "Y",
+"rpt": "U",
+"runway": "P",
+"tech": "Y",
+"why": "Steel trading and fabrication business offers thin margins and lacks pricing power amid intense cyclical competition."
+},
 "BONFIG": {
 "asset": "U",
 "at": "2026-12-17",
@@ -2860,6 +2878,24 @@
 "runway": "Y",
 "tech": "Y",
 "why": "High market share in abrasives and electro-minerals with strong governance, though earnings track industrial capex cycles."
+},
+"CARRARO": {
+"asset": "U",
+"at": "2026-12-29",
+"capad": "U",
+"capal": "P",
+"conc": "N",
+"cycle": "N",
+"fund": "U",
+"gov": "Y",
+"moat": "P",
+"model": "gemini-3.7-flash",
+"pricing": "P",
+"reg": "Y",
+"rpt": "P",
+"runway": "P",
+"tech": "P",
+"why": "Established transmission supplier with strong MNC backing, but heavily exposed to cyclical tractor demand and high customer concentration."
 },
 "CARTRADE": {
 "asset": "U",
@@ -9827,6 +9863,24 @@
 "tech": "Y",
 "why": "Dominant domestic reach and consumer healthcare brands, but high debt from Bharat Serums acquisition and domestic pricing caps pose risks."
 },
+"MANOMAY": {
+"asset": "U",
+"at": "2026-12-29",
+"capad": "U",
+"capal": "P",
+"conc": "P",
+"cycle": "N",
+"fund": "U",
+"gov": "P",
+"moat": "N",
+"model": "gemini-3.7-flash",
+"pricing": "N",
+"reg": "Y",
+"rpt": "P",
+"runway": "P",
+"tech": "Y",
+"why": "Capable denim fabric manufacturer, but highly vulnerable to cotton price swings and severe industry overcapacity."
+},
 "MANORAMA": {
 "asset": "U",
 "at": "2026-12-18",
@@ -15965,6 +16019,24 @@
 "tech": "U",
 "why": "Small-cap with limited public information and unclear business model; lacks significant competitive advantage or growth visibility."
 },
+"TCPLPACK": {
+"asset": "U",
+"at": "2026-12-29",
+"capad": "U",
+"capal": "P",
+"conc": "P",
+"cycle": "P",
+"fund": "U",
+"gov": "Y",
+"moat": "P",
+"model": "gemini-3.7-flash",
+"pricing": "P",
+"reg": "Y",
+"rpt": "Y",
+"runway": "P",
+"tech": "Y",
+"why": "Leading carton converter with sticky blue-chip FMCG relationships, but susceptible to paperboard raw material price volatility."
+},
 "TCS": {
 "asset": "U",
 "at": "2026-12-17",
@@ -17188,6 +17260,24 @@
 "runway": "Y",
 "tech": "Y",
 "why": "Strong distribution network and brand recall, but faces stiff competition from large MNCs and unorganized players."
+},
+"VHL": {
+"asset": "Y",
+"at": "2026-12-29",
+"capad": "Y",
+"capal": "P",
+"conc": "N",
+"cycle": "N",
+"fund": "P",
+"gov": "Y",
+"moat": "N",
+"model": "gemini-3.7-flash",
+"pricing": "N",
+"reg": "Y",
+"rpt": "P",
+"runway": "N",
+"tech": "Y",
+"why": "High-quality Vardhman group assets and nil debt, but functions as a holding company facing perpetual discount and textile cyclicality."
 },
 "VIDYAWIRES": {
 "asset": "U",

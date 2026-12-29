@@ -88,7 +88,6 @@ MEDANTA,Accumulation,1591.5,1620.0,1.8,"up-day volume 1.6x down-day volume over 
 METROPOLIS,Accumulation,662.05,673.95,1.8,"up-day volume 2.0x down-day volume over 50 days, base 17% deep",19.7,21.2,2026-12-28,2.04,,4
 ASTERDM,Accumulation,869.1,901.3,3.7,"up-day volume 2.1x down-day volume over 50 days, base 20% deep",12.9,87.9,2026-12-28,2.07,,4
 PWL,Accumulation,140.44,150.77,7.4,"up-day volume 2.5x down-day volume over 50 days, base 13% deep",12.2,62.2,2026-12-28,2.52,,4
-INDOCO,Accumulation,246.89,259.79,5.2,"up-day volume 8.1x down-day volume over 50 days, base 15% deep",4.1,7.0,2026-12-28,8.08,,4
 KPRMILL,Accumulation,1235.0,1277.0,3.4,"up-day volume 1.6x down-day volume over 50 days, base 9% deep",1.4,42.1,2026-12-28,1.57,,4
 IOC,Accumulation,146.98,151.84,3.3,"up-day volume 2.2x down-day volume over 50 days, base 7% deep",0.5,161.2,2026-12-28,2.17,,4
 HINDPETRO,Accumulation,393.95,400.05,1.5,"up-day volume 1.8x down-day volume over 50 days, base 8% deep",-4.6,123.3,2026-12-28,1.8,,4
@@ -126,6 +125,7 @@ CIPLA,Accumulation,1538.9,1594.9,3.6,"up-day volume 2.1x down-day volume over 50
 HIKAL,Accumulation,231.93,266.48,14.9,"up-day volume 3.4x down-day volume over 50 days, base 19% deep",6.2,7.1,2026-12-28,3.38,,3
 AFFLE,Accumulation,1544.7,1716.7,11.1,"up-day volume 2.8x down-day volume over 50 days, base 18% deep",6.1,20.3,2026-12-28,2.82,,3
 COROMANDEL,Accumulation,2080.0,2141.6,3.0,"up-day volume 2.3x down-day volume over 50 days, base 12% deep",4.9,47.4,2026-12-28,2.33,,3
+INDOCO,Accumulation,246.89,259.79,5.2,"up-day volume 8.1x down-day volume over 50 days, base 15% deep",4.1,7.0,2026-12-28,8.08,,3
 GHCL,Accumulation,450.05,480.75,6.8,"up-day volume 1.6x down-day volume over 50 days, base 16% deep",3.1,14.4,2026-12-28,1.6,,3
 BIOCON,Accumulation,430.0,437.2,1.7,"up-day volume 2.0x down-day volume over 50 days, base 19% deep",2.2,173.1,2026-12-28,2.04,,3
 MRF,Accumulation,131390.0,133960.0,2.0,"up-day volume 1.8x down-day volume over 50 days, base 5% deep",1.0,34.5,2026-12-28,1.8,,3
@@ -417,7 +417,6 @@ JUBLPHARMA,NR7 / inside,1170.35,1182.2,1.0,NR7: today's range 1.9%,20.3,17.2,202
 AGARWALEYE,NR7 / inside,581.8,584.05,0.4,NR7 + inside day: today's range 1.4%,20.2,12.8,2026-12-28,1.4,,4
 PWL,NR7 / inside,140.44,143.1,1.9,NR7: today's range 2.7%,12.2,62.2,2026-12-28,2.72,,4
 AMAGI,NR7 / inside,572.55,579.95,1.3,NR7: today's range 2.6%,7.4,14.7,2026-12-28,2.57,,4
-INDOCO,NR7 / inside,246.89,255.0,3.3,inside day: today's range 5.7%,4.1,7.0,2026-12-28,5.67,,4
 KPRMILL,NR7 / inside,1235.0,1241.3,0.5,NR7: today's range 1.9%,1.4,42.1,2026-12-28,1.88,,4
 IOC,NR7 / inside,146.98,147.15,0.1,NR7: today's range 0.7%,0.5,161.2,2026-12-28,0.71,,4
 TRENT,NR7 / inside,3211.0,3217.5,0.2,NR7 + inside day: today's range 1.1%,-1.1,253.6,2026-12-28,1.07,,4
@@ -443,6 +442,7 @@ PRESTIGE,NR7 / inside,1674.9,1674.9,0.0,NR7: today's range 2.1%,8.7,107.8,2026-1
 CIPLA,NR7 / inside,1538.9,1547.5,0.6,NR7: today's range 1.7%,7.0,252.6,2026-12-28,1.66,,3
 HIKAL,NR7 / inside,231.93,235.64,1.6,NR7 + inside day: today's range 2.2%,6.2,7.1,2026-12-28,2.2,,3
 ABBOTINDIA,NR7 / inside,26740.0,26820.0,0.3,NR7 + inside day: today's range 0.8%,4.5,10.2,2026-12-28,0.79,,3
+INDOCO,NR7 / inside,246.89,255.0,3.3,inside day: today's range 5.7%,4.1,7.0,2026-12-28,5.67,,3
 EMAMILTD,NR7 / inside,407.2,408.0,0.2,inside day: today's range 2.1%,0.8,13.4,2026-12-28,2.14,,3
 BEL,NR7 / inside,413.8,414.0,0.0,NR7 + inside day: today's range 1.2%,0.1,422.0,2026-12-28,1.2,,3
 MARKOLINES,NR7 / inside,171.79,173.0,0.7,NR7 + inside day: today's range 1.7%,-0.8,6.5,2026-12-28,1.75,,3
@@ -470,13 +470,12 @@ COROMANDEL,Near resistance,2080.0,2141.6,3.0,3.0% below a ceiling touched 3 time
 BIOCON,Near resistance,430.0,447.15,4.0,4.0% below a ceiling touched 3 times since 14 Jul,2.2,173.1,2026-12-28,,,3
 SHRIPISTON,Near resistance,4624.4,4843.0,4.7,4.7% below a ceiling touched 4 times since 24 Aug,17.8,26.8,2026-12-28,,,2
 AEGISLOG,Resistance breakout,1543.0,1528.7,-0.9,cleared a level touched 4 times since 06 Aug on 1.9x volume,45.2,97.5,2026-12-28,,,3
-INDOCO,Shakeout 200 EMA,246.89,259.79,5.2,"dipped to -4.6% under the 200-day EMA, back above it today",4.1,7.0,2026-12-28,,,4
-BBL,Shakeout 200 EMA,2746.7,2865.0,4.3,"dipped to -5.1% under the 200-day EMA, back above it today",-3.9,7.9,2026-12-28,,,4
+BBL,Shakeout 200 EMA,2746.7,2865.0,4.3,"dipped to -5.0% under the 200-day EMA, back above it today",-3.9,7.9,2026-12-28,,,4
 TATACAP,Shakeout 200 EMA,340.85,348.7,2.3,"dipped to -1.1% under the 200-day EMA, back above it today",-3.7,30.4,2026-12-28,,,2
-IOLCP,Shakeout 200 EMA,158.91,166.14,4.5,"dipped to -3.0% under the 200-day EMA, back above it today",21.3,18.8,2026-12-28,,,1
-WESTLIFE,Shakeout 200 EMA,579.15,591.1,2.1,"dipped to -2.0% under the 200-day EMA, back above it today",20.3,5.8,2026-12-28,,,1
-LICHSGFIN,Shakeout 200 EMA,562.5,580.85,3.3,"dipped to -3.7% under the 200-day EMA, back above it today",2.2,120.9,2026-12-28,,,1
-STLTECH,Shakeout 200 EMA,590.05,603.2,2.2,"dipped to -7.8% under the 200-day EMA, back above it today",1.0,110.2,2026-12-28,,,1
+IOLCP,Shakeout 200 EMA,158.91,166.14,4.5,"dipped to -2.9% under the 200-day EMA, back above it today",21.3,18.8,2026-12-28,,,1
+WESTLIFE,Shakeout 200 EMA,579.15,591.1,2.1,"dipped to -2.1% under the 200-day EMA, back above it today",20.3,5.8,2026-12-28,,,1
+LICHSGFIN,Shakeout 200 EMA,562.5,580.85,3.3,"dipped to -3.5% under the 200-day EMA, back above it today",2.2,120.9,2026-12-28,,,1
+STLTECH,Shakeout 200 EMA,590.05,603.2,2.2,"dipped to -7.7% under the 200-day EMA, back above it today",1.0,110.2,2026-12-28,,,1
 FIEMIND,Shakeout 200 EMA,2107.0,2126.0,0.9,"dipped to -2.8% under the 200-day EMA, back above it today",-5.0,9.5,2026-12-28,,,1
 RBLBANK,VCP setup,411.55,425.9,3.5,"base 21% deep, ranges 20% → 14% → 10%, volume 0.9x",9.1,160.8,2026-12-28,7.0,,5
 GLAND,VCP setup,3338.6,3533.9,5.8,"base 22% deep, ranges 13% → 12% → 9%, volume 0.8x",43.5,80.4,2026-12-28,5.5,,4
@@ -551,7 +550,6 @@ BHEL,Weekly inside bar,453.4,459.9,1.4,this week inside last week (5% range),12.
 PWL,Weekly inside bar,140.44,148.8,6.0,this week inside last week (7% range),12.2,62.2,2026-12-28,,,4
 ABB,Weekly inside bar,7550.0,7619.5,0.9,this week inside last week (3% range),8.4,163.6,2026-12-28,,,4
 AMAGI,Weekly inside bar,572.55,598.55,4.5,this week inside last week (12% range),7.4,14.7,2026-12-28,,,4
-INDOCO,Weekly inside bar,246.89,259.79,5.2,this week inside last week (15% range),4.1,7.0,2026-12-28,,,4
 KPRMILL,Weekly inside bar,1235.0,1258.0,1.9,this week inside last week (5% range),1.4,42.1,2026-12-28,,,4
 TRENT,Weekly inside bar,3211.0,3282.5,2.2,this week inside last week (4% range),-1.1,253.6,2026-12-28,,,4
 BBL,Weekly inside bar,2746.7,2865.0,4.3,this week inside last week (20% range),-3.9,7.9,2026-12-28,,,4
@@ -602,6 +600,7 @@ HIKAL,Weekly inside bar,231.93,240.88,3.9,this week inside last week (7% range),
 AFFLE,Weekly inside bar,1544.7,1599.0,3.5,this week inside last week (8% range),6.1,20.3,2026-12-28,,,3
 COROMANDEL,Weekly inside bar,2080.0,2141.6,3.0,this week inside last week (7% range),4.9,47.4,2026-12-28,,,3
 ABBOTINDIA,Weekly inside bar,26740.0,27280.0,2.0,this week inside last week (3% range),4.5,10.2,2026-12-28,,,3
+INDOCO,Weekly inside bar,246.89,259.79,5.2,this week inside last week (15% range),4.1,7.0,2026-12-28,,,3
 GHCL,Weekly inside bar,450.05,472.95,5.1,this week inside last week (6% range),3.1,14.4,2026-12-28,,,3
 PIDILITIND,Weekly inside bar,1595.2,1626.0,1.9,this week inside last week (4% range),1.0,112.9,2026-12-28,,,3
 EMAMILTD,Weekly inside bar,407.2,414.5,1.8,this week inside last week (4% range),0.8,13.4,2026-12-28,,,3
