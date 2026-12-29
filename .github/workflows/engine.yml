@@ -116,6 +116,12 @@ jobs:
         continue-on-error: true
         run: python crash_risk.py
 
+      - name: NIFTY 50 P/E for the live app Risk tab (info only)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python nifty_pe.py
+
       - name: Live-vs-backtest drift check for the live app Risk tab (info only)
         id: drift
         if: github.event.schedule != '37 4 * * 6'
