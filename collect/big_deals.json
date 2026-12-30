@@ -1,40 +1,144 @@
 {
- "day": "2026-12-29",
- "fii_net": 4731.02,
- "dii_net": -2094.09,
- "foreign_deal_net": 7.0,
+ "day": "2026-12-30",
+ "fii_net": -369.08,
+ "dii_net": 2479.38,
+ "foreign_deal_net": 0.0,
  "stocks": [
   {
-   "symbol": "TAC",
-   "name": "TAC Infosec Limited",
+   "symbol": "MPIMANIPAL",
+   "name": "Manipal Payment & Ide S L",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 5.2,
-   "buy_cr": 5.9,
-   "big": false,
+   "sell_cr": 493.5,
+   "buy_cr": 493.5,
+   "big": true,
    "sell": [
     {
-     "who": "Minerva Ventures Fund",
-     "tag": "",
-     "cr": 5.2,
-     "qty": 163800,
-     "price": 315.01,
-     "pct": null,
+     "who": "Touchstone Trust Scheme Iv",
+     "tag": "\ud83c\udf0d",
+     "cr": 493.5,
+     "qty": 18000000,
+     "price": 274.15,
+     "pct": 7.75,
      "funds": 1
     }
    ],
    "buy": [
     {
-     "who": "Birchwood Multi Stgy Fnd Openended Pcc Ltd - Birchwood Global Alpha Fund",
+     "who": "Amansa Capital",
      "tag": "\ud83c\udf0d",
-     "cr": 5.9,
-     "qty": 187000,
-     "price": 315.08,
-     "pct": null,
+     "cr": 493.5,
+     "qty": 18000000,
+     "price": 274.15,
+     "pct": 7.75,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "GMRAIRPORT",
+   "name": "GMR AIRPORTS LIMITED",
+   "kind": "block",
+   "mine": "",
+   "sell_cr": 309.1,
+   "buy_cr": 309.1,
+   "big": true,
+   "sell": [
+    {
+     "who": "Varalakshmi Enterprises Llp",
+     "tag": "",
+     "cr": 309.1,
+     "qty": 34000000,
+     "price": 90.9,
+     "pct": 0.32,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "Gvl Investments Pvt. Ltd",
+     "tag": "",
+     "cr": 309.1,
+     "qty": 34000000,
+     "price": 90.9,
+     "pct": 0.32,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "DIVISLAB",
+   "name": "Divi's Laboratories Limit",
+   "kind": "block",
+   "mine": "",
+   "sell_cr": 94.9,
+   "buy_cr": 94.9,
+   "big": false,
+   "sell": [
+    {
+     "who": "Morgan Stanley",
+     "tag": "\ud83c\udf0d",
+     "cr": 94.9,
+     "qty": 75000,
+     "price": 12655.97,
+     "pct": 0.03,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "Societe Generale",
+     "tag": "\ud83c\udf0d",
+     "cr": 94.9,
+     "qty": 75000,
+     "price": 12655.97,
+     "pct": 0.03,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "SBC",
+   "name": "SBC Exports Limited",
+   "kind": "bulk",
+   "mine": "MID 10",
+   "sell_cr": 0.0,
+   "buy_cr": 41.6,
+   "big": false,
+   "sell": [],
+   "buy": [
+    {
+     "who": "Desham Ventures Limited",
+     "tag": "",
+     "cr": 41.6,
+     "qty": 6313661,
+     "price": 65.92,
+     "pct": 1.33,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "TFCILTD",
+   "name": "Tourism Finance Corp",
+   "kind": "bulk",
+   "mine": "MID 10",
+   "sell_cr": 0.0,
+   "buy_cr": 36.0,
+   "big": false,
+   "sell": [],
+   "buy": [
+    {
+     "who": "Shreyans Surana",
+     "tag": "",
+     "cr": 36.0,
+     "qty": 2889450,
+     "price": 124.68,
+     "pct": 0.62,
      "funds": 1
     }
    ]
   }
  ],
- "built": "2026-12-30T12:25"
+ "built": "2026-12-30T22:51"
 }
