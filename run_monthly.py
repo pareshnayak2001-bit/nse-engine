@@ -169,15 +169,19 @@ def write_live_app(c=None):
                          'exit': num((st.get('exit_level') or {}).get(s)), 'peak': num((st.get('peak') or {}).get(s))})
         # 17 Dec 2026 (PARESH, pro-practice gaps): the real-money books' own fills of the last 120 days, so the app can compare
         # PARESH's Zerodha prices with the price the system assumed (🎯 Fills check). [exec date, symbol, BUY/SELL, price]
-        fills = []
+        fills, sigs = [], []   # sigs (30 Dec 2026, 🎯 Rule score): the same with the rule exits, X = weekly SuperTrend / results-day exit, last 400 days
         lp = os.path.join(core.HERE, core.paper_file(P, 'paper_log.csv'))
         if pid in ('mid10', 'mid10b', 'growth10') and os.path.exists(lp):
             try:
+                lg = pd.read_csv(lp); when = pd.to_datetime(lg['exec_date'], errors='coerce'); act = lg['action'].astype(str).str.upper()
+                kind = np.where(act.str.startswith('BUY'), 'B', np.where(act.str.startswith('SELL'), 'S', np.where(act.str.contains('-SELL'), 'X', '')))
+                sigs = [[str(r.exec_date), str(r.symbol), k, float(r.exec_price)] for r, k, w in zip(lg.itertuples(), kind, when)
+                        if k and w >= pd.Timestamp.now() - pd.Timedelta(days=400) and r.exec_price == r.exec_price]
                 lg = pd.read_csv(lp); lg = lg[pd.to_datetime(lg['exec_date'], errors='coerce') >= pd.Timestamp.now() - pd.Timedelta(days=120)]
                 fills = [[str(r.exec_date), str(r.symbol), 'S' if 'SELL' in str(r.action).upper() else 'B', float(r.exec_price)]
                          for r in lg.itertuples() if str(r.action).upper().startswith(('BUY', 'SELL')) and r.exec_price == r.exec_price]
             except Exception as e: core.log.warning('fills %s: %s', pid, e)
-        return {'id': pid, 'title': title, 'rule': rule, 'final': bool(P.get('final')), 'capital': cap, 'cash': float(st.get('cash') or 0), 'fills': fills,
+        return {'id': pid, 'title': title, 'rule': rule, 'final': bool(P.get('final')), 'capital': cap, 'cash': float(st.get('cash') or 0), 'fills': fills, 'sigs': sigs,
                 'start': st.get('start'), 'bench0': st.get('bench0') or {}, 'exposure': float(st.get('exposure') or 1),
                 'gold_units': float(st.get('gold_units') or 0), 'pending': bool(st.get('pending')), 'rows': rows,
                 'targets': list((st.get('pending') or {}).get('target') or []), 'signal_date': (st.get('pending') or {}).get('signal_date'),

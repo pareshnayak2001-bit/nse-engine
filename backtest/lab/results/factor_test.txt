@@ -1,0 +1,63 @@
+
+## midsmall
+alone        momentum (6+12m / risk)    2000-12: +1.04%/mo t=1.2  2013-26: +2.07%/mo t=4.2  all: +1.58%/mo t=3.1
+alone        holders in profit          2000-12: +1.30%/mo t=1.2  2013-26: +2.09%/mo t=4.1  all: +1.71%/mo t=2.9
+alone        volatility                 2000-12: -0.32%/mo t=-0.3  2013-26: -0.07%/mo t=-0.1  all: -0.19%/mo t=-0.3
+alone        beta                       2000-12: +0.36%/mo t=0.4  2013-26: -0.15%/mo t=-0.2  all: +0.10%/mo t=0.2
+alone        1-month return             2000-12: +0.69%/mo t=1.0  2013-26: +0.75%/mo t=2.2  all: +0.72%/mo t=1.9
+alone        size (traded value)        2000-12: -0.64%/mo t=-1.7  2013-26: -0.16%/mo t=-0.6  all: -0.39%/mo t=-1.7
+alone        near 52w high              2000-12: +1.31%/mo t=1.3  2013-26: +1.65%/mo t=2.9  all: +1.49%/mo t=2.6
+alone        residual momentum          2000-12: +0.92%/mo t=1.1  2013-26: +1.95%/mo t=3.8  all: +1.46%/mo t=3.0
+alone        above 200-day avg          2000-12: +0.85%/mo t=0.8  2013-26: +1.86%/mo t=3.9  all: +1.38%/mo t=2.4
+together     momentum (6+12m / risk)    2000-12: -0.76%/mo t=-0.8  2013-26: +0.58%/mo t=0.8  all: -0.06%/mo t=-0.1
+together     holders in profit          2000-12: +1.98%/mo t=1.4  2013-26: +1.60%/mo t=2.2  all: +1.78%/mo t=2.3
+uptrend only momentum (6+12m / risk)    2000-12: +0.94%/mo t=0.5  2013-26: +1.51%/mo t=1.4  all: +1.32%/mo t=1.4
+uptrend only holders in profit          2000-12: +2.60%/mo t=1.3  2013-26: +1.27%/mo t=1.0  all: +1.71%/mo t=1.5
+all controls momentum (6+12m / risk)    2000-12: -0.12%/mo t=-0.1  2013-26: +0.97%/mo t=1.2  all: +0.45%/mo t=0.7
+all controls holders in profit          2000-12: +2.42%/mo t=1.9  2013-26: +1.50%/mo t=1.8  all: +1.94%/mo t=2.5
+all controls volatility                 2000-12: -2.45%/mo t=-2.1  2013-26: -0.85%/mo t=-1.6  all: -1.62%/mo t=-2.6
+all controls beta                       2000-12: +2.40%/mo t=2.4  2013-26: +0.63%/mo t=0.9  all: +1.48%/mo t=2.4
+all controls 1-month return             2000-12: -0.43%/mo t=-0.7  2013-26: -0.27%/mo t=-0.9  all: -0.35%/mo t=-1.0
+all controls size (traded value)        2000-12: -0.75%/mo t=-1.9  2013-26: -0.24%/mo t=-1.0  all: -0.48%/mo t=-2.1
+
+## mid
+alone        momentum (6+12m / risk)    2000-12: +1.02%/mo t=1.1  2013-26: +1.95%/mo t=3.7  all: +1.51%/mo t=2.9
+alone        holders in profit          2000-12: +1.28%/mo t=1.2  2013-26: +2.03%/mo t=3.8  all: +1.67%/mo t=2.8
+alone        volatility                 2000-12: -0.32%/mo t=-0.3  2013-26: +0.06%/mo t=0.1  all: -0.12%/mo t=-0.2
+alone        beta                       2000-12: +0.38%/mo t=0.4  2013-26: -0.42%/mo t=-0.6  all: -0.04%/mo t=-0.1
+alone        1-month return             2000-12: +0.65%/mo t=0.9  2013-26: +0.84%/mo t=2.1  all: +0.75%/mo t=1.9
+alone        size (traded value)        2000-12: -0.64%/mo t=-1.7  2013-26: -0.10%/mo t=-0.4  all: -0.36%/mo t=-1.5
+alone        near 52w high              2000-12: +1.29%/mo t=1.2  2013-26: +1.56%/mo t=2.7  all: +1.43%/mo t=2.5
+alone        residual momentum          2000-12: +0.90%/mo t=1.1  2013-26: +1.99%/mo t=3.7  all: +1.47%/mo t=3.0
+alone        above 200-day avg          2000-12: +0.83%/mo t=0.8  2013-26: +1.79%/mo t=3.5  all: +1.33%/mo t=2.3
+together     momentum (6+12m / risk)    2000-12: -0.74%/mo t=-0.7  2013-26: +0.37%/mo t=0.5  all: -0.16%/mo t=-0.3
+together     holders in profit          2000-12: +1.94%/mo t=1.4  2013-26: +1.70%/mo t=2.2  all: +1.82%/mo t=2.3
+uptrend only momentum (6+12m / risk)    2000-12: +1.10%/mo t=0.6  2013-26: +1.24%/mo t=1.0  all: +1.19%/mo t=1.2
+uptrend only holders in profit          2000-12: +2.38%/mo t=1.2  2013-26: +3.18%/mo t=2.3  all: +2.91%/mo t=2.5
+all controls momentum (6+12m / risk)    2000-12: -0.07%/mo t=-0.1  2013-26: +0.73%/mo t=0.9  all: +0.34%/mo t=0.5
+all controls holders in profit          2000-12: +2.38%/mo t=1.8  2013-26: +1.34%/mo t=1.5  all: +1.84%/mo t=2.4
+all controls volatility                 2000-12: -2.46%/mo t=-2.2  2013-26: +0.14%/mo t=0.2  all: -1.11%/mo t=-1.7
+all controls beta                       2000-12: +2.42%/mo t=2.4  2013-26: -0.27%/mo t=-0.4  all: +1.01%/mo t=1.6
+all controls 1-month return             2000-12: -0.48%/mo t=-0.7  2013-26: -0.20%/mo t=-0.6  all: -0.34%/mo t=-0.9
+all controls size (traded value)        2000-12: -0.76%/mo t=-1.9  2013-26: -0.05%/mo t=-0.2  all: -0.39%/mo t=-1.7
+
+## all500
+alone        momentum (6+12m / risk)    2000-12: +1.16%/mo t=1.3  2013-26: +1.63%/mo t=3.6  all: +1.40%/mo t=2.8
+alone        holders in profit          2000-12: +1.15%/mo t=1.0  2013-26: +1.64%/mo t=3.5  all: +1.40%/mo t=2.4
+alone        volatility                 2000-12: -1.00%/mo t=-0.9  2013-26: +0.05%/mo t=0.1  all: -0.46%/mo t=-0.7
+alone        beta                       2000-12: -0.73%/mo t=-0.7  2013-26: -0.09%/mo t=-0.1  all: -0.40%/mo t=-0.6
+alone        1-month return             2000-12: +0.17%/mo t=0.2  2013-26: +0.45%/mo t=1.4  all: +0.31%/mo t=0.8
+alone        size (traded value)        2000-12: -1.04%/mo t=-2.1  2013-26: -0.57%/mo t=-1.8  all: -0.80%/mo t=-2.7
+alone        near 52w high              2000-12: +1.34%/mo t=1.2  2013-26: +1.23%/mo t=2.3  all: +1.28%/mo t=2.1
+alone        residual momentum          2000-12: +1.15%/mo t=1.4  2013-26: +1.57%/mo t=3.1  all: +1.37%/mo t=2.8
+alone        above 200-day avg          2000-12: +0.75%/mo t=0.7  2013-26: +1.44%/mo t=3.3  all: +1.11%/mo t=1.9
+together     momentum (6+12m / risk)    2000-12: -0.00%/mo t=-0.0  2013-26: +0.35%/mo t=0.5  all: +0.18%/mo t=0.3
+together     holders in profit          2000-12: +1.17%/mo t=0.8  2013-26: +1.36%/mo t=1.8  all: +1.27%/mo t=1.6
+uptrend only momentum (6+12m / risk)    2000-12: +2.43%/mo t=2.5  2013-26: +1.36%/mo t=1.5  all: +1.82%/mo t=2.7
+uptrend only holders in profit          2000-12: +1.23%/mo t=1.0  2013-26: +1.14%/mo t=1.0  all: +1.18%/mo t=1.4
+all controls momentum (6+12m / risk)    2000-12: +0.95%/mo t=1.1  2013-26: +0.36%/mo t=0.5  all: +0.64%/mo t=1.2
+all controls holders in profit          2000-12: +1.11%/mo t=1.2  2013-26: +1.70%/mo t=2.3  all: +1.41%/mo t=2.4
+all controls volatility                 2000-12: -2.23%/mo t=-2.0  2013-26: -0.65%/mo t=-1.3  all: -1.41%/mo t=-2.3
+all controls beta                       2000-12: +0.64%/mo t=0.7  2013-26: +0.31%/mo t=0.4  all: +0.47%/mo t=0.8
+all controls 1-month return             2000-12: -0.84%/mo t=-1.6  2013-26: -0.57%/mo t=-2.3  all: -0.70%/mo t=-2.4
+all controls size (traded value)        2000-12: -1.17%/mo t=-2.4  2013-26: -0.84%/mo t=-3.1  all: -1.00%/mo t=-3.6

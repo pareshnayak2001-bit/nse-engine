@@ -16,8 +16,14 @@
  "actions": [],
  "targets": {
   "mid10": 40,
-  "funds": 35,
+  "funds": 25,
   "us": 10,
-  "gold": 15
+  "gold": 25
+ },
+ "plan": {
+  "mid10": 40,
+  "funds": 25,
+  "us": 10,
+  "gold": 25
  }
 }
