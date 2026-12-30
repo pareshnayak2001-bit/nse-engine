@@ -166,12 +166,12 @@ def main():
         m10 = w['targets']['mid10'] / (w['targets']['mid10'] + w['targets']['funds'])
         if kind == 'on':
             m = [f'🟡 Gold crash rule ON: NIFTY 50 ended {pd.Timestamp(mon).strftime("%b %Y")} at {cl:,.0f}, {abs(ddv)*100:.1f}% below its high of {ath:,.0f}.',
-                 'Move HALF of your gold into equity, in the plan\'s 40:35 ratio:']
+                 'Move HALF of your gold into equity, in the plan\'s ' + f"{w['targets']['mid10']}:{w['targets']['funds']} ratio:"]
             m += [f'  • Sell gold {money(gv/2)} → MID 10 {money(gv/2*m10)} (split across both halves) + equity funds {money(gv/2*(1-m10))}'] if gv else ['  • Type your values in the 💰 WEALTH INPUT tab to get rupee amounts.']
             m += ['SIPs continue as usual. The rule switches off when NIFTY ends a month at a new high.']
         else:
             m = [f'🟢 Gold crash rule OFF: NIFTY 50 ended {pd.Timestamp(mon).strftime("%b %Y")} at a new high ({cl:,.0f}).',
-                 'Move gold back up to its 15% target at your next convenient date (the March check also does it).']
+                 f"Move gold back up to its {w['targets']['gold']}% target at your next" ' convenient date (the March check also does it).']
         msgs.append('\n'.join(m))
     if have and (first_march_run or input_changed or os.environ.get('TEST_ALERT') == 'true'):
         head = '💰 Wealth plan check (March)' if first_march_run else '💰 Wealth plan: values updated'
@@ -189,10 +189,11 @@ def main():
     if first_march_run and have: state['march_done'] = str(today.year)
     json.dump(state, open(sp, 'w'), indent=1)
     status = {'date': str(today), 'crash_on': on, 'nifty': info, 'total': tot, 'updated': updated, 'source': src,
-              'parts': B, 'actions': action_lines(B, tot, w, march) if have else [], 'targets': targets_now(w, on)}
+              'parts': B, 'actions': action_lines(B, tot, w, march) if have else [], 'targets': targets_now(w, on), 'plan': w['targets']}
     json.dump(status, open(core.paper_path('wealth_status.json'), 'w'), indent=1, default=float)
     # sheet tab
-    lines = ['💰 WEALTH PLAN: 40% MID 10 / 35% Indian equity funds / 10% US / 15% gold (±5-point bands, checked every March; MID 10 never above 45%)',
+    P_ = w['targets']
+    lines = [f"💰 WEALTH PLAN: {P_['mid10']}% stock systems / {P_['funds']}% Indian equity funds / {P_['us']}% US / {P_['gold']}% gold (±{w['band']:.0f}-point bands, checked every March; stock systems never above {w['mid10_cap']:.0f}%)",
              f"Gold crash rule: {'🟡 ON: half the gold sits in MID 10 + equity funds' if on else '🟢 off'} · NIFTY 50 {info.get('live_close', 0):,.0f}, "
              f"{abs(info.get('live_dd', 0))*100:.1f}% below its high (rule judged on month-end closes; switches on at -{w['crash_dd']:.0f}%, off at a new high)",
              (f"Your values (as of {updated or 'date not typed'}): total {money(tot)}" if have else f"Type your values in the '{w['input_tab']}' tab to see your shares."),
