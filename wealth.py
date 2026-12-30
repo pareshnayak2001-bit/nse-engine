@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""💰 Whole-wealth plan (PARESH, 5 Dec 2026): 40% MID 10 / 35% Indian equity funds / 10% US / 15% gold, each with a ±5-point band.
-Tested 2015-now after tax in backtest/wealth_bt.py and backtest/gold_vcp.py (research branch claude/project-thread-g0g1v1):
+"""💰 Whole-wealth plan (PARESH, 5 Dec 2026): stock systems / Indian equity funds / US / gold, each with a ±5-point band. Targets: config.yaml
+(40/35/10/15 at first; 40/25/10/25 from 30 Dec 2026, see backtest/lab/README.md). The first plan was tested 2015-now after tax in backtest/wealth_bt.py and backtest/gold_vcp.py (research branch claude/project-thread-g0g1v1):
 20.0%/yr, worst month-end fall -14.8%; dry-powder cash, trend/rotation switching and VCP gold timing all lost.
 
 What this step does (it never trades and never changes MID 10):
@@ -24,7 +24,7 @@ SHORT = {'mid10': 'MID 10', 'funds': 'Equity funds', 'us': 'US', 'gold': 'Gold'}
 
 def W(c):
     w = c.get('wealth', {}) or {}
-    return {'targets': w.get('targets', {'mid10': 40, 'funds': 35, 'us': 10, 'gold': 15}), 'band': float(w.get('band', 5)),
+    return {'targets': w.get('targets', {'mid10': 40, 'funds': 25, 'us': 10, 'gold': 25}), 'band': float(w.get('band', 5)),
             'mid10_cap': float(w.get('mid10_cap', 45)), 'crash_dd': float(w.get('crash_drawdown', 20)),
             'transition_until': str(w.get('transition_until', '2028-03-31')), 'input_tab': w.get('input_tab', '💰 WEALTH INPUT'), 'plan_tab': w.get('plan_tab', '💰 WEALTH PLAN'), 'email': bool(w.get('email', False))}
 
@@ -107,7 +107,7 @@ def crash_rule(s, w, state, today):
 # ───────────────────────── band check ─────────────────────────
 def targets_now(w, crash_on):
     t = dict(w['targets'])
-    if crash_on:                     # half the gold sits in MID 10 + equity funds, in their 40:35 ratio
+    if crash_on:                     # half the gold sits in MID 10 + equity funds, in the plan's ratio
         h = t['gold'] / 2; t['gold'] -= h; eq = t['mid10'] + t['funds']
         t['mid10'] += h * w['targets']['mid10'] / eq; t['funds'] += h * w['targets']['funds'] / eq
     return t
@@ -128,15 +128,15 @@ def action_lines(B, tot, w, march):
     L = []
     if march: L.append('Yearly March check: bring every part back to its target.')
     else: L.append('Outside a band (the tested rule acts in March, so this is information until then):')
+    build = str(dt.date.today()) <= w['transition_until']      # build-up phase: new money only, never sell
     for b in B:
         if abs(b['move']) < max(1000, 0.005 * tot): continue
-        verb = 'add' if b['move'] > 0 else 'take out'
+        verb = 'add' if b['move'] > 0 else 'no new money for now, above target by' if build else 'take out'
         L.append(f"  • {SHORT[b['part']]}: {b['share']:.1f}% now, target {b['target']:.1f}% → {verb} {money(abs(b['move']))}")
     us = next(b for b in B if b['part'] == 'us')
     if us['status'] == 'below band': L.append('  US: if the S&P 500 fund SIP is still closed, use a yearly LRS buy of VT, or hold the extra in equity funds for now.')
     if str(dt.date.today()) <= w['transition_until'] and any(b['part'] == 'funds' and b['move'] < 0 for b in off):
-        L.append(f"Build-up phase (until {w['transition_until']}): do NOT sell funds to fix this. Send new money (gold and US SIPs, any lump sums) to the parts below band; "
-                 'in March move only fund units whose gain fits each person\'s tax-free ₹1.25 L.')
+        L.append(f"Build-up phase (until {w['transition_until']}): do NOT sell funds to fix this. Send new money (gold and US SIPs, any lump sums) to the parts below target.")
     else:
         L.append('Sell the part above its band first (oldest units, over 1 year, to pay 12.5% not 20%), then buy the ones below.')
     return L
@@ -197,9 +197,9 @@ def main():
              f"Gold crash rule: {'🟡 ON: half the gold sits in MID 10 + equity funds' if on else '🟢 off'} · NIFTY 50 {info.get('live_close', 0):,.0f}, "
              f"{abs(info.get('live_dd', 0))*100:.1f}% below its high (rule judged on month-end closes; switches on at -{w['crash_dd']:.0f}%, off at a new high)",
              (f"Your values (as of {updated or 'date not typed'}): total {money(tot)}" if have else f"Type your values in the '{w['input_tab']}' tab to see your shares."),
-             'Backtest 2015-now after tax: 20.0%/yr, worst month-end fall -14.8%. Plan on 13-15%/yr live.']
+             'This mix 2000-2026 after tax: 18.4%/yr, worst fall -31%. Plan on 13-15%/yr live.']
     rows = [[SHORT[b['part']], round(b['value']), f"{b['share']:.1f}%", f"{b['target']:.1f}%", f"{b['lo']:.0f}-{b['hi']:.0f}%", b['status'],
-             ('add ' if b['move'] > 0 else 'take out ') + money(abs(b['move']))] for b in B]
+             ('add ' if b['move'] > 0 else 'above by ') + money(abs(b['move']))] for b in B]
     try: outputs.sheet(c, ['Part', 'Value ₹', 'Share now', 'Target', 'Band', 'Status', 'To reach target'], rows,
                        lines + [''] + (status['actions'] or []), tab=w['plan_tab'])
     except Exception as e: core.log.error('wealth sheet failed: %s', e)

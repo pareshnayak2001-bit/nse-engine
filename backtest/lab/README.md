@@ -41,8 +41,8 @@ Whole portfolio 2000-2026, today's tax on every sale (first in, first out), 1% e
 
 | Stocks / funds / US / gold | A year | Worst fall | Worst year | Gold earns 4 pts less | Stock book earns 8 pts less |
 |---|---|---|---|---|---|
-| 40 / 35 / 10 / 15 (current plan) | 18.2% | -37% | -25% | 17.5% | 14.1% |
-| 40 / 25 / 10 / 25 | 18.4% | -31% | -17% | 17.3% | 14.3% |
+| 40 / 35 / 10 / 15 (plan until 30 Dec 2026) | 18.2% | -37% | -25% | 17.5% | 14.1% |
+| 40 / 25 / 10 / 25 (plan from 30 Dec 2026) | 18.4% | -31% | -17% | 17.3% | 14.3% |
 | 40 / 15 / 10 / 35 | 18.5% | -25% | -8% | 16.9% | 14.4% |
 | Best of 27 single-rule exits (half out when P/B is high) | 17.8% | -36% | -17% | | |
 | Live breadth rule used on funds, to cash | 16.8% | -27% | -15% | | |

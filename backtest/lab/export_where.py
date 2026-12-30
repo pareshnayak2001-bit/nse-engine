@@ -3,7 +3,7 @@ from paths import LAB, ENG
 from alloc import *
 import json,sys
 A1=pd.read_csv(LAB+'/alloc.csv').set_index('v'); WD=pd.read_csv(LAB+'/world.csv')
-MIX={'plan':('Current plan',(.4,.35,.1,.15,0)),'steady':('Steadier',(.4,.25,.1,.25,0)),'calm':('Calmest',(.4,.15,.1,.35,0))}
+MIX={'plan':('15% gold plan',(.4,.35,.1,.15,0)),'steady':('Steadier',(.4,.25,.1,.25,0)),'calm':('Calmest',(.4,.15,.1,.35,0))}
 sr=[]; mi=np.r_[START,np.nonzero(me)[0][np.nonzero(me)[0]>START]]; mx=[]
 def row(T): 
     nav,fin,_,_=sim(T); v=nav[START:]; y_=pd.Series(v,dates[START:]).resample('YE').last(); y_=np.r_[v[0],y_.values]; return nav,dict(ret=round(100*(fin**(1/yrs)-1),1),fall=round(100*(v/np.maximum.accumulate(v)-1).min()),year=round(100*(y_[1:]/y_[:-1]-1).min()))
