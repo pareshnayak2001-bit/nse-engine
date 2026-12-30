@@ -117,7 +117,15 @@
   "deal|23-DEC-2026|RPEL|Raghav Productivity Enh L|RAJESH KABRA|SELL|436047|1720.0|block": "2026-12-24",
   "deal|23-DEC-2026|RPEL|Raghav Productivity Enh L|SANJAY KABRA|SELL|406977|1720.0|block": "2026-12-24",
   "rf|https://nsearchives.nseindia.in/corporate/AMIORG_25122026140752_Intimation_SCNswSigned.pdf": "2026-12-25",
-  "rf|https://nsearchives.nseindia.in/corporate/BOSCHLTD2025_29122026155020_L2SENETW29122026.pdf": "2026-12-29"
+  "rf|https://nsearchives.nseindia.in/corporate/BOSCHLTD2025_29122026155020_L2SENETW29122026.pdf": "2026-12-29",
+  "crash|TFCILTD|2026-12-30": "2026-12-30",
+  "crash|SBC|2026-12-30": "2026-12-30",
+  "deal|30-DEC-2026|SBC|SBC Exports Limited|DESHAM VENTURES LIMITED|BUY|6313661|65.92|-|bulk": "2026-12-30",
+  "deal|30-DEC-2026|SBC|SBC Exports Limited|QE SECURITIES LLP|BUY|3184126|66.28|-|bulk": "2026-12-30",
+  "deal|30-DEC-2026|SBC|SBC Exports Limited|HRTI PRIVATE LIMITED|BUY|4451135|65.66|-|bulk": "2026-12-30",
+  "deal|30-DEC-2026|TFCILTD|Tourism Finance Corp|SHREYANS SURANA|BUY|2889450|124.68|-|bulk": "2026-12-30",
+  "deal|30-DEC-2026|SBC|SBC Exports Limited|HRTI PRIVATE LIMITED|SELL|4606066|67.61|-|bulk": "2026-12-30",
+  "deal|30-DEC-2026|SBC|SBC Exports Limited|QE SECURITIES LLP|SELL|3117570|66.10|-|bulk": "2026-12-30"
  },
  "stop_zone": {
   "SAILIFE": 0,
@@ -125,10 +133,10 @@
   "GREAVESCOT": 0,
   "SANSERA": 0,
   "ACUTAAS": 0,
-  "TFCILTD": 0,
+  "TFCILTD": 2,
   "SYRMA": 0,
   "SOUTHBANK": 0,
-  "SBC": 0,
+  "SBC": 2,
   "SONACOMS": 0,
   "SHADOWFAX": 0,
   "CPPLUS": 0,
@@ -140,5 +148,5 @@
   "SSWL": 0,
   "RUBICON": 0
  },
- "daily_sent": "2026-12-29"
+ "daily_sent": "2026-12-30"
 }
