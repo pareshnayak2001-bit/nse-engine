@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 30 Dec 2026 22:16 IST from the nse-engine; prices are NSE closing prices of Wed 30 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 31 Dec 2026 02:52 IST from the nse-engine; prices are NSE closing prices of Wed 30 Dec 2026. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -35,7 +35,7 @@ Breadth trend, last 10 trading days (date, above_20dma_%, above_50dma_%, above_2
   2026-12-28, 32.2, 51.2, 56.2, 12, 27, 9, 14, 25390.65
   2026-12-29, 32.2, 49.2, 54.0, 11, 12, 21, 27, 25274.85
   2026-12-30, 27.8, 43.6, 53.0, 10, 97, 19, 48, 25078.65
-Crash engine (latest): date = 2026-12-30; NIFTY 500 = 23443.05; 200 DMA = 2.42; 500 DMA = 2.97; DMA chg 4d = -1.92; SIGNAL = -; VIX = 13.39; VIX change % = 2.20; TREND (dist. days 25d) = 2.00; Dollar/INR = 0.26; Dollar index = 2.77; Bond yield = 1.67; Gold = -7.08; Crude = -11.69; GSR risk = 🔴 EXTREME FEAR
+Crash engine (latest): date = 2026-12-29; NIFTY 500 = 23656.80; 200 DMA = 3.37; 500 DMA = 3.91; DMA chg 4d = -0.60; SIGNAL = -; VIX = 13.10; VIX change % = 1.20; TREND (dist. days 25d) = 1.00; Dollar/INR = 0.05; Dollar index = 2.83; Bond yield = 1.56; Gold = -6.85; Crude = -7.49; GSR risk = 🔴 EXTREME FEAR
 Last crash-engine BUY/SELL signal (500-DMA 4-day change beyond ±1.7): SELL on 2026-12-04
 Sector strength (n stocks, average return % over 1 month = r1, 3 months = r3), strongest first:
   Healthcare, 67, 2.18, 3.11
@@ -135,8 +135,8 @@ MID 10 stock checks (from NSE filings; promoter_% = latest quarter, *_net_90d_% 
   SAILIFE, , 34.5, 34.53, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 30.8
   SAMBHV, , 56.11, 56.11, Oct 2026, 0.0, 0, 0.0, 0, 0, 0, 2, 2, 26.3
   SANSERA, , 29.04, 29.21, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 9, 8, 31.4
-  SBC, , 50.97, 50.28, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 3, 2, -2.1
-  SHADOWFAX, , 16.46, 16.51, Sep 2026, 0.0, 0, -2.56, 1, 0, 0, 3, 1, 29.8
+  SBC, , 50.97, 50.28, Sep 2026, 0.0, 0, 0.0, 0, 0, 0, 3, 3, -2.1
+  SHADOWFAX, , 16.46, 16.51, Sep 2026, 0.0, 0, -2.56, 1, 0, 0, 2, 1, 29.8
   SHILPAMED, , 40.13, 40.13, Sep 2026, 0.0, 0, 0.0, 0, 0, 2, 4, 6, 14.5
   SKYGOLD, , 45.79, 51.74, Dec 2026, 0.0, 0, 0.0, 0, 0, 0, 0, 0, 15.1
   SONACOMS, , 27.91, 28.01, Sep 2026, 0.0, 0, -2.01, 1, 0, 0, 0, 0, 24.5
@@ -268,6 +268,7 @@ MID 10 alerts sent in the last 30 days (date, symbol, kind, text):
   2026-12-30, TFCILTD, deal, 💰 TFCILTD: bulk deal 30 Dec, SHREYANS SURANA BUY 2,889,450 sh @ ₹124.68 (₹36.0 Cr)
   2026-12-30, SBC, deal, 💰 SBC: bulk deal 30 Dec, HRTI PRIVATE LIMITED SELL 4,606,066 sh @ ₹67.61 (₹31.1 Cr)
   2026-12-30, SBC, deal, 💰 SBC: bulk deal 30 Dec, QE SECURITIES LLP SELL 3,117,570 sh @ ₹66.10 (₹20.6 Cr)
+  2026-12-30, SBC, deal, 💰 SBC: bulk deal 30 Dec, QE SECURITIES LLP SELL 3,117,570 sh @ ₹66.1 (₹20.6 Cr)
 
 === PAPER ===
 Paper portfolios (latest row: date, value Rs, return %, NIFTY 500 return % over the same time, Momentum 30 return %, holdings):

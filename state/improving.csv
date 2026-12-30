@@ -49,8 +49,8 @@ CPPLUS,EARLY,1,str,Strength 88→97 in 5 sessions,98.0,95.0,96.0,97.0,88.0,91.0,
 LUMAXTECH,EARLY,1,rs str,RS 86→94 in 5 sessions · Strength 87→95 in 5 sessions,94.0,86.0,88.0,95.0,87.0,92.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-30
 FORCEMOT,EARLY,1,rs str,RS 68→90 in 20 sessions · Strength 67→94 in 20 sessions,90.0,87.0,68.0,94.0,94.0,67.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-30
 OMNI,EARLY,1,str,Strength 74→93 in 20 sessions,98.0,98.0,96.0,93.0,89.0,74.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-30
-CENTUM,EARLY,1,str,Strength 73→90 in 20 sessions,92.0,92.0,86.0,90.0,97.0,73.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-30
 AJAXENGG,EARLY,1,rs str,RS 59→83 in 20 sessions · Strength 71→90 in 20 sessions,83.0,81.0,59.0,90.0,91.0,71.0,1,1,WATCH,turning up; still TTM EPS -5%,1,2026-12-30
+CENTUM,EARLY,1,str,Strength 73→90 in 20 sessions,92.0,92.0,86.0,90.0,97.0,73.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-30
 CYIENT,EARLY,1,str,Strength 78→90 in 20 sessions,88.0,89.0,75.0,90.0,95.0,78.0,1,1,WATCH,turning up; still TTM EPS -35%,0,2026-12-30
 FINEORG,EARLY,1,rs,RS 81→89 in 5 sessions,89.0,81.0,74.0,89.0,87.0,83.0,1,1,BUY ON PIVOT,strong; wait for a tight setup or pivot,1,2026-12-30
 COHANCE,EARLY,1,str,Strength 71→89 in 20 sessions,85.0,86.0,71.0,89.0,93.0,71.0,1,1,AVOID,bounce in a weak stock: bad filing: USFDA classified Cohance's Jaggaiahpet facility as 'Official Action Indicated' f,0,2026-12-30
@@ -78,8 +78,8 @@ SOLARINDS,EARLY,1,ma50,back above the 50-day average (28 Dec),83.0,77.0,75.0,81.
 POLYMED,EARLY,1,rs str,RS 55→74 in 20 sessions · Strength 44→80 in 20 sessions,74.0,74.0,55.0,80.0,86.0,44.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-30
 INDUSINDBK,EARLY,1,rs str,RS 65→73 in 5 sessions · Strength 67→80 in 20 sessions,73.0,65.0,56.0,80.0,74.0,67.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-30
 ACMESOLAR,EARLY,1,ma50,back above the 50-day average (30 Dec),80.0,79.0,89.0,78.0,70.0,87.0,1,1,BUY ZONE,at a buy point,0,2026-12-30
-GSPCROP,EARLY,1,rs str,RS 63→81 in 20 sessions · Strength 56→78 in 20 sessions,81.0,80.0,63.0,78.0,78.0,56.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-30
 PERSISTENT,EARLY,1,ma50,back above the 50-day average (28 Dec),75.0,75.0,67.0,78.0,80.0,72.0,1,1,WATCH,turning up; still RS 75 (need 80),0,2026-12-30
+GSPCROP,EARLY,1,rs str,RS 63→81 in 20 sessions · Strength 56→78 in 20 sessions,81.0,80.0,63.0,78.0,78.0,56.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-30
 BAJFINANCE,EARLY,1,rs,RS 64→73 in 5 sessions,73.0,64.0,61.0,78.0,71.0,73.0,1,1,WATCH,turning up; still RS 73 (need 80),0,2026-12-30
 GLAXO,EARLY,1,rs,RS 60→69 in 5 sessions,69.0,60.0,62.0,76.0,69.0,73.0,1,1,AVOID,bounce in a weak stock: bad filing: GlaxoSmithKline faces a Rs. 3.54 Crore demand from NPPA for alleged overcharging,0,2026-12-30
 BLUESTONE,EARLY,1,str,Strength 49→75 in 20 sessions,80.0,73.0,72.0,75.0,67.0,49.0,1,1,WATCH,turning up; still 17% off the 52-week high (need within 15%),0,2026-12-30
@@ -134,7 +134,7 @@ RAINBOW,EARLY,1,rs str,RS 33→52 in 20 sessions · Strength 31→48 in 20 sessi
 BEL,EARLY,1,ma50,back above the 50-day average (30 Dec),54.0,59.0,49.0,47.0,64.0,59.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-30
 BAJAJFINSV,EARLY,1,rs,RS 46→55 in 5 sessions,55.0,46.0,34.0,47.0,43.0,44.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-30
 LUPIN,EARLY,1,st,weekly SuperTrend turned up (week to 18 Dec),49.0,48.0,47.0,46.0,45.0,45.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,1,2026-12-30
-PARASHLTH,EARLY,1,ma50,back above the 50-day average (24 Dec),74.0,,,46.0,,,1,,WATCH,turning up; still not in a full uptrend,0,2026-12-30
+PARASHLTH,EARLY,1,ma50,back above the 50-day average (24 Dec),74.0,,,46.0,,,1,,AVOID,bounce in a weak stock: bad filing: Paras Healthcare received a GST demand and penalty order worth ₹84.3 crore for F,0,2026-12-30
 TIMKEN,EARLY,1,rs,RS 41→51 in 5 sessions,51.0,41.0,41.0,45.0,38.0,45.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-30
 MIDHANI,EARLY,1,rs,RS 45→62 in 20 sessions,62.0,64.0,45.0,45.0,61.0,37.0,0,0,EARLY,still below the 200-day average: wait for it,0,2026-12-30
 HTEL,EARLY,1,rs str,RS 34→58 in 20 sessions · Strength 21→44 in 20 sessions,58.0,52.0,34.0,44.0,43.0,21.0,1,,WATCH,turning up; still not in a full uptrend,1,2026-12-30
@@ -159,8 +159,8 @@ KRN,EARLY,1,rs str,RS 24→48 in 20 sessions · Strength 17→34 in 20 sessions,
 NATCOPHARM,EARLY,1,rs str,RS 29→46 in 20 sessions · Strength 19→33 in 20 sessions,46.0,44.0,29.0,33.0,32.0,19.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-30
 YATRA,EARLY,1,rs str,RS 5→35 in 20 sessions · Strength 5→33 in 20 sessions,35.0,30.0,5.0,33.0,35.0,5.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-30
 TMB,EARLY,1,rs,RS 43→53 in 5 sessions,53.0,43.0,73.0,33.0,28.0,67.0,0,0,EARLY,still below the 200-day average: wait for it,0,2026-12-30
-IREDA,EARLY,1,rs,RS 35→46 in 5 sessions,46.0,35.0,47.0,32.0,25.0,57.0,0,0,AVOID,bounce in a weak stock: below a falling 200-day average,1,2026-12-30
 MFSL,EARLY,1,rs,RS 25→38 in 5 sessions,38.0,25.0,21.0,32.0,27.0,25.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-30
+IREDA,EARLY,1,rs,RS 35→46 in 5 sessions,46.0,35.0,47.0,32.0,25.0,57.0,0,0,AVOID,bounce in a weak stock: below a falling 200-day average,1,2026-12-30
 DMART,EARLY,1,ma50,back above the 50-day average (30 Dec),37.0,31.0,31.0,32.0,28.0,31.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-30
 HEGAM,EARLY,1,rs str,RS 2→39 in 20 sessions · Strength 16→32 in 20 sessions,39.0,42.0,2.0,32.0,33.0,16.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-30
 POLICYBZR,EARLY,1,rs str,RS 7→37 in 5 sessions · Strength 18→31 in 5 sessions,37.0,7.0,4.0,31.0,18.0,13.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-30
