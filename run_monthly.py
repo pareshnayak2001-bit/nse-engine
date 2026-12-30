@@ -33,6 +33,10 @@ def main():
         core.log.warning('candidates not saved: %s', e)
     try: write_live_ref(F, t)
     except Exception as e: core.log.warning('live_ref.csv not saved: %s', e)
+    try:      # 🧪 Strategy Lab (app): tonight's readings, so a tested rule can list today's stocks
+        import lab_today
+        lab_today.write(A, TV, F, t)
+    except Exception as e: core.log.warning('lab_today.json not saved: %s', e)
     try: outputs.price_history(c, A, TV)
     except Exception as e: core.log.error('price-history sheet failed: %s', e)
     Fb = None
@@ -191,6 +195,8 @@ def write_live_app(c=None):
                                                   # 17 Dec 2026 (PARESH: "get such shares in our logic"): young listings only, paper only
                                                   ('new10', '🆕 NEW LISTINGS 10', 'Only stocks listed 1-12 months ago (before MID 10 / GROWTH 10 can hold them), all sizes, ≥ ₹10 Cr/day, best return since listing per unit of risk · exits: weekly SuperTrend + breadth gold · paper only')]
                if g in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP[g], 'holdings.json')))],
+             # 30 Dec 2026 backtest on 2000-2026 (backtest/lab): paper only
+             *([port('power8', 'POWER 8', 'Mid + small caps, top 8 by momentum + holders in profit (price vs the average price paid over a year) · keep while top 24 · exits: weekly SuperTrend, breadth + crash rule with gold · paper only')] if 'power8' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['power8'], 'holdings.json'))) else []),
              # 🚀 QUALITY 10 paper portfolio (started 26 Nov 2026; PARESH 10 Dec: show it in the app, Paper tab + Today). Info only.
              *([port('q10', 'QUALITY 10', 'Mid + small caps (size rank 101-500, ≥ ₹10 Cr/day), top 10 by 60% momentum + 40% quality (ROCE, low debt, 3-yr profit + sales growth) · keep while top 20 · monthly rebalance · half cash when NIFTY < 200-DMA · paper only')] if 'q10' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['q10'], 'holdings.json'))) else []),
              *([port('q30', 'QUALITY 30', 'Same as QUALITY 10 with 30 stocks (keep while top 60) · monthly rebalance · half cash when NIFTY < 200-DMA · paper only')] if 'q30' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['q30'], 'holdings.json'))) else []),

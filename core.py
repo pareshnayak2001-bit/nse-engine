@@ -234,6 +234,8 @@ def features(A, TV, I):
     F['hi52'] = Cf.rolling(252, min_periods=200).max()
     F['adv'] = TV.rolling(20, min_periods=15).median()
     F['n'] = Cf.notna().rolling(260, min_periods=1).sum()
+    # 30 Dec 2026 (POWER 8, paper): price vs the average price paid over the last year (value-weighted), i.e. how far today's holders are in profit
+    F['vwap'] = Cf / ((Cf * TV).rolling(252, min_periods=200).sum() / TV.where(Cf.notna()).rolling(252, min_periods=200).sum())
     n50 = I['NIFTY50'].reindex(Cf.index).ffill()
     F['nifty'] = n50; F['nifty_dma200'] = n50.rolling(200, min_periods=180).mean()
     # market breadth: % of the 500 most-traded stocks (>= 200 days of prices, price >= 20) above their 200-day average
@@ -259,6 +261,8 @@ def momentum_scores(F, t, c, p=None):
     s = (z(F['r6m'].loc[t][el] / v) + z(F['r12m'].loc[t][el] / v)) / 2       # NSE Momentum Index method
     ok = (C > F['dma200'].loc[t][el]) & (F['dma50'].loc[t][el] > F['dma200'].loc[t][el]) \
         & (C >= R['near_high'] * F['hi52'].loc[t][el]) & (v <= v.quantile(R['max_vol_quantile']))
+    if p.get('rank') == 'holders_profit':                                    # POWER 8: momentum rank + holders-in-profit rank, both within the whole size range
+        s = s.rank(pct=True) + F['vwap'].loc[t][el].rank(pct=True)
     s = s.where(ok).dropna()
     if p.get('ipo_min_days'):
         s = pd.concat([s, ipo_scores(F, t, c, p, base & (F['adv'].loc[t] >= floor * 1e7))])
