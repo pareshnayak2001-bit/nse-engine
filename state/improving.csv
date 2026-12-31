@@ -33,7 +33,7 @@ DEEPAKNTR,YES,2,rs str ma50,RS 33→60 in 20 sessions · Strength 34→50 in 20 
 PARKHOSPS,YES,2,str ma50,Strength 39→49 in 5 sessions · back above the 50-day average (31 Dec),58.0,56.0,62.0,49.0,39.0,47.0,1,0,EARLY,still below the 200-day average: wait for it,0,2026-12-31
 NIVABUPA,YES,2,rs str ma50,RS 40→53 in 5 sessions · Strength 32→47 in 5 sessions · back above the 50-day average (29 Dec),53.0,40.0,36.0,47.0,32.0,31.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-31
 JNPR,YES,2,str ma50,Strength 29→45 in 20 sessions · back above the 50-day average (30 Dec),44.0,44.0,34.0,45.0,45.0,29.0,1,,AVOID,bounce in a weak stock: bad filing: Fire at GETCO substation temporarily suspends power evacuation from subsidiary's,0,2026-12-31
-KIRLOSBROS,YES,2,rs str ma50,RS 30→46 in 20 sessions · Strength 34→45 in 5 sessions · back above the 50-day average (30 Dec),46.0,38.0,30.0,45.0,34.0,26.0,1,0,EARLY,still below the 200-day average: wait for it,1,2026-12-31
+KIRLOSBROS,YES,2,rs str ma50,RS 30→46 in 20 sessions · Strength 34→45 in 5 sessions · back above the 50-day average (30 Dec),46.0,38.0,30.0,45.0,34.0,26.0,1,0,AVOID,bounce in a weak stock: bad filing: Company refutes Kirloskar Industries' allegations over MD reappointment amid ong,1,2026-12-31
 SIGNATURE,YES,2,ma50 ma200,back above the 50-day average (30 Dec) · back above the 200-day average (30 Dec),51.0,50.0,48.0,45.0,48.0,51.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-31
 STAR,YES,2,str ma50,Strength 35→43 in 5 sessions · back above the 50-day average (31 Dec),43.0,39.0,50.0,43.0,35.0,39.0,1,0,EARLY,still below the 200-day average: wait for it,0,2026-12-31
 JUBLINGREA,YES,2,rs str ma50,RS 36→47 in 5 sessions · Strength 26→42 in 5 sessions · back above the 50-day average (24 Dec),47.0,36.0,27.0,42.0,26.0,21.0,1,0,AVOID,bounce in a weak stock: below a falling 200-day average,0,2026-12-31
@@ -121,8 +121,8 @@ KITEX,EARLY,1,rs str,RS 52→77 in 20 sessions · Strength 54→71 in 20 session
 SJS,EARLY,1,rs str,RS 53→69 in 20 sessions · Strength 49→71 in 20 sessions,69.0,68.0,53.0,71.0,72.0,49.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-31
 PRESTIGE,EARLY,1,ma50,back above the 50-day average (31 Dec),70.0,70.0,71.0,71.0,73.0,80.0,1,1,WATCH,turning up; still RS 70 (need 80),0,2026-12-31
 RENTOMOJO,EARLY,1,rs str,RS 69→80 in 5 sessions · Strength 44→70 in 20 sessions,80.0,69.0,67.0,70.0,64.0,44.0,1,,BUY ON PIVOT,strong; wait for a tight setup or pivot,0,2026-12-31
-KFINTECH,EARLY,1,str,Strength 57→70 in 20 sessions,63.0,62.0,50.0,70.0,65.0,57.0,1,1,WATCH,turning up; still RS 63 (need 80),0,2026-12-31
 ABBOTINDIA,EARLY,1,ma200,back above the 200-day average (23 Dec),56.0,51.0,53.0,70.0,65.0,61.0,1,1,WATCH,turning up; still not in a full uptrend,1,2026-12-31
+KFINTECH,EARLY,1,str,Strength 57→70 in 20 sessions,63.0,62.0,50.0,70.0,65.0,57.0,1,1,WATCH,turning up; still RS 63 (need 80),0,2026-12-31
 TITAN,EARLY,1,str,Strength 57→70 in 20 sessions,64.0,66.0,58.0,70.0,72.0,57.0,1,1,WATCH,turning up; still RS 64 (need 80),0,2026-12-31
 HDFCAMC,EARLY,1,rs,RS 49→66 in 20 sessions,66.0,60.0,49.0,68.0,65.0,64.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-31
 INDIGOPNTS,EARLY,1,rs str,RS 39→62 in 20 sessions · Strength 39→68 in 20 sessions,62.0,60.0,39.0,68.0,69.0,39.0,1,1,WATCH,turning up; still not in a full uptrend,0,2026-12-31

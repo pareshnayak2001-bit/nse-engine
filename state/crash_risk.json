@@ -1,33 +1,33 @@
 {
- "date": "2026-12-31",
- "score": 43.1,
+ "date": "2026-12-30",
+ "score": 42.6,
  "level": "LOW",
  "raw_level": "LOW",
  "meaning": "Calm. 2007-2026: a 10% NIFTY fall within a month followed only ~2% of such days (5% on an average day).",
  "drivers": [
   {
    "name": "Emerging markets vs 200-day average",
-   "risk_pct": 89.0,
-   "value": "Emerging markets -11.1% vs 200-day average"
-  },
-  {
-   "name": "US VIX (global fear)",
-   "risk_pct": 60.0,
-   "value": "US VIX 18.5"
+   "risk_pct": 90.0,
+   "value": "Emerging markets -11.3% vs 200-day average"
   },
   {
    "name": "NIFTY vs its 200-day average",
-   "risk_pct": 48.0,
-   "value": "NIFTY +5.3% vs 200-day average"
+   "risk_pct": 53.0,
+   "value": "NIFTY +4.4% vs 200-day average"
+  },
+  {
+   "name": "US VIX (global fear)",
+   "risk_pct": 50.0,
+   "value": "US VIX 16.8"
   },
   {
    "name": "Rupee move vs dollar (3 months)",
-   "risk_pct": 15.0,
-   "value": "Rupee stronger by 2.3% in 3 months"
+   "risk_pct": 12.0,
+   "value": "Rupee stronger by 2.7% in 3 months"
   },
   {
    "name": "NIFTY daily swings (20-day)",
-   "risk_pct": 13.0,
+   "risk_pct": 10.0,
    "value": "9% yearly swing size"
   }
  ],
@@ -41,6 +41,10 @@
   "HIGH": "80+"
  },
  "history": [
+  [
+   "2025-12-09",
+   37.1
+  ],
   [
    "2025-12-10",
    37.3
@@ -1076,10 +1080,6 @@
   [
    "2026-12-30",
    42.6
-  ],
-  [
-   "2026-12-31",
-   43.1
   ]
  ],
  "note": "Info only. Backtest 2007-2026: this score describes stress now; no free input reliably predicts a 10% fall in advance. MID 10 keeps its breadth/gold rule.",

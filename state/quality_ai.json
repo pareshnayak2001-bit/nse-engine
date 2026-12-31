@@ -845,6 +845,24 @@
 "tech": "Y",
 "why": "Strength: Valuations backed by Alembic Pharma stake and land bank. Worry: Holding company discount and slow real estate execution."
 },
+"ALICON": {
+"asset": "U",
+"at": "2027-01-01",
+"capad": "U",
+"capal": "U",
+"conc": "P",
+"cycle": "N",
+"fund": "U",
+"gov": "U",
+"moat": "P",
+"model": "gemini-3.5-flash-lite",
+"pricing": "P",
+"reg": "Y",
+"rpt": "U",
+"runway": "P",
+"tech": "P",
+"why": "Strong technical capabilities in aluminium casting and EV transition readiness, but tied to cyclical auto sector trends."
+},
 "ALIVUS": {
 "asset": "U",
 "at": "2026-12-16",
@@ -2464,6 +2482,24 @@
 "runway": "U",
 "tech": "U",
 "why": "Small iron/steel engineering firm with limited public visibility and high commodity cycle risks."
+},
+"BLISSGVS": {
+"asset": "U",
+"at": "2027-01-01",
+"capad": "U",
+"capal": "U",
+"conc": "U",
+"cycle": "U",
+"fund": "U",
+"gov": "N",
+"moat": "U",
+"model": "gemini-3.5-flash-lite",
+"pricing": "U",
+"reg": "N",
+"rpt": "U",
+"runway": "U",
+"tech": "U",
+"why": "Established niche in suppositories with strong African exports, but historical regulatory and governance red flags create caution."
 },
 "BLS": {
 "asset": "U",
@@ -11267,6 +11303,24 @@
 "tech": "Y",
 "why": "Strength is established duplex board manufacturing; worry is commodity cyclicality and paper industry margin pressures."
 },
+"NRBBEARING": {
+"asset": "U",
+"at": "2027-01-01",
+"capad": "U",
+"capal": "P",
+"conc": "P",
+"cycle": "N",
+"fund": "U",
+"gov": "P",
+"moat": "P",
+"model": "gemini-3.5-flash-lite",
+"pricing": "P",
+"reg": "Y",
+"rpt": "U",
+"runway": "P",
+"tech": "Y",
+"why": "Dominant in needle bearings with wide auto penetration, but cyclical demand and sporadic margin pressures remain key worries."
+},
 "NRL": {
 "asset": "U",
 "at": "2026-12-15",
@@ -14524,6 +14578,24 @@
 "runway": "Y",
 "tech": "P",
 "why": "Market leader in D2C logistics enablement, but persistent unprofitability and high competition are concerns."
+},
+"SHOPERSTOP": {
+"asset": "U",
+"at": "2027-01-01",
+"capad": "U",
+"capal": "P",
+"conc": "Y",
+"cycle": "P",
+"fund": "U",
+"gov": "Y",
+"moat": "P",
+"model": "gemini-3.5-flash-lite",
+"pricing": "P",
+"reg": "Y",
+"rpt": "Y",
+"runway": "P",
+"tech": "N",
+"why": "Strong brand heritage and premium department store footprint, but intense e-commerce competition limits pricing power."
 },
 "SHREECEM": {
 "asset": "U",
