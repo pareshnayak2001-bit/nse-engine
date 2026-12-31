@@ -1,87 +1,25 @@
 {
- "day": "2026-12-30",
- "fii_net": -369.08,
- "dii_net": 2479.38,
- "foreign_deal_net": 0.0,
+ "day": "2026-12-31",
+ "fii_net": 1492.62,
+ "dii_net": 1282.5,
+ "foreign_deal_net": -1.6,
  "stocks": [
-  {
-   "symbol": "MPIMANIPAL",
-   "name": "Manipal Payment & Ide S L",
-   "kind": "bulk",
-   "mine": "",
-   "sell_cr": 493.5,
-   "buy_cr": 493.5,
-   "big": true,
-   "sell": [
-    {
-     "who": "Touchstone Trust Scheme Iv",
-     "tag": "\ud83c\udf0d",
-     "cr": 493.5,
-     "qty": 18000000,
-     "price": 274.15,
-     "pct": 7.75,
-     "funds": 1
-    }
-   ],
-   "buy": [
-    {
-     "who": "Amansa Capital",
-     "tag": "\ud83c\udf0d",
-     "cr": 493.5,
-     "qty": 18000000,
-     "price": 274.15,
-     "pct": 7.75,
-     "funds": 1
-    }
-   ]
-  },
-  {
-   "symbol": "GMRAIRPORT",
-   "name": "GMR AIRPORTS LIMITED",
-   "kind": "block",
-   "mine": "",
-   "sell_cr": 309.1,
-   "buy_cr": 309.1,
-   "big": true,
-   "sell": [
-    {
-     "who": "Varalakshmi Enterprises Llp",
-     "tag": "",
-     "cr": 309.1,
-     "qty": 34000000,
-     "price": 90.9,
-     "pct": 0.32,
-     "funds": 1
-    }
-   ],
-   "buy": [
-    {
-     "who": "Gvl Investments Pvt. Ltd",
-     "tag": "",
-     "cr": 309.1,
-     "qty": 34000000,
-     "price": 90.9,
-     "pct": 0.32,
-     "funds": 1
-    }
-   ]
-  },
   {
    "symbol": "DIVISLAB",
    "name": "Divi's Laboratories Limit",
    "kind": "block",
    "mine": "",
-   "sell_cr": 94.9,
-   "buy_cr": 94.9,
+   "sell_cr": 81.7,
+   "buy_cr": 81.7,
    "big": false,
    "sell": [
     {
      "who": "Morgan Stanley",
      "tag": "\ud83c\udf0d",
-     "cr": 94.9,
-     "qty": 75000,
-     "price": 12655.97,
-     "pct": 0.03,
+     "cr": 81.7,
+     "qty": 65000,
+     "price": 12575.47,
+     "pct": 0.02,
      "funds": 1
     }
    ],
@@ -89,31 +27,90 @@
     {
      "who": "Societe Generale",
      "tag": "\ud83c\udf0d",
-     "cr": 94.9,
-     "qty": 75000,
-     "price": 12655.97,
-     "pct": 0.03,
+     "cr": 81.7,
+     "qty": 65000,
+     "price": 12575.47,
+     "pct": 0.02,
      "funds": 1
     }
    ]
   },
   {
-   "symbol": "SBC",
-   "name": "SBC Exports Limited",
+   "symbol": "KLBRENG-B",
+   "name": "Kilburn Engineering Ltd.",
    "kind": "bulk",
-   "mine": "MID 10",
-   "sell_cr": 0.0,
-   "buy_cr": 41.6,
+   "mine": "",
+   "sell_cr": 33.0,
+   "buy_cr": 81.7,
    "big": false,
-   "sell": [],
+   "sell": [
+    {
+     "who": "Khivraj Motors Private Limited",
+     "tag": "",
+     "cr": 22.5,
+     "qty": 560608,
+     "price": 401.0,
+     "pct": null,
+     "funds": 1
+    },
+    {
+     "who": "Everdeliver Logistics Private Limited",
+     "tag": "",
+     "cr": 10.5,
+     "qty": 262213,
+     "price": 401.13,
+     "pct": null,
+     "funds": 1
+    }
+   ],
    "buy": [
     {
-     "who": "Desham Ventures Limited",
+     "who": "Vikas Khemani",
+     "tag": "\u2b50",
+     "cr": 81.7,
+     "qty": 2027408,
+     "price": 403.07,
+     "pct": null,
+     "funds": 2
+    }
+   ]
+  },
+  {
+   "symbol": "SHADOWFAX",
+   "name": "Shadowfax Technologies L",
+   "kind": "block",
+   "mine": "MID 10",
+   "sell_cr": 52.0,
+   "buy_cr": 52.0,
+   "big": false,
+   "sell": [
+    {
+     "who": "Abhishek Bansal",
      "tag": "",
-     "cr": 41.6,
-     "qty": 6313661,
-     "price": 65.92,
-     "pct": 1.33,
+     "cr": 52.0,
+     "qty": 1600000,
+     "price": 325.05,
+     "pct": 0.27,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "Helios Mutual Fund",
+     "tag": "\ud83c\udfe6",
+     "cr": 27.0,
+     "qty": 830000,
+     "price": 325.05,
+     "pct": 0.14,
+     "funds": 1
+    },
+    {
+     "who": "Axis Max Life Insurance Limited",
+     "tag": "\ud83c\udfe6",
+     "cr": 25.0,
+     "qty": 770000,
+     "price": 325.05,
+     "pct": 0.13,
      "funds": 1
     }
    ]
@@ -124,21 +121,21 @@
    "kind": "bulk",
    "mine": "MID 10",
    "sell_cr": 0.0,
-   "buy_cr": 36.0,
+   "buy_cr": 34.1,
    "big": false,
    "sell": [],
    "buy": [
     {
-     "who": "Shreyans Surana",
-     "tag": "",
-     "cr": 36.0,
-     "qty": 2889450,
-     "price": 124.68,
-     "pct": 0.62,
+     "who": "Multiplier Share And Stock Advisors Private Limited",
+     "tag": "\u26a1",
+     "cr": 34.1,
+     "qty": 2807508,
+     "price": 121.47,
+     "pct": 0.61,
      "funds": 1
     }
    ]
   }
  ],
- "built": "2026-12-31T12:24"
+ "built": "2026-12-31T23:04"
 }
