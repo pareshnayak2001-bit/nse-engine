@@ -186,6 +186,8 @@ def daily_summary(c, P, st, syms, A, t, dist, new, name='MID 10'):
         m = json.load(open(core.paper_path('market_signal.json'))); br = float(m['numbers']['above_200dma_%'])
         rule = 'all gold' if br < 25 else '50% stocks / 50% gold' if br < 40 else 'fully in stocks'
         near = ' (close to the 40% switch)' if 40 <= br < 45 else ' (close to the 25% switch)' if 25 <= br < 30 else ''
+        import escape_plan
+        if escape_plan.load().get('crash'): rule, near = 'but the 7% crash rule is on: all gold', ''
         L.append(f"Market: {br:.0f}% of stocks above 200-day avg → {rule}{near}")
     except Exception as e: core.log.warning('daily summary: market signal unavailable: %s', e)
     urgent = [x for _, k, x in new if k == 'emergency']
