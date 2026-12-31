@@ -1,0 +1,20 @@
+POWER 8 - mid + small caps (size rank 101-500), momentum + holders in profit, top 8, keep while top 24 — signal 2026-12-30 (trade at the next trading day's close)
+Market filter: 53% of the 500 most-traded stocks above their 200-DMA (under 40% → 50% stocks, under 25% → 0%) → invest 100% in stocks
+Piotroski filter: off; 154 stocks pass the trend rules, 154 after the filter
+Each holding: 12.5% of capital
+
+SELL (0): —
+BUY (8): SANSERA, RUBICON, SAILIFE, DIACABS, SONACOMS, KRISHANA, AETHER, SUDEEPPHRM
+HOLD (0): —
+
+Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
+1  SANSERA  5511.5  76.0  223.0  44.0    96.0  EPS4:  PE:
+2  RUBICON  2145.8  51.0  231.0  45.0    32.0  EPS4:  PE:
+3  SAILIFE  2230.0  79.0  154.0  37.0    160.0  EPS4:  PE:
+4  DIACABS  385.9  85.0  174.0  49.0    70.0  EPS4:  PE:
+5  SONACOMS  1034.0  67.0  113.0  33.0    145.0  EPS4:  PE:
+6  KRISHANA  250.03  83.0  140.0  42.0    17.0  EPS4:  PE:
+7  AETHER  2150.0  60.0  155.0  43.0    56.0  EPS4:  PE:
+8  SUDEEPPHRM  1543.0  88.0  129.0  49.0    41.0  EPS4:  PE:
+
+Mechanical output of a backtested rule for paper trading — not investment advice.
