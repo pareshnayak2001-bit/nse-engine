@@ -1,6 +1,6 @@
 {
- "date": "2026-12-29",
- "score": 43.5,
+ "date": "2026-12-31",
+ "score": 43.1,
  "level": "LOW",
  "raw_level": "LOW",
  "meaning": "Calm. 2007-2026: a 10% NIFTY fall within a month followed only ~2% of such days (5% on an average day).",
@@ -8,17 +8,17 @@
   {
    "name": "Emerging markets vs 200-day average",
    "risk_pct": 89.0,
-   "value": "Emerging markets -10.7% vs 200-day average"
-  },
-  {
-   "name": "NIFTY vs its 200-day average",
-   "risk_pct": 49.0,
-   "value": "NIFTY +5.2% vs 200-day average"
+   "value": "Emerging markets -11.1% vs 200-day average"
   },
   {
    "name": "US VIX (global fear)",
-   "risk_pct": 40.0,
-   "value": "US VIX 15.6"
+   "risk_pct": 60.0,
+   "value": "US VIX 18.5"
+  },
+  {
+   "name": "NIFTY vs its 200-day average",
+   "risk_pct": 48.0,
+   "value": "NIFTY +5.3% vs 200-day average"
   },
   {
    "name": "Rupee move vs dollar (3 months)",
@@ -27,12 +27,12 @@
   },
   {
    "name": "NIFTY daily swings (20-day)",
-   "risk_pct": 11.0,
+   "risk_pct": 13.0,
    "value": "9% yearly swing size"
   }
  ],
  "early_warning": false,
- "breadth200": 53.0,
+ "breadth200": 53.8,
  "early_warning_text": "Off: rally is broad (or NIFTY is not near its high).",
  "levels": {
   "LOW": "<50",
@@ -41,14 +41,6 @@
   "HIGH": "80+"
  },
  "history": [
-  [
-   "2025-12-08",
-   36.5
-  ],
-  [
-   "2025-12-09",
-   37.1
-  ],
   [
    "2025-12-10",
    37.3
@@ -1080,15 +1072,23 @@
   [
    "2026-12-29",
    43.5
+  ],
+  [
+   "2026-12-30",
+   42.6
+  ],
+  [
+   "2026-12-31",
+   43.1
   ]
  ],
  "note": "Info only. Backtest 2007-2026: this score describes stress now; no free input reliably predicts a 10% fall in advance. MID 10 keeps its breadth/gold rule.",
  "vix_rule": {
   "state": "IN",
-  "vix": 13.1,
+  "vix": 13.39,
   "peak": null,
   "since": null,
-  "text": "IN: no sudden VIX jump. Exit signal if India VIX rises 5+ points in 2 days (now 13.1). Info only.",
+  "text": "IN: no sudden VIX jump. Exit signal if India VIX rises 5+ points in 2 days (now 13.4). Info only.",
   "last_events": [
    [
     "2022-01-24",
@@ -1124,8 +1124,10 @@
  },
  "risk_off_flow": {
   "on": false,
-  "count": 0,
-  "which": [],
-  "text": "Off (0 of 5 safety-move signals this week)."
+  "count": 1,
+  "which": [
+   "US 10-year yield jump"
+  ],
+  "text": "Off (1 of 5 safety-move signals this week: US 10-year yield jump)."
  }
 }

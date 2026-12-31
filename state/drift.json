@@ -1,43 +1,51 @@
 {
  "date": "2026-12-31",
- "status": "early",
- "head": "Too early to judge: the live books are less than a month old.",
+ "status": "ok",
+ "head": "Live books are in line with the backtest.",
  "books": [
   {
    "key": "mid10",
    "name": "MID 10 (half A)",
    "start": "2026-12-02",
-   "days": 20,
-   "ret": 0.0234,
-   "nifty500": -0.0254,
-   "excess": 0.0488,
-   "fall": -0.0457,
-   "status": "early",
-   "text": "Too early: 20 trading days live, the check starts after 21 (about a month)."
+   "days": 21,
+   "ret": -0.0007,
+   "nifty500": -0.0171,
+   "excess": 0.0164,
+   "fall": -0.0682,
+   "excess_pct": 57,
+   "fall_pct": 25,
+   "bt_median_excess": 0.0058,
+   "bt_band": [
+    -0.047,
+    0.0773
+   ],
+   "bt_fall_p10": -0.0985,
+   "status": "ok",
+   "text": "+1.6% vs NIFTY 500 in 21 trading days, in line with the backtest. Backtest middle +0.6%; normal range -4.7% to +7.7%. Worst fall so far -6.8%."
   },
   {
    "key": "mid10b",
    "name": "MID 10 (half B)",
    "start": "2026-12-16",
-   "days": 10,
-   "ret": -0.0388,
-   "nifty500": -0.0233,
-   "excess": -0.0155,
-   "fall": -0.0559,
+   "days": 11,
+   "ret": -0.059,
+   "nifty500": -0.0149,
+   "excess": -0.0441,
+   "fall": -0.0757,
    "status": "early",
-   "text": "Too early: 10 trading days live, the check starts after 21 (about a month)."
+   "text": "Too early: 11 trading days live, the check starts after 21 (about a month)."
   },
   {
    "key": "growth10",
    "name": "GROWTH 10",
    "start": "2026-12-07",
-   "days": 17,
-   "ret": 0.009,
-   "nifty500": -0.0328,
-   "excess": 0.0418,
-   "fall": -0.0378,
+   "days": 18,
+   "ret": 0.0002,
+   "nifty500": -0.0245,
+   "excess": 0.0247,
+   "fall": -0.0427,
    "status": "early",
-   "text": "Too early: 17 trading days live, the check starts after 21 (about a month)."
+   "text": "Too early: 18 trading days live, the check starts after 21 (about a month)."
   }
  ],
  "ref": "backtest 2015-01-01 to 2026-12-16, same rules, after tax",
