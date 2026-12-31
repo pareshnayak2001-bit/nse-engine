@@ -290,6 +290,11 @@ def main():
     hist.round(2).to_csv(core.paper_path('market_monitor.csv'))
     try: write_ledger(M)
     except Exception as e: core.log.warning('breadth ledger failed: %s', e)
+    esc = None                                    # 🚪 escape plan warnings; they replace the plain RISK OFF message (same rule), so nothing is sent twice
+    try:
+        import escape_plan; esc = escape_plan.run(c, M['nifty50'], last['above_200dma_%'])
+        if esc['crash']: act = f"MID 10 / GROWTH 10: 0% stocks, 100% gold (GOLDBEES) (crash rule: NIFTY 50 fell 7%+ in 5 trading days, {esc['hit']})."
+    except Exception as e: core.log.error('escape plan failed: %s', e)
     prev = core.paper_path('market_signal.json'); old = json.load(open(prev)) if os.path.exists(prev) else {}
     now = {'date': str(t.date()), 'signal': sig, 'action': act, 'mf': mf, 'warnings': warn,
            'numbers': {k: (None if pd.isna(v) else v if isinstance(v, str) else (bool(v) if isinstance(v, (bool, np.bool_)) else round(float(v), 2))) for k, v in last.items()}}
@@ -305,7 +310,7 @@ def main():
     if os.environ.get('TEST_ALERT') == 'true':
         try: outputs.telegram(c, 'Test alert from your NSE engine ✅\n' + text)
         except Exception as e: core.log.error('telegram test failed: %s', e)
-    if old.get('signal') and old['signal'] != sig:
+    if old.get('signal') and old['signal'] != sig and not (esc and 'RISK OFF' in old['signal'] + sig):
         try: outputs.telegram(c, 'Market signal changed: ' + old['signal'] + ' → ' + text)
         except Exception as e: core.log.error('telegram failed: %s', e)
     f = lambda v, d=1: '' if pd.isna(v) else round(float(v), d)

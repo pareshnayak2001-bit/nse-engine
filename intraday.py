@@ -7,8 +7,20 @@ import os, json, datetime as dt
 import numpy as np, pandas as pd
 import core, outputs, alerts
 
+def escape_check(c):
+    """🚪 31 Dec 2026 (PARESH): NIFTY 50 at or below the level that turns the 7% crash signal on -> one Telegram message a day."""
+    try:
+        import yfinance as yf, escape_plan
+        today = dt.date.today(); sp = core.paper_path('intraday_sent.json'); sent = json.load(open(sp)) if os.path.exists(sp) else {}
+        if f'escape|{today}' in sent: return
+        y = yf.download('^NSEI', period='10d', interval='1d', auto_adjust=False, progress=False)['Close'].squeeze().dropna()
+        if len(y) < 2 or y.index[-1].date() != today: return          # market closed
+        msg = escape_plan.intraday(float(y.iloc[-1]), y.index[-2].date()); core.log.info('escape: NIFTY %.0f%s', float(y.iloc[-1]), ' -> warning' if msg else '')
+        if msg: outputs.telegram(c, msg); sent[f'escape|{today}'] = str(today); json.dump(sent, open(sp, 'w'), indent=1)
+    except Exception as e: core.log.warning('escape check: %s', e)
+
 def main():
-    c = core.cfg(); core.setup_logging(c, 'intraday')
+    c = core.cfg(); core.setup_logging(c, 'intraday'); escape_check(c)
     P, st, syms = alerts.watched(c)
     if not syms: core.log.info('intraday: no MID 10 stocks'); return
     today = dt.date.today(); sp = core.paper_path('intraday_sent.json')
