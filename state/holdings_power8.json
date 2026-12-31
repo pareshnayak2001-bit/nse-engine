@@ -1,8 +1,51 @@
 {
- "cash": 1000000.0,
- "units": {},
+ "cash": 9.0,
+ "units": {
+  "SONACOMS": 120.52707930367505,
+  "SUDEEPPHRM": 80.76798444588464,
+  "AETHER": 57.96511627906977,
+  "RUBICON": 58.07857209432379,
+  "SAILIFE": 55.88565022421525,
+  "DIACABS": 322.94635916040426,
+  "SANSERA": 22.611811666515468,
+  "KRISHANA": 498.4401871775387
+ },
  "pending": null,
- "start": null,
- "bench0": null,
- "exit_level": {}
+ "start": "2026-12-30",
+ "bench0": {
+  "NIFTY500": 23443.05,
+  "MOM30": 28965.5
+ },
+ "exit_level": {
+  "SONACOMS": 830.44,
+  "SUDEEPPHRM": 1104.34,
+  "AETHER": 1573.28,
+  "RUBICON": 1666.78,
+  "SAILIFE": 1704.2,
+  "DIACABS": 306.16,
+  "SANSERA": 4195.56,
+  "KRISHANA": 194.28
+ },
+ "stopped": [],
+ "exposure": 1.0,
+ "peak": {
+  "SONACOMS": 1034.0,
+  "SUDEEPPHRM": 1543.0,
+  "AETHER": 2150.0,
+  "RUBICON": 2145.8,
+  "SAILIFE": 2230.0,
+  "DIACABS": 385.9,
+  "SANSERA": 5511.5,
+  "KRISHANA": 250.03
+ },
+ "bought": {
+  "SONACOMS": "2026-12-30",
+  "SUDEEPPHRM": "2026-12-30",
+  "AETHER": "2026-12-30",
+  "RUBICON": "2026-12-30",
+  "SAILIFE": "2026-12-30",
+  "DIACABS": "2026-12-30",
+  "SANSERA": "2026-12-30",
+  "KRISHANA": "2026-12-30"
+ }
 }
