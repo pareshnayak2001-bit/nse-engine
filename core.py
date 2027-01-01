@@ -400,6 +400,18 @@ def crash_on(F, t, p=None):
     f = (n / n.shift(k) - 1).iloc[-w:]
     return bool((f <= -float(cr.get('fall', 0.07))).any())
 
+def op_cash(cf, sym, asof):
+    """Yearly cash from operations usable on `asof` (year-end + 92 days) from a Screener cash-flow table. Where Screener differs from the
+    company's own filed accounts, state/cfo_fix.csv (symbol, year as 'Mar 2026', cfo in Rs Cr, source link) wins (1 Jan 2027, PARESH: DIACABS)."""
+    cols = list(cf.columns); v = _row(cf, cols, 'Cash from Operating')
+    p = os.path.join(HERE, 'state', 'cfo_fix.csv')
+    if os.path.exists(p):
+        fx = pd.read_csv(p)
+        for r in fx[fx['symbol'] == sym].itertuples():
+            if r.year in cols: v[r.year] = float(r.cfo)
+    avail = pd.Series([pd.Timestamp(int(k[-4:]), MON[k[:3]], 1) + pd.offsets.MonthEnd(0) + pd.Timedelta(days=92) for k in cols], index=cols)
+    return v[(avail <= pd.Timestamp(asof)).to_numpy() & v.notna().to_numpy()]
+
 def cfo_negative(c, sym, asof):
     """17 Dec 2026 (PARESH chose; backtest/r17_fund.py): latest annual cash from operations usable on `asof` (year-end + 92 days)
     is negative. GROWTH 10 does not BUY such a stock: 38.2%/yr vs 36.1, both halves better. None = no data (not skipped)."""
@@ -408,9 +420,7 @@ def cfo_negative(c, sym, asof):
     if not html: return None
     cf = _table(BeautifulSoup(html, 'lxml'), 'cash-flow')
     if cf is None or cf.empty: return None
-    cols = list(cf.columns); v = _row(cf, cols, 'Cash from Operating')
-    avail = pd.Series([pd.Timestamp(int(k[-4:]), MON[k[:3]], 1) + pd.offsets.MonthEnd(0) + pd.Timedelta(days=92) for k in cols], index=cols)
-    v = v[(avail <= pd.Timestamp(asof)).to_numpy() & v.notna().to_numpy()]
+    v = op_cash(cf, sym, asof)
     if v.empty: return None
     return bool(v.iloc[-1] < 0)
 
@@ -427,9 +437,7 @@ def weak_cash_debt(c, sym, asof):
     if q['fin'] or '/market/IN05/' in html: return ''        # IN05 = Screener's Financial Services (brokers report 'Sales', so q['fin'] misses them)
     cf = _table(BeautifulSoup(html, 'lxml'), 'cash-flow')
     if cf is None or cf.empty or pd.isna(q['de']): return None
-    cols = list(cf.columns); v = _row(cf, cols, 'Cash from Operating')
-    avail = pd.Series([pd.Timestamp(int(k[-4:]), MON[k[:3]], 1) + pd.offsets.MonthEnd(0) + pd.Timedelta(days=92) for k in cols], index=cols)
-    v = v[(avail <= pd.Timestamp(asof)).to_numpy() & v.notna().to_numpy()].tail(3)
+    v = op_cash(cf, sym, asof).tail(3)
     if v.empty: return None
     last, total = v.iloc[-1] < 0, len(v) == 3 and v.sum() < 0
     if not (last or total) or 0 <= q['de'] <= 1: return ''
