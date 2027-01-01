@@ -44,4 +44,18 @@ Training rows 7714 to 101661. Most used: skew 6%, mom 5%, clen252 5%, illiq 5%, 
 - Side version "half and half, 101-500" led in the second half only (35.3 against 30.8; momentum alone on the same list made 32.7) and lost the first. It could not pass by the rules, and it is one of several side versions tried.
 - Before 17 Sep 2007 the NIFTY crash rule uses the Sensex (5-day moves correlate 0.99), for every version alike.
 - Not applied here: the live promoter check, as there is no free history back to 2006. The same for every version.
-- GROWTH 10 version: runs separately in `rank_bt.py`, results in `backtest/results/rank_summary.md`.
+
+## GROWTH 10: FAILED too
+
+2018 to 2026, after costs and tax, run by `backtest/rank_bt.py` (full table in `backtest/results/rank_summary.md`).
+
+| | %/yr | 2018-20 | 2021 to now | worst fall |
+|---|---|---|---|---|
+| GROWTH 10 | 31.5 | 26.0 | 34.1 | -25.9 |
+| Model orders the same top 50 | 21.8 | 17.1 | 24.0 | -34.7 |
+| MID 10 | 28.0 | 22.5 | 30.7 | -26.5 |
+| Model orders the MID 10 list | 23.4 | 11.5 | 29.6 | -30.4 |
+
+- The live rows are close to the 19 Dec 2026 run (GROWTH 10 32.1, MID 10 28.9).
+- Gap: the company-results download hit its time limit after about 1,000 of 1,147 stocks, in alphabetical order. The rest had no profit or sales growth, for GROWTH 10 and the model alike. Not rerun.
+- Uses today's Screener figures with a 7-day results lag, which flatters anything built on growth, GROWTH 10 included.
