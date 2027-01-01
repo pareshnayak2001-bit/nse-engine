@@ -20,6 +20,7 @@ def test_rule():
     assert check(cfo=[9, 9, 9, -5], bor=lo) == ''            # weak cash alone is fine
     assert check(cfo=[9, 9, 9, 9], bor=hi) == ''             # debt alone is fine
     assert check(cfo=[9, 9, 9, -5], bor=hi, sector='Financial Services') == ''
+    core._screener_page = lambda c, s: page(cfo=[9, 9, 9, -5], bor=hi) + '<a href="/market/IN05/IN0501/">Capital Markets</a>'; assert core.weak_cash_debt({}, 'X', '2027-01-01') == ''   # broker
     assert 'net worth' in check(cfo=[9, 9, 9, -5], bor=hi, eq=-20)
     assert check(cfo=[9, 9, 9, -5], bor=hi, asof='2026-05-15') == ''   # Mar 2026 accounts not public yet
     core._screener_page = lambda c, s: ''; assert core.weak_cash_debt({}, 'X', '2027-01-01') is None

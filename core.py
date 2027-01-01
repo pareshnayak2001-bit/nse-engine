@@ -424,7 +424,7 @@ def weak_cash_debt(c, sym, asof):
     if not html: return None
     q = quality_from_html(html, asof)
     if not q: return None
-    if q['fin']: return ''
+    if q['fin'] or '/market/IN05/' in html: return ''        # IN05 = Screener's Financial Services (brokers report 'Sales', so q['fin'] misses them)
     cf = _table(BeautifulSoup(html, 'lxml'), 'cash-flow')
     if cf is None or cf.empty or pd.isna(q['de']): return None
     cols = list(cf.columns); v = _row(cf, cols, 'Cash from Operating')
