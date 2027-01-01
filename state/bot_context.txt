@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 02 Jan 2027 00:11 IST from the nse-engine; prices are NSE closing prices of Fri 01 Jan 2027. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 02 Jan 2027 03:12 IST from the nse-engine; prices are NSE closing prices of Fri 01 Jan 2027. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -35,7 +35,7 @@ Breadth trend, last 10 trading days (date, above_20dma_%, above_50dma_%, above_2
   2026-12-30, 27.8, 43.6, 53.0, 10, 97, 19, 48, 25078.65
   2026-12-31, 32.8, 47.4, 53.8, 30, 16, 18, 12, 25309.9
   2027-01-01, 35.4, 47.4, 52.8, 27, 14, 19, 12, 25275.5
-Crash engine (latest): date = 2027-01-01; NIFTY 500 = 23613.10; 200 DMA = 3.10; 500 DMA = 3.71; DMA chg 4d = -0.56; SIGNAL = -; VIX = 13.36; VIX change % = -0.00; TREND (dist. days 25d) = 2.00; Dollar/INR = 0.17; Dollar index = 3.22; Bond yield = 4.29; Gold = -5.42; Crude = -5.70; GSR risk = 🔴 EXTREME FEAR
+Crash engine (latest): date = 2026-12-31; NIFTY 500 = 23642.85; 200 DMA = 3.26; 500 DMA = 3.84; DMA chg 4d = -0.11; SIGNAL = BUY; VIX = 13.37; VIX change % = -0.10; TREND (dist. days 25d) = 2.00; Dollar/INR = 0.29; Dollar index = 3.22; Bond yield = 4.29; Gold = -5.42; Crude = -5.70; GSR risk = 🔴 EXTREME FEAR
 Last crash-engine BUY/SELL signal (500-DMA 4-day change beyond ±1.7): BUY on 2026-12-31
 Sector strength (n stocks, average return % over 1 month = r1, 3 months = r3), strongest first:
   Automobile and Auto Components, 49, 2.28, 5.68
