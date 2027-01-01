@@ -127,7 +127,7 @@ def alerts_section(day):
     L = pd.read_csv(lp, dtype=str) if os.path.exists(lp) else pd.DataFrame(columns=['date', 'text'])
     today = L[L['date'] == day]
     if len(today): out.append('<p style="margin:2px 0">' + '<br>'.join(esc(x) for x in today['text']) + '</p>')
-    else: out.append('<p style="margin:2px 0;color:#555">No new alerts today (each alert is also sent once on Telegram).</p>')
+    else: out.append('<p style="margin:2px 0;color:#555">No new alerts today. Telegram gets only the serious ones.</p>')
     cp = core.paper_path('stock_checks.csv')
     if not os.path.exists(cp): return out
     K = pd.read_csv(cp, dtype={'next_results': str}).fillna({'next_results': ''})

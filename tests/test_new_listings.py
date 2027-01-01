@@ -29,10 +29,10 @@ def test_book():
     f1 = pd.DataFrame(1.0, index=d, columns=cols); I = pd.DataFrame({'NIFTY500': 1.0, 'MOM30': 1.0}, index=d)
     down = set(); core.weekly_supertrend = lambda c: {s: {'up': s not in down, 'level': 80., 'week_end': now.date()} for s in cols}
     lists = {}; core.new_listing_scores = lambda F, t, c, P: pd.Series({s: 9. - i for i, s in enumerate(lists['x'])})
-    P = dict([p for p in c['portfolios'] if p['id'] == 'new30'][0]); P.pop('promoter_filter'); st = lambda: json.load(open(T + '/state/holdings_new30.json'))
+    P = dict([p for p in c['portfolios'] if p['id'] == 'new30'][0]); P.pop('promoter_filter'); P['telegram'] = True; st = lambda: json.load(open(T + '/state/holdings_new30.json'))
     def run(day):
         global now; globals()['now'] = D(day); t = D(day); F = {k: f1.loc[:t] for k in ('r6m', 'r12m', 'vol', 'adv')}; F.update(C=C.loc[:t], br200=f1.loc[:t, 'A'] * 60, nifty=f1.loc[:t, 'A'], nifty_dma200=f1.loc[:t, 'A'])
-        M.run_portfolio(c, types.SimpleNamespace(force=False), F, I.loc[:t], t, P)
+        M.run_portfolio(c, types.SimpleNamespace(force=False), F, I.loc[:t], t, P); M.send_queue(c)
     lists['x'] = list('ABCD'); run('2027-01-01'); s = st()
     assert sorted(s['units']) == list('ABCD') and all(abs(u * 100 / 1e6 - .1) < .001 for u in s['units'].values()) and abs(s['cash'] - 6e5) < 500, s
     n = len(sent); run('2027-01-01'); assert len(sent) == n, 'no repeat message on the same evening'
