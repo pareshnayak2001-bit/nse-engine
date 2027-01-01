@@ -265,6 +265,11 @@ jobs:
           path: data
           key: data-${{ github.run_id }}
 
+      - name: 🏷 Category of every share for the app (Large / Mid / Small / Micro + industry; all industry pages re-read on Saturday, info only)
+        continue-on-error: true
+        timeout-minutes: 23
+        run: python categories.py
+
       - name: Commit paper log and state
         run: |
           git config user.name "nse-engine bot"
