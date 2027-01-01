@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 01 Jan 2027 21:20 IST from the nse-engine; prices are NSE closing prices of Fri 01 Jan 2027. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 01 Jan 2027 23:16 IST from the nse-engine; prices are NSE closing prices of Fri 01 Jan 2027. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -293,6 +293,7 @@ Paper portfolios (latest row: date, value Rs, return %, NIFTY 500 return % over 
   🌱 GROWTH 20: 2027-01-01, Rs 981280, -1.87%, NIFTY 500 -2.57%, Momentum 30 -3.67%, 17 holdings (since 2026-12-07)
   🌱 GROWTH 30: 2027-01-01, Rs 987587, -1.24%, NIFTY 500 -2.52%, Momentum 30 -2.92%, 27 holdings (since 2026-12-14)
   🆕 NEW LISTINGS 10: 2027-01-01, Rs 912160, -8.78%, NIFTY 500 -1.73%, Momentum 30 -2.94%, 8 holdings (since 2026-12-17)
+  🆕 NEW LISTINGS 30: 2027-01-01, Rs 997009, -0.30%, NIFTY 500 0.00%, Momentum 30 0.00%, 21 holdings (since 2027-01-01)
   🚀 POWER 8: 2027-01-01, Rs 992179, -0.78%, NIFTY 500 0.73%, Momentum 30 1.82%, 8 holdings (since 2026-12-30)
   🚀 VOTE 10: 2027-01-01, Rs 996132, -0.39%, NIFTY 500 -0.13%, Momentum 30 -0.10%, 10 holdings (since 2026-12-31)
   🚀 VOTE 20: 2027-01-01, Rs 995936, -0.41%, NIFTY 500 -0.13%, Momentum 30 -0.10%, 20 holdings (since 2026-12-31)

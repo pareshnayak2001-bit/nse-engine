@@ -20,9 +20,9 @@
    "BONFIG",
    "SEDEMAC",
    "NSE",
-   "GSPCROP",
    "RENTOMOJO",
-   "DHOOTTRANS"
+   "DHOOTTRANS",
+   "MANIPALHOS"
   ],
   "exposure": 1.0,
   "ranks": {
@@ -33,9 +33,9 @@
    "BONFIG": 11,
    "SEDEMAC": 7,
    "NSE": 1,
-   "GSPCROP": 4,
    "RENTOMOJO": 8,
-   "DHOOTTRANS": 9
+   "DHOOTTRANS": 9,
+   "MANIPALHOS": 10
   },
   "fscores": {
    "SHADOWFAX": 6,
@@ -45,22 +45,22 @@
    "BONFIG": 6,
    "SEDEMAC": 6,
    "NSE": 5,
-   "GSPCROP": 3,
    "RENTOMOJO": 6,
-   "DHOOTTRANS": 3
+   "DHOOTTRANS": 3,
+   "MANIPALHOS": 3
   },
   "last": {
+   "CORONA": 2632.5,
+   "NSE": 2574.5,
+   "SEDEMAC": 3687.39990234375,
    "INDOMIM": 1596.0999755859375,
    "DHOOTTRANS": 1879.0,
-   "BONFIG": 743.6500244140625,
-   "ARMEE": 346.75,
    "RENTOMOJO": 660.0,
-   "CORONA": 2632.5,
-   "SEDEMAC": 3687.39990234375,
-   "GSPCROP": 525.3499755859375,
-   "SHADOWFAX": 313.8500061035156,
    "TIMEX": 727.0999755859375,
-   "NSE": 2574.5
+   "ARMEE": 346.75,
+   "MANIPALHOS": 796.5,
+   "SHADOWFAX": 313.8500061035156,
+   "BONFIG": 743.6500244140625
   }
  },
  "start": "2026-12-17",

@@ -3239,6 +3239,24 @@
 "tech": "Y",
 "why": "Strong market share in urea, but heavy subsidy dependence and intense government regulation constrain pricing power."
 },
+"CHEMPLASTS": {
+"asset": "U",
+"at": "2027-01-01",
+"capad": "U",
+"capal": "P",
+"conc": "P",
+"cycle": "N",
+"fund": "U",
+"gov": "P",
+"moat": "P",
+"model": "gemini-3.6-flash",
+"pricing": "P",
+"reg": "P",
+"rpt": "P",
+"runway": "Y",
+"tech": "Y",
+"why": "Market leadership in Specialty Paste PVC is a strength, but earnings suffer from severe global PVC commodity price cycles."
+},
 "CHENNPETRO": {
 "asset": "U",
 "at": "2026-12-18",
@@ -5254,6 +5272,24 @@
 "runway": "Y",
 "tech": "P",
 "why": "Strong niche in AI and analytics, but faces intense competition and potential disruption from evolving generative AI models."
+},
+"FREDUN": {
+"asset": "U",
+"at": "2027-01-01",
+"capad": "U",
+"capal": "P",
+"conc": "P",
+"cycle": "Y",
+"fund": "U",
+"gov": "P",
+"moat": "P",
+"model": "gemini-3.6-flash",
+"pricing": "P",
+"reg": "P",
+"rpt": "P",
+"runway": "Y",
+"tech": "Y",
+"why": "Growing pharma export footprint is a plus, but high working capital intensity and regulatory compliance remain key worries."
 },
 "FSL": {
 "asset": "U",
@@ -8458,6 +8494,24 @@
 "runway": "Y",
 "tech": "P",
 "why": "Strong technical capability in CNC machines, but high debt levels and cyclical demand remain key concerns."
+},
+"JYOTIRES": {
+"asset": "U",
+"at": "2027-01-01",
+"capad": "U",
+"capal": "Y",
+"conc": "Y",
+"cycle": "P",
+"fund": "U",
+"gov": "P",
+"moat": "P",
+"model": "gemini-3.6-flash",
+"pricing": "P",
+"reg": "Y",
+"rpt": "P",
+"runway": "Y",
+"tech": "Y",
+"why": "High return ratios and strong niche brand in wood adhesives, but faces fierce competition from market leader Pidilite."
 },
 "KAJARIACER": {
 "asset": "U",
