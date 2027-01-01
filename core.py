@@ -414,6 +414,28 @@ def cfo_negative(c, sym, asof):
     if v.empty: return None
     return bool(v.iloc[-1] < 0)
 
+def weak_cash_debt(c, sym, asof):
+    """1 Jan 2027 (PARESH chose after SBC fell 40% in 3 days; backtest/risky/): operations used up cash (last year, or last 3 years
+    added up) AND debt above equity (or net worth gone), from yearly accounts usable on `asof` (year-end + 92 days). MID 10 does not
+    BUY such a stock: 33.3%/yr vs 32.2, worst fall about the same; only 12 shares decided it, so treat it as free, not as a gain.
+    Lenders and brokers are exempt (borrowing is their business). Returns the reason, '' = fine, None = accounts missing (not skipped)."""
+    from bs4 import BeautifulSoup
+    html = _screener_page(c, sym)
+    if not html: return None
+    q = quality_from_html(html, asof)
+    if not q: return None
+    if q['fin'] or '/market/IN05/' in html: return ''        # IN05 = Screener's Financial Services (brokers report 'Sales', so q['fin'] misses them)
+    cf = _table(BeautifulSoup(html, 'lxml'), 'cash-flow')
+    if cf is None or cf.empty or pd.isna(q['de']): return None
+    cols = list(cf.columns); v = _row(cf, cols, 'Cash from Operating')
+    avail = pd.Series([pd.Timestamp(int(k[-4:]), MON[k[:3]], 1) + pd.offsets.MonthEnd(0) + pd.Timedelta(days=92) for k in cols], index=cols)
+    v = v[(avail <= pd.Timestamp(asof)).to_numpy() & v.notna().to_numpy()].tail(3)
+    if v.empty: return None
+    last, total = v.iloc[-1] < 0, len(v) == 3 and v.sum() < 0
+    if not (last or total) or 0 <= q['de'] <= 1: return ''
+    return ('weak cash and high debt: operations used ₹%.0f Cr %s, ' % ((-v.iloc[-1], 'last year') if last else (-v.sum(), 'over 3 years'))
+            + ('net worth below zero' if q['de'] < 0 else 'debt %.1f times equity' % q['de']))
+
 _gold = {}
 def gold_price(t, sym='GOLDBEES'):
     """Close of the gold ETF on or before day t (yfinance; NSE bhavcopy files here leave ETFs out). None if not available."""

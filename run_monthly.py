@@ -520,6 +520,13 @@ def make_signal(c, F, t, P, st, navp):
                 try:
                     if core.cfo_negative(c, s, t): blocked[s] = 'negative operating cash flow (latest year)'
                 except Exception as e: core.log.warning('cash-flow check %s: %s', s, e)
+        no_accts = []
+        if P.get('weak_cash_debt_filter'):   # 1 Jan 2027 (PARESH chose): don't BUY a stock with weak cash AND debt above equity (SBC type)
+            for s in [x for x in ranked.index[:3 * int(P.get('top_n', 10))] if x not in st['units'] and x not in blocked]:
+                try: why = core.weak_cash_debt(c, s, t)
+                except Exception as e: why = None; core.log.warning('cash and debt check %s: %s', s, e)
+                if why: blocked[s] = why
+                elif why is None: no_accts.append(s)
         if dg and hold_why:
             h = st.get('held_signal') or {'since': str(t.date()), 'tries': 0}
             h['tries'] = int(h.get('tries', 0)) + 1; h['why'] = hold_why
@@ -551,6 +558,7 @@ def make_signal(c, F, t, P, st, navp):
             import tracking; tracking.log_picks(P, t, target, ranked_f, px, buys)   # 17 Dec 2026: append-only 🧾 PICKS LOG
         except Exception as e: core.log.error('picks log failed: %s', e)
         if dg and set(no_promo) & set(buys): warn.append('No NSE shareholding data for new buy ' + ', '.join(s for s in buys if s in no_promo) + ' (promoter check not possible; look at Screener before buying)')
+        if set(no_accts) & set(buys): warn.append('No cash and debt figures for new buy ' + ', '.join(s for s in buys if s in no_accts) + ' (look at Screener before buying)')
         ranks = {s: i + 1 for i, s in enumerate(ranked_f.index)}
         st['pending'] = {'signal_date': str(t.date()), 'target': target, 'exposure': expo, 'ranks': {s: ranks.get(s, '') for s in target},
                          'fscores': {s: (None if pd.isna(fs.get(s, np.nan)) else int(fs[s])) for s in target}, 'last': {s: float(px[s]) for s in set(target) | held if pd.notna(px.get(s))}}
@@ -566,7 +574,7 @@ def make_signal(c, F, t, P, st, navp):
                  f'Piotroski filter: {"F-score >= " + str(c["rule"]["piotroski_min"]) if c["rule"].get("piotroski_min") else "off"}; '
                  f'{len(ranked)} stocks pass the trend rules, {len(ranked_f)} after the filter',
                  f'Each holding: {expo * 100 / max(1, len(target)):.1f}% of capital']
-        if pf or P.get('cfo_filter'): lines.append(('Promoter + cash-flow filters' if P.get('cfo_filter') else 'Promoter filter') + ' (new buys): ' + ('; '.join(f'{s} skipped ({w})' for s, w in blocked.items()) or 'no stock skipped'))
+        if pf or P.get('cfo_filter'): lines.append(('Promoter + cash-flow filters' if P.get('cfo_filter') else 'Promoter + cash and debt filters' if P.get('weak_cash_debt_filter') else 'Promoter filter') + ' (new buys): ' + ('; '.join(f'{s} skipped ({w})' for s, w in blocked.items()) or 'no stock skipped'))
         if kept_tax: lines.append('Kept for long-term tax (12 months near, would have left on rank): ' + ', '.join(kept_tax))
         lines += ['⚠ ' + w_ for w_ in warn]
         if reviewed:
