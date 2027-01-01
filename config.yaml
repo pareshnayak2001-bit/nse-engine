@@ -225,6 +225,22 @@ portfolios:                      # each runs as its own paper portfolio with its
     seed_signal: '2026-12-30'    # 31 Dec 2026 (PARESH: "Do it now, why wait for tomorrow"): first list from the 30 Dec close, bought at that close;
     seed_fill_same_day: true     # made by backtest/lab/seed_power8.py; the normal monthly rebalance starts on the first trading day of January 2027
     sheet_tab: "🚀 POWER 8"
+  - id: vote10                   # 1 Jan 2027 (PARESH: "create a tab and paper trade with this"): PAPER ONLY, average rank of three methods (vote3.py)
+    name: VOTE 10 - mid + small caps (size rank 101-500), average of momentum, holders in profit and the ranking model, top 10
+    min_turnover_cr: 5           # 2006-2026 after tax and costs, 20 start days: 29.3%/yr vs MID 10 26.1, but 22.2 vs 22.6 up to June 2016, so not a proven win:
+    size_rank: [101, 500]        # backtest/lab/COMBINED_TEST.md
+    top_n: 10
+    keep_rank: 20
+    rank: vote3
+    exit: supertrend_weekly
+    regime: breadth200_twostep
+    gold: GOLDBEES
+    crash_rule: {fall: 0.07, days: 5, out_days: 20}
+    regime_daily: true
+    rebalance_band: 0.25         # no promoter / IPO rule: kept exactly as tested
+    seed_signal: '2026-12-31'    # PARESH: "run it now itself": first list from the 31 Dec close, bought at that close (the test buys a day later)
+    seed_fill_same_day: true     # made by backtest/lab/seed_vote10.py; normal monthly rebalance from the first trading day of January 2027
+    sheet_tab: "🚀 VOTE 10"
 prices:                          # separate Google Sheet with 300 days of NSE closes for the Sheet's Apps Script
   sheet_id: 17anK7IWM34QHgNxDmHqE4Cec6VqxOu2_f5fAG4kggMY
   days: 300

@@ -82,3 +82,7 @@ Each start-day pair (all, half 1, half 2, worst fall): {"MID 10 (live rule)": [[
 - Random voters make 20.0, so the votes do carry information.
 - MID 10 reproduces: 21.6 in the first half as before, 25.5 overall against 26.1. The blocked stocks are the only rule difference; the split between that and the rebuilt data was not traced.
 - Run: `agree_lab.py`; for the robustness table set LAB_DIR to a second folder whose feats.npz came from `feats.py` with `range(20)` start days, then `agree_check.py`.
+
+## Paper book VOTE 10 (PARESH asked, 1 Jan 2027)
+A1 as a paper book: `vote3.py`, config id `vote10`. The engine keeps about 410 days and no opening prices, so the ranking model there leaves out three overnight / intraday readings and the same-month seasonality, and ranks inside the 101-500 uptrend list only. Tested before use, 20 start days: 29.3% a year (22.2 / 36.8), worst fall -30.7, against 26.1 (22.6 / 29.8), -32.9 for MID 10.
+`lab/vote3.py check`: the engine's top 20 matched the lab's on 19 to 20 names on four days. Started from the 31 Dec 2026 close, bought at that same close; the test buys one close later. The model learned only from outcomes finished by that day. Re-make the model each January with `lab/vote3.py train`.
