@@ -15,6 +15,10 @@ def say(c, P, text):
     if not outputs.book_on(c, P): core.log.info('[%s] paper book, not sent to Telegram: %s', P.get('id'), text.split('\n')[0]); return False
     QUEUE.append(text); return True
 
+def label(P):
+    """Book name in messages. MID 10's two halves hold the same shares, so an order must say which half trades (config label)."""
+    return P.get('label') or P.get('name', P.get('id')).split(' - ')[0]
+
 def send_queue(c):
     """If all tries fail, the evening summary (alerts.py) still names the same exits and trades."""
     if not QUEUE: return
@@ -406,7 +410,7 @@ def run_portfolio(c, a, F, I, t, P):
                 if pd.notna(px.get(s)): st.setdefault('peak', {})[s] = max(float(st.get('peak', {}).get(s, px[s])), float(px[s]))
             if stops:
                 append_csv(logp, pd.DataFrame(stops))
-                msg = f"🔴 {P.get('name').split(' - ')[0]}: weekly SuperTrend turned down (week to {STW[stops[0]['symbol']]['week_end']}); sold at the {t.date()} close: " + \
+                msg = f"🔴 {label(P)}: weekly SuperTrend turned down (week to {STW[stops[0]['symbol']]['week_end']}); sold at the {t.date()} close: " + \
                       ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Sell yours on the next trading day if you still hold it. Cash waits for the next rebalance.'
                 core.log.info(msg)
                 try: say(c, P, msg)
@@ -429,7 +433,7 @@ def run_portfolio(c, a, F, I, t, P):
                                   'exec_price': round(float(cl), 2), 'weight_%': 0, 'value_rs': round(u * float(cl), 0), 'rank': '', 'fscore': ''})
             if stops:
                 append_csv(logp, pd.DataFrame(stops))
-                msg = f"🔴 {P.get('name').split(' - ')[0]}: results-day fall of {int(rg * 100)}%+; sold at the {t.date()} close: " + ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Sell yours on the next trading day if you still hold it. Cash waits for the next rebalance.'
+                msg = f"🔴 {label(P)}: results-day fall of {int(rg * 100)}%+; sold at the {t.date()} close: " + ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Sell yours on the next trading day if you still hold it. Cash waits for the next rebalance.'
                 core.log.info(msg)
                 try: say(c, P, msg)
                 except Exception as e: core.log.error('telegram failed: %s', e)
@@ -447,7 +451,7 @@ def run_portfolio(c, a, F, I, t, P):
             else: peaks[s] = pk
         if stops:
             append_csv(logp, pd.DataFrame(stops))
-            msg = f"🔴 {P.get('name').split(' - ')[0]}: trailing stop hit at {t.date()} close: " + ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Sell yours on the next trading day if you still hold it. Cash waits for the next rebalance.'
+            msg = f"🔴 {label(P)}: trailing stop hit at {t.date()} close: " + ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Sell yours on the next trading day if you still hold it. Cash waits for the next rebalance.'
             core.log.info(msg)
             try: say(c, P, msg)
             except Exception as e: core.log.error('telegram failed: %s', e)
@@ -516,7 +520,7 @@ def resize(st, px, holds, expo, n, band):
 def order_text(P, t, px, sells, buys, holds, size, expo, n, blocked, warn):
     """The Telegram order list of a real-money book: what to sell, buy and resize, nothing else."""
     p = lambda s: f'{s} (₹{float(px[s]):,.2f})' if pd.notna(px.get(s)) else s
-    L = [f"🛒 {P.get('name').split(' - ')[0]}: trades for the next trading day (list of {t:%a %d %b})"]
+    L = [f"🛒 {label(P)}: trades for the next trading day (list of {t:%a %d %b})"]
     if sells: L.append(f'🔴 SELL ({len(sells)}): ' + ', '.join(map(p, sells)))
     if buys: L.append(f'🟢 BUY ({len(buys)}): ' + ', '.join(map(p, buys)))
     if size: L.append(f'⚖ RESIZE to an equal share: ' + ', '.join(f"{s} ({'trim' if v > 100 else 'add'}, now {v}% of its share)" for s, v in size.items()))
@@ -524,6 +528,7 @@ def order_text(P, t, px, sells, buys, holds, size, expo, n, blocked, warn):
     if rest: L.append(f'HOLD ({len(rest)}): ' + ', '.join(rest))
     L.append(f'Each stock: {expo * 100 / max(1, n):.0f}% of this book.' + (f" Market rule: only {expo * 100:.0f}% in stocks, {100 - expo * 100:.0f}% in {P.get('gold') or 'cash'}." if expo < 1 else ''))
     if blocked: L.append('Skipped: ' + '; '.join(f'{s} ({w})' for s, w in blocked.items()))
+    if P.get('label'): L.append('Only this half trades. The other half keeps its own shares, also of the same stock.')
     return '\n'.join(L + ['⚠ ' + w for w in warn] + ['Trade near the close. Full table: app or Sheet.'])
 
 def make_signal(c, F, t, P, st, navp):
@@ -691,7 +696,7 @@ def make_signal(c, F, t, P, st, navp):
             size = resize(st, px, holds, expo, max(len(target), int(P.get('min_slots') or 0)), float(P.get('rebalance_band') or 0))
             moved = bool(sells or buys or size or expo != st.get('exposure', expo))
             todo = [f"{w} {', '.join(x)}" for w, x in (('SELL', sells), ('BUY', buys), ('RESIZE', list(size))) if x] + ([f'{expo * 100:.0f}% in stocks'] if expo != st.get('exposure', expo) else [])
-            st['list_note'] = {'date': str(t.date()), 'trades': '; '.join(todo)}      # alerts.py says it in the evening summary
+            st['list_note'] = {'date': str(t.date()), 'trades': ('only ' + label(P).split(' ', 2)[2] + ': ' if P.get('label') and todo else '') + '; '.join(todo)}      # alerts.py says it in the evening summary
             key = f"{t.date()}|{','.join(sells)}|{','.join(buys)}|{expo}"
             text = '' if not moved or st.get('told') == key else order_text(P, t, px, sells, buys, holds, size, expo, max(len(target), int(P.get('min_slots') or 0)), blocked, warn)
         try:
