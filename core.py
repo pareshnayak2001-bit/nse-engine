@@ -657,12 +657,12 @@ def _bse_id(sym):
         except Exception: pass
     return _BSE_IDS.get(sym)
 
-def _screener_page(c, sym, max_age_days=30, url_id=None):
+def _screener_page(c, sym, max_age_days=30, url_id=None, fetch=True):
     """url_id: Screener's id when it is not the NSE symbol (BSE-only stocks use their BSE code, e.g. NSE Ltd = 544937; looked up
-    from the board when not given)."""
+    from the board when not given). fetch=False: only what is already saved, no download."""
     url_id = url_id or _bse_id(sym)
     p = screener_path(c, sym)
-    if not os.path.exists(p) or time.time() - os.path.getmtime(p) > max_age_days * 86400:
+    if fetch and (not os.path.exists(p) or time.time() - os.path.getmtime(p) > max_age_days * 86400):
         q = urllib.parse.quote(str(url_id or sym), safe='')
         for url in [f'https://www.screener.in/company/{q}/consolidated/', f'https://www.screener.in/company/{q}/']:
             time.sleep(c['data'].get('screener_gap_seconds', 8))
@@ -671,11 +671,13 @@ def _screener_page(c, sym, max_age_days=30, url_id=None):
             if raw and raw.count(b'<td') > 60: open(p, 'wb').write(raw); break
     return open(p, encoding='utf-8', errors='replace').read() if os.path.exists(p) else ''
 
-def pe_eps_info(c, sym):
+def pe_eps_info(c, sym, fetch=True):
     """Returns {'eps_up4': 'Yes'/'No'/'', 'eps_streak': n, 'pe': x, 'pe_median5y': y} from Screener's chart data (5 years).
-    TTM EPS points carry the date each result was published, so this is what was known at the time."""
+    TTM EPS points carry the date each result was published, so this is what was known at the time.
+    fetch=False: only what is already saved, no download."""
     cp = os.path.join(c['data']['path'], 'screener', sym + '.chart.json')
-    if not os.path.exists(cp) or time.time() - os.path.getmtime(cp) > 6 * 86400:
+    if not fetch and not os.path.exists(cp): return {}
+    if fetch and (not os.path.exists(cp) or time.time() - os.path.getmtime(cp) > 6 * 86400):
         html = _screener_page(c, sym)
         m = re.search(r'data-company-id="(\d+)"', html)
         if not m: return {}
@@ -704,10 +706,10 @@ def pe_eps_info(c, sym):
     return out
 
 
-def fii_dii_info(c, sym):
+def fii_dii_info(c, sym, fetch=True):
     """Latest FII / DII holding from Screener's quarterly shareholding table, with change vs last quarter and vs a year ago.
     Returns {'fii': '20.4% (+0.2 / +1.0)', 'dii': ...} (strings for the sheet) or {}."""
-    html = _screener_page(c, sym)
+    html = _screener_page(c, sym, fetch=fetch)
     i = html.find('id="quarterly-shp"')
     if i < 0: return {}
     t = html[i:html.find('</table>', i)]; out = {}

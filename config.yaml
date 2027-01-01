@@ -234,6 +234,7 @@ portfolios:                      # each runs as its own paper portfolio with its
     top_n: 10
     keep_rank: 20
     rank: vote3
+    info_fetch: false            # EPS / PE / FII / DII columns only from saved Screener pages, no download (slow; timed out the 1 Jan 2027 run)
     exit: supertrend_weekly
     regime: breadth200_twostep
     gold: GOLDBEES
@@ -250,6 +251,7 @@ portfolios:                      # each runs as its own paper portfolio with its
     top_n: 20
     keep_rank: 40
     rank: vote3
+    info_fetch: false            # EPS / PE / FII / DII columns only from saved Screener pages, no download (slow; timed out the 1 Jan 2027 run)
     exit: supertrend_weekly
     regime: breadth200_twostep
     gold: GOLDBEES
@@ -266,6 +268,7 @@ portfolios:                      # each runs as its own paper portfolio with its
     top_n: 30
     keep_rank: 60
     rank: vote3
+    info_fetch: false            # EPS / PE / FII / DII columns only from saved Screener pages, no download (slow; timed out the 1 Jan 2027 run)
     exit: supertrend_weekly
     regime: breadth200_twostep
     gold: GOLDBEES
