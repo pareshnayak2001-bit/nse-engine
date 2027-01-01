@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""🚨 Intraday emergency check for MID 10 stocks (29 Nov 2026, PARESH asked): runs ~11:30 AM and ~2:30 PM IST on weekdays.
+"""🚨 Intraday emergency check for the real-money stocks, MID 10 and since 1 Jan 2027 GROWTH 10 (29 Nov 2026, PARESH asked): runs ~11:30 AM and ~2:30 PM IST on weekdays.
 Live price (Yahoo, ~15 min delayed): down >= 12% vs yesterday's close, or >= 20% vs the close 3 sessions ago -> Telegram.
 Today's NSE announcements with red-flag words (same list as alerts.py) -> Telegram.
 Never sells: the weekly SuperTrend exit stays the rule. Each alert is sent once (state/intraday_sent.json)."""
@@ -21,8 +21,11 @@ def escape_check(c):
 
 def main():
     c = core.cfg(); core.setup_logging(c, 'intraday'); escape_check(c)
-    P, st, syms = alerts.watched(c)
-    if not syms: core.log.info('intraday: no MID 10 stocks'); return
+    owners = {}
+    for name, ids in alerts.GROUPS:      # the same real-money books as the evening alerts
+        for s in alerts.watched(c, ids)[2]: owners.setdefault(s, []).append(name)
+    syms = sorted(owners); tag = lambda s: f"{s} [{' + '.join(owners[s])}]"
+    if not syms: core.log.info('intraday: no stocks'); return
     today = dt.date.today(); sp = core.paper_path('intraday_sent.json')
     sent = json.load(open(sp)) if os.path.exists(sp) else {}
     sent = {k: v for k, v in sent.items() if v >= str(today - dt.timedelta(days=10))}
@@ -46,8 +49,9 @@ def main():
             r1, r3 = now / prev - 1, now / p3 - 1
             core.log.info('%s %.2f (%+.1f%% today, %+.1f%% 3d)', s, now, 100 * r1, 100 * r3)
             if r1 <= -alerts.CRASH_1D or r3 <= -alerts.CRASH_3D:
-                alert(f'crash|{s}|{today}', f"🚨 {s} is down {100*r1:+.1f}% today ({100*r3:+.1f}% in 3 days), now ₹{now:,.2f}. Check the news. "
-                      "Sell only for serious news (fraud, regulator, auditor quits, default); a plain dip waits for the Friday rule.")
+                alert(f'crash|{s}|{today}', f"🚨 {tag(s)} is down {100*r1:+.1f}% today ({100*r3:+.1f}% in 3 days), now ₹{now:,.2f}. Check the news. "
+                      "Sell only for serious news (fraud, regulator, auditor quits, default); a plain dip waits for the Friday rule."
+                      + (' GROWTH 10 also sells at the close if it falls 5% or more within 3 trading days of results.' if 'GROWTH 10' in owners[s] else ''))
         except Exception as e: core.log.warning('price %s: %s', s, e)
     nse = alerts.NSE()
     try:
@@ -57,12 +61,12 @@ def main():
             if s not in syms: continue
             txt = f"{a.get('desc', '')} {a.get('attchmntText', '')}"
             if alerts.RED_FLAG.search(txt):
-                alert('rf|' + str(a.get('attchmntFile') or txt[:80]), f"🚨 {s}: red-flag filing today: {txt.strip()[:200]} {a.get('attchmntFile', '')} "
+                alert('rf|' + str(a.get('attchmntFile') or txt[:80]), f"🚨 {tag(s)}: red-flag filing today: {txt.strip()[:200]} {a.get('attchmntFile', '')} "
                       "Read it; if it is real fraud / regulator action / auditor resignation / default, selling now is common sense.")
     except Exception as e: core.log.warning('announcements: %s', e)
     core.log.info('intraday: %d new alerts (%s)', len(new), 'market open' if live_day else 'no live prices today')
     if new:
-        try: outputs.telegram(c, f"🚨 MID 10 INTRADAY CHECK {dt.datetime.now():%d %b %H:%M}\n" + '\n'.join(new))
+        try: outputs.telegram(c, f"🚨 INTRADAY CHECK {dt.datetime.now():%d %b %H:%M}\n" + '\n'.join(new))
         except Exception as e: core.log.error('telegram failed: %s', e)
     json.dump(sent, open(sp, 'w'), indent=1)
 
