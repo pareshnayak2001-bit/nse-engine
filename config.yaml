@@ -208,7 +208,7 @@ portfolios:                      # each runs as its own paper portfolio with its
     regime: breadth200_twostep
     gold: GOLDBEES
     regime_daily: true
-    rebalance: weekly            # 1 Jan 2027 (PARESH: "new listings doesn't get updated automatically"): new list every Friday close, traded at the next close (was once a month). backtest/results/newlist30_summary.md
+    rebalance: weekly            # 1 Jan 2027 (PARESH: "new listings doesn't get updated automatically"): new list every Friday close, traded at the next close (was once a month). Tested 17.3%/yr against 19.8 monthly: more trades, less return, fresher list. backtest/results/newlist30_summary.md
     rebalance_band: 0.25         # a stock that stays is left alone unless it is more than 25% away from its share
     min_slots: 10                # never more than 10% in one stock when few listings pass; the rest stays in cash
     seed_signal: '2026-12-17'    # first list from the 17 Dec close, bought at that close
@@ -219,7 +219,7 @@ portfolios:                      # each runs as its own paper portfolio with its
     rank: new_listings
     include_bse: true
     min_age: 21
-    min_turnover_cr: 3           # @@
+    min_turnover_cr: 3           # 19.2%/yr on a weekly list, worst fall -29%; 5 Cr 17.1 / -28, 10 Cr 15.6 / -21 (2015-2026, after tax)
     top_n: 30
     keep_rank: 60
     promoter_filter:
