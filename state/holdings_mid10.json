@@ -20,9 +20,9 @@
    "CPPLUS",
    "SAILIFE",
    "SHILPAMED",
-   "DIACABS",
    "PVRINOX",
-   "HONASA"
+   "HONASA",
+   "NAVINFLUOR"
   ],
   "exposure": 1.0,
   "ranks": {
@@ -33,9 +33,9 @@
    "CPPLUS": 10,
    "SAILIFE": 3,
    "SHILPAMED": 4,
-   "DIACABS": 5,
    "PVRINOX": 8,
-   "HONASA": 9
+   "HONASA": 9,
+   "NAVINFLUOR": 11
   },
   "fscores": {
    "SONACOMS": 5,
@@ -45,9 +45,9 @@
    "CPPLUS": 5,
    "SAILIFE": 8,
    "SHILPAMED": 6,
-   "DIACABS": 7,
    "PVRINOX": 8,
-   "HONASA": 6
+   "HONASA": 6,
+   "NAVINFLUOR": 8
   },
   "last": {
    "SANSERA": 5403.0,
@@ -58,10 +58,10 @@
    "HONASA": 604.7999877929688,
    "SHADOWFAX": 313.8500061035156,
    "ACUTAAS": 4312.0,
-   "DIACABS": 374.5,
    "CPPLUS": 4495.10009765625,
    "PVRINOX": 1607.5999755859375,
-   "BOSCHLTD": 2880.0
+   "BOSCHLTD": 2880.0,
+   "NAVINFLUOR": 11189.0
   }
  },
  "start": "2026-12-02",
