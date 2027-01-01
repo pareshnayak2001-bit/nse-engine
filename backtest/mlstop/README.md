@@ -1,0 +1,10 @@
+# Adaptive ML Trailing Stop [BOSWaves] as the exit (1 Jan 2027, research only)
+
+Verdict: no gain over the live weekly SuperTrend(10,3) Friday exit. Live rules unchanged.
+
+- `mlstop.py` is a Python copy of the open-source Pine script (tradingview.com/script/2mgFal7W, MPL 2.0), published settings; `check.py` tests it against a slow second copy and for look-ahead. It was not compared with TradingView's own plotted values.
+- The stop is smoothed so slowly that it sits very far below price (SANSERA 29 Dec 2026: close 5,266, stop 2,353), so it sells only about 2.6 MID 10 holdings a year, against 9.1 for SuperTrend. It behaves almost like having no exit. The nearest-neighbour ("AI") part changes nothing.
+- `mid.py` MID 10 2000-2026, `growth.py` GROWTH 10 and the 50/50 mix 2017-2026, `fires.py` how often each exit sells. Numbers in `results/`.
+- After costs and tax, delisted stocks included. SENSEX stands in for NIFTY before Sep 2007 (crash rule only). GROWTH 10: Screener results cover only part of the stock-days (share shown in results/growth.md), so its level is not comparable with earlier runs, only the gap between exits. Promoter filter, tax hold and results-gap exit are left out for every version.
+
+Run: the lab steps in `../lab/README.md` up to `feats.py`, then `check.py`, `mid.py`, `fires.py`, `gfetch.py`, `growth.py`.
