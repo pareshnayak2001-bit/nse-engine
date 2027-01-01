@@ -1,0 +1,42 @@
+VOTE 30 - mid + small caps (size rank 101-500), average of momentum, holders in profit and the ranking model, top 30 — signal 2026-12-31 (trade at the next trading day's close)
+Market filter: 54% of the 500 most-traded stocks above their 200-DMA (under 40% → 50% stocks, under 25% → 0%) → invest 100% in stocks
+Piotroski filter: off; 153 stocks pass the trend rules, 153 after the filter
+Each holding: 3.3% of capital
+
+SELL (0): —
+BUY (30): SANSERA, DIACABS, KRISHANA, SAILIFE, RUBICON, SUDEEPPHRM, LUMAXTECH, PGIL, CRAFTSMAN, THELEELA, AEGISLOG, AETHER, CPPLUS, GREAVESCOT, SHILPAMED, SONACOMS, WELSPUNLIV, GLAND, RKFORGE, AKUMS, ACUTAAS, INOXINDIA, RPEL, NAVINFLUOR, HONASA, JYOTICNC, UNIMECH, PPLPHARMA, SAMBHV, AARTIPHARM
+HOLD (0): —
+
+Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
+1  SANSERA  5486.9  72.0  218.0  44.0    97.0  EPS4:  PE:
+2  DIACABS  386.2  84.0  174.0  49.0    67.0  EPS4:  PE:
+3  KRISHANA  256.04  86.0  147.0  42.0    17.0  EPS4:  PE:
+4  SAILIFE  2186.3  77.0  138.0  37.0    160.0  EPS4:  PE:
+5  RUBICON  2128.6  52.0  225.0  45.0    37.0  EPS4:  PE:
+6  SUDEEPPHRM  1549.0  83.0  125.0  49.0    41.0  EPS4:  PE:
+7  LUMAXTECH  2879.9  88.0  87.0  50.0    30.0  EPS4:  PE:
+8  PGIL  1666.1  65.0  101.0  47.0    24.0  EPS4:  PE:
+9  CRAFTSMAN  14001.0  48.0  99.0  38.0    35.0  EPS4:  PE:
+10  THELEELA  779.5  64.0  89.0  33.0    33.0  EPS4:  PE:
+11  AEGISLOG  1660.6  41.0  126.0  52.0    103.0  EPS4:  PE:
+12  AETHER  2109.7  55.0  152.0  43.0    55.0  EPS4:  PE:
+13  CPPLUS  4579.5  26.0  194.0  44.0    72.0  EPS4:  PE:
+14  GREAVESCOT  361.95  65.0  101.0  51.0    104.0  EPS4:  PE:
+15  SHILPAMED  940.2  57.0  190.0  45.0    66.0  EPS4:  PE:
+16  SONACOMS  1034.0  67.0  108.0  33.0    145.0  EPS4:  PE:
+17  WELSPUNLIV  271.65  71.0  100.0  47.0    62.0  EPS4:  PE:
+18  GLAND  3377.0  35.0  102.0  35.0    80.0  EPS4:  PE:
+19  RKFORGE  915.15  62.0  91.0  40.0    61.0  EPS4:  PE:
+20  AKUMS  906.9  46.0  112.0  36.0    38.0  EPS4:  PE:
+21  ACUTAAS  4255.0  21.0  158.0  46.0    173.0  EPS4:  PE:
+22  INOXINDIA  2658.8  36.0  135.0  46.0    45.0  EPS4:  PE:
+23  RPEL  2024.1  68.0  120.0  54.0    17.0  EPS4:  PE:
+24  NAVINFLUOR  11193.0  46.0  91.0  36.0    171.0  EPS4:  PE:
+25  HONASA  582.0  27.0  115.0  33.0    64.0  EPS4:  PE:
+26  JYOTICNC  1229.8  59.0  29.0  46.0    46.0  EPS4:  PE:
+27  UNIMECH  1935.9  65.0  114.0  53.0    23.0  EPS4:  PE:
+28  PPLPHARMA  270.42  61.0  58.0  39.0    91.0  EPS4:  PE:
+29  SAMBHV  183.0  69.0  95.0  47.0    23.0  EPS4:  PE:
+30  AARTIPHARM  1168.7  72.0  56.0  47.0    53.0  EPS4:  PE:
+
+Mechanical output of a backtested rule for paper trading — not investment advice.
