@@ -227,7 +227,7 @@ def parse_index_file(raw, d):
 
 # ───────────────────────── features and the rule ─────────────────────────
 def features(A, TV, I):
-    Cf = A.ffill(limit=5); r = Cf.pct_change(fill_method=None); F = {'C': Cf}
+    Cf = A.ffill(limit=5); r = Cf.pct_change(fill_method=None); F = {'C': Cf, 'TV': TV}
     for k, n in [('r6m', 126), ('r12m', 252)]: F[k] = Cf / Cf.shift(n) - 1
     F['vol'] = r.rolling(252, min_periods=200).std() * math.sqrt(252)
     F['dma50'] = Cf.rolling(50, min_periods=45).mean(); F['dma200'] = Cf.rolling(200, min_periods=180).mean()
@@ -264,6 +264,8 @@ def momentum_scores(F, t, c, p=None):
     if p.get('rank') == 'holders_profit':                                    # POWER 8: momentum rank + holders-in-profit rank, both within the whole size range
         s = s.rank(pct=True) + F['vwap'].loc[t][el].rank(pct=True)
     s = s.where(ok).dropna()
+    if p.get('rank') == 'vote3':                                             # VOTE 10 (paper): average rank of momentum, holders in profit and the ranking model
+        import vote3; s = vote3.scores(F, t, s, rk)
     if p.get('ipo_min_days'):
         s = pd.concat([s, ipo_scores(F, t, c, p, base & (F['adv'].loc[t] >= floor * 1e7))])
     return s.sort_values(ascending=False)
