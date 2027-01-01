@@ -133,7 +133,7 @@ def main():
                 msg = (f'⚡ India VIX spike: {vx:.1f} (up 5+ points in 2 days). VIX-rule says EXIT. '
                        f'Back-in when VIX is 10 points below its peak. INFO ONLY: MID 10 rules unchanged.') if ev[-1][1] == 'EXIT' else \
                       (f'✅ India VIX {vx:.1f} is now 10+ points below its peak {pk:.1f}. VIX-rule says BACK IN. INFO ONLY: MID 10 rules unchanged.')
-                if outputs.telegram(c, msg): open(sp, 'w').write(key)
+                if outputs.telegram(c, msg, bot='news'): open(sp, 'w').write(key)
     except Exception as e: core.log.warning('crash risk: VIX rule failed: %s', e)
     out['risk_off_flow'] = flow
     json.dump(out, open(core.paper_path('crash_risk.json'), 'w'), indent=1)

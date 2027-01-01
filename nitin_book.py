@@ -287,7 +287,7 @@ def reset(code):
     B['events'] = [[start, '—', 'RESET', 0, 'book reset to ₹10 lakh; new trades from the next session']]
     json.dump(B, open(pth, 'w'), indent=1, default=float)
     patch_app()
-    try: outputs.telegram(c, f"🏹 NITIN 9 paper book reset to ₹10 lakh (old book saved). New trades start after {start}.")
+    try: outputs.book_alert(c, {'id': 'nitin9'}, f"🏹 NITIN 9 paper book reset to ₹10 lakh (old book saved). New trades start after {start}.")
     except Exception: pass
 
 
@@ -334,7 +334,7 @@ def alert(c, B, D, t, pth):
         lines += ['', f"Tomorrow's buy-stops ({free} free slots):"] + [f"• {r.symbol} {r.type}: above ₹{r.pivot:,.2f}, stop ₹{r.stop:,.2f} ({r.risk}% risk)" for r in rd.itertuples()]
     if new or (len(rd) and free > 0):
         lines.append('\nPaper only. Real money stays on MID 10 / GROWTH 10.')
-        try: outputs.telegram(c, '\n'.join(lines)); B['alerted'] = str(t.date()); json.dump(B, open(pth, 'w'), indent=1, default=float)
+        try: outputs.book_alert(c, {'id': 'nitin9'}, '\n'.join(lines)); B['alerted'] = str(t.date()); json.dump(B, open(pth, 'w'), indent=1, default=float)
         except Exception as e: core.log.error('nitin telegram failed: %s', e)
 
 

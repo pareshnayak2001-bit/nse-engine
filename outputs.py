@@ -59,6 +59,16 @@ def telegram(c, text, bot='portfolio', fallback=True, wa=False):
         urllib.request.urlopen(urllib.request.Request(f'https://api.telegram.org/bot{tok}/sendMessage', data=body), timeout=30).read()
     return True
 
+def book_on(c, P):
+    """May this book write to Telegram? 1 Jan 2027 (PARESH: "getting a lot of msgs in telegram regarding vote 10 and vote 30"): only the
+    real-money books (config final: true) write to Telegram. Paper books stay in the app, the Sheet and latest_signal_*.txt.
+    config outputs.paper_telegram: true turns all paper books on, telegram: true / false on one book decides for that book."""
+    return bool(P.get('telegram', P.get('final') or c['outputs'].get('paper_telegram', False)))
+
+def book_alert(c, P, text):
+    if not book_on(c, P): log.info('[%s] paper book, not sent to Telegram: %s', P.get('id'), text.split('\n')[0]); return False
+    return telegram(c, text)
+
 def blank_nan(rows):
     """Google refuses nan / inf (young listings have no 12-month figures): write an empty cell instead (1 Jan 2027)."""
     return [['' if isinstance(v, (float, np.floating)) and not np.isfinite(v) else v for v in r] for r in rows]
