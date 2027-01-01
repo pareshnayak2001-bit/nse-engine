@@ -1,0 +1,27 @@
+rule,2017-26,2017-20,2021-26,worst fall,worst year
+MID 10,31.9,33.1,31.0,-27.1,-20.1
+GROWTH 10 (live),37.0,39.4,35.5,-30.3,-19.9
+   50/50 with MID 10,34.7,36.4,33.6,-28.1,-20.0
+growth results used 60 days late,37.8,42.7,34.7,-33.7,-17.7
+   50/50 with MID 10,35.2,38.2,33.2,-30.4,-18.9
+"growers first, then results jump",35.8,34.0,37.1,-28.1,-18.3
+   50/50 with MID 10,34.0,33.6,34.3,-26.8,-19.3
+"results jump first, then growers",33.6,36.7,31.6,-29.3,-16.6
+   50/50 with MID 10,32.8,34.9,31.3,-26.2,-18.5
+one point each,35.8,34.0,37.1,-28.1,-18.3
+   50/50 with MID 10,34.0,33.6,34.3,-26.8,-19.3
+"GROWTH 10, skip last results -5%",37.1,38.1,36.4,-30.2,-19.8
+   50/50 with MID 10,34.7,35.7,34.1,-28.3,-20.0
+"results jump first, no growth data used",32.1,37.5,28.6,-31.1,-19.1
+   50/50 with MID 10,32.1,35.3,29.9,-27.7,-19.6
+Results-jump book 5%,31.8,34.5,30.0,-25.2,1.0
+Results-jump book 3%,29.1,27.4,30.2,-29.5,-0.3
+LIVE 50 MID / 50 GROWTH,34.7,36.4,33.6,-28.1,-20.0
+40 / 40 / 20 results-jump,34.4,36.2,33.2,-23.6,-15.9
+one third each,34.1,36.0,32.8,-20.7,-13.1
+50 MID / 50 results-jump,32.1,34.0,30.9,-19.9,-9.6
+50 GROWTH / 50 results-jump,35.1,37.4,33.6,-19.6,-9.5
+"one third each, 3% book",33.1,33.7,32.7,-22.6,-13.7
+control: 40 / 40 / 20 gold,32.3,32.8,31.9,-23.6,-15.9
+control: a third in gold,30.3,30.2,30.4,-20.5,-12.8
+control: a third in cash,26.4,27.3,25.7,-19.6,-12.7

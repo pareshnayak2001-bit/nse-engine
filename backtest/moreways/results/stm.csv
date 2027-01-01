@@ -1,0 +1,9 @@
+rule,all,e1,e2,e3,lo,hi,fall
+MID 10 (live),25.0,21.3,22.0,31.0,24.3,25.6,-33.4
+"largest 250: best last month, any trading",8.0,8.5,-5.8,20.5,7.9,8.1,-65.9
+"largest 250: best last month, trading in top 20%",9.3,5.6,0.5,21.1,8.7,9.9,-56.3
+"largest 250: best last month, trading in top 20%, live trend filter",16.7,10.8,15.2,23.8,16.1,17.2,-38.2
+"rank 101-250: best last month, any trading",7.2,8.4,-1.1,13.7,6.8,7.7,-59.1
+"rank 101-250: best last month, trading in top 20%",8.2,4.6,4.2,15.3,7.8,8.5,-56.2
+"rank 101-250: best last month, trading in top 20%, live trend filter",17.5,12.3,17.7,22.5,17.2,17.9,-41.1
+"MID 10 score + one-month momentum, equal",21.8,16.4,20.1,28.5,21.2,22.4,-35.2
