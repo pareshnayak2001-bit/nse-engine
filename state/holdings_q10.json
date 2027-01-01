@@ -12,7 +12,60 @@
   "RUBICON": 51.85682355854109,
   "SAILIFE": 54.464165987282506
  },
- "pending": null,
+ "pending": {
+  "signal_date": "2027-01-01",
+  "target": [
+   "SKYGOLD",
+   "KRISHANA",
+   "DIACABS",
+   "ANANDRATHI",
+   "ACUTAAS",
+   "CPPLUS",
+   "RUBICON",
+   "SAILIFE",
+   "FILATEX",
+   "WELCORP"
+  ],
+  "exposure": 1.0,
+  "ranks": {
+   "SKYGOLD": 8,
+   "KRISHANA": 4,
+   "DIACABS": 11,
+   "ANANDRATHI": 3,
+   "ACUTAAS": 9,
+   "CPPLUS": 7,
+   "RUBICON": 1,
+   "SAILIFE": 2,
+   "FILATEX": 5,
+   "WELCORP": 6
+  },
+  "fscores": {
+   "SKYGOLD": 5,
+   "KRISHANA": 4,
+   "DIACABS": 7,
+   "ANANDRATHI": 5,
+   "ACUTAAS": 6,
+   "CPPLUS": 5,
+   "RUBICON": 5,
+   "SAILIFE": 8,
+   "FILATEX": 7,
+   "WELCORP": 4
+  },
+  "last": {
+   "SKYGOLD": 872.5,
+   "RUBICON": 2151.60009765625,
+   "WELCORP": 2320.39990234375,
+   "SBC": 47.060001373291016,
+   "ACUTAAS": 4312.0,
+   "DIACABS": 374.5,
+   "FILATEX": 105.91000366210938,
+   "CPPLUS": 4495.10009765625,
+   "SGMART": 793.9000244140625,
+   "SAILIFE": 2116.800048828125,
+   "ANANDRATHI": 2475.0,
+   "KRISHANA": 257.75
+  }
+ },
  "start": "2026-11-26",
  "bench0": {
   "NIFTY500": 24086.5,

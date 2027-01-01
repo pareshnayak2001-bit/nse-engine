@@ -9,3 +9,5 @@ signal_date,exec_date,symbol,action,exec_price,weight_%,value_rs,rank,fscore
 2026-12-17,2026-12-17,SHADOWFAX,BUY,332.25,10.0,99700.0,6,6
 2026-12-17,2026-12-17,TECHNOCRAF,BUY,574.5,10.0,99700.0,4,5
 2026-12-17,2026-12-17,TIMEX,BUY,759.8,10.0,99700.0,7,8
+,2027-01-01,AEROPLANE,EXIT-SELL (weekly SuperTrend down),182.56,0,63853.0,,
+,2027-01-01,TECHNOCRAF,EXIT-SELL (weekly SuperTrend down),336.8,0,58449.0,,
