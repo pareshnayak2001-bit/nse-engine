@@ -85,4 +85,5 @@ Each start-day pair (all, half 1, half 2, worst fall): {"MID 10 (live rule)": [[
 
 ## Paper book VOTE 10 (PARESH asked, 1 Jan 2027)
 A1 as a paper book: `vote3.py`, config id `vote10`. The engine keeps about 410 days and no opening prices, so the ranking model there leaves out three overnight / intraday readings and the same-month seasonality, and ranks inside the 101-500 uptrend list only. Tested before use, 20 start days: 29.3% a year (22.2 / 36.8), worst fall -30.7, against 26.1 (22.6 / 29.8), -32.9 for MID 10.
-`lab/vote3.py check`: the engine's top 20 matched the lab's on 19 to 20 names on four days. Started from the 31 Dec 2026 close, bought at that same close; the test buys one close later. The model learned only from outcomes finished by that day. Re-make the model each January with `lab/vote3.py train`.
+`lab/vote3.py check`: the engine's top 20 matched the lab's on 19 to 20 names on four days. VOTE 20 (keep while top 40) and VOTE 30 (keep while top 60), same test: 26.2% a year (19.9 / 32.7), worst fall -29.6, and 23.6% (17.6 / 29.9), -27.7. Paper only, PARESH asked 1 Jan 2027.
+Started from the 31 Dec 2026 close, bought at that same close; the test buys one close later. The model learned only from outcomes finished by that day. Re-make the model each January with `lab/vote3.py train`.

@@ -14,12 +14,13 @@ def scores(lite,n=5):
     for a,c,p in Parallel(4,backend='multiprocessing')(delayed(al.job)(y,s) for y in range(Y0,2027) for s in range(n)): R[a,c]+=pd.Series(p).groupby(a).rank(pct=True).to_numpy()/n
     return R
 if __name__=='__main__' and sys.argv[1]=='test':
-    Rl=scores(True); np.savez_compressed(LAB+'/vote3_model.npz',R=Rl); print('model',flush=True)
+    import os; f_=LAB+'/vote3_model.npz'; Rl=np.load(f_)['R'] if os.path.exists(f_) else scores(True); np.savez_compressed(f_,R=Rl); print('model',flush=True)
     for k in range(20): SIG[k]=np.array(mk.groupby([dates.year,dates.month]).nth(k).values,int)
     st=int(np.searchsorted(dates.values,np.datetime64(f'{Y0}-01-01'))); sg=lambda z,A,B:(lambda i,j:(z[j]/z[i])**(365.25/(cday[j]-cday[i]))-1)(max(np.searchsorted(dates.values,np.datetime64(A))-1,st),np.searchsorted(dates.values,np.datetime64(B))-1)
     print('| version | all | half 1 | half 2 | 2022-26 | worst fall |\n|---|---|---|---|---|---|')
-    for n,s in(('MID 10',on(live(m),TM)),('average of 3, engine version (VOTE 10)',combine([live(M),F['vwap'],Rl],TL))):
-        T=topk(s); o=[book(T,k,start=st)[0] for k in range(20)]; q=[]
+    A3=combine([live(M),F['vwap'],Rl],TL)
+    for n,s,N in(('MID 10',on(live(m),TM),10),('VOTE 10 (average of 3, engine version)',A3,10),('VOTE 20 (keep while top 40)',A3,20),('VOTE 30 (keep while top 60)',A3,30)):
+        T=topk(s); o=[book(T,k,start=st,N=N,keep=2*N)[0] for k in range(20)]; q=[]
         for k in range(10):
             z=(o[k]+o[k+10])/2; z[:st]=1; w=z[st-1:]; q.append([sg(z,'2006-01-01','2027-01-01'),sg(z,'2006-01-01','2016-07-01'),sg(z,'2016-07-01','2027-01-01'),sg(z,'2022-01-01','2027-01-01'),(w/np.maximum.accumulate(w)-1).min()])
         print(f'| {n} | '+' | '.join(f'{100*x:.1f}' for x in np.mean(q,0))+' |',flush=True)
