@@ -8,3 +8,10 @@ Verdict: no gain over the live weekly SuperTrend(10,3) Friday exit. Live rules u
 - After costs and tax, delisted stocks included. SENSEX stands in for NIFTY before Sep 2007 (crash rule only). GROWTH 10: Screener results cover only part of the stock-days (share shown in results/growth.md), so its level is not comparable with earlier runs, only the gap between exits. Promoter filter, tax hold and results-gap exit are left out for every version.
 
 Run: the lab steps in `../lab/README.md` up to `feats.py`, then `check.py`, `mid.py`, `fires.py`, `gfetch.py`, `growth.py`.
+
+# Faster exits than Friday's close (1 Jan 2027, research only)
+
+Verdict: no faster exit beat the live Friday check. Asked after TFCILTD and SBC crashed midweek. Live rules unchanged.
+
+- `fast.py` (MID 10 2000-2026, and what shares did after each trigger), `fast_growth.py` (GROWTH 10 and the 50/50 mix 2017-2026), `fastsim.py` (the lab simulator with exits that wait while a share is locked at its lower limit). Results in `results/fast_mid.md`, `results/fast_growth.md`.
+- Same data limits as above. GROWTH 10's live results-day exit is left out for every version. Lower-limit days are inferred from prices (close at the low and a 2/5/10/20% fall), not from order books.
