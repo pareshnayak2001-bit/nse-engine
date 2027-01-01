@@ -585,7 +585,7 @@ def make_signal(c, F, t, P, st, navp):
         lines += ['', f'SELL ({len(sells)}): ' + (', '.join(sells) or '—'), f'BUY ({len(buys)}): ' + (', '.join(buys) or '—'), f'HOLD ({len(holds)}): ' + (', '.join(holds) or '—'), '',
                   'Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median']
         hdr = ['Rank', 'Symbol', 'Action', 'Price', '6m %', '12m %', 'Vol %', 'F-score', 'Rs Cr/day', 'EPS up 4 qtrs in a row', 'PE vs 5y median', 'FII % (chg 1q / 4q)', 'DII % (chg 1q / 4q)']; rows = []
-        info = {}; fetch = P.get('info_fetch', True)   # false = only saved Screener pages (each download waits 8 s; VOTE books made the 1 Jan 2027 run time out)
+        info = {}; fetch = P.get('info_fetch', True)   # false = only saved Screener pages (each download waits 8 s)
         for s in target:      # info only — does not change the rule
             try: info[s] = core.pe_eps_info(c, s, fetch)
             except Exception as e: core.log.warning('pe/eps info %s: %s', s, e); info[s] = {}

@@ -41,7 +41,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 150   # month-start runs download many Screener pages; 90 was hit on 1 Jan 2027
+    timeout-minutes: 150   # 90 was hit on 1 Jan 2027 (month-start Screener downloads + slow Google Sheets copies)
     env:
       TZ: Asia/Kolkata
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -95,6 +95,25 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # GROWTH promoter review (promoter_ai.py), only for flagged new buys
         run: |
           if [ "${{ inputs.force }}" = "true" ]; then python run_monthly.py --force; else python run_monthly.py; fi
+
+      # 1 Jan 2027: the run was cut off at its time limit before the last step saved anything. The lists are now saved here first,
+      # and again at the end with the rest. If this step fails, the last step still pushes its commit.
+      - name: Save the lists now (so a later slow step cannot lose them)
+        if: github.event.schedule != '37 4 * * 6'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          git config user.name "nse-engine bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in paper_log*.csv paper_nav*.csv latest_signal*.txt state; do if [ -e "$p" ]; then git add -A "$p"; fi; done
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git commit -m "paper lists $(date +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git fetch --quiet origin "${GITHUB_REF_NAME}" && git rebase --quiet --autostash -X theirs FETCH_HEAD && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "push attempt $i failed, retrying"; sleep $((i * 5))
+          done
+          exit 1
 
       - name: Market monitor (breadth signal, sheet tab, chart, Telegram on signal change)
         id: monitor
