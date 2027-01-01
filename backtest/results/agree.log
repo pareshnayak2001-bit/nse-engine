@@ -1,0 +1,72 @@
+11:30:42 rows 5940028 days 3452
+11:35:30 symbols to fetch 1147 wider extra 0
+11:35:30 to download 1147
+11:35:42 fetched 0 308s
+11:52:27 fetched 100 1313s
+12:13:46 fetched 200 2592s
+12:34:59 fetched 300 3865s
+12:53:20 fetched 400 4966s
+13:12:27 fetched 500 6113s
+13:30:48 fetched 600 7214s
+13:49:26 fetched 700 8332s
+14:07:35 fetched 800 9422s
+14:26:48 fetched 900 10574s
+14:45:40 fetched 1000 11706s
+14:45:40 fetched 1100 11706s
+14:45:40 to download 0
+14:45:52 training rows 86548 11718s
+14:47:25 growth data 877 of 1147 ; negative cash flow ever 563 11811s
+14:47:28 model 2017 rows 9154
+14:47:28 ranked 2017-12-15 11814s
+14:47:32 model 2018 rows 14973
+14:47:41 model 2019 rows 20776
+14:47:41 ranked 2019-01-08 11827s
+14:47:50 model 2020 rows 22796
+14:47:50 ranked 2020-01-17 11836s
+14:48:00 model 2021 rows 26373
+14:48:00 ranked 2021-02-12 11846s
+14:48:14 model 2022 rows 38845
+14:48:15 ranked 2022-02-25 11861s
+14:48:29 model 2023 rows 47223
+14:48:30 ranked 2023-03-01 11876s
+14:48:47 model 2024 rows 57366
+14:48:48 ranked 2024-03-22 11894s
+14:49:07 model 2025 rows 71467
+14:49:09 ranked 2025-03-25 11915s
+14:49:29 model 2026 rows 78671
+14:49:30 ranked 2026-03-30 11936s
+<string>:14: RuntimeWarning: invalid value encountered in scalar divide
+14:49:34 GROWTH 10 (live rule) 11940s
+<string>:14: RuntimeWarning: invalid value encountered in scalar divide
+14:49:35 B1 average rank of 4 11941s
+<string>:14: RuntimeWarning: invalid value encountered in scalar divide
+14:49:35 B2 at least 3 of 4 votes 11941s
+<string>:14: RuntimeWarning: invalid value encountered in scalar divide
+14:49:35 B3 GROWTH rule on the 3-method top 50 11941s
+<string>:14: RuntimeWarning: invalid value encountered in scalar divide
+14:49:36 check: momentum alone, same list 11942s
+<string>:14: RuntimeWarning: invalid value encountered in scalar divide
+14:49:36 check: B1 with 2 random voters 11942s
+<string>:14: RuntimeWarning: invalid value encountered in scalar divide
+14:49:36 check: B2 with 2 random voters 11942s
+<string>:14: RuntimeWarning: invalid value encountered in scalar divide
+14:49:36 check: B3 with 2 random voters 11943s
+<string>:14: RuntimeWarning: invalid value encountered in scalar divide
+14:49:37 for reference: MID 10 11943s
+# Methods voting together vs GROWTH 10 (2018-01-01 to 2026-12-31, after costs and tax)
+
+Rules: lab/COMBINED_TEST.md, fixed first. Profit and sales data for 877 of 1147 stocks. Run 11943s.
+
+| version | %/yr | 2018-20 | 2021-now | worst fall | worst year | stocks found | shared with GROWTH 10 | luck p | years ahead |
+|---|---|---|---|---|---|---|---|---|---|
+| GROWTH 10 (live rule) | 33.3 | 31.0 | 34.2 | -25.1 | -18.4 | 10.0 | 10.0 | 1.00 | 0 of 9 |
+| B1 average rank of 4 | 35.3 | 30.3 | 37.7 | -27.8 | -22.2 | 10.0 | 5.8 | 0.25 | 6 of 9 |
+| B2 at least 3 of 4 votes | 29.2 | 26.6 | 30.3 | -29.4 | -18.0 | 7.7 | 4.6 | 0.91 | 4 of 9 |
+| B3 GROWTH rule on the 3-method top 50 | 33.8 | 29.1 | 35.8 | -28.9 | -23.0 | 10.0 | 7.5 | 0.50 | 5 of 9 |
+| check: momentum alone, same list | 26.0 | 32.3 | 22.9 | -34.4 | -18.9 | 10.0 | 6.7 | 1.00 | 3 of 9 |
+| check: B1 with 2 random voters | 23.2 | 23.3 | 22.9 | -29.0 | -25.9 | 10.0 | 3.8 | 1.00 | 3 of 9 |
+| check: B2 with 2 random voters | 14.2 | 13.4 | 14.6 | -24.9 | -3.8 | 2.6 | 1.5 | 0.97 | 4 of 9 |
+| check: B3 with 2 random voters | 20.9 | 21.0 | 20.6 | -30.3 | -23.2 | 10.0 | 4.8 | 1.00 | 1 of 9 |
+| for reference: MID 10 | 28.7 | 24.6 | 30.6 | -26.5 | -16.9 | 10.0 | 4.3 | 0.86 | 5 of 9 |
+
+Each start-day pair (all, 2018-20, 2021-now, worst fall): {"GROWTH 10 (live rule)": [[34.7, 33.0, 35.3, -26.0], [31.9, 29.1, 33.1, -24.1]], "B1 average rank of 4": [[34.9, 28.6, 37.9, -28.4], [35.7, 32.0, 37.4, -27.2]], "B2 at least 3 of 4 votes": [[28.7, 26.4, 29.5, -28.2], [29.7, 26.8, 31.0, -30.5]], "B3 GROWTH rule on the 3-method top 50": [[35.2, 27.9, 38.6, -29.6], [32.4, 30.4, 33.1, -28.2]], "check: momentum alone, same list": [[25.7, 31.0, 23.1, -34.3], [26.2, 33.6, 22.7, -34.5]], "check: B1 with 2 random voters": [[23.9, 22.6, 24.3, -28.5], [22.5, 24.1, 21.4, -29.6]], "check: B2 with 2 random voters": [[12.0, 12.0, 12.0, -25.8], [16.4, 14.9, 17.2, -24.0]], "check: B3 with 2 random voters": [[21.5, 23.8, 20.1, -26.9], [20.2, 18.2, 21.1, -33.7]], "for reference: MID 10": [[29.7, 26.9, 31.0, -27.1], [27.7, 22.3, 30.3, -25.9]]}
