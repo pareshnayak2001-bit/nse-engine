@@ -725,12 +725,16 @@ def fii_dii_info(c, sym):
     return out
 
 
+_WST = {}
 def weekly_supertrend(c, period=10, mult=3.0):
     """Weekly SuperTrend(period, mult) on split-adjusted NSE High/Low/Close (Wilder ATR, TradingView method), last COMPLETED week only
     (the current week counts once its Friday close is in; after a Friday holiday the week counts from the next run).
     Returns {symbol: {'up': bool, 'level': SuperTrend line, 'week_end': date of that week's last close}}."""
-    X = build_ohlv(c, cal_days=int(c['data'].get('history_days', 600)))
-    return weekly_supertrend_frames(X['Close'], X['High'], X['Low'], period, mult)
+    key = (tuple(sorted(glob.glob(os.path.join(c['data']['path'], 'raw', '*.csv.gz')))[-3:]), period, mult)   # 1 Jan 2027: read the prices once per evening, not once per book
+    if key not in _WST:
+        X = build_ohlv(c, cal_days=int(c['data'].get('history_days', 600)))
+        _WST.clear(); _WST[key] = weekly_supertrend_frames(X['Close'], X['High'], X['Low'], period, mult)
+    return dict(_WST[key])
 
 def weekly_supertrend_frames(C, Hh, Ll, period=10, mult=3.0):
     """weekly_supertrend on daily Close/High/Low frames already loaded (same rules, same output)."""
