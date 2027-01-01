@@ -1,6 +1,7 @@
 """Optional outputs. Secrets come only from environment variables, never from files in this folder.
   Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (portfolio bot); optional TELEGRAM_NEWS_BOT_TOKEN, TELEGRAM_NEWS_CHAT_ID (news bot)
   Google Sheet: GOOGLE_SA_JSON (path to a service-account key file), SHEET_ID (share the sheet with the service account)"""
+import numpy as np
 import os, json, urllib.request, urllib.parse, logging
 log = logging.getLogger('engine')
 
@@ -58,6 +59,10 @@ def telegram(c, text, bot='portfolio', fallback=True, wa=False):
         urllib.request.urlopen(urllib.request.Request(f'https://api.telegram.org/bot{tok}/sendMessage', data=body), timeout=30).read()
     return True
 
+def blank_nan(rows):
+    """Google refuses nan / inf (young listings have no 12-month figures): write an empty cell instead (1 Jan 2027)."""
+    return [['' if isinstance(v, (float, np.floating)) and not np.isfinite(v) else v for v in r] for r in rows]
+
 def sheet(c, header, rows, summary_lines, tab=None):
     if not _on(c, 'sheet', 'GOOGLE_SA_JSON', 'SHEET_ID'): log.info('sheet off; %d rows not written', len(rows)); return False
     path, sid = os.environ.get('GOOGLE_SA_JSON'), os.environ.get('SHEET_ID')
@@ -68,6 +73,7 @@ def sheet(c, header, rows, summary_lines, tab=None):
     try: ws = sh.worksheet(tab)
     except gspread.WorksheetNotFound: ws = sh.add_worksheet(tab, rows=max(200, len(rows) + 20), cols=max(12, len(header)))
     if ws.row_count < len(rows) + 20 or ws.col_count < len(header): ws.resize(rows=max(ws.row_count, len(rows) + 20), cols=max(ws.col_count, len(header)))
+    rows = blank_nan(rows)     # before clear(): a refused write would leave the tab empty
     ws.clear()
     ws.update([[l] for l in summary_lines] + [[]] + [header] + rows, value_input_option='USER_ENTERED')
     return True

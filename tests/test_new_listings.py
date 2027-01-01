@@ -15,6 +15,9 @@ def test_config():
     assert [i for i, p in P.items() if p.get('rebalance')] == ['new10', 'new30']       # real-money books stay monthly
     assert P['new30']['top_n'] == 30 and not P['new30'].get('final')
 
+def test_sheet_cells():
+    r = outputs.blank_nan([[1, 'NSE', float('nan'), np.float64('inf'), None, 2.5]]); assert r == [[1, 'NSE', '', '', None, 2.5]]; json.dumps(r, allow_nan=False)
+
 def test_book():
     """4 young stocks pass: bought at 10% each, one whose weekly trend turns down is sold and not listed again, a fresh one joins on Friday."""
     c = core.cfg(); T = tempfile.mkdtemp(); os.makedirs(T + '/state'); core.HERE = T; core.paper_path = lambda f: os.path.join(T, 'state', f); sent = []
