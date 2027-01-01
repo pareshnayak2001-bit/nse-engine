@@ -1,5 +1,5 @@
 === INFO ===
-Snapshot written 01 Jan 2027 23:16 IST from the nse-engine; prices are NSE closing prices of Fri 01 Jan 2027. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
+Snapshot written 02 Jan 2027 00:11 IST from the nse-engine; prices are NSE closing prices of Fri 01 Jan 2027. Sources: NSE bhavcopy, NSE filings, Screener (fundamentals), Yahoo (macro).
 
 === RULES ===
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).
@@ -97,18 +97,18 @@ MID 10 holdings after the 2027-01-01 close (paper value Rs 964,875, cash Rs 115,
   SANSERA, 2026-12-02, 5003.20, 5403.00, 8.0, 5511.50, -, -, 107667, 1
   SHADOWFAX, 2026-12-02, 312.75, 313.85, 0.4, 335.10, -, -, 100051, not ranked today (fails a rule or outside the mid-cap list)
   SONACOMS, 2026-12-02, 939.15, 1025.30, 9.2, 1034.00, -, -, 108846, 2
-Pending orders from the 2027-01-01 signal (fill at the next trading day's close), stocks share 100%: SONACOMS (rank 2), GREAVESCOT (rank 14), SANSERA (rank 1), ACUTAAS (rank 16), CPPLUS (rank 10), SAILIFE (rank 3), SHILPAMED (rank 4), DIACABS (rank 5), PVRINOX (rank 8), HONASA (rank 9)
+Pending orders from the 2027-01-01 signal (fill at the next trading day's close), stocks share 100%: SONACOMS (rank 2), GREAVESCOT (rank 14), SANSERA (rank 1), ACUTAAS (rank 16), CPPLUS (rank 10), SAILIFE (rank 3), SHILPAMED (rank 4), PVRINOX (rank 8), HONASA (rank 9), NAVINFLUOR (rank 11)
 
 Latest MID 10 signal message (as sent on its date; if its stop % or market rule differ from RULES, RULES is current):
 MID 10 - Calm Trend MID caps (size rank 101-250), top 10, weekly SuperTrend exit — signal 2027-01-01 (trade at the next trading day's close)
 Market filter: 53% of the 500 most-traded stocks above their 200-DMA (under 40% → 50% stocks, under 25% → 0%) → invest 100% in stocks
 Piotroski filter: off; 67 stocks pass the trend rules, 67 after the filter
 Each holding: 10.0% of capital
-Promoter + cash and debt filters (new buys): WELCORP skipped (promoter holding 49.7% → 47.5% (Sep 2026)); SKYGOLD skipped (promoter holding 51.7% → 45.8% (Dec 2026)); GLAND skipped (promoter holding 51.8% → 45.8% (Sep 2026)); URBANCO skipped (promoter holding 19.0% → 17.2% (Nov 2026)); AEGISLOG skipped (promoter holding 58.1% → 53.7% (Nov 2026)); PTCIL skipped (promoter holding 59.7% → 56.5% (Oct 2026)); PERSISTENT skipped (promoter holding 30.3% → 28.8% (Oct 2026)); PPLPHARMA skipped (promoters net sold 7.43% in 90 days)
+Promoter + cash and debt filters (new buys): WELCORP skipped (promoter holding 49.7% → 47.5% (Sep 2026)); SKYGOLD skipped (promoter holding 51.7% → 45.8% (Dec 2026)); GLAND skipped (promoter holding 51.8% → 45.8% (Sep 2026)); URBANCO skipped (promoter holding 19.0% → 17.2% (Nov 2026)); AEGISLOG skipped (promoter holding 58.1% → 53.7% (Nov 2026)); PTCIL skipped (promoter holding 59.7% → 56.5% (Oct 2026)); PERSISTENT skipped (promoter holding 30.3% → 28.8% (Oct 2026)); PPLPHARMA skipped (promoters net sold 7.43% in 90 days); DIACABS skipped (weak cash and high debt: operations used ₹80 Cr last year, net worth below zero)
 Paper since 2026-12-02: -3.5% vs NIFTY 500 -1.8%, Momentum 30 -3.1%
 
 SELL (2): BOSCHLTD, SHADOWFAX
-BUY (4): SHILPAMED, DIACABS, PVRINOX, HONASA
+BUY (4): SHILPAMED, PVRINOX, HONASA, NAVINFLUOR
 HOLD (6): SANSERA, SONACOMS, SAILIFE, CPPLUS, GREAVESCOT, ACUTAAS
 
 Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
@@ -119,9 +119,9 @@ Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5
 10  CPPLUS  4495.1  26.0  181.0  44.0  5  83.0  EPS4:No (2)  PE:94 vs 94 (-1%)
 3  SAILIFE  2116.8  70.0  132.0  37.0  8  160.0  EPS4:Yes (5)  PE:123 vs 80 (+54%) ⚠ stretched
 4  SHILPAMED  936.35  64.0  183.0  45.0  6  66.0  EPS4:Yes (14)  PE:57 vs 77 (-25%)
-5  DIACABS  374.5  79.0  161.0  49.0  7  67.0  EPS4:Yes (6)  PE:81 vs 126 (-36%)
 8  PVRINOX  1607.6  64.0  54.0  33.0  8  83.0  EPS4:Yes (8)  PE:33 vs 40 (-19%)
 9  HONASA  604.8  30.0  127.0  34.0  6  64.0  EPS4:Yes (6)  PE:69 vs 103 (-33%)
+11  NAVINFLUOR  11189.0  48.0  90.0  36.0  8  170.0  EPS4:No (2)  PE:66 vs 69 (-5%)
 
 Mechanical output of a backtested rule for paper trading — not investment advice.
 
