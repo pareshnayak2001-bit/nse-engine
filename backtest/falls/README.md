@@ -27,4 +27,4 @@ Rules and pass mark were fixed first (`RULES.md`); 37 ideas were run. After cost
 
 Limits: GROWTH 10 cannot be tested before 2017. The results-day exit, promoter filter and tax hold are left out for every version. Gold has no price after 4 Dec 2026 in the data. In `results/mid26.csv`, NIFTY before Sep 2007 is SENSEX and the midcap index is the 500 most-traded shares.
 
-Run: lab steps to `feats.py`, moreways steps to `test.py`, then `feats_daily.py` (LAB_DIR, DAILY_DIR), `gfetch.py`, `ev5.py`, and with LAB_DIR = the daily folder `mid26.py`, `own.py`, `midcap.py`, `split.py`, `final.py`, `early.py`. Needs `../mlstop` from branch claude/project-thread-x9rvb0.
+Run: lab steps to `feats.py`, moreways steps to `test.py`, then `feats_daily.py` (LAB_DIR, DAILY_DIR), `gfetch.py`, `ev5.py`, and with LAB_DIR = the daily folder `mid26.py`, `own.py`, `midcap.py`, `split.py`, `final.py`, `early.py`. `../mlstop` is copied unchanged from branch claude/project-thread-x9rvb0.
