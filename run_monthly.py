@@ -187,7 +187,8 @@ def write_live_app(c=None):
         for s, u in sorted((st.get('units') or {}).items()):
             d, px = ent.get(s, ((st.get('bought') or {}).get(s) or '', None))
             rows.append({'sym': s, 'key': keys.get(s), 'units': float(u), 'entry': px, 'since': d,
-                         'exit': num((st.get('exit_level') or {}).get(s)), 'peak': num((st.get('peak') or {}).get(s))})
+                         'exit': num((st.get('exit_level') or {}).get(s)), 'peak': num((st.get('peak') or {}).get(s)),
+                         **({'small': ((st.get('size_rank') or {}).get(s) or 0) > P['small_day_fall_exit']['rank_over'], 'fell': (st.get('fall_sell') or {}).get(s)} if P.get('small_day_fall_exit') else {})})
         # 17 Dec 2026 (PARESH, pro-practice gaps): the real-money books' own fills of the last 120 days, so the app can compare
         # PARESH's Zerodha prices with the price the system assumed (🎯 Fills check). [exec date, symbol, BUY/SELL, price]
         fills, sigs = [], []   # sigs (30 Dec 2026, 🎯 Rule score): the same with the rule exits, X = weekly SuperTrend / results-day exit, last 400 days
@@ -223,6 +224,8 @@ def write_live_app(c=None):
                if g in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP[g], 'holdings.json')))],
              # 30 Dec 2026 backtest on 2000-2026 (backtest/lab): paper only
              *([port('power8', 'POWER 8', 'Mid + small caps, top 8 by momentum + holders in profit (price vs the average price paid over a year) · keep while top 24 · exits: weekly SuperTrend, breadth + crash rule with gold · paper only')] if 'power8' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['power8'], 'holdings.json'))) else []),
+             # 2 Jan 2027 (PARESH: smaller companies with their own exit; backtest/sizeexit): paper only
+             *([port('mid400', 'MID 10 WIDE', 'MID 10 reaching smaller companies (size rank 101-400, price from ₹20), top 10 · keep while top 20 · exits: weekly SuperTrend, and smaller shares (rank 251+) also after a 10% one-day fall · breadth + crash rule with gold · paper only')] if 'mid400' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['mid400'], 'holdings.json'))) else []),
              # 1 Jan 2027 (PARESH): three methods averaged (vote3.py), paper only
              *([port('vote10', 'VOTE 10', 'Mid + small caps, top 10 by the average rank of three methods: momentum, holders in profit and the ranking model · keep while top 20 · exits: weekly SuperTrend, breadth + crash rule with gold · paper only')] if 'vote10' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['vote10'], 'holdings.json'))) else []),
              *[port(f'vote{n}', f'VOTE {n}', f'Same as VOTE 10 with {n} stocks (keep while top {2 * n}) · paper only') for n in (20, 30) if f'vote{n}' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP[f'vote{n}'], 'holdings.json')))],
@@ -388,6 +391,8 @@ def run_portfolio(c, a, F, I, t, P):
         old_peak = st.get('peak', {})
         st['peak'] = {s: max(float(old_peak.get(s, 0) or 0), float(px.get(s))) if s in units and s in old_peak else float(px.get(s) if pd.notna(px.get(s)) else p['last'].get(s))
                       for s in new_units}
+        if P.get('small_day_fall_exit'):   # size rank on the day a share was picked; it stays with the holding, so its exit rule does not change midway
+            st['size_rank'] = {s: (st.get('size_rank') or {}).get(s) if s in units else (p.get('size_rank') or {}).get(s) for s in new_units}
         st['bought'] = {s: str(t.date()) for s in new_units if s not in units} | {s: st.get('bought', {}).get(s, '') for s in new_units if s in units}
         if not st['start']:
             st['start'] = str(t.date()); st['bench0'] = {k: float(I[k].dropna().iloc[-1]) for k in ['NIFTY500', 'MOM30'] if k in I and I[k].notna().any()}
@@ -443,6 +448,30 @@ def run_portfolio(c, a, F, I, t, P):
                 try: say(c, P, msg)
                 except Exception as e: core.log.error('telegram failed: %s', e)
         except Exception as e: core.log.exception('[%s] results exit failed: %s', P.get('id'), e)
+    # 1d) smaller shares only (2 Jan 2027, MID 10 WIDE, paper; backtest/sizeexit): a share picked at a size rank above rank_over that falls
+    #     `fall` or more in one day is sold at the next day's close (later if it is locked at its lower limit or not traded); cash waits
+    sf = P.get('small_day_fall_exit') or {}
+    if sf and st['units']:
+        try:
+            i = F['C'].index.get_loc(t); pv = F['C'].iloc[i - 1]; due = {s: d for s, d in (st.get('fall_sell') or {}).items() if s in st['units']}; stops = []
+            if any(d < str(t.date()) for d in due.values()):
+                X = core.build_ohlv(c, cal_days=20); hi, lo = (X[k].loc[t] if t in X[k].index else pd.Series(dtype=float) for k in ('High', 'Low'))
+                for s in [s for s, d in due.items() if d < str(t.date())]:
+                    cl = px.get(s)
+                    if pd.isna(cl) or pd.isna(hi.get(s)) or (hi[s] == lo[s] and float(cl) < float(pv[s])): core.log.info('[%s] %s: no buyers on %s, sale waits', P.get('id'), s, t.date()); continue
+                    u = st['units'].pop(s); st['cash'] += u * float(cl) * (1 - cost); due.pop(s); st.get('peak', {}).pop(s, None); (st.get('exit_level') or {}).pop(s, None)
+                    st.setdefault('stopped', []).append(s)
+                    stops.append({'signal_date': '', 'exec_date': t.date(), 'symbol': s, 'action': f"EXIT-SELL (smaller share fell {100 * float(sf['fall']):g}%+ in a day)",
+                                  'exec_price': round(float(cl), 2), 'weight_%': 0, 'value_rs': round(u * float(cl), 0), 'rank': '', 'fscore': ''})
+            for s in st['units']:
+                if s in due or st.get('bought', {}).get(s) == str(t.date()) or ((st.get('size_rank') or {}).get(s) or 0) <= sf['rank_over'] or pd.isna(px.get(s)) or pd.isna(pv.get(s)): continue
+                if float(px[s]) < float(pv[s]) * (1 - float(sf['fall'])): due[s] = str(t.date()); core.log.info('[%s] %s fell %.1f%% today: sold at the next close', P.get('id'), s, 100 * (1 - float(px[s]) / float(pv[s])))
+            st['fall_sell'] = due
+            if stops:
+                append_csv(logp, pd.DataFrame(stops)); msg = f"{label(P)}: smaller share sold after a big one-day fall: " + ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops); core.log.info(msg)
+                try: say(c, P, msg)
+                except Exception as e: core.log.error('telegram failed: %s', e)
+        except Exception as e: core.log.exception('[%s] one-day-fall exit failed: %s', P.get('id'), e)
     if ts and st['units']:
         stops, peaks = [], st.setdefault('peak', {})
         for s in list(st['units']):
@@ -627,6 +656,7 @@ def make_signal(c, F, t, P, st, navp):
         told = (st.get('pending') or {}).get('signal_date') == str(t.date()) and (st['pending'] or {}).get('target') == target   # a second run on the same evening
         st['pending'] = {'signal_date': str(t.date()), 'target': target, 'exposure': expo, 'ranks': {s: ranks.get(s, '') for s in target},
                          'fscores': {s: (None if pd.isna(fs.get(s, np.nan)) else int(fs[s])) for s in target}, 'last': {s: float(px[s]) for s in set(target) | held if pd.notna(px.get(s))}}
+        if P.get('small_day_fall_exit'): sz = core.size_ranks(F, t, c, P); st['pending']['size_rank'] = {s: int(sz[s]) for s in target if s in sz.index}
         n50, d200 = F['nifty'].loc[t], F['nifty_dma200'].loc[t]
         nav = pd.read_csv(navp).iloc[-1].to_dict() if os.path.exists(navp) else None
         lines = [f'{P.get("name", "NSE Calm Trend Momentum")} — signal {t.date()} (trade at the next trading day\'s close)',

@@ -245,17 +245,22 @@ def features(A, TV, I):
 
 def z(s): s = s.replace([np.inf, -np.inf], np.nan); return (s - s.mean()) / s.std()
 
+def size_ranks(F, t, c, p=None):
+    """Size rank on day t (1 = most traded, 20-day median traded value) among the stocks a portfolio may rank: price floor
+    (rule.min_price, or the portfolio's own min_price), a year of prices, liquidity floor."""
+    R = c['rule']; p = p or {}; rfloor = p.get('size_rank_floor_cr', p.get('min_turnover_cr', R['min_turnover_cr']))      # size ranks can be taken among a wider set (e.g. >= Rs 1 Cr), then the floor applied
+    el = (F['C'].loc[t] >= p.get('min_price', R['min_price'])) & (F['n'].loc[t] >= 250) & F['r12m'].loc[t].notna() & (F['adv'].loc[t] >= rfloor * 1e7)
+    return F['adv'].loc[t][el].rank(ascending=False, method='first')
+
 def momentum_scores(F, t, c, p=None):
     """p = one entry of config 'portfolios' (optional): its own liquidity floor and size bucket
     (size_rank [lo, hi] = rank by 20-day median traded value among eligible stocks; 1-100 ~ large, 101-250 ~ mid, 251-500 ~ small)."""
     R = c['rule']; p = p or {}
     floor = p.get('min_turnover_cr', R['min_turnover_cr'])
-    rfloor = p.get('size_rank_floor_cr', floor)      # size ranks can be taken among a wider set (e.g. >= Rs 1 Cr), then the floor applied
-    base = (F['C'].loc[t] >= R['min_price']) & (F['n'].loc[t] >= 250) & F['r12m'].loc[t].notna()
-    el = base & (F['adv'].loc[t] >= rfloor * 1e7)
+    base = (F['C'].loc[t] >= p.get('min_price', R['min_price'])) & (F['n'].loc[t] >= 250) & F['r12m'].loc[t].notna()
+    rk = size_ranks(F, t, c, p); el = pd.Series(F['C'].columns.isin(rk.index), index=F['C'].columns)
     if p.get('size_rank'):
-        lo, hi = p['size_rank']; rk = F['adv'].loc[t][el].rank(ascending=False, method='first')
-        el = el & el.index.isin(rk[(rk >= lo) & (rk <= hi)].index)
+        lo, hi = p['size_rank']; el = el & el.index.isin(rk[(rk >= lo) & (rk <= hi)].index)
     el = el & (F['adv'].loc[t] >= floor * 1e7)
     v = F['vol'].loc[t][el]; C = F['C'].loc[t][el]
     s = (z(F['r6m'].loc[t][el] / v) + z(F['r12m'].loc[t][el] / v)) / 2       # NSE Momentum Index method

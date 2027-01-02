@@ -1,0 +1,18 @@
+2026-12-01 NELCAST price 144, Rs 4.5 Cr, size rank 951, swing 0.575 | MID live no, MID Rs 20 no, GROWTH top 50, live no, GROWTH top 50, Rs 20 no, 101-1000, Rs 20, 1 Cr no, same, no wildest-10% cut 308 | swing limit MID 0.515 GROWTH 0.531
+2026-12-01 SYNCOMF price 28, Rs 27.8 Cr, size rank 432, swing 0.518 | MID live no, MID Rs 20 no, GROWTH top 50, live no, GROWTH top 50, Rs 20 36, 101-1000, Rs 20, 1 Cr 54, same, no wildest-10% cut 62 | swing limit MID 0.515 GROWTH 0.531
+   MID live [np.str_('SBC'), np.str_('TFCILTD'), np.str_('SANSERA'), np.str_('WELCORP'), np.str_('SAILIFE'), np.str_('WELSPUNLIV'), np.str_('SONACOMS'), np.str_('CPPLUS'), np.str_('GLAND'), np.str_('PVRINOX'), np.str_('GREAVESCOT'), np.str_('BOSCHLTD')]
+   MID Rs 20 [np.str_('SBC'), np.str_('TFCILTD'), np.str_('SANSERA'), np.str_('WELCORP'), np.str_('SAILIFE'), np.str_('WELSPUNLIV'), np.str_('SONACOMS'), np.str_('GLAND'), np.str_('PVRINOX'), np.str_('GREAVESCOT'), np.str_('ACUTAAS'), np.str_('BOSCHLTD')]
+2026-12-15 NELCAST price 203, Rs 18.2 Cr, size rank 527, swing 0.598 | MID live no, MID Rs 20 no, GROWTH top 50, live no, GROWTH top 50, Rs 20 no, 101-1000, Rs 20, 1 Cr no, same, no wildest-10% cut 133 | swing limit MID 0.526 GROWTH 0.537
+2026-12-15 SYNCOMF price 30, Rs 77.5 Cr, size rank 239, swing 0.542 | MID live no, MID Rs 20 no, GROWTH top 50, live no, GROWTH top 50, Rs 20 28, 101-1000, Rs 20, 1 Cr 38, same, no wildest-10% cut 46 | swing limit MID 0.526 GROWTH 0.537
+   MID live [np.str_('SBC'), np.str_('SANSERA'), np.str_('TFCILTD'), np.str_('DIACABS'), np.str_('SAILIFE'), np.str_('SONACOMS'), np.str_('WELSPUNLIV'), np.str_('WELCORP'), np.str_('PVRINOX'), np.str_('SKYGOLD'), np.str_('GLAND'), np.str_('GREAVESCOT')]
+   MID Rs 20 [np.str_('SBC'), np.str_('SANSERA'), np.str_('TFCILTD'), np.str_('DIACABS'), np.str_('SAILIFE'), np.str_('SONACOMS'), np.str_('WELSPUNLIV'), np.str_('WELCORP'), np.str_('SKYGOLD'), np.str_('PVRINOX'), np.str_('GLAND'), np.str_('GREAVESCOT')]
+2027-01-01 NELCAST price 218, Rs 22.0 Cr, size rank 456, swing 0.631 | MID live no, MID Rs 20 no, GROWTH top 50, live no, GROWTH top 50, Rs 20 no, 101-1000, Rs 20, 1 Cr no, same, no wildest-10% cut 77 | swing limit MID 0.526 GROWTH 0.541
+2027-01-01 SYNCOMF price 31, Rs 83.7 Cr, size rank 216, swing 0.574 | MID live no, MID Rs 20 no, GROWTH top 50, live no, GROWTH top 50, Rs 20 no, 101-1000, Rs 20, 1 Cr no, same, no wildest-10% cut 25 | swing limit MID 0.526 GROWTH 0.541
+   MID live [np.str_('SANSERA'), np.str_('SONACOMS'), np.str_('SAILIFE'), np.str_('SHILPAMED'), np.str_('DIACABS'), np.str_('WELCORP'), np.str_('SKYGOLD'), np.str_('PVRINOX'), np.str_('HONASA'), np.str_('CPPLUS'), np.str_('NAVINFLUOR'), np.str_('GLAND')]
+   MID Rs 20 [np.str_('SANSERA'), np.str_('SONACOMS'), np.str_('SAILIFE'), np.str_('SHILPAMED'), np.str_('DIACABS'), np.str_('WELCORP'), np.str_('SKYGOLD'), np.str_('PVRINOX'), np.str_('CPPLUS'), np.str_('NAVINFLUOR'), np.str_('GLAND'), np.str_('PPLPHARMA')]
+share of top-10 places under the old price floor: {2000: 4, 2001: 10, 2002: 4, 2003: 11, 2004: 1, 2005: 1, 2006: 0, 2007: 0, 2008: 0, 2009: 1, 2010: 0, 2011: 0, 2012: 0, 2013: 1, 2014: 6, 2015: 1, 2016: 5, 2017: 0, 2018: 0, 2019: 0, 2020: 1, 2021: 2, 2022: 1, 2023: 5, 2024: 0, 2025: 2, 2026: 0, 2027: 0}
+no wildest-10% cut (extra, not in RULES.md)
+MID live 23.5 20.9 26.0 -40.2
+MID no cut 22.1 22.5 21.8 -48.4
+MID Rs 20 no cut 22.5 23.4 21.7 -44.7
+101-500 no cut 22.2 22.5 21.9 -50.6
