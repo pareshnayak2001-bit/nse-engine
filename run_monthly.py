@@ -235,6 +235,11 @@ def write_live_app(c=None):
         np9 = nitin_book.app_port(keys)
         if np9: ports.append(np9)
     except Exception as e: core.log.warning('nitin9 port: %s', e)
+    try:      # 📣 RESULTS JUMP 10 paper book (results_book.py refreshes it again after its own evening step)
+        import results_book
+        rj = results_book.app_port(keys)
+        if rj: ports.append(rj)
+    except Exception as e: core.log.warning('results10 port: %s', e)
     gk = keys.get('GOLDBEES')
     mood = {}
     try:

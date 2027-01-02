@@ -1,0 +1,37 @@
+pattern,exit,all,h1,h2,fall,trades,win
+"VCP: bought inside the tight base, no breakout yet",stop + run,9.6,9.7,9.6,-41.4,146.6,34.7
+Big day: +8% or more on 5 times normal volume,stop + run,9.5,8.0,11.1,-50.7,98.5,37.9
+"VCP: tight ranges near the high, then breakout on volume",stop + run,8.1,7.1,9.1,-27.0,69.6,41.1
+Weekly SuperTrend turns up,stop + run,6.4,6.4,6.5,-49.7,76.9,36.1
+"VCP: same, any volume",stop + run,7.6,5.2,10.1,-37.4,82.4,39.8
+"Gap up 4%+ that holds, 3 times volume",stop + run,5.4,4.4,6.5,-51.7,58.3,37.4
+"VCP: bought inside the tight base, no breakout yet",10 sessions,4.6,4.0,5.2,-53.6,195.5,48.5
+"Gap up 4%+ that holds, 3 times volume",10 sessions,-0.3,2.8,-3.2,-53.9,78.6,43.8
+"VCP: tight ranges near the high, then breakout on volume",10 sessions,5.5,2.5,8.6,-25.2,101.4,47.8
+New 52-week high after a 3-month base,stop + run,2.0,2.2,1.9,-51.0,97.7,38.5
+Big day: +8% or more on 5 times normal volume,10 sessions,5.9,1.7,10.2,-49.5,165.2,46.0
+"VCP: same, any volume",10 sessions,3.4,1.2,5.7,-40.7,127.8,47.8
+Weekly SuperTrend turns up,10 sessions,0.5,0.9,0.0,-50.1,112.6,45.3
+Bounce off the 50-day average in a strong share,stop + run,2.7,0.8,4.7,-60.6,140.3,38.7
+V recovery in a long-term uptrend share,stop + run,3.6,-0.1,7.5,-85.8,130.2,38.4
+Hammer at a 20-day low in an uptrend,stop + run,-1.0,-1.1,-0.9,-73.6,143.5,37.3
+New 52-week high after a 3-month base,10 sessions,-0.8,-1.4,-0.2,-61.0,174.7,47.1
+"Panic day reversal: -15% in 5 days, then closes near its high on volume",10 sessions,-5.3,-1.4,-9.0,-77.0,57.9,43.3
+"Back above the 50-day average, strong share",stop + run,1.1,-1.5,3.7,-66.1,138.1,36.7
+"V recovery: fell 20%+, up 10%+ from a low made in the last 10 days",stop + run,0.9,-1.8,3.6,-90.6,144.5,37.7
+"Deep V: fell 35%+, up 15%+ from the low",stop + run,-8.1,-2.6,-13.2,-93.2,105.1,36.6
+Hammer at a 20-day low in an uptrend,10 sessions,-5.0,-2.8,-7.1,-81.9,151.3,46.6
+"Double bottom: second low within 3%, closes above the middle peak",stop + run,0.7,-3.5,5.0,-70.8,119.5,37.6
+Bounce off the 50-day average in a strong share,10 sessions,-4.1,-5.3,-3.0,-81.4,207.7,46.0
+Oversold (RSI under 30) turns up,stop + run,-5.5,-6.3,-4.7,-80.8,148.2,35.8
+"Undercut and rally: breaks the 20-day low, closes back above",stop + run,-5.6,-6.7,-4.5,-89.8,187.7,34.6
+"Panic day reversal: -15% in 5 days, then closes near its high on volume",stop + run,-7.8,-6.8,-8.8,-84.6,59.9,36.2
+"Back above the 50-day average, strong share",10 sessions,-6.3,-8.7,-3.9,-90.4,198.3,45.0
+"Double bottom: second low within 3%, closes above the middle peak",10 sessions,-7.1,-10.7,-3.4,-87.6,205.2,45.4
+Oversold (RSI under 30) turns up,10 sessions,-10.0,-11.2,-8.9,-91.8,149.5,46.7
+"Undercut and rally: breaks the 20-day low, closes back above",10 sessions,-7.9,-11.4,-4.3,-93.3,201.3,46.3
+"Deep V: fell 35%+, up 15%+ from the low",10 sessions,-15.8,-11.9,-19.6,-98.6,142.4,42.2
+V recovery in a long-term uptrend share,10 sessions,-9.2,-13.8,-4.3,-93.4,218.4,44.2
+Back above the 200-day average,10 sessions,-15.8,-13.8,-17.7,-98.0,191.4,42.2
+Back above the 200-day average,stop + run,-10.9,-14.4,-7.4,-93.7,123.8,34.5
+"V recovery: fell 20%+, up 10%+ from a low made in the last 10 days",10 sessions,-16.7,-19.7,-13.7,-98.5,243.2,43.9
