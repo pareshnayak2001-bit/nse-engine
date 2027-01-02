@@ -528,16 +528,21 @@ def growth_series(c, sym, max_age_days=6):
     """TTM EPS and TTM sales history from Screener's chart data (public, no login), each point dated when the result was
     published. Returns {'eps': [(date, v)], 'sales': [(date, v)]} (empty lists if unknown). Cached in data/screener."""
     cp = os.path.join(c['data']['path'], 'screener', sym + '.growth.json')
-    if not os.path.exists(cp) or time.time() - os.path.getmtime(cp) > max_age_days * 86400:
+    fresh = False
+    if os.path.exists(cp):
+        try: old = json.load(open(cp))
+        except Exception: old = {}
+        fresh = time.time() - os.path.getmtime(cp) <= (max_age_days if old.get('eps') else 0.5) * 86400   # an empty answer is asked again the next day
+    if not fresh:
         out = {'eps': [], 'sales': []}
         try:
             html = _screener_page(c, sym)
             m = re.search(r'data-company-id="(\d+)"', html)
             if m:
                 for key, q, metric in [('eps', 'Price+to+Earning-Median+PE-EPS', 'EPS'), ('sales', 'Market+Cap+to+Sales-Median+Market+Cap+to+Sales-Sales', 'Sales')]:
-                    for cflag in ['true', 'false']:
+                    for cflag in ['&consolidated=true', '']:   # '' = standalone; Screener answers consolidated=false with an empty list (2 Jan 2027)
                         time.sleep(c['data'].get('screener_gap_seconds', 8))
-                        try: j = json.loads(http_get(f'https://www.screener.in/api/company/{m.group(1)}/chart/?q={q}&days=1825&consolidated={cflag}', tries=3, backoff=20) or b'{}')
+                        try: j = json.loads(http_get(f'https://www.screener.in/api/company/{m.group(1)}/chart/?q={q}&days=1825{cflag}', tries=3, backoff=20) or b'{}')
                         except Exception: j = {}
                         for d in j.get('datasets', []):
                             if d.get('metric') == metric or (key == 'sales' and d.get('metric') not in ('Market Cap to Sales',) and 'Median' not in str(d.get('label', ''))):
@@ -690,13 +695,13 @@ def pe_eps_info(c, sym, fetch=True):
         m = re.search(r'data-company-id="(\d+)"', html)
         if not m: return {}
         j = None
-        for cflag in ['true', 'false']:
+        for cflag in ['&consolidated=true', '']:   # '' = standalone; Screener answers consolidated=false with an empty list (2 Jan 2027)
             time.sleep(c['data'].get('screener_gap_seconds', 8))
             try:
-                raw = http_get(f'https://www.screener.in/api/company/{m.group(1)}/chart/?q=Price+to+Earning-Median+PE-EPS&days=1825&consolidated={cflag}', tries=3, backoff=20)
+                raw = http_get(f'https://www.screener.in/api/company/{m.group(1)}/chart/?q=Price+to+Earning-Median+PE-EPS&days=1825{cflag}', tries=3, backoff=20)
                 j = json.loads(raw) if raw else None
             except Exception: j = None
-            if j and j.get('datasets'): break
+            if any(d.get('values') for d in (j or {}).get('datasets', [])): break
         if not j: return {}
         json.dump(j, open(cp, 'w'))
     j = json.load(open(cp)); out = {}
