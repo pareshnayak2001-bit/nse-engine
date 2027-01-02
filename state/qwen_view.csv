@@ -1,31 +1,29 @@
 date,rank,symbol,why,price,model,on
-2026-12-24,1,ACE,"Quality 97, ROCE 32%, D/E 0.07, P/E 35, EPS growth 22%, cash/profit 1.10, RS 80",1323.2,qwen/qwen4-35b-a3b,paper q30 · ⚖️ BUY verdict · 💎 Strong
-2026-12-24,2,MCX,"Quality 98, ROCE 71%, zero debt, EPS growth 158%, cash/profit 2.24, RS 88",3940.0,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict · 🌱 Growth · 💎 Strong
-2026-12-24,3,BSE,"Quality 95, ROCE 60%, zero debt, EPS growth 70%, cash/profit 1.34, RS 83",4251.0,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict · 💎 Strong
-2026-12-24,4,IGIL,"Quality 94, ROCE 69%, D/E 0.09, P/E 30, EPS growth 30%, cash/profit 0.90",465.05,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict · 🌱 Growth · 💎 Strong
-2026-12-24,5,HAL,"Quality 90, ROCE 32%, zero debt, P/E 39, cash/profit 1.31, RS 80, mcap 3.7L cr",5678.0,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict
-2026-12-24,6,CORONA,"Quality 93, ROCE 33%, D/E 0.14, P/E 74, EPS growth 18%, cash/profit 1.36",2613.0,qwen/qwen4-35b-a3b,Top 150 · paper growth30 · paper new10 · ⚖️ BUY verdict
-2026-12-24,7,ANANDRATHI,"Quality 84, ROCE 59%, D/E 0.05, P/E 93, EPS growth 32%, cash/profit 0.87",2480.0,qwen/qwen4-35b-a3b,Top 150 · next in line · paper growth20 · paper growth30 · paper midsmall · paper q10 · paper q30 · ⚖️ BUY verdict · 🌱 Growth
-2026-12-24,8,LTTS,"Quality 94, ROCE 27%, D/E 0.08, P/E 34, EPS growth 20%, cash/profit 1.15",4543.8,qwen/qwen4-35b-a3b,⚖️ BUY verdict
-2026-12-24,9,QPOWER,"ROCE 32%, D/E 0.07, P/E 95, EPS growth 83%, 3yr sales 55%, quality 79",1694.6,qwen/qwen4-35b-a3b,⚖️ BUY verdict · 🌱 Growth
-2026-12-24,10,AARTIDRUGS,"P/E 21, EPS growth 15%, q sales +26%, cash/profit 1.60, RS 85, quality 60",539.5,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict
-2026-12-24,11,APLLTD,"P/E 25, EPS growth 33%, q sales +36%, cash/profit 0.90, RS 89, quality 71",1176.0,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict · 🌱 Growth
-2026-12-24,12,SHAILY,"Quality 91, ROCE 29%, D/E 0.22, P/E 95, EPS growth 28%, cash/profit 1.34",3868.3,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict · 💎 Strong
-2026-12-24,13,COFORGE,"Quality 90, ROCE 24%, P/E 48, EPS growth 45%, cash/profit 1.12, RS 85",2180.0,qwen/qwen4-35b-a3b,⚖️ BUY verdict · 🌱 Growth · 💎 Strong
-2026-12-24,14,BOSCHLTD,"Quality 88, ROCE 22%, D/E 0.03, P/E 66, cash/profit 0.80, RS 88",2900.0,qwen/qwen4-35b-a3b,Top 150 · paper mid · paper mid10 · paper mid10b · paper q30
-2026-12-24,15,NAVINFLUOR,"Quality 86, ROCE 21%, P/E 68, EPS growth 100%, cash/profit 1.81, RS 93",12005.0,qwen/qwen4-35b-a3b,Top 150 · next in line · ⚖️ BUY verdict · 🌱 Growth
-2026-12-24,16,KALYANKJIL,"Quality 84, ROCE 21%, P/E 48, EPS growth 72%, cash/profit 1.45, RS 91",717.3,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict · 🌱 Growth
-2026-12-24,17,MINDACORP,"Quality 80, P/E 44, EPS growth 110%, promoter +1.1pts, cash/profit 1.79",815.9,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict
-2026-12-24,18,GLENMARK,"ROCE 40%, D/E 0.13, P/E 45, EPS growth 44%, cash/profit 2.41, RS 89",3292.8,qwen/qwen4-35b-a3b,Top 150 · next in line · ⚖️ BUY verdict
-2026-12-24,19,SHARDAMOTR,"Quality 88, ROCE 34%, D/E 0.04, P/E 18, q sales +54%, cash/profit 1.05",1123.1,qwen/qwen4-35b-a3b,Top 150
-2026-12-24,20,HONASA,"Quality 76, ROCE 19%, D/E 0.09, P/E 65, EPS growth 114%, cash/profit 1.24",575.35,qwen/qwen4-35b-a3b,Top 150 · next in line · paper q30 · ⚖️ BUY verdict · 🌱 Growth
-2026-12-24,21,LUMAXTECH,"Quality 86, ROCE 21%, P/E 48, EPS growth 71%, cash/profit 1.38, RS 88",2594.8,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict · 🌱 Growth
-2026-12-24,22,VIJAYA,"Quality 95, ROCE 20%, P/E 80, EPS growth 34%, cash/profit 1.55, RS 83",1608.1,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict
-2026-12-24,23,DHOOTTRANS,"Quality 87, ROCE 24%, D/E 0.09, P/E 88, EPS growth 33%, cash/profit 1.31",1913.9,qwen/qwen4-35b-a3b,⚖️ BUY verdict · 💎 Strong
-2026-12-24,24,SONACOMS,"Quality 77, D/E 0.10, P/E 79, EPS growth 22%, cash/profit 1.22, RS 91",973.95,qwen/qwen4-35b-a3b,Top 150 · next in line · paper growth30 · paper mid · paper mid10 · paper mid10b · paper midsmall · paper q30 · ⚖️ BUY verdict
-2026-12-24,25,AEROFLEX,"Quality 85, ROCE 19%, D/E 0.05, P/E 74, EPS growth 84%, q profit +164%",531.1,qwen/qwen4-35b-a3b,⚖️ BUY verdict · 🌱 Growth
-2026-12-24,26,AKUMS,"P/E 39, D/E 0.03, EPS growth 15%, q profit +167%, cash/profit 3.57, RS 93",960.8,qwen/qwen4-35b-a3b,Top 150 · next in line · paper growth30 · paper q30 · ⚖️ BUY verdict
-2026-12-24,27,DIVISLAB,"Quality 85, ROCE 22%, zero debt, P/E 98, EPS growth 35%, RS 95, mcap 3.4L cr",12929.0,qwen/qwen4-35b-a3b,Top 150 · next in line · ⚖️ BUY verdict · 🌱 Growth
-2026-12-24,28,FORCEMOT,"Quality 85, ROCE 36%, zero debt, P/E 32, 3yr profit growth 221%, RS 88",26525.0,qwen/qwen4-35b-a3b,Top 150
-2026-12-24,29,SAILIFE,"Quality 86, ROCE 20%, P/E 117, EPS growth 29%, cash/profit 1.80, RS 97",2250.6,qwen/qwen4-35b-a3b,Top 150 · next in line · paper growth20 · paper growth30 · paper mid · paper mid10 · paper mid10b · paper midsmall · paper q10 · paper q30
-2026-12-24,30,NEULANDLAB,"Quality 87, ROCE 26%, D/E 0.17, P/E 67, EPS growth 88%, cash/profit 1.00",23675.0,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict
+2027-01-01,1,ACE,"Quality 97, ROCE 32%, D/E 0.07, P/E 35, profit +82% QoQ, cash/profit 1.10, RS 83",1335.1,qwen/qwen4-35b-a3b,paper q30 · ⚖️ BUY verdict · 💎 Strong
+2027-01-01,2,MCX,"Quality 98, ROCE 71%, zero debt, P/E 56, EPS +158%, cash/profit 2.24, RS 89",4023.0,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict · 🌱 Growth · 💎 Strong
+2027-01-01,3,BSE,"Quality 95, ROCE 60%, zero debt, P/E 57, profit 3yr +126%, cash/profit 1.34, RS 84",4170.0,qwen/qwen4-35b-a3b,⚖️ BUY verdict · 💎 Strong
+2027-01-01,4,COFORGE,"Quality 90, ROCE 24%, P/E 48, EPS +45%, sales +54% QoQ, cash/profit 1.12, RS 90",2271.2,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict · 🌱 Growth · 💎 Strong
+2027-01-01,5,IGIL,"Quality 94, ROCE 69%, P/E 30, EPS +30%, profit +43% QoQ, cash/profit 0.90, RS 87",471.7,qwen/qwen4-35b-a3b,⚖️ BUY verdict · 🌱 Growth · 💎 Strong
+2027-01-01,6,EICHERMOT,"Quality 93, ROCE 30%, D/E 0.02, P/E 38, EPS +17%, cash/profit 0.88, RS 77",8846.0,qwen/qwen4-35b-a3b,Top 150
+2027-01-01,7,LTTS,"Quality 94, ROCE 27%, P/E 34, EPS +20%, profit +67% QoQ, cash/profit 1.15, RS 84",4415.8,qwen/qwen4-35b-a3b,⚖️ BUY verdict
+2027-01-01,8,SOLARINDS,"Quality 95, ROCE 38%, P/E 80, EPS +71%, sales +69% QoQ, cash/profit 1.15, RS 82",20400.0,qwen/qwen4-35b-a3b,⚖️ BUY verdict · 💎 Strong
+2027-01-01,9,ANANDRATHI,"ROCE 59%, D/E 0.05, P/E 91, EPS +32%, quality 84, cash/profit 0.87, RS 86",2475.0,qwen/qwen4-35b-a3b,Top 150 · next in line · paper growth20 · paper growth30 · paper midsmall · paper q10 · paper q30 · ⚖️ BUY verdict · 🌱 Growth
+2027-01-01,10,AARTIDRUGS,"P/E 21, D/E 0.37, EPS +15%, profit +84% QoQ, cash/profit 1.60, RS 85, verdict BUY",522.55,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict
+2027-01-01,11,TRENT,"Quality 99, ROCE 28%, P/E 89, EPS +17%, profit 3yr +71%, cash/profit 1.20, RS 80",3423.0,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict
+2027-01-01,12,AXISBANK,"Quality 91, P/E 15, EPS +15%, profit +38% QoQ, 3yr +35%, ROCE 6%, RS 70",1423.2,qwen/qwen4-35b-a3b,Top 150
+2027-01-01,13,KALYANKJIL,"Quality 84, ROCE 21%, P/E 47, EPS +72%, profit +64% QoQ, cash/profit 1.45, RS 90",695.0,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict · 🌱 Growth
+2027-01-01,14,NAVINFLUOR,"Quality 86, ROCE 21%, P/E 67, EPS +100%, sales +57% QoQ, cash/profit 1.81, RS 93",11189.0,qwen/qwen4-35b-a3b,Top 150 · next in line · paper vote30 · ⚖️ BUY verdict · 🌱 Growth
+2027-01-01,15,APLLTD,"P/E 26, D/E 0.26, EPS +33%, sales +36% QoQ, profit +82% QoQ, cash/profit 0.90, RS 88",1179.9,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict · 🌱 Growth
+2027-01-01,16,QPOWER,"ROCE 32%, D/E 0.07, P/E 95, EPS +83%, profit 3yr +81%, quality 79, RS 94",1742.9,qwen/qwen4-35b-a3b,⚖️ BUY verdict · 🌱 Growth
+2027-01-01,17,SAILIFE,"Quality 86, ROCE 20%, P/E 125, EPS +29%, profit 3yr +227%, cash/profit 1.80, RS 96",2116.8,qwen/qwen4-35b-a3b,Top 150 · next in line · paper growth20 · paper growth30 · paper mid · paper mid10 · paper mid10b · paper midsmall · paper power8 · paper q10 · paper q30 · paper vote10 · paper vote20 · paper vote30 · ⚖️ BUY verdict
+2027-01-01,18,GLENMARK,"ROCE 40%, P/E 46, EPS +44%, cash/profit 2.41, quality 73, RS 91, verdict BUY",3374.7,qwen/qwen4-35b-a3b,Top 150 · next in line · ⚖️ BUY verdict
+2027-01-01,19,CORONA,"Quality 93, ROCE 33%, D/E 0.14, P/E 74, EPS +18%, cash/profit 1.36, RS 91",2632.5,qwen/qwen4-35b-a3b,Top 150 · next in line · paper growth30 · paper new10 · ⚖️ BUY verdict
+2027-01-01,20,MARICO,"Quality 91, ROCE 47%, P/E 61, EPS +21%, cash/profit 0.97, RS 75, stable FMCG",949.5,qwen/qwen4-35b-a3b,Top 150
+2027-01-01,21,LODHA,"P/E 27, quality 80, EPS +30%, profit 3yr +57%, cash/profit 0.65, RS 80, Realty exposure",1245.0,qwen/qwen4-35b-a3b,⚖️ BUY verdict
+2027-01-01,22,INDHOTEL,"Quality 86, ROCE 17%, P/E 64, EPS +31%, cash/profit 1.18, RS 83, Leisure sector",911.0,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict
+2027-01-01,23,ITCHOTELS,"Quality 85, D/E 0.01, P/E 42, EPS +47%, sales +26% QoQ, cash/profit 1.37, RS 76",203.69,qwen/qwen4-35b-a3b,Top 150
+2027-01-01,24,ANGELONE,"P/E 32, EPS +47%, profit +58% QoQ, quality 60, RS 88, Capital Markets diversification",394.6,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict · 🌱 Growth
+2027-01-01,25,ASTRAMICRO,"ROCE 20%, P/E 85, EPS +34%, profit +112% QoQ, quality 70, RS 89, Aerospace/Defense",1863.2,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict
+2027-01-01,26,KOTAKBANK,"Quality 86, P/E 24, EPS +16%, profit +26% QoQ, cash/profit 1.25, RS 81, Banks",519.1,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict
+2027-01-01,27,VIJAYA,"Quality 95, ROCE 20%, P/E 81, EPS +34%, profit +37% QoQ, cash/profit 1.55, RS 84",1579.1,qwen/qwen4-35b-a3b,Top 150 · ⚖️ BUY verdict
+2027-01-01,28,FIEMIND,"Quality 91, ROCE 29%, D/E 0.05, P/E 19, EPS +25%, cash/profit 0.84, Auto Components",2140.8,qwen/qwen4-35b-a3b,💎 Strong

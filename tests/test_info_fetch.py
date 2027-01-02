@@ -16,7 +16,7 @@ def test_no_download():
 
 def test_config():
     P = {p['id']: p for p in yaml.safe_load(open(os.path.join(os.path.dirname(core.__file__), 'config.yaml')))['portfolios'] if 'id' in p}
-    assert all(P[i]['info_fetch'] is False for i in ('vote10', 'vote20', 'vote30'))
-    assert [i for i, p in P.items() if 'info_fetch' in p] == ['vote10', 'vote20', 'vote30']
+    assert all(P[i]['info_fetch'] is False for i in ('vote10', 'vote20', 'vote30', 'mid400'))
+    assert [i for i, p in P.items() if 'info_fetch' in p] == ['vote10', 'vote20', 'vote30', 'mid400']
 
 if __name__ == '__main__': test_no_download(); test_config(); print('ok')

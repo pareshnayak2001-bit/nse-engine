@@ -23,7 +23,7 @@ def one(d):
     x=x.assign(p=x.SERIES.map(S)).sort_values('p').drop_duplicates('SYMBOL').drop(columns='p')
     x.to_csv(p,index=False); return 1
 d=dt.date(1998,1,1); D=[]
-while d<=dt.date(2027,1,1):
+while d<=dt.date(2026,12,29):
     D.append(d); d+=dt.timedelta(1)   # Saturdays too (budget/special sessions)
 D=[x for x in D if x.weekday()<5][::-1]
 t=time.time(); n=0

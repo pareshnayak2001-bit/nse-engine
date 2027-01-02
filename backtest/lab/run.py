@@ -14,7 +14,7 @@ floor=np.full(len(sd),5e7); y=yr[sd]
 el=(F['n']>=250)&np.isfinite(F['r252'])&(F['RAW']>=np.where(y>=2013,50,20)[:,None])
 adv=np.where(el,F['adv'],np.nan)
 a250=np.array([np.sort(v[np.isfinite(v)])[::-1][249] if np.isfinite(v).sum()>=250 else np.nan for v in adv]); a250=pd.Series(a250).ffill().bfill().to_numpy()
-ref=np.nanmedian(a250[(y>=2013)&(y<=2014)]); floor=5e7*np.minimum(1,a250/ref)
+ref=np.nanmedian(a250[(y>=2013)&(y<=2014)]) if y[0]<=2014 else 1e-9; floor=5e7*np.minimum(1,a250/ref)
 adv=np.where(adv>=floor[:,None],adv,np.nan)
 rank=np.full(adv.shape,9999.)
 for i,v in enumerate(adv):

@@ -25,3 +25,8 @@ Books holding only one category, 2000-2026 (`results/step1.txt`), a year / worst
 Limits: as ../micro/README.md. In 2000-12 few shares past rank 250 traded enough, so the evidence on smaller shares is nearly all after 2013. Freed money waits for the next rebalance, as live.
 
 Run after ../micro: `step1.py`, `step2.py`, `step4.py` (LAB_DIR), `step3.py` (daily folder).
+
+## Paper book (2 Jan 2027)
+`mid400` (MID 10 WIDE) in config.yaml trades the near miss on paper. The engine sells at closes, so the 10% one-day-fall sale happens at the next day's close, not the next open.
+`nextclose.py`, MID 10 to rank 400 from ₹20, 2000-2026, average of 4 start days: next open 26.1% a year, next close 25.8%, same exit for all 25.7%; worst fall -39.6% in all three. So the separate exit adds almost nothing; the paper book is there to see it live.
+The engine's list equals the test's list: same top 20 on 8 signal days, Nov 2026 to 1 Jan 2027. The scripts here need the shared simulator on branch `claude/project-thread-vtkzen` (backtest/falls, backtest/mlstop).

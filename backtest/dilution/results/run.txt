@@ -1,0 +1,30 @@
+               book                         rule   all  to22  after22  fall  full  full22  fullafter  fullfall  wins_vs_today
+0            MID 10                      no rule  31.5  38.4     25.7 -26.2  32.6    40.4       26.0     -26.6              1
+1            MID 10              today: any drop  33.1  39.7     27.4 -26.3  34.1    42.8       26.9     -25.1              0
+2            MID 10       new: real selling only  32.5  39.6     26.6 -26.1  33.4    42.6       25.8     -25.1              1
+3            MID 10  control: skip only dilution  32.1  38.6     26.6 -26.2  33.2    40.6       27.0     -26.7              3
+4  mid+small top 10                      no rule  30.1  37.8     23.7 -32.0  32.4    40.0       26.0     -31.4              5
+5  mid+small top 10              today: any drop  30.8  38.0     24.7 -31.5  33.2    39.5       28.0     -30.8              0
+6  mid+small top 10       new: real selling only  31.0  37.6     25.5 -32.1  32.9    38.2       28.4     -31.1              8
+7  mid+small top 10  control: skip only dilution  30.1  38.2     23.3 -31.5  32.5    40.3       25.9     -30.8              4
+                                 n  shares   ret  lead   med  fell20  t_by_share  lead_early  lead_late
+book             h  kind                                                                               
+MID 10           21 clean     3782     446   2.8   0.1  -0.8     2.4        -3.5         0.0        0.1
+                    dilution    45      29  -0.7  -4.1  -5.3     4.4        -2.0        -5.1       -3.9
+                    selling    220      66   2.9  -0.2  -0.5     3.6        -1.5        -0.2       -0.3
+                    unknown      6       1  -3.3   2.6   2.6     0.0         NaN         2.6        NaN
+                 63 clean     3704     443   8.0   0.2  -1.7     8.2        -4.0         0.1        0.2
+                    dilution    40      26  -3.0  -9.6 -12.8    17.5        -2.0       -12.7       -8.8
+                    selling    203      60   8.5  -1.1  -1.9     9.9        -1.1        -0.9       -1.7
+                    unknown      6       1 -10.8   0.8   0.7    16.7         NaN         0.8        NaN
+mid+small top 10 21 clean     3734     585   2.9   0.0  -0.9     3.6        -6.6         0.1       -0.0
+                    dilution    67      34   3.1   1.3  -1.6     7.5        -0.3        -5.1        1.9
+                    selling    246      77   3.3  -0.9  -1.1     3.3        -2.1        -0.9       -1.0
+                    unknown     12       4  -5.1  -1.7  -2.7     0.0        -1.5        -1.7        NaN
+                 63 clean     3658     574   8.9   0.4  -1.8     9.8        -6.7         0.2        0.5
+                    dilution    61      30  -1.4  -6.1  -6.0    18.0        -1.7        -9.5       -5.8
+                    selling    228      71   9.1  -4.0  -5.0     7.9        -2.9        -1.5       -8.9
+                    unknown     12       4 -10.6  -3.7  -2.2     8.3        -1.3        -3.7        NaN
+flag-days: drop 1131 of these selling 706 dilution 393 no counts 32 | net sold only 300
+last signal 2027-01-01
+[(1, 'SANSERA', ''), (2, 'SONACOMS', ''), (3, 'SAILIFE', ''), (4, 'SHILPAMED', ''), (5, 'DIACABS', ''), (6, 'WELCORP', 'SOLD'), (7, 'SKYGOLD', 'dilution'), (8, 'PVRINOX', ''), (9, 'HONASA', ''), (10, 'CPPLUS', ''), (11, 'NAVINFLUOR', ''), (12, 'GLAND', 'SOLD'), (13, 'PPLPHARMA', 'SOLD'), (14, 'GREAVESCOT', ''), (15, 'URBANCO', 'dilution'), (16, 'ACUTAAS', ''), (17, 'FLUOROCHEM', ''), (18, 'CYIENT', ''), (19, 'NYKAA', ''), (20, 'AEGISLOG', 'dilution'), (21, 'MOTILALOFS', ''), (22, 'PTCIL', 'dilution'), (23, 'ENGINERSIN', ''), (24, 'SYRMA', ''), (25, 'ZYDUSLIFE', ''), (26, 'BEML', ''), (27, 'BELRISE', ''), (28, 'ASTRAMICRO', ''), (29, 'NEULANDLAB', ''), (30, 'PERSISTENT', 'dilution')]

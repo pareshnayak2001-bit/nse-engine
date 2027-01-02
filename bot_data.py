@@ -52,7 +52,7 @@ def rules_text(c, P):
     return '\n'.join([
         f"{P.get('name', 'MID 10')} — how the system works (a backtested, mechanical rule for paper trading; started 27 Nov 2026 with Rs 10 lakh paper money).",
         'Who can be picked (all must be true on the rebalance day):',
-        f"  1. Price at least Rs {R['min_price']} and at least 250 trading days of history.",
+        f"  1. Price at least Rs {P.get('min_price', R['min_price'])} and at least 250 trading days of history.",
         f"  2. Liquidity: 20-day median traded value at least Rs {floor} crore a day.",
         f"  3. Mid cap: size rank {lo}-{hi}, where size rank = rank by 20-day median traded value among all such stocks (1-100 ~ large caps, 101-250 ~ mid caps, 251-500 ~ small caps).",
         '  4. Uptrend: close above its 200-day average AND 50-day average above the 200-day average.',

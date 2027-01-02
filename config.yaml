@@ -305,6 +305,23 @@ portfolios:                      # each runs as its own paper portfolio with its
     seed_signal: '2026-12-31'    # started like VOTE 10: list from the 31 Dec close, bought at that close (backtest/lab/seed_vote.py)
     seed_fill_same_day: true
     sheet_tab: "🚀 VOTE 30"
+  - id: mid400                   # 2 Jan 2027 (PARESH: NELCAST / SYNCOMF missed, "exit for different category of companies should be different"): PAPER ONLY
+    name: MID 10 WIDE - mid + smaller caps (size rank 101-400, price from Rs 20), top 10, smaller shares also sold after a 10% one-day fall
+    min_turnover_cr: 5           # 2000-2026 after tax and costs, 20 start days: 26.3%/yr vs MID 10 24.2. The extra exit for smaller shares adds 0.1-0.4, which is
+    min_price: 20                # within luck (26.3 without it): backtest/sizeexit/README.md
+    size_rank: [101, 400]
+    top_n: 10
+    keep_rank: 20
+    info_fetch: false            # EPS / PE / FII / DII columns only from saved Screener pages, no download (keeps the month-start run short)
+    exit: supertrend_weekly
+    small_day_fall_exit: {rank_over: 250, fall: 0.10}   # size rank on the day it was picked; flagged at the close, sold at the next day's close
+    regime: breadth200_twostep
+    gold: GOLDBEES
+    crash_rule: {fall: 0.07, days: 5, out_days: 20}
+    regime_daily: true
+    rebalance_band: 0.25         # no promoter / IPO rule: kept exactly as tested
+    seed_signal: '2027-01-01'    # the list MID 10 (first half) also trades on Monday 4 January, so the two can be compared from the same day
+    sheet_tab: "🚀 MID 10 WIDE"
 prices:                          # separate Google Sheet with 300 days of NSE closes for the Sheet's Apps Script
   sheet_id: 17anK7IWM34QHgNxDmHqE4Cec6VqxOu2_f5fAG4kggMY
   days: 300
