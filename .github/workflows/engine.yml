@@ -210,13 +210,14 @@ jobs:
         timeout-minutes: 8
         run: python badges.py
 
-      - name: 🎯 Tight setups (Manas Arora style) + paper book, 🏹 NITIN 9 paper book, then 🧭 verdicts, 📈 EPS up / P/E down, ↗ improving flags, 🔄 re-rating and ⭐ cheap growers for the app (info + paper only)
+      - name: 🎯 Tight setups (Manas Arora style) + paper book, 🏹 NITIN 9 and 📣 RESULTS JUMP 10 paper books, then 🧭 verdicts, 📈 EPS up / P/E down, ↗ improving flags, 🔄 re-rating and ⭐ cheap growers for the app (info + paper only)
         if: github.event.schedule != '37 4 * * 6'
         continue-on-error: true
         timeout-minutes: 15
         run: |
           python tight_setups.py || echo "tight setups failed"
           python nitin_book.py || echo "nitin book failed"
+          python results_book.py || echo "results book failed"
           python verdict.py || echo "verdicts failed"
           python improving.py || echo "improving failed"
           python rerating.py || echo "rerating failed"
