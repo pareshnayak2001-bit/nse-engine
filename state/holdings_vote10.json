@@ -12,7 +12,58 @@
   "LUMAXTECH": 34.619257613111564,
   "KRISHANA": 389.3922824558662
  },
- "pending": null,
+ "pending": {
+  "signal_date": "2027-01-01",
+  "target": [
+   "SANSERA",
+   "CRAFTSMAN",
+   "SAILIFE",
+   "PGIL",
+   "DIACABS",
+   "RUBICON",
+   "SUDEEPPHRM",
+   "THELEELA",
+   "LUMAXTECH",
+   "KRISHANA"
+  ],
+  "exposure": 1.0,
+  "ranks": {
+   "SANSERA": 2,
+   "CRAFTSMAN": 10,
+   "SAILIFE": 6,
+   "PGIL": 7,
+   "DIACABS": 5,
+   "RUBICON": 1,
+   "SUDEEPPHRM": 4,
+   "THELEELA": 11,
+   "LUMAXTECH": 8,
+   "KRISHANA": 3
+  },
+  "fscores": {
+   "SANSERA": 6,
+   "CRAFTSMAN": 6,
+   "SAILIFE": 8,
+   "PGIL": 6,
+   "DIACABS": 7,
+   "RUBICON": 5,
+   "SUDEEPPHRM": 3,
+   "THELEELA": 7,
+   "LUMAXTECH": 7,
+   "KRISHANA": 4
+  },
+  "last": {
+   "SAILIFE": 2116.800048828125,
+   "SANSERA": 5403.0,
+   "RUBICON": 2151.60009765625,
+   "PGIL": 1707.199951171875,
+   "THELEELA": 787.5,
+   "KRISHANA": 257.75,
+   "SUDEEPPHRM": 1598.300048828125,
+   "CRAFTSMAN": 13788.0,
+   "LUMAXTECH": 2878.60009765625,
+   "DIACABS": 374.5
+  }
+ },
  "start": "2026-12-31",
  "bench0": {
   "NIFTY500": 23642.85,
@@ -24,13 +75,13 @@
   "SANSERA": 5486.9,
   "CRAFTSMAN": 14001.0,
   "SAILIFE": 2186.3,
-  "PGIL": 1666.1,
+  "PGIL": 1707.199951171875,
   "DIACABS": 386.2,
-  "RUBICON": 2128.6,
-  "SUDEEPPHRM": 1549.0,
-  "THELEELA": 779.5,
+  "RUBICON": 2151.60009765625,
+  "SUDEEPPHRM": 1598.300048828125,
+  "THELEELA": 787.5,
   "LUMAXTECH": 2879.9,
-  "KRISHANA": 256.04
+  "KRISHANA": 257.75
  },
  "bought": {
   "SANSERA": "2026-12-31",
@@ -45,15 +96,15 @@
   "KRISHANA": "2026-12-31"
  },
  "exit_level": {
-  "SANSERA": 4195.56,
-  "CRAFTSMAN": 10522.63,
-  "SAILIFE": 1704.21,
-  "PGIL": 1351.83,
-  "DIACABS": 306.16,
-  "RUBICON": 1666.78,
-  "SUDEEPPHRM": 1104.34,
-  "THELEELA": 612.45,
-  "LUMAXTECH": 1845.47,
-  "KRISHANA": 194.28
+  "SANSERA": 4295.47,
+  "CRAFTSMAN": 11016.26,
+  "SAILIFE": 1745.9,
+  "PGIL": 1352.07,
+  "DIACABS": 306.26,
+  "RUBICON": 1666.97,
+  "SUDEEPPHRM": 1104.88,
+  "THELEELA": 612.37,
+  "LUMAXTECH": 2050.12,
+  "KRISHANA": 203.68
  }
 }

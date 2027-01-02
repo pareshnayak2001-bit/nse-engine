@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Evening alerts for the MID 10 stocks (holdings, or the pending buy list before the first fill), sent once each on Telegram
-and listed in the daily email:
+"""Evening alerts for the real-money stocks (holdings, or the pending buy list before the first fill), listed in the daily email and
+the app. Telegram gets ONE evening message (evening_message) with only the serious ones in it (telegram_worthy):
+  (not on Telegram: deals, insider and big-holder filings, far-off results dates)
   🛑 near the exit level (weekly SuperTrend for MID 10; within 5%, then within 2%)
   📅 results date announced, and a reminder the evening before the board meeting
   💰 bulk / block deal in the stock (NSE bulk.csv / block.csv, also kept by collector.py)
@@ -56,7 +57,7 @@ GROUPS = [('MID 10', HALVES), ('GROWTH 10', ('growth10',))]   # GROWTH 20 back t
 
 def watched(c, ids=HALVES):
     PP = {p['id']: p for p in c.get('portfolios', [])}; P = PP.get(ids[0], {})
-    st = {'units': {}, 'peak': {}, 'exit_level': {}, 'bought': {}, 'cash': 0.0, 'gold_units': 0.0, 'gold_px': None, 'logs': []}; tgt = []
+    st = {'units': {}, 'peak': {}, 'exit_level': {}, 'bought': {}, 'cash': 0.0, 'gold_units': 0.0, 'gold_px': None, 'logs': [], 'list_note': None}; tgt = []
     for pid in ids:
         if pid not in PP: continue
         hp = core.paper_path(core.paper_file(PP[pid], 'holdings.json'))
@@ -64,6 +65,8 @@ def watched(c, ids=HALVES):
         if not h: continue
         for s, u in (h.get('units') or {}).items(): st['units'][s] = st['units'].get(s, 0.0) + float(u)
         for k in ('peak', 'exit_level', 'bought'): st[k].update(h.get(k) or {})
+        ln, was = h.get('list_note') or {}, st['list_note'] or {}      # both halves can make a list on the same evening
+        if ln.get('date', '') >= was.get('date', '') and ln: st['list_note'] = dict(ln, trades=' | '.join(x for x in (was.get('trades') if ln['date'] == was.get('date') else '', ln['trades']) if x))
         st['cash'] += float(h.get('cash') or 0) if h.get('start') else 0.0
         st['gold_units'] += float(h.get('gold_units') or 0); st['gold_px'] = h.get('gold_px') or st['gold_px']
         if h.get('start'): st['logs'].append(os.path.join(core.HERE, core.paper_file(PP[pid], 'paper_log.csv')))
@@ -157,47 +160,66 @@ def deals(syms, since):
     D['d'] = D['Date'].map(lambda x: pdate(x.title(), '%d-%b-%Y'))
     return D[D['d'].notna() & (D['d'] >= since)]
 
-def daily_summary(c, P, st, syms, A, t, dist, new, name='MID 10'):
-    """📋 one short message every trading evening (29 Nov 2026, PARESH): holdings, exit distance, market rule, verdict. Free: no AI call."""
-    Cf = A.ffill(limit=5); px, p1 = Cf.iloc[-1], Cf.iloc[-2]
-    L = [f"📋 {name} today ({t:%a %d %b})"]
+def book_block(P, st, syms, px, p1, dist, name):
+    """One real-money book inside the evening message: value, then one line per stock, the nearest to its exit first."""
     units = st.get('units', {})
-    if units:
-        cost = {}
-        for lp in st.get('logs') or [os.path.join(core.HERE, core.paper_file(P, 'paper_log.csv'))]:
-            if os.path.exists(lp):
-                g = pd.read_csv(lp); g = g[g['action'].astype(str).str.upper() == 'BUY']
-                cost.update({r.symbol: core.adj_price(r.symbol, r.exec_date, r.exec_price) for r in g.itertuples()})
-        val = float(st.get('cash', 0)) + float(st.get('gold_units', 0) or 0) * float(st.get('gold_px') or 0)
-        rows = []
-        for s_ in sorted(units, key=lambda x: dist.get(x, (9, 0))[0]):
-            cl = px.get(s_); val += units[s_] * (cl if pd.notna(cl) else 0)
-            d1 = cl / p1.get(s_) - 1 if pd.notna(cl) and pd.notna(p1.get(s_)) and p1.get(s_) else np.nan
-            b = cost.get(s_); sb_ = cl / b - 1 if b and pd.notna(cl) else np.nan
-            ex = dist.get(s_, (np.nan, None))[0]
-            warn = ' ⚠ near exit' if pd.notna(ex) and ex <= NEAR[0] else ''
-            f = lambda x, fm='+.1f': '-' if pd.isna(x) else f"{100*x:{fm}}%"
-            rows.append(f"{s_}: {f(d1)} today, {f(sb_)} since buy, {f(ex, '.0f')} above exit{warn}")
-        L += rows
-        L.append(f"Paper value ₹{val:,.0f} (start ₹{10 * max(1, len(st.get('logs') or []))} lakh" + ('; MID 10 + MID 10 B)' if name == 'MID 10' else ')'))
-    else:
-        L.append('Not bought yet. Buy list: ' + ', '.join(syms))
+    if not units and not st.get('gold_units'): return [f'{name}: not bought yet. Buy list: ' + ', '.join(syms)]
+    cost = {}
+    for lp in st.get('logs') or []:
+        if os.path.exists(lp):
+            g = pd.read_csv(lp); g = g[g['action'].astype(str).str.upper() == 'BUY']
+            cost.update({r.symbol: core.adj_price(r.symbol, r.exec_date, r.exec_price) for r in g.itertuples()})
+    gold = float(st.get('gold_units', 0) or 0) * float(st.get('gold_px') or 0); val = float(st.get('cash', 0)) + gold; rows = []
+    f = lambda x: '-' if pd.isna(x) else f'{100 * x:+.1f}%'
+    for s in sorted(units, key=lambda x: dist.get(x, (9, 0))[0]):
+        cl, y = px.get(s), p1.get(s); val += units[s] * (cl if pd.notna(cl) else 0); b = cost.get(s)
+        ex = dist.get(s, (np.nan, None))[0]
+        where = '' if pd.isna(ex) else f', {-100 * ex:.0f}% BELOW exit level ⚠' if ex < 0 else f', {100 * ex:.0f}% above exit' + (' ⚠' if ex <= NEAR[0] else '')
+        rows.append(f"{s}: {f(cl / y - 1 if pd.notna(cl) and pd.notna(y) and y else np.nan)} today, {f(cl / b - 1 if b and pd.notna(cl) else np.nan)} since buy{where}")
+    return [f"{name}: paper value ₹{val:,.0f} (start ₹{10 * max(1, len(st.get('logs') or []))} lakh)" + (f', ₹{gold:,.0f} of it gold' if gold else '')] + rows
+
+def market_line():
     try:
         m = json.load(open(core.paper_path('market_signal.json'))); br = float(m['numbers']['above_200dma_%'])
         rule = 'all gold' if br < 25 else '50% stocks / 50% gold' if br < 40 else 'fully in stocks'
         near = ' (close to the 40% switch)' if 40 <= br < 45 else ' (close to the 25% switch)' if 25 <= br < 30 else ''
         import escape_plan
         if escape_plan.load().get('crash'): rule, near = 'but the 7% crash rule is on: all gold', ''
-        L.append(f"Market: {br:.0f}% of stocks above 200-day avg → {rule}{near}")
-    except Exception as e: core.log.warning('daily summary: market signal unavailable: %s', e)
-    urgent = [x for _, k, x in new if k == 'emergency']
-    nearx = [s_ for s_, (d, _) in dist.items() if d <= NEAR[0]]
-    if urgent: L.append('👉 EMERGENCY above: read the news and decide on selling that stock.')
-    elif nearx and t.weekday() == 4: L.append('👉 Friday: exits are decided at today\'s close. Follow the exit message if one comes.')
-    elif nearx: L.append(f"👉 No action. Watch {', '.join(nearx)} (exit decided only on Friday's close).")
-    else: L.append('👉 No action today.')
-    if new and not urgent: L.append(f"({len(new)} info alert{'s' if len(new) > 1 else ''} in the message above.)")
-    return '\n'.join(L)
+        return f"Market {m.get('signal', '')}: {br:.0f}% of stocks above 200-day avg → {rule}{near}"
+    except Exception as e: core.log.warning('evening message: market signal unavailable: %s', e); return None
+
+def exits_tonight(G, t):
+    """{book: [stocks its exit rule sold at the close of day t]} from the paper logs."""
+    out = {}
+    for name, _, st, _ in G:
+        for lp in st.get('logs') or []:
+            try: g = pd.read_csv(lp, dtype=str); x = g[(g['exec_date'] == str(t)) & g['action'].fillna('').str.contains('EXIT-SELL|STOP-SELL')]['symbol']
+            except Exception: continue
+            for s in x:
+                if s not in out.setdefault(name, []): out[name].append(s)
+    return {n: x for n, x in out.items() if x}
+
+def telegram_worthy(new):
+    """What goes to Telegram from tonight's alerts: crashes and red-flag filings, promoter moves, results on the next trading day.
+    Bulk / block deals, other big holders, insider filings and far-off results dates stay in the email and the app (the NEWS bot has the deals)."""
+    return [x for _, k, x in new if k == 'emergency'], [x for _, k, x in new if k in ('promoter', 'results-eve')]
+
+def evening_message(G, A, t, dist, new):
+    """📋 the one portfolio message of the evening (1 Jan 2027, PARESH: too many messages): verdict, alerts, MID 10, GROWTH 10, market."""
+    Cf = A.ffill(limit=5); px, p1 = Cf.iloc[-1], Cf.iloc[-2]; urgent, other = telegram_worthy(new)
+    nearx = [s for s, (d, _) in dist.items() if d <= NEAR[0]]; notes = {n: s.get('list_note') for n, _, s, _ in G}
+    tonight = [n for n, x in notes.items() if x and x.get('date') == str(t)]; trades = [n for n in tonight if notes[n].get('trades')]
+    L = [f'📋 Evening summary, {t:%a %d %b}']; out = exits_tonight(G, t)
+    for n, x in out.items(): L.append(f"🔴 {n}: exit rule sold {', '.join(x)}. Sell yours on the next trading day if you still hold it.")
+    if urgent: L.append('👉 EMERGENCY below: read the news and decide on selling that stock.')
+    for n in trades: L.append(f"🛒 {n}, next trading day: {notes[n]['trades']}")
+    if tonight and len(trades) < len(tonight): L.append(f"{' and '.join(n for n in tonight if n not in trades)}: list checked tonight, nothing to trade.")
+    if nearx and t.weekday() != 4: L.append(f"👉 Watch {', '.join(nearx)}. An exit is decided only on Friday's close.")
+    elif not urgent and not trades and not out: L.append('👉 No action today.')
+    if urgent or other: L += [''] + urgent + other
+    for name, P, st, syms in G: L += [''] + book_block(P, st, syms, px, p1, {k: v for k, v in dist.items() if k in syms}, name)
+    m = market_line()
+    return '\n'.join(L + (['', m] if m else []))
 
 def main():
     c = core.cfg(); core.setup_logging(c, 'alerts')
@@ -248,8 +270,8 @@ def main():
     nxt = (pd.Timestamp(today) + pd.offsets.BDay(1)).date()
     for s, (d, txt) in rd.items():
         gx = ' GROWTH 10 sells at the close if it falls 5% or more after results.' if any(o.startswith('GROWTH') for o in owners.get(s, [])) else ''
-        alert(f'res|{s}|{d}', s, 'results', f"📅 {s}: board meeting for results on {d:%a %d %b}. Expect a big move that day; the weekly SuperTrend exit still decides.{gx}")
-        if d <= nxt: alert(f'res-eve|{s}|{d}', s, 'results', f"📅 {s} results {'TODAY' if d == today else 'tomorrow'} ({d:%d %b}).")
+        alert(f'res|{s}|{d}', s, 'results-date', f"📅 {s}: board meeting for results on {d:%a %d %b}. Expect a big move that day; the weekly SuperTrend exit still decides.{gx}")
+        if d <= nxt: alert(f'res-eve|{s}|{d}', s, 'results-eve', f"📅 {s} results {'TODAY' if d == today else 'on ' + format(d, '%a %d %b')}.{gx}")
     # 💰 bulk / block deals (last 3 days, so a late file is not missed)
     D = pd.DataFrame()
     try: D = deals(set(syms), today - dt.timedelta(days=30))
@@ -320,19 +342,14 @@ def main():
     new = [(s_, k, x + tag(s_)) for s_, k, x in new]
     for _, _, x in new: core.log.info('  %s', x)
     if DRY: return
-    if new:
-        urgent = [x for _, k, x in new if k == 'emergency']
-        nm = ' / '.join(g[0] for g in G)
-        msg = (f"🚨 {nm} EMERGENCY after the {t:%d %b} close\n" + '\n'.join(urgent) + '\n\n' if urgent else '') + f"🔔 {nm} alerts after the {t:%d %b} close\n" + '\n'.join(x for _, k, x in new if k != 'emergency')
-        try: outputs.telegram(c, msg)
-        except Exception as e: core.log.error('telegram failed: %s', e)
-    if S.get('daily_sent') != str(t):
+    first = S.get('daily_sent') != str(t); urgent, other = telegram_worthy(new); msg = None
+    if first: msg = evening_message(G, A, t, dist, new)
+    elif urgent or other: msg = f'🔔 New since the evening summary of {t:%d %b}\n' + '\n'.join(urgent + other)      # a later run the same evening found something serious
+    if msg:
         try:
-            for name, Pg, sg, syg in G:
-                outputs.telegram(c, daily_summary(c, Pg, sg, syg, A, t, {k: v for k, v in dist.items() if k in syg},
-                                                  [n_ for n_ in new if n_[0] in syg], name))
-            S['daily_sent'] = str(t)
-        except Exception as e: core.log.error('daily summary failed: %s', e)
+            outputs.telegram(c, msg)
+            if first: S['daily_sent'] = str(t)
+        except Exception as e: core.log.error('telegram failed: %s', e)
     S['sent'] = {k: v for k, v in sent.items() if v >= str(today - dt.timedelta(days=200))}
     json.dump(S, open(sp, 'w'), indent=1)
 

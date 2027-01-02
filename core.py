@@ -400,6 +400,18 @@ def crash_on(F, t, p=None):
     f = (n / n.shift(k) - 1).iloc[-w:]
     return bool((f <= -float(cr.get('fall', 0.07))).any())
 
+def op_cash(cf, sym, asof):
+    """Yearly cash from operations usable on `asof` (year-end + 92 days) from a Screener cash-flow table. Where Screener differs from the
+    company's own filed accounts, state/cfo_fix.csv (symbol, year as 'Mar 2026', cfo in Rs Cr, source link) wins (1 Jan 2027, PARESH: DIACABS)."""
+    cols = list(cf.columns); v = _row(cf, cols, 'Cash from Operating')
+    p = os.path.join(HERE, 'state', 'cfo_fix.csv')
+    if os.path.exists(p):
+        fx = pd.read_csv(p)
+        for r in fx[fx['symbol'] == sym].itertuples():
+            if r.year in cols: v[r.year] = float(r.cfo)
+    avail = pd.Series([pd.Timestamp(int(k[-4:]), MON[k[:3]], 1) + pd.offsets.MonthEnd(0) + pd.Timedelta(days=92) for k in cols], index=cols)
+    return v[(avail <= pd.Timestamp(asof)).to_numpy() & v.notna().to_numpy()]
+
 def cfo_negative(c, sym, asof):
     """17 Dec 2026 (PARESH chose; backtest/r17_fund.py): latest annual cash from operations usable on `asof` (year-end + 92 days)
     is negative. GROWTH 10 does not BUY such a stock: 38.2%/yr vs 36.1, both halves better. None = no data (not skipped)."""
@@ -408,9 +420,7 @@ def cfo_negative(c, sym, asof):
     if not html: return None
     cf = _table(BeautifulSoup(html, 'lxml'), 'cash-flow')
     if cf is None or cf.empty: return None
-    cols = list(cf.columns); v = _row(cf, cols, 'Cash from Operating')
-    avail = pd.Series([pd.Timestamp(int(k[-4:]), MON[k[:3]], 1) + pd.offsets.MonthEnd(0) + pd.Timedelta(days=92) for k in cols], index=cols)
-    v = v[(avail <= pd.Timestamp(asof)).to_numpy() & v.notna().to_numpy()]
+    v = op_cash(cf, sym, asof)
     if v.empty: return None
     return bool(v.iloc[-1] < 0)
 
@@ -427,9 +437,7 @@ def weak_cash_debt(c, sym, asof):
     if q['fin'] or '/market/IN05/' in html: return ''        # IN05 = Screener's Financial Services (brokers report 'Sales', so q['fin'] misses them)
     cf = _table(BeautifulSoup(html, 'lxml'), 'cash-flow')
     if cf is None or cf.empty or pd.isna(q['de']): return None
-    cols = list(cf.columns); v = _row(cf, cols, 'Cash from Operating')
-    avail = pd.Series([pd.Timestamp(int(k[-4:]), MON[k[:3]], 1) + pd.offsets.MonthEnd(0) + pd.Timedelta(days=92) for k in cols], index=cols)
-    v = v[(avail <= pd.Timestamp(asof)).to_numpy() & v.notna().to_numpy()].tail(3)
+    v = op_cash(cf, sym, asof).tail(3)
     if v.empty: return None
     last, total = v.iloc[-1] < 0, len(v) == 3 and v.sum() < 0
     if not (last or total) or 0 <= q['de'] <= 1: return ''
@@ -657,12 +665,12 @@ def _bse_id(sym):
         except Exception: pass
     return _BSE_IDS.get(sym)
 
-def _screener_page(c, sym, max_age_days=30, url_id=None):
+def _screener_page(c, sym, max_age_days=30, url_id=None, fetch=True):
     """url_id: Screener's id when it is not the NSE symbol (BSE-only stocks use their BSE code, e.g. NSE Ltd = 544937; looked up
-    from the board when not given)."""
+    from the board when not given). fetch=False: only what is already saved, no download."""
     url_id = url_id or _bse_id(sym)
     p = screener_path(c, sym)
-    if not os.path.exists(p) or time.time() - os.path.getmtime(p) > max_age_days * 86400:
+    if fetch and (not os.path.exists(p) or time.time() - os.path.getmtime(p) > max_age_days * 86400):
         q = urllib.parse.quote(str(url_id or sym), safe='')
         for url in [f'https://www.screener.in/company/{q}/consolidated/', f'https://www.screener.in/company/{q}/']:
             time.sleep(c['data'].get('screener_gap_seconds', 8))
@@ -671,11 +679,13 @@ def _screener_page(c, sym, max_age_days=30, url_id=None):
             if raw and raw.count(b'<td') > 60: open(p, 'wb').write(raw); break
     return open(p, encoding='utf-8', errors='replace').read() if os.path.exists(p) else ''
 
-def pe_eps_info(c, sym):
+def pe_eps_info(c, sym, fetch=True):
     """Returns {'eps_up4': 'Yes'/'No'/'', 'eps_streak': n, 'pe': x, 'pe_median5y': y} from Screener's chart data (5 years).
-    TTM EPS points carry the date each result was published, so this is what was known at the time."""
+    TTM EPS points carry the date each result was published, so this is what was known at the time.
+    fetch=False: only what is already saved, no download."""
     cp = os.path.join(c['data']['path'], 'screener', sym + '.chart.json')
-    if not os.path.exists(cp) or time.time() - os.path.getmtime(cp) > 6 * 86400:
+    if not fetch and not os.path.exists(cp): return {}
+    if fetch and (not os.path.exists(cp) or time.time() - os.path.getmtime(cp) > 6 * 86400):
         html = _screener_page(c, sym)
         m = re.search(r'data-company-id="(\d+)"', html)
         if not m: return {}
@@ -704,10 +714,10 @@ def pe_eps_info(c, sym):
     return out
 
 
-def fii_dii_info(c, sym):
+def fii_dii_info(c, sym, fetch=True):
     """Latest FII / DII holding from Screener's quarterly shareholding table, with change vs last quarter and vs a year ago.
     Returns {'fii': '20.4% (+0.2 / +1.0)', 'dii': ...} (strings for the sheet) or {}."""
-    html = _screener_page(c, sym)
+    html = _screener_page(c, sym, fetch=fetch)
     i = html.find('id="quarterly-shp"')
     if i < 0: return {}
     t = html[i:html.find('</table>', i)]; out = {}
@@ -725,12 +735,16 @@ def fii_dii_info(c, sym):
     return out
 
 
+_WST = {}
 def weekly_supertrend(c, period=10, mult=3.0):
     """Weekly SuperTrend(period, mult) on split-adjusted NSE High/Low/Close (Wilder ATR, TradingView method), last COMPLETED week only
     (the current week counts once its Friday close is in; after a Friday holiday the week counts from the next run).
     Returns {symbol: {'up': bool, 'level': SuperTrend line, 'week_end': date of that week's last close}}."""
-    X = build_ohlv(c, cal_days=int(c['data'].get('history_days', 600)))
-    return weekly_supertrend_frames(X['Close'], X['High'], X['Low'], period, mult)
+    key = (tuple(sorted(glob.glob(os.path.join(c['data']['path'], 'raw', '*.csv.gz')))[-3:]), period, mult)   # 1 Jan 2027: read the prices once per evening, not once per book
+    if key not in _WST:
+        X = build_ohlv(c, cal_days=int(c['data'].get('history_days', 600)))
+        _WST.clear(); _WST[key] = weekly_supertrend_frames(X['Close'], X['High'], X['Low'], period, mult)
+    return dict(_WST[key])
 
 def weekly_supertrend_frames(C, Hh, Ll, period=10, mult=3.0):
     """weekly_supertrend on daily Close/High/Low frames already loaded (same rules, same output)."""

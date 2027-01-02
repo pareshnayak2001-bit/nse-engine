@@ -1,5 +1,5 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "status": "ok",
  "head": "Live books are in line with the backtest.",
  "books": [
@@ -7,45 +7,45 @@
    "key": "mid10",
    "name": "MID 10 (half A)",
    "start": "2026-12-02",
-   "days": 21,
-   "ret": -0.0007,
-   "nifty500": -0.0171,
-   "excess": 0.0164,
-   "fall": -0.0682,
-   "excess_pct": 57,
-   "fall_pct": 25,
-   "bt_median_excess": 0.0058,
+   "days": 22,
+   "ret": -0.0351,
+   "nifty500": -0.0183,
+   "excess": -0.0168,
+   "fall": -0.1003,
+   "excess_pct": 30,
+   "fall_pct": 10,
+   "bt_median_excess": 0.0061,
    "bt_band": [
-    -0.047,
-    0.0773
+    -0.0476,
+    0.0801
    ],
-   "bt_fall_p10": -0.0985,
+   "bt_fall_p10": -0.1012,
    "status": "ok",
-   "text": "+1.6% vs NIFTY 500 in 21 trading days, in line with the backtest. Backtest middle +0.6%; normal range -4.7% to +7.7%. Worst fall so far -6.8%."
+   "text": "-1.7% vs NIFTY 500 in 22 trading days, in line with the backtest. Backtest middle +0.6%; normal range -4.8% to +8.0%. Worst fall so far -10.0%."
   },
   {
    "key": "mid10b",
    "name": "MID 10 (half B)",
    "start": "2026-12-16",
-   "days": 11,
-   "ret": -0.059,
-   "nifty500": -0.0149,
-   "excess": -0.0441,
-   "fall": -0.0757,
+   "days": 12,
+   "ret": -0.0919,
+   "nifty500": -0.0162,
+   "excess": -0.0757,
+   "fall": -0.108,
    "status": "early",
-   "text": "Too early: 11 trading days live, the check starts after 21 (about a month)."
+   "text": "Too early: 12 trading days live, the check starts after 21 (about a month)."
   },
   {
    "key": "growth10",
    "name": "GROWTH 10",
    "start": "2026-12-07",
-   "days": 18,
-   "ret": 0.0002,
-   "nifty500": -0.0245,
-   "excess": 0.0247,
-   "fall": -0.0427,
+   "days": 19,
+   "ret": -0.0095,
+   "nifty500": -0.0257,
+   "excess": 0.0162,
+   "fall": -0.052,
    "status": "early",
-   "text": "Too early: 18 trading days live, the check starts after 21 (about a month)."
+   "text": "Too early: 19 trading days live, the check starts after 21 (about a month)."
   }
  ],
  "ref": "backtest 2015-01-01 to 2026-12-16, same rules, after tax",

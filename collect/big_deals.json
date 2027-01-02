@@ -1,141 +1,167 @@
 {
- "day": "2026-12-31",
- "fii_net": 1492.62,
- "dii_net": 1282.5,
- "foreign_deal_net": -1.6,
+ "day": "2027-01-01",
+ "fii_net": -683.65,
+ "dii_net": -1215.61,
+ "foreign_deal_net": -899.2,
  "stocks": [
   {
-   "symbol": "DIVISLAB",
-   "name": "Divi's Laboratories Limit",
-   "kind": "block",
+   "symbol": "BLUESTONE",
+   "name": "BlueStone Jewel Lfstl Ltd",
+   "kind": "bulk",
    "mine": "",
-   "sell_cr": 81.7,
-   "buy_cr": 81.7,
-   "big": false,
+   "sell_cr": 924.2,
+   "buy_cr": 630.9,
+   "big": true,
    "sell": [
     {
-     "who": "Morgan Stanley",
+     "who": "Mih Investments One B.V.",
      "tag": "\ud83c\udf0d",
-     "cr": 81.7,
-     "qty": 65000,
-     "price": 12575.47,
-     "pct": 0.02,
+     "cr": 924.2,
+     "qty": 12160876,
+     "price": 760.0,
+     "pct": 7.95,
      "funds": 1
     }
    ],
    "buy": [
     {
-     "who": "Societe Generale",
-     "tag": "\ud83c\udf0d",
-     "cr": 81.7,
-     "qty": 65000,
-     "price": 12575.47,
-     "pct": 0.02,
+     "who": "Franklin Templeton Mutual Fund",
+     "tag": "\ud83c\udfe6",
+     "cr": 376.6,
+     "qty": 4955606,
+     "price": 760.0,
+     "pct": 3.24,
+     "funds": 1
+    },
+    {
+     "who": "Motilal Oswal Asset Management Company Limited",
+     "tag": "",
+     "cr": 29.3,
+     "qty": 384885,
+     "price": 760.0,
+     "pct": 0.25,
+     "funds": 1
+    },
+    {
+     "who": "Motilal Oswal Founders Fund",
+     "tag": "",
+     "cr": 25.0,
+     "qty": 329000,
+     "price": 760.0,
+     "pct": 0.22,
+     "funds": 1
+    },
+    {
+     "who": "Motilal Oswal Founders Fund Series I",
+     "tag": "",
+     "cr": 25.0,
+     "qty": 329000,
+     "price": 760.0,
+     "pct": 0.22,
      "funds": 1
     }
    ]
   },
   {
-   "symbol": "KLBRENG-B",
-   "name": "Kilburn Engineering Ltd.",
+   "symbol": "STYLEBAAZA",
+   "name": "Baazar Style Retail Ltd",
    "kind": "bulk",
    "mine": "",
-   "sell_cr": 33.0,
-   "buy_cr": 81.7,
-   "big": false,
+   "sell_cr": 25.4,
+   "buy_cr": 195.0,
+   "big": true,
    "sell": [
     {
-     "who": "Khivraj Motors Private Limited",
+     "who": "Intensive Softshare Private Limited",
      "tag": "",
-     "cr": 22.5,
-     "qty": 560608,
-     "price": 401.0,
-     "pct": null,
+     "cr": 17.5,
+     "qty": 400000,
+     "price": 436.95,
+     "pct": 0.48,
+     "funds": 1
+    },
+    {
+     "who": "Setu Securities Pvt Ltd",
+     "tag": "\u26a1",
+     "cr": 7.9,
+     "qty": 180000,
+     "price": 438.39,
+     "pct": 0.22,
+     "funds": 1
+    }
+   ],
+   "buy": [
+    {
+     "who": "L7 Hitech Private Limited",
+     "tag": "\u26a1",
+     "cr": 131.7,
+     "qty": 3012936,
+     "price": 436.96,
+     "pct": 3.63,
+     "funds": 1
+    },
+    {
+     "who": "Xl Energy Limited",
+     "tag": "",
+     "cr": 43.7,
+     "qty": 1000000,
+     "price": 436.95,
+     "pct": 1.2,
      "funds": 1
     },
     {
      "who": "Everdeliver Logistics Private Limited",
      "tag": "",
-     "cr": 10.5,
-     "qty": 262213,
-     "price": 401.13,
-     "pct": null,
-     "funds": 1
-    }
-   ],
-   "buy": [
-    {
-     "who": "Vikas Khemani",
-     "tag": "\u2b50",
-     "cr": 81.7,
-     "qty": 2027408,
-     "price": 403.07,
-     "pct": null,
-     "funds": 2
-    }
-   ]
-  },
-  {
-   "symbol": "SHADOWFAX",
-   "name": "Shadowfax Technologies L",
-   "kind": "block",
-   "mine": "MID 10",
-   "sell_cr": 52.0,
-   "buy_cr": 52.0,
-   "big": false,
-   "sell": [
-    {
-     "who": "Abhishek Bansal",
-     "tag": "",
-     "cr": 52.0,
-     "qty": 1600000,
-     "price": 325.05,
-     "pct": 0.27,
-     "funds": 1
-    }
-   ],
-   "buy": [
-    {
-     "who": "Helios Mutual Fund",
-     "tag": "\ud83c\udfe6",
-     "cr": 27.0,
-     "qty": 830000,
-     "price": 325.05,
-     "pct": 0.14,
-     "funds": 1
-    },
-    {
-     "who": "Axis Max Life Insurance Limited",
-     "tag": "\ud83c\udfe6",
-     "cr": 25.0,
-     "qty": 770000,
-     "price": 325.05,
-     "pct": 0.13,
+     "cr": 19.7,
+     "qty": 450000,
+     "price": 436.95,
+     "pct": 0.54,
      "funds": 1
     }
    ]
   },
   {
-   "symbol": "TFCILTD",
-   "name": "Tourism Finance Corp",
+   "symbol": "SHREEJISPG",
+   "name": "Shreeji Shipping Global L",
    "kind": "bulk",
-   "mine": "MID 10",
+   "mine": "",
    "sell_cr": 0.0,
-   "buy_cr": 34.1,
+   "buy_cr": 119.6,
+   "big": true,
+   "sell": [],
+   "buy": [
+    {
+     "who": "Xl Energy Limited",
+     "tag": "",
+     "cr": 119.6,
+     "qty": 1804906,
+     "price": 662.67,
+     "pct": 1.11,
+     "funds": 1
+    }
+   ]
+  },
+  {
+   "symbol": "AONESTEELS",
+   "name": "A-One Steels India Ltd",
+   "kind": "bulk",
+   "mine": "",
+   "sell_cr": 0.0,
+   "buy_cr": 32.2,
    "big": false,
    "sell": [],
    "buy": [
     {
-     "who": "Multiplier Share And Stock Advisors Private Limited",
-     "tag": "\u26a1",
-     "cr": 34.1,
-     "qty": 2807508,
-     "price": 121.47,
-     "pct": 0.61,
+     "who": "Hdfc Mutual Fund",
+     "tag": "\ud83c\udfe6",
+     "cr": 32.2,
+     "qty": 1000000,
+     "price": 322.45,
+     "pct": 1.29,
      "funds": 1
     }
    ]
   }
  ],
- "built": "2027-01-01T12:50"
+ "built": "2027-01-02T05:23"
 }

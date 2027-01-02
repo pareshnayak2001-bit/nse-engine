@@ -1,10 +1,9 @@
 {
- "cash": 9.0,
+ "cash": 63479.91837454862,
  "units": {
   "SAMBHV": 541.3770526575696,
   "SKYGOLD": 108.15795326566231,
   "RPEL": 46.860309937863256,
-  "SBC": 1352.7816028271618,
   "SHILPAMED": 111.23507905595234,
   "ACUTAAS": 22.988240719391285,
   "DIACABS": 266.8986835980205,
@@ -12,7 +11,58 @@
   "RUBICON": 50.609137055837564,
   "CPPLUS": 23.59428192348327
  },
- "pending": null,
+ "pending": {
+  "signal_date": "2027-01-01",
+  "target": [
+   "SAMBHV",
+   "SKYGOLD",
+   "RPEL",
+   "SHILPAMED",
+   "ACUTAAS",
+   "DIACABS",
+   "SSWL",
+   "RUBICON",
+   "CPPLUS",
+   "LUMAXTECH"
+  ],
+  "exposure": 1.0,
+  "ranks": {
+   "SAMBHV": 10,
+   "SKYGOLD": 5,
+   "RPEL": 12,
+   "SHILPAMED": 3,
+   "ACUTAAS": 11,
+   "DIACABS": 4,
+   "SSWL": 2,
+   "RUBICON": 1,
+   "CPPLUS": 6,
+   "LUMAXTECH": 7
+  },
+  "fscores": {
+   "SAMBHV": 7,
+   "SKYGOLD": 5,
+   "RPEL": 7,
+   "SHILPAMED": 6,
+   "ACUTAAS": 6,
+   "DIACABS": 7,
+   "SSWL": 6,
+   "RUBICON": 5,
+   "CPPLUS": 5,
+   "LUMAXTECH": 7
+  },
+  "last": {
+   "SAMBHV": 186.05999755859375,
+   "RPEL": 2029.5,
+   "RUBICON": 2151.60009765625,
+   "CPPLUS": 4495.10009765625,
+   "SKYGOLD": 872.5,
+   "LUMAXTECH": 2878.60009765625,
+   "SHILPAMED": 936.3499755859375,
+   "DIACABS": 374.5,
+   "SSWL": 514.1500244140625,
+   "ACUTAAS": 4312.0
+  }
+ },
  "start": "2026-12-07",
  "bench0": {
   "NIFTY500": 24236.9,
@@ -23,13 +73,12 @@
   "SAMBHV": 144.35,
   "SKYGOLD": 789.54,
   "RPEL": 1541.04,
-  "SBC": 66.56,
   "SHILPAMED": 815.2,
   "ACUTAAS": 3413.31,
   "DIACABS": 306.26,
   "SSWL": 412.23,
   "RUBICON": 1666.97,
-  "CPPLUS": 3296.38
+  "CPPLUS": 3451.32
  },
  "gold_units": 0.0,
  "gold_px": 106.0999984741211,
@@ -38,11 +87,10 @@
   "SAMBHV": 188.08999633789062,
   "SKYGOLD": 921.8499755859375,
   "RPEL": 2151.199951171875,
-  "SBC": 83.54000091552734,
   "SHILPAMED": 994.4000244140625,
   "ACUTAAS": 4540.0,
   "DIACABS": 420.29998779296875,
-  "SSWL": 486.5,
+  "SSWL": 514.1500244140625,
   "RUBICON": 2191.0,
   "CPPLUS": 4720.5
  },
@@ -57,5 +105,10 @@
   "SSWL": "2026-12-07",
   "RUBICON": "2026-12-07",
   "CPPLUS": "2026-12-07"
- }
+ },
+ "list_note": {
+  "date": "2027-01-01",
+  "trades": "BUY LUMAXTECH"
+ },
+ "told": "2027-01-01||LUMAXTECH|1.0"
 }

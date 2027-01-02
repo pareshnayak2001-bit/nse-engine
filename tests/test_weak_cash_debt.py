@@ -25,6 +25,12 @@ def test_rule():
     assert check(cfo=[9, 9, 9, -5], bor=hi, asof='2026-05-15') == ''   # Mar 2026 accounts not public yet
     core._screener_page = lambda c, s: ''; assert core.weak_cash_debt({}, 'X', '2027-01-01') is None
 
+def test_company_accounts_win():
+    hi = [300] * 4; core._screener_page = lambda c, s: page(cfo=[9, 9, 9, 36], bor=hi)     # Screener says +36, DIACABS's own accounts say -80.43
+    assert 'used ₹80 Cr last year' in core.weak_cash_debt({}, 'DIACABS', '2027-01-01') and core.cfo_negative({}, 'DIACABS', '2027-01-01')
+    assert core.weak_cash_debt({}, 'X', '2027-01-01') == '' and not core.cfo_negative({}, 'X', '2027-01-01')   # other shares untouched
+    assert not core.cfo_negative({}, 'DIACABS', '2026-05-15')                              # Mar 2026 accounts not public yet
+
 def test_config():
     P = {p['id']: p for p in yaml.safe_load(open(os.path.join(os.path.dirname(core.__file__), 'config.yaml')))['portfolios']}
     assert [i for i, p in P.items() if p.get('weak_cash_debt_filter')] == ['mid10', 'mid10b']

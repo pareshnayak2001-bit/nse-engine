@@ -1,6 +1,7 @@
 """Optional outputs. Secrets come only from environment variables, never from files in this folder.
   Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (portfolio bot); optional TELEGRAM_NEWS_BOT_TOKEN, TELEGRAM_NEWS_CHAT_ID (news bot)
   Google Sheet: GOOGLE_SA_JSON (path to a service-account key file), SHEET_ID (share the sheet with the service account)"""
+import numpy as np
 import os, json, urllib.request, urllib.parse, logging
 log = logging.getLogger('engine')
 
@@ -58,6 +59,20 @@ def telegram(c, text, bot='portfolio', fallback=True, wa=False):
         urllib.request.urlopen(urllib.request.Request(f'https://api.telegram.org/bot{tok}/sendMessage', data=body), timeout=30).read()
     return True
 
+def book_on(c, P):
+    """May this book write to Telegram? 1 Jan 2027 (PARESH: "getting a lot of msgs in telegram regarding vote 10 and vote 30"): only the
+    real-money books (config final: true) write to Telegram. Paper books stay in the app, the Sheet and latest_signal_*.txt.
+    config outputs.paper_telegram: true turns all paper books on, telegram: true / false on one book decides for that book."""
+    return bool(P.get('telegram', P.get('final') or c['outputs'].get('paper_telegram', False)))
+
+def book_alert(c, P, text):
+    if not book_on(c, P): log.info('[%s] paper book, not sent to Telegram: %s', P.get('id'), text.split('\n')[0]); return False
+    return telegram(c, text)
+
+def blank_nan(rows):
+    """Google refuses nan / inf (young listings have no 12-month figures): write an empty cell instead (1 Jan 2027)."""
+    return [['' if isinstance(v, (float, np.floating)) and not np.isfinite(v) else v for v in r] for r in rows]
+
 def sheet(c, header, rows, summary_lines, tab=None):
     if not _on(c, 'sheet', 'GOOGLE_SA_JSON', 'SHEET_ID'): log.info('sheet off; %d rows not written', len(rows)); return False
     path, sid = os.environ.get('GOOGLE_SA_JSON'), os.environ.get('SHEET_ID')
@@ -68,6 +83,7 @@ def sheet(c, header, rows, summary_lines, tab=None):
     try: ws = sh.worksheet(tab)
     except gspread.WorksheetNotFound: ws = sh.add_worksheet(tab, rows=max(200, len(rows) + 20), cols=max(12, len(header)))
     if ws.row_count < len(rows) + 20 or ws.col_count < len(header): ws.resize(rows=max(ws.row_count, len(rows) + 20), cols=max(ws.col_count, len(header)))
+    rows = blank_nan(rows)     # before clear(): a refused write would leave the tab empty
     ws.clear()
     ws.update([[l] for l in summary_lines] + [[]] + [header] + rows, value_input_option='USER_ENTERED')
     return True
@@ -108,25 +124,38 @@ def mirror_tabs(c, tabs):
     (e.g. a sheet not shared with the service account) never stops the others."""
     extra = [s for s in (c['outputs'].get('extra_sheet_ids') or []) if s]
     if not extra or not _on(c, 'sheet', 'GOOGLE_SA_JSON', 'SHEET_ID'): log.info('mirror tabs off'); return {}
-    import gspread
-    gc = gspread.service_account(filename=os.environ['GOOGLE_SA_JSON'])
-    src = gc.open_by_key(os.environ['SHEET_ID']); data = {}
-    for tab in tabs:
-        try: data[tab] = src.worksheet(tab).get_values(value_render_option='FORMULA')
-        except Exception as e: log.warning('mirror: source tab %s not readable: %s', tab, e)
+    import gspread, time
+    from gspread.utils import absolute_range_name as rng
+    def go(f, *a, **k):        # Google allows 60 reads and 60 writes a minute: when that is used up, wait for the next minute
+        for n in range(4):
+            try: return f(*a, **k)
+            except gspread.exceptions.APIError as e:
+                if n == 3 or not ('[429]' in str(e) or '[503]' in str(e)): raise
+                log.info('mirror: Google limit reached, waiting'); time.sleep(35)
+    # 1 Jan 2027: one read for all tabs and one write per sheet. Tab by tab it took over 60 reads, and one sheet was left without its tabs.
+    gc = go(gspread.service_account, filename=os.environ['GOOGLE_SA_JSON'])
+    src = go(gc.open_by_key, os.environ['SHEET_ID']); have = {w.title for w in go(src.worksheets)}; names = [t for t in tabs if t in have]
+    if set(tabs) - have: log.info('mirror: not in the main sheet yet: %s', ', '.join(t for t in tabs if t not in have))
+    if not names: return {}
+    got = go(src.values_batch_get, [rng(t) for t in names], params={'valueRenderOption': 'FORMULA'})['valueRanges']
+    data = {t: g.get('values') or [] for t, g in zip(names, got)}
+    data = {t: v for t, v in data.items() if v}        # an empty tab (a failed write) never wipes the copy
     status = {}
     for sid in extra:
-        try: sh = gc.open_by_key(sid)
+        try: sh = go(gc.open_by_key, sid); there = {w.title: w for w in go(sh.worksheets)}
         except Exception as e:
             log.error('mirror: cannot open sheet %s (share it with the service account as Editor): %s', sid, e); status[sid] = f'cannot open: {e}'; continue
         done = []
         for tab, vals in data.items():
+            nr, nc = len(vals) + 20, max(len(r) for r in vals)
             try:
-                try: ws = sh.worksheet(tab)
-                except gspread.WorksheetNotFound: ws = sh.add_worksheet(tab, rows=max(200, len(vals) + 20), cols=max(20, max((len(r) for r in vals), default=1) + 2))
-                ws.clear()
-                if vals: ws.update(vals, 'A1', value_input_option='USER_ENTERED')
+                if tab not in there: go(sh.add_worksheet, tab, rows=max(200, nr), cols=max(20, nc + 2))
+                elif there[tab].row_count < nr or there[tab].col_count < nc: go(there[tab].resize, rows=max(there[tab].row_count, nr), cols=max(there[tab].col_count, nc))
                 done.append(tab)
             except Exception as e: log.error('mirror: %s / %s failed: %s', sid, tab, e)
+        try:
+            go(sh.values_batch_clear, body={'ranges': [rng(t) for t in done]})
+            go(sh.values_batch_update, {'valueInputOption': 'USER_ENTERED', 'data': [{'range': rng(t, 'A1'), 'values': data[t]} for t in done]})
+        except Exception as e: log.error('mirror: %s failed: %s', sid, e); done = []
         status[sid] = f'{len(done)}/{len(data)} tabs'; log.info('mirror: sheet %s (%s): %s', sid, sh.title, ', '.join(done))
     return status

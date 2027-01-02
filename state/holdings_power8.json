@@ -10,33 +10,76 @@
   "SANSERA": 22.611811666515468,
   "KRISHANA": 498.4401871775387
  },
- "pending": null,
+ "pending": {
+  "signal_date": "2027-01-01",
+  "target": [
+   "SONACOMS",
+   "SUDEEPPHRM",
+   "AETHER",
+   "RUBICON",
+   "SAILIFE",
+   "DIACABS",
+   "SANSERA",
+   "KRISHANA"
+  ],
+  "exposure": 1.0,
+  "ranks": {
+   "SONACOMS": 5,
+   "SUDEEPPHRM": 4,
+   "AETHER": 9,
+   "RUBICON": 2,
+   "SAILIFE": 6,
+   "DIACABS": 8,
+   "SANSERA": 1,
+   "KRISHANA": 3
+  },
+  "fscores": {
+   "SONACOMS": 5,
+   "SUDEEPPHRM": 3,
+   "AETHER": 6,
+   "RUBICON": 5,
+   "SAILIFE": 8,
+   "DIACABS": 7,
+   "SANSERA": 6,
+   "KRISHANA": 4
+  },
+  "last": {
+   "SAILIFE": 2116.800048828125,
+   "SANSERA": 5403.0,
+   "RUBICON": 2151.60009765625,
+   "DIACABS": 374.5,
+   "SONACOMS": 1025.300048828125,
+   "KRISHANA": 257.75,
+   "AETHER": 2150.5,
+   "SUDEEPPHRM": 1598.300048828125
+  }
+ },
  "start": "2026-12-30",
  "bench0": {
   "NIFTY500": 23443.05,
   "MOM30": 28965.5
  },
  "exit_level": {
-  "SONACOMS": 830.54,
+  "SONACOMS": 842.41,
   "SUDEEPPHRM": 1104.88,
-  "AETHER": 1572.44,
+  "AETHER": 1633.83,
   "RUBICON": 1666.97,
-  "SAILIFE": 1704.29,
+  "SAILIFE": 1745.9,
   "DIACABS": 306.26,
-  "SANSERA": 4193.83,
-  "KRISHANA": 194.31
+  "SANSERA": 4295.47,
+  "KRISHANA": 203.68
  },
  "stopped": [],
  "exposure": 1.0,
  "peak": {
   "SONACOMS": 1034.0,
-  "SUDEEPPHRM": 1549.0,
-  "AETHER": 2150.0,
-  "RUBICON": 2145.8,
+  "SUDEEPPHRM": 1598.300048828125,
+  "AETHER": 2150.5,
+  "RUBICON": 2151.60009765625,
   "SAILIFE": 2230.0,
   "DIACABS": 386.20001220703125,
   "SANSERA": 5511.5,
-  "KRISHANA": 256.0400085449219
+  "KRISHANA": 257.75
  },
  "bought": {
   "SONACOMS": "2026-12-30",

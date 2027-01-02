@@ -6,9 +6,26 @@
     holdings and the market filter, logs it to paper_log.csv and sends it to Telegram / the Google Sheet (if enabled).
   python run_monthly.py           # normal daily call (cron)
   python run_monthly.py --force   # compute a signal today regardless of the date (e.g. to start paper trading)"""
-import os, sys, json, glob, argparse
+import os, sys, json, glob, time, argparse
 import numpy as np, pandas as pd
 import core, outputs
+
+QUEUE = []    # tonight's exits and order lists of the books that may write to Telegram; sent as ONE message (1 Jan 2027, PARESH: too many messages)
+def say(c, P, text):
+    if not outputs.book_on(c, P): core.log.info('[%s] paper book, not sent to Telegram: %s', P.get('id'), text.split('\n')[0]); return False
+    QUEUE.append(text); return True
+
+def label(P):
+    """Book name in messages. MID 10's two halves hold the same shares, so an order must say which half trades (config label)."""
+    return P.get('label') or P.get('name', P.get('id')).split(' - ')[0]
+
+def send_queue(c):
+    """If all tries fail, the evening summary (alerts.py) still names the same exits and trades."""
+    if not QUEUE: return
+    text = '\n\n'.join(QUEUE); QUEUE.clear()
+    for i in range(3):
+        try: outputs.telegram(c, text); return
+        except Exception as e: core.log.error('telegram failed (try %d): %s', i + 1, e); time.sleep(5)
 
 def load_state(c, P):
     p = core.paper_path(core.paper_file(P, 'holdings.json'))
@@ -40,7 +57,9 @@ def main():
     try: outputs.price_history(c, A, TV)
     except Exception as e: core.log.error('price-history sheet failed: %s', e)
     Fb = None
-    for P in c.get('portfolios') or [{'id': 'main', 'name': 'NSE Calm Trend Momentum', 'sheet_tab': c['outputs'].get('sheet_tab')}]:
+    books = c.get('portfolios') or [{'id': 'main', 'name': 'NSE Calm Trend Momentum', 'sheet_tab': c['outputs'].get('sheet_tab')}]
+    last_real = max([i for i, P in enumerate(books) if P.get('final')], default=-1)
+    for i, P in enumerate(books):
         FP = F
         if P.get('include_bse'):   # 18 Dec 2026 (PARESH chose): this book also sees young BSE-only listings (NSE Ltd); other books never do
             if Fb is None:
@@ -55,6 +74,8 @@ def main():
             FP = Fb
         try: run_portfolio(c, a, FP, I, t, P)
         except Exception as e: core.log.exception('portfolio %s failed: %s', P.get('id'), e)
+        if i == last_real: send_queue(c)      # don't wait for the paper books
+    send_queue(c)
     if SPLIT_NEWS:
         try: outputs.telegram(c, 'ℹ Split / bonus in your system stocks: ' + '; '.join(SPLIT_NEWS.values()) + '. Same value, more shares at a lower price. The books are updated. Zerodha adds the new shares by itself (bonus shares can take a few days). No action.')
         except Exception as e: core.log.error('telegram failed: %s', e)
@@ -197,7 +218,8 @@ def write_live_app(c=None):
                                                   # 15 Dec 2026 (PARESH): same rules with 30 stocks, paper only
                                                   ('growth30', 'GROWTH 30', 'Same as GROWTH 10 with 30 stocks (keep while top 60) · paper only'),
                                                   # 17 Dec 2026 (PARESH: "get such shares in our logic"): young listings only, paper only
-                                                  ('new10', '🆕 NEW LISTINGS 10', 'Only stocks listed 1-12 months ago (before MID 10 / GROWTH 10 can hold them), all sizes, ≥ ₹10 Cr/day, best return since listing per unit of risk · exits: weekly SuperTrend + breadth gold · paper only')]
+                                                  ('new10', '🆕 NEW LISTINGS 10', 'Only stocks listed 1-12 months ago (before MID 10 / GROWTH 10 can hold them), all sizes, ≥ ₹10 Cr/day, best return since listing per unit of risk · new list every Friday · exits: weekly SuperTrend + breadth gold · paper only'),
+                                                  ('new30', '🆕 NEW LISTINGS 30', 'Same as NEW LISTINGS 10 with up to 30 stocks, ≥ ₹3 Cr/day · holds fewer when fewer pass, never above 10% in one · new list every Friday · paper only')]
                if g in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP[g], 'holdings.json')))],
              # 30 Dec 2026 backtest on 2000-2026 (backtest/lab): paper only
              *([port('power8', 'POWER 8', 'Mid + small caps, top 8 by momentum + holders in profit (price vs the average price paid over a year) · keep while top 24 · exits: weekly SuperTrend, breadth + crash rule with gold · paper only')] if 'power8' in cfgP and os.path.exists(core.paper_path(core.paper_file(cfgP['power8'], 'holdings.json'))) else []),
@@ -326,7 +348,7 @@ def run_portfolio(c, a, F, I, t, P):
         if gu and not gpx: gpx = float(st.get('gold_px') or 0)
         value = st['cash'] + gu * (gpx or 0) + sum(u * px.get(s, np.nan) if pd.notna(px.get(s)) else u * p['last'].get(s, 0) for s, u in units.items())
         tgt = [s for s in p['target'] if pd.notna(px.get(s))]
-        w = p['exposure'] / len(tgt) if tgt else 0
+        w = p['exposure'] / max(len(tgt), int(P.get('min_slots') or 0)) if tgt else 0   # min_slots: a short list never puts more than 1/min_slots in one stock, the rest stays in cash
         new_units, traded, rows = {}, 0.0, []
         band = float(P.get('rebalance_band') or 0)   # 4 Dec 2026 (PARESH chose): leave a holding alone unless it is > band away from its equal share
         goals, held_extra = {}, 0.0
@@ -388,10 +410,10 @@ def run_portfolio(c, a, F, I, t, P):
                 if pd.notna(px.get(s)): st.setdefault('peak', {})[s] = max(float(st.get('peak', {}).get(s, px[s])), float(px[s]))
             if stops:
                 append_csv(logp, pd.DataFrame(stops))
-                msg = f"{P.get('name')}: weekly SuperTrend turned down (week to {STW[stops[0]['symbol']]['week_end']}); sold at the {t.date()} close: " + \
-                      ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Cash waits for the next rebalance.'
+                msg = f"🔴 {label(P)}: weekly SuperTrend turned down (week to {STW[stops[0]['symbol']]['week_end']}); sold at the {t.date()} close: " + \
+                      ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Sell yours on the next trading day if you still hold it. Cash waits for the next rebalance.'
                 core.log.info(msg)
-                try: outputs.telegram(c, msg)
+                try: say(c, P, msg)
                 except Exception as e: core.log.error('telegram failed: %s', e)
         except Exception as e: core.log.exception('[%s] weekly SuperTrend exit failed: %s', P.get('id'), e)
     # 1c) results-day crash exit (6 Dec 2026, GROWTH 10/20; backtest/growth_bt.py PROTECT: 33.6%/yr vs 32.5%, better in both halves,
@@ -411,9 +433,9 @@ def run_portfolio(c, a, F, I, t, P):
                                   'exec_price': round(float(cl), 2), 'weight_%': 0, 'value_rs': round(u * float(cl), 0), 'rank': '', 'fscore': ''})
             if stops:
                 append_csv(logp, pd.DataFrame(stops))
-                msg = f"{P.get('name')}: results-day fall of {int(rg * 100)}%+; sold at the {t.date()} close: " + ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Cash waits for the next rebalance.'
+                msg = f"🔴 {label(P)}: results-day fall of {int(rg * 100)}%+; sold at the {t.date()} close: " + ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Sell yours on the next trading day if you still hold it. Cash waits for the next rebalance.'
                 core.log.info(msg)
-                try: outputs.telegram(c, msg)
+                try: say(c, P, msg)
                 except Exception as e: core.log.error('telegram failed: %s', e)
         except Exception as e: core.log.exception('[%s] results exit failed: %s', P.get('id'), e)
     if ts and st['units']:
@@ -429,9 +451,9 @@ def run_portfolio(c, a, F, I, t, P):
             else: peaks[s] = pk
         if stops:
             append_csv(logp, pd.DataFrame(stops))
-            msg = f"{P.get('name')}: trailing stop hit at {t.date()} close: " + ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Cash waits for the next rebalance.'
+            msg = f"🔴 {label(P)}: trailing stop hit at {t.date()} close: " + ', '.join(f"{r['symbol']} @ {r['exec_price']}" for r in stops) + '. Sell yours on the next trading day if you still hold it. Cash waits for the next rebalance.'
             core.log.info(msg)
-            try: outputs.telegram(c, msg)
+            try: say(c, P, msg)
             except Exception as e: core.log.error('telegram failed: %s', e)
 
     # 2) mark to market
@@ -448,9 +470,10 @@ def run_portfolio(c, a, F, I, t, P):
 
     # 3) signal day?
     prev = F['C'].index[-2] if len(F['C'].index) > 1 else t
+    weekly = P.get('rebalance') == 'weekly'   # 1 Jan 2027 (PARESH: "new listings doesn't get updated automatically"): new list at every week's last close
     k = int(P.get('rebalance_day') or 1)   # k-th trading day of the month (4 Dec 2026: MID 10 half B rebalances on day 11)
     idx = F['C'].index; nth = int(((idx.year == t.year) & (idx.month == t.month) & (idx <= t)).sum())
-    signal_day = (nth == k if k > 1 else t.month != prev.month) or a.force or bool(st.get('held_signal'))   # 17 Dec 2026: a held rebalance retries next day
+    signal_day = (week_end(t, prev) if weekly else nth == k if k > 1 else t.month != prev.month) or a.force or bool(st.get('held_signal'))   # 17 Dec 2026: a held rebalance retries next day
     # a portfolio with regime_daily re-ranks on the day its market rule changes (as in the backtest)
     regime_change = bool(P.get('regime_daily')) and st.get('start') and not st.get('pending') and core.exposure(F, t, c, P) != st.get('exposure', core.exposure(F, t, c, P))
     if signal_day or regime_change:
@@ -462,6 +485,10 @@ def run_portfolio(c, a, F, I, t, P):
         try: stop_tab(c, P, st, px, t, ts)
         except Exception as e: core.log.error('stop tab failed: %s', e)
     save_state(c, st, P)
+
+def week_end(t, prev):
+    """Is t the evening for a weekly list? Friday, or the next trading day when Friday was a holiday."""
+    return t.weekday() == 4 or (t.isocalendar()[:2] != prev.isocalendar()[:2] and prev.weekday() != 4)
 
 def stop_tab(c, P, st, px, t, ts):
     """Daily table of holdings with their trailing-stop level (tab '<sheet_tab> STOPS')."""
@@ -481,6 +508,28 @@ def stop_tab(c, P, st, px, t, ts):
     lines = [f"{P.get('name')} — stop levels after the {t.date()} close", f"Paper value Rs {val:,.0f}, cash Rs {st['cash']:,.0f}" + (f", gold ({P.get('gold')}) Rs {gv:,.0f}" if gv else '') + f", {len(st['units'])} holdings",
              'Stopped out since last rebalance: ' + (', '.join(st.get('stopped', [])) or '—'), ('A stock is sold at the close when it ends a day at or below its stop level.' if ts else 'A stock is sold when its weekly SuperTrend(10,3) turns down at a week\'s close (Friday); the level moves once a week.')]
     outputs.sheet(c, hdr, rows, lines, tab=P['sheet_tab'] + ' STOPS')
+
+def resize(st, px, holds, expo, n, band):
+    """{symbol: % of its equal share now} for kept holdings that are more than the band away from that share (the book trims or tops them up)."""
+    val = lambda s: st['units'][s] * float(px.get(s)) if pd.notna(px.get(s)) else 0.0
+    total = float(st['cash']) + float(st.get('gold_units') or 0) * float(st.get('gold_px') or 0) + sum(val(s) for s in st['units'])
+    share = total * expo / max(1, n)
+    if not band or share <= 0: return {}
+    return {s: round(100 * val(s) / share) for s in holds if val(s) and abs(val(s) / share - 1) > band}
+
+def order_text(P, t, px, sells, buys, holds, size, expo, n, blocked, warn):
+    """The Telegram order list of a real-money book: what to sell, buy and resize, nothing else."""
+    p = lambda s: f'{s} (₹{float(px[s]):,.2f})' if pd.notna(px.get(s)) else s
+    L = [f"🛒 {label(P)}: trades for the next trading day (list of {t:%a %d %b})"]
+    if sells: L.append(f'🔴 SELL ({len(sells)}): ' + ', '.join(map(p, sells)))
+    if buys: L.append(f'🟢 BUY ({len(buys)}): ' + ', '.join(map(p, buys)))
+    if size: L.append(f'⚖ RESIZE to an equal share: ' + ', '.join(f"{s} ({'trim' if v > 100 else 'add'}, now {v}% of its share)" for s, v in size.items()))
+    rest = [s for s in holds if s not in size]
+    if rest: L.append(f'HOLD ({len(rest)}): ' + ', '.join(rest))
+    L.append(f'Each stock: {expo * 100 / max(1, n):.0f}% of this book.' + (f" Market rule: only {expo * 100:.0f}% in stocks, {100 - expo * 100:.0f}% in {P.get('gold') or 'cash'}." if expo < 1 else ''))
+    if blocked: L.append('Skipped: ' + '; '.join(f'{s} ({w})' for s, w in blocked.items()))
+    if P.get('label'): L.append('Only this half trades. The other half keeps its own shares, also of the same stock.')
+    return '\n'.join(L + ['⚠ ' + w for w in warn] + ['Trade near the close. Full table: app or Sheet.'])
 
 def make_signal(c, F, t, P, st, navp):
         px = F['C'].loc[t]
@@ -521,6 +570,14 @@ def make_signal(c, F, t, P, st, navp):
                 try:
                     if core.cfo_negative(c, s, t): blocked[s] = 'negative operating cash flow (latest year)'
                 except Exception as e: core.log.warning('cash-flow check %s: %s', s, e)
+        if P.get('rebalance') == 'weekly':   # a stock just sold on its weekly trend must not come straight back in the same evening's list
+            try:
+                new = [s for s in ranked.index if s not in st['units'] and s not in blocked]; W = core.weekly_supertrend(c)
+                miss = [s for s in new if s not in W]
+                if miss and P.get('include_bse'): W.update(core.weekly_supertrend_close(F['C'].loc[:t, miss]))
+                for s in new:
+                    if s in W and not W[s]['up']: blocked[s] = 'weekly trend is down'
+            except Exception as e: core.log.warning('[%s] weekly trend check for new buys failed: %s', P.get('id'), e)
         no_accts = []
         if P.get('weak_cash_debt_filter'):   # 1 Jan 2027 (PARESH chose): don't BUY a stock with weak cash AND debt above equity (SBC type)
             for s in [x for x in ranked.index[:3 * int(P.get('top_n', 10))] if x not in st['units'] and x not in blocked]:
@@ -536,7 +593,8 @@ def make_signal(c, F, t, P, st, navp):
                 msg = (f"⚠ {P.get('name', P.get('id')).split(' - ')[0]}: rebalance ON HOLD ({t.date()}), holdings unchanged. " + '; '.join(hold_why) +
                        f". Retrying tomorrow evening (try {h['tries']} of {int(dg.get('retry_days', 3))}); after that it goes ahead with the data it has.")
                 core.log.warning(msg)
-                try: outputs.telegram(c, msg)
+                try:
+                    if h.get('told') != str(t.date()) and say(c, P, msg): h['told'] = str(t.date())      # the engine runs 2-3 times an evening: say it once
                 except Exception as e: core.log.error('telegram failed: %s', e)
                 return
             warn.append(f"Data was missing on {h['tries'] - 1} evening(s) since {h['since']} (" + '; '.join(hold_why) + '); going ahead with the data available')
@@ -561,6 +619,7 @@ def make_signal(c, F, t, P, st, navp):
         if dg and set(no_promo) & set(buys): warn.append('No NSE shareholding data for new buy ' + ', '.join(s for s in buys if s in no_promo) + ' (promoter check not possible; look at Screener before buying)')
         if set(no_accts) & set(buys): warn.append('No cash and debt figures for new buy ' + ', '.join(s for s in buys if s in no_accts) + ' (look at Screener before buying)')
         ranks = {s: i + 1 for i, s in enumerate(ranked_f.index)}
+        told = (st.get('pending') or {}).get('signal_date') == str(t.date()) and (st['pending'] or {}).get('target') == target   # a second run on the same evening
         st['pending'] = {'signal_date': str(t.date()), 'target': target, 'exposure': expo, 'ranks': {s: ranks.get(s, '') for s in target},
                          'fscores': {s: (None if pd.isna(fs.get(s, np.nan)) else int(fs[s])) for s in target}, 'last': {s: float(px[s]) for s in set(target) | held if pd.notna(px.get(s))}}
         n50, d200 = F['nifty'].loc[t], F['nifty_dma200'].loc[t]
@@ -574,7 +633,7 @@ def make_signal(c, F, t, P, st, navp):
                   if P.get('regime') == 'breadth200_twostep' else f'Market filter: NIFTY 50 {n50:,.0f} vs 200-DMA {d200:,.0f} → invest {int(expo * 100)}% in stocks'),
                  f'Piotroski filter: {"F-score >= " + str(c["rule"]["piotroski_min"]) if c["rule"].get("piotroski_min") else "off"}; '
                  f'{len(ranked)} stocks pass the trend rules, {len(ranked_f)} after the filter',
-                 f'Each holding: {expo * 100 / max(1, len(target)):.1f}% of capital']
+                 f'Each holding: {expo * 100 / max(1, len(target), int(P.get("min_slots") or 0)):.1f}% of capital']
         if pf or P.get('cfo_filter'): lines.append(('Promoter + cash-flow filters' if P.get('cfo_filter') else 'Promoter + cash and debt filters' if P.get('weak_cash_debt_filter') else 'Promoter filter') + ' (new buys): ' + ('; '.join(f'{s} skipped ({w})' for s, w in blocked.items()) or 'no stock skipped'))
         if kept_tax: lines.append('Kept for long-term tax (12 months near, would have left on rank): ' + ', '.join(kept_tax))
         lines += ['⚠ ' + w_ for w_ in warn]
@@ -585,11 +644,11 @@ def make_signal(c, F, t, P, st, navp):
         lines += ['', f'SELL ({len(sells)}): ' + (', '.join(sells) or '—'), f'BUY ({len(buys)}): ' + (', '.join(buys) or '—'), f'HOLD ({len(holds)}): ' + (', '.join(holds) or '—'), '',
                   'Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median']
         hdr = ['Rank', 'Symbol', 'Action', 'Price', '6m %', '12m %', 'Vol %', 'F-score', 'Rs Cr/day', 'EPS up 4 qtrs in a row', 'PE vs 5y median', 'FII % (chg 1q / 4q)', 'DII % (chg 1q / 4q)']; rows = []
-        info = {}
+        info = {}; fetch = P.get('info_fetch', True)   # false = only saved Screener pages (each download waits 8 s)
         for s in target:      # info only — does not change the rule
-            try: info[s] = core.pe_eps_info(c, s)
+            try: info[s] = core.pe_eps_info(c, s, fetch)
             except Exception as e: core.log.warning('pe/eps info %s: %s', s, e); info[s] = {}
-            try: info[s].update(core.fii_dii_info(c, s))
+            try: info[s].update(core.fii_dii_info(c, s, fetch))
             except Exception as e: core.log.warning('fii/dii %s: %s', s, e)
         def pe_txt(d):
             if d.get('pe') and d.get('pe_median5y'):
@@ -629,7 +688,19 @@ def make_signal(c, F, t, P, st, navp):
         rows = [[r[0], *links(r[1]), *r[2:]] for r in rows]
         rows += [['', *links(s_), 'SELL', round(float(px[s_]), 2) if pd.notna(px.get(s_)) else ''] + [''] * (len(hdr) - 5) for s_ in sells]
         open(os.path.join(core.HERE, core.paper_file(P, 'latest_signal.txt')), 'w').write(text)
-        try: outputs.telegram(c, text)
+        # weekly paper books: one short message, and only when the list changes
+        if P.get('rebalance') == 'weekly': text = '' if told or not (sells or buys) else f"{P.get('name').split(' - ')[0]} (paper), new weekly list {t.date()}. SELL: {', '.join(sells) or 'none'}. BUY: {', '.join(buys) or 'none'}. Done at the next trading day's close."
+        # real-money books: a short order list, once per evening, and only when there is something to trade (the full table is in the Sheet and the app)
+        key = None
+        if P.get('final'):
+            size = resize(st, px, holds, expo, max(len(target), int(P.get('min_slots') or 0)), float(P.get('rebalance_band') or 0))
+            moved = bool(sells or buys or size or expo != st.get('exposure', expo))
+            todo = [f"{w} {', '.join(x)}" for w, x in (('SELL', sells), ('BUY', buys), ('RESIZE', list(size))) if x] + ([f'{expo * 100:.0f}% in stocks'] if expo != st.get('exposure', expo) else [])
+            st['list_note'] = {'date': str(t.date()), 'trades': ('only ' + label(P).split(' ', 2)[2] + ': ' if P.get('label') and todo else '') + '; '.join(todo)}      # alerts.py says it in the evening summary
+            key = f"{t.date()}|{','.join(sells)}|{','.join(buys)}|{expo}"
+            text = '' if not moved or st.get('told') == key else order_text(P, t, px, sells, buys, holds, size, expo, max(len(target), int(P.get('min_slots') or 0)), blocked, warn)
+        try:
+            if text and say(c, P, text) and key: st['told'] = key
         except Exception as e: core.log.error('telegram failed: %s', e)
         status = (FINAL_LINE if P.get('final') else PAPER_LINE)
         try: outputs.sheet(c, hdr, rows, [status] + lines[:5], tab=P.get('sheet_tab'))

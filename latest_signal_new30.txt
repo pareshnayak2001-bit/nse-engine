@@ -1,0 +1,35 @@
+NEW LISTINGS 30 - only stocks listed 1-12 months ago, all sizes, up to 30 by return since listing / risk, weekly SuperTrend exit — signal 2027-01-01 (trade at the next trading day's close)
+Market filter: 53% of the 500 most-traded stocks above their 200-DMA (under 40% → 50% stocks, under 25% → 0%) → invest 100% in stocks
+Piotroski filter: off; 22 stocks pass the trend rules, 22 after the filter
+Each holding: 4.8% of capital
+Promoter filter (new buys): GSPCROP skipped (weekly trend is down)
+Paper since 2027-01-01: -0.3% vs NIFTY 500 +0.0%, Momentum 30 +0.0%
+
+SELL (0): —
+BUY (0): —
+HOLD (21): NSE, INDOMIM, KOVAI, TIMEX, SHADOWFAX, ARMEE, SONA, SEDEMAC, RENTOMOJO, DHOOTTRANS, MANIPALHOS, BONFIG, FREDUN, HDFIRE, MKJEWELS, PARASHLTH, EDELALTS, AMAGI, MIIL, KARAMTARA, VEEGALAND
+
+Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
+1  NSE  2574.5  nan  nan  nan  5  1205.0  EPS4:No (0)  PE:67 vs 52 (+29%)
+8  SONA  120.7  nan  nan  nan  5  3.0  EPS4:No (0)  PE:20 vs 18 (+9%)
+10  RENTOMOJO  660.0  nan  nan  nan  6  48.0  EPS4:No (1)  PE:63 vs 56 (+12%)
+7  ARMEE  346.75  nan  nan  nan  4  17.0  EPS4:No (0)  PE:24 vs 20 (+19%)
+3  KOVAI  7299.0  21.0  nan  nan  4  4.0  EPS4:  PE:n/a (loss/no data)
+17  PARASHLTH  892.6  nan  nan  nan  8  23.0  EPS4:No (0)  PE:221 vs 216 (+2%)
+18  EDELALTS  1959.8  nan  nan  nan  6  10.0  EPS4:No (0)  PE:46 vs 45 (+3%)
+9  SEDEMAC  3687.4  29.0  nan  nan  6  29.0  EPS4:  PE:n/a (loss/no data)
+2  INDOMIM  1596.1  nan  nan  nan  7  95.0  EPS4:No (0)  PE:126 vs 103 (+23%)
+19  AMAGI  610.65  13.0  nan  44.0  4  17.0  EPS4:No (3)  PE:78 vs 129 (-39%)
+16  MKJEWELS  207.24  nan  nan  nan  6  16.0  EPS4:  PE:n/a (loss/no data)
+11  DHOOTTRANS  1879.0  nan  nan  nan  3  65.0  EPS4:No (0)  PE:96 vs 78 (+23%)
+20  MIIL  730.65  nan  nan  nan  1  14.0  EPS4:No (0)  PE:408 vs 172 (+137%) ⚠ stretched
+21  KARAMTARA  385.9  nan  nan  nan  6  9.0  EPS4:No (0)  PE:54 vs 52 (+4%)
+4  TIMEX  727.1  40.0  nan  nan  8  23.0  EPS4:  PE:n/a (loss/no data)
+15  HDFIRE  324.35  nan  nan  nan  6  15.0  EPS4:  PE:n/a (loss/no data)
+14  FREDUN  1698.8  nan  nan  nan  6  6.0  EPS4:No (2)  PE:56 vs 40 (+39%)
+12  MANIPALHOS  796.5  nan  nan  nan  3  41.0  EPS4:No (0)  PE:116 vs 103 (+12%)
+22  VEEGALAND  145.94  nan  nan  nan  2  7.0  EPS4:  PE:n/a (loss/no data)
+6  SHADOWFAX  313.85  33.0  nan  47.0  6  63.0  EPS4:Yes (4)  PE:82 vs 103 (-20%)
+13  BONFIG  743.65  nan  nan  nan  6  28.0  EPS4:  PE:n/a (loss/no data)
+
+Mechanical output of a backtested rule for paper trading — not investment advice.

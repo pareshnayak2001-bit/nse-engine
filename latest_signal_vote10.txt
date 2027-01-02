@@ -1,22 +1,23 @@
-VOTE 10 - mid + small caps (size rank 101-500), average of momentum, holders in profit and the ranking model, top 10 — signal 2026-12-31 (trade at the next trading day's close)
-Market filter: 54% of the 500 most-traded stocks above their 200-DMA (under 40% → 50% stocks, under 25% → 0%) → invest 100% in stocks
-Piotroski filter: off; 153 stocks pass the trend rules, 153 after the filter
+VOTE 10 - mid + small caps (size rank 101-500), average of momentum, holders in profit and the ranking model, top 10 — signal 2027-01-01 (trade at the next trading day's close)
+Market filter: 53% of the 500 most-traded stocks above their 200-DMA (under 40% → 50% stocks, under 25% → 0%) → invest 100% in stocks
+Piotroski filter: off; 157 stocks pass the trend rules, 157 after the filter
 Each holding: 10.0% of capital
+Paper since 2026-12-31: -0.4% vs NIFTY 500 -0.1%, Momentum 30 -0.1%
 
 SELL (0): —
-BUY (10): SANSERA, DIACABS, KRISHANA, SAILIFE, RUBICON, SUDEEPPHRM, LUMAXTECH, PGIL, CRAFTSMAN, THELEELA
-HOLD (0): —
+BUY (0): —
+HOLD (10): RUBICON, SANSERA, KRISHANA, SUDEEPPHRM, DIACABS, SAILIFE, PGIL, LUMAXTECH, CRAFTSMAN, THELEELA
 
 Rank  Symbol  Price  6m%  12m%  Vol%  F-score  Rs Cr/day  EPS-up-4-qtrs  PE-vs-5y-median
-1  SANSERA  5486.9  72.0  218.0  44.0    97.0  EPS4:  PE:
-2  DIACABS  386.2  84.0  174.0  49.0    67.0  EPS4:  PE:
-3  KRISHANA  256.04  86.0  147.0  42.0    17.0  EPS4:  PE:
-4  SAILIFE  2186.3  77.0  138.0  37.0    160.0  EPS4:  PE:
-5  RUBICON  2128.6  52.0  225.0  45.0    37.0  EPS4:  PE:
-6  SUDEEPPHRM  1549.0  83.0  125.0  49.0    41.0  EPS4:  PE:
-7  LUMAXTECH  2879.9  88.0  87.0  50.0    30.0  EPS4:  PE:
-8  PGIL  1666.1  65.0  101.0  47.0    24.0  EPS4:  PE:
-9  CRAFTSMAN  14001.0  48.0  99.0  38.0    35.0  EPS4:  PE:
-10  THELEELA  779.5  64.0  89.0  33.0    33.0  EPS4:  PE:
+2  SANSERA  5403.0  71.0  214.0  44.0  6  96.0  EPS4:Yes (6)  PE:82 vs 35 (+131%) ⚠ stretched
+10  CRAFTSMAN  13788.0  48.0  96.0  38.0  6  35.0  EPS4:No (2)  PE:70 vs 41 (+70%) ⚠ stretched
+6  SAILIFE  2116.8  70.0  132.0  37.0  8  160.0  EPS4:Yes (5)  PE:123 vs 80 (+54%) ⚠ stretched
+7  PGIL  1707.2  64.0  108.0  47.0  6  24.0  EPS4:No (2)  PE:45 vs 21 (+111%) ⚠ stretched
+5  DIACABS  374.5  79.0  161.0  49.0  7  67.0  EPS4:Yes (6)  PE:81 vs 126 (-36%)
+1  RUBICON  2151.6  57.0  213.0  45.0  5  37.0  EPS4:No (2)  PE:104 vs 79 (+32%)
+4  SUDEEPPHRM  1598.3  89.0  141.0  49.0  3  41.0  EPS4:Yes (4)  PE:96 vs 54 (+76%) ⚠ stretched
+11  THELEELA  787.5  64.0  91.0  33.0  7  30.0  EPS4:No (3)  PE:55 vs 45 (+22%)
+8  LUMAXTECH  2878.6  89.0  82.0  50.0  7  30.0  EPS4:No (2)  PE:51 vs 27 (+90%) ⚠ stretched
+3  KRISHANA  257.75  85.0  139.0  42.0  4  18.0  EPS4:  PE:n/a (loss/no data)
 
 Mechanical output of a backtested rule for paper trading — not investment advice.
