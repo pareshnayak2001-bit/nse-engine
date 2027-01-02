@@ -113,11 +113,29 @@ def promoter_holding(nse, syms):
         j = nse.get('corporate-share-holdings-master', index='equities', symbol=s) or []
         q = []
         for r in j:
-            try: q.append((pd.to_datetime(r['date'], format='%d-%b-%Y'), float(r['pr_and_prgrp']), r.get('broadcastDate', '')))
+            try: q.append((pd.to_datetime(r['date'], format='%d-%b-%Y'), float(r['pr_and_prgrp']), r.get('broadcastDate') or '', r.get('xbrl') or ''))
             except Exception: pass
         q = sorted(set(q))[::-1]
-        if q: out[s] = {'qtr': q[0][0].strftime('%b %Y'), 'now': q[0][1], 'prev': q[1][1] if len(q) > 1 else None, 'filed': pdate(q[0][2])}
+        if q: out[s] = {'qtr': q[0][0].strftime('%b %Y'), 'now': q[0][1], 'prev': q[1][1] if len(q) > 1 else None, 'filed': pdate(q[0][2]),
+                         'files': (q[1][3], q[0][3]) if len(q) > 1 else None}
     return out
+
+def share_counts(url):
+    """(promoters' own shares, all shares) from one NSE shareholding filing (XBRL)."""
+    raw = core.http_get('https://nsearchives.nseindia.com/corporate/xbrl/' + url.split('/')[-1], tries=2)
+    t = (raw or b'').decode('utf8', 'replace')
+    f = lambda c: float(re.search(r'<[\w-]+:NumberOfShares contextRef="%s_?(?:Context)?I"[^>]*>([\d.]+)<' % c, t)[1])
+    return f('ShareholdingOfPromoterAndPromoterGroup'), f('ShareholdingPattern')
+
+def drop_cause(h):
+    """Why promoter % fell between two filings, in words, or '' when it can't be told. A label only (2 Jan 2027, PARESH): the skip
+    rule stays as tested, new-share cases included (backtest/dilution)."""
+    try:
+        (p0, t0), (p1, t1) = [share_counts(u) for u in h['files']]; p, t = p1 / p0, t1 / t0
+        if not 0.7 < t < 1.45 or p > 1.005: return ''      # split, bonus or big merger: the counts can't be compared directly
+        if p >= 0.995: return f'new shares issued (+{100 * (t - 1):.1f}%), promoters sold none' if t > 1.005 else ''
+        return f"promoters' own shares down {100 * (1 - p):.1f}%" + (f', new shares also issued (+{100 * (t - 1):.1f}%)' if t > 1.005 else '')
+    except Exception as e: core.log.info('share counts: %s', e); return ''
 
 def promoter_flags(syms, holding_drop=1.0, net_sold=1.0, today=None, missing=None):
     """{symbol: reason} for stocks whose promoter holding fell >= holding_drop pts in the latest quarterly shareholding,
@@ -128,7 +146,8 @@ def promoter_flags(syms, holding_drop=1.0, net_sold=1.0, today=None, missing=Non
     PH = promoter_holding(nse, syms)
     if missing is not None: missing += [s for s in syms if s not in PH]   # 17 Dec 2026: report stocks NSE gave no shareholding for
     for s, h in PH.items():
-        if h['prev'] is not None and h['now'] - h['prev'] <= -holding_drop: out[s] = f"promoter holding {h['prev']:.1f}% → {h['now']:.1f}% ({h['qtr']})"
+        if h['prev'] is not None and h['now'] - h['prev'] <= -holding_drop:
+            why = drop_cause(h); out[s] = f"promoter holding {h['prev']:.1f}% → {h['now']:.1f}% ({h['qtr']})" + (f': {why}' if why else '')
     if len(X):
         P_ = X[X['promoter']].copy(); P_['v'] = pd.to_numeric(P_['pct'], errors='coerce') * np.where(P_['sale'], -1, 1)
         for s, v in P_.groupby('symbol')['v'].sum().items():
@@ -298,7 +317,7 @@ def main():
     except Exception as e: core.log.warning('shareholding failed: %s', e)
     for s, h in PH.items():
         if h['prev'] is not None and h['now'] - h['prev'] <= -0.5:
-            alert(f"shp|{s}|{h['qtr']}", s, 'promoter', f"⚠ {s}: promoter holding down {h['prev']:.2f}% → {h['now']:.2f}% ({h['qtr']} shareholding; promoter selling or new shares issued, check which).")
+            alert(f"shp|{s}|{h['qtr']}", s, 'promoter', f"⚠ {s}: promoter holding down {h['prev']:.2f}% → {h['now']:.2f}% ({h['qtr']} shareholding; {drop_cause(h) or 'promoter selling or new shares issued, check which'}).")
     N = pd.DataFrame()
     try: N = announcements(set(syms), today - dt.timedelta(days=90))
     except Exception as e: core.log.warning('announcements failed: %s', e)
